@@ -1,0 +1,48 @@
+# 技术选型与实施计划
+
+2026-12-12 · Phase 0 决策记录
+
+## 本次边界
+
+在 Apple Silicon 上跑通从 HTTP 请求到确定性回复的完整路径。验收分别用适配器单测、进程内 API 测试和真实回环端口请求。具体版本与本机结果见[验收报告](verification.md)。
+
+```mermaid
+flowchart LR
+  C[本机客户端] --> U[Uvicorn] --> F[FastAPI 路由]
+  F --> H[健康检查]
+  F --> V[Pydantic 请求校验] --> B[限时调用] --> A[模型接口] --> M[Mock]
+  M --> R[聊天响应] --> C
+  V -->|非法请求| E[结构化错误]
+  B -->|失败或超时| E
+  E --> C
+```
+
+目标链路中，网关负责身份、权限、限流与超时，输入策略决定放行、拒绝或脱敏。模型层根据配置选择后端，输出策略复查模型结果。审计只采集必要元数据，如请求 ID、策略 ID、结果、延迟，监控使用低基数标签。策略、后端与部署独立演进。当前没有鉴权或内容防护，只允许本机合成数据演示。
+
+## 为什么这样选
+
+- **ADR 001 · 原生 Python 3.12**。用已安装的 ARM64 解释器，限定 3.12 小版本系列，避开系统 3.9。用 [uv 锁定并同步](https://docs.astral.sh/uv/concepts/projects/sync/)运行和开发依赖，优先用 PyPI 稳定版 wheel，锁文件记录版本和哈希。若无匹配 wheel，先检查解释器与平台，再评估版本，避免隐式编译。
+- **ADR 002 · HTTP 与模型解耦**。Uvicorn 提供 ASGI 服务。[Pydantic](https://docs.pydantic.dev/latest/concepts/models/) 校验嵌套消息。[FastAPI 异常处理](https://fastapi.tiangolo.com/tutorial/handling-errors/)统一错误并省略原始输入。模型只接收消息并返回文本，网关构造 HTTP 响应。仅支持非流式文本子集，不估算 token。用 Ruff 检查规范。
+- **ADR 002a · 异步集成测试**。本机 Starlette 1.10.0 对同步 TestClient 搭配 HTTPX 发出弃用警告。按 [FastAPI 异步测试指南](https://fastapi.tiangolo.com/advanced/async-tests/)使用 HTTPX AsyncClient 和 ASGITransport，配合 [AnyIO 的 pytest 插件](https://anyio.readthedocs.io/en/stable/testing.html)选 asyncio。保留警告即失败的检查。应用没有启动资源，若添加 lifespan 需另管测试生命周期。
+- **ADR 003 · 故障边界**。异步调用每次预算 2 秒，仅对适配器明确标记可安全重试的暂时失败补试一次。超时和其他异常直接失败，防止重复生成。这个初始值仅用于本地演示。异步超时需要后端配合取消，阻塞推理以后应独立运行。接入外部服务时再按实测设置连接、读取、总时限与幂等约束。
+- **ADR 004 · 策略可选**。[NeMo Guardrails 0.25.0](https://pypi.org/project/nemoguardrails/0.25.0/) 为候选。[安装指南](https://docs.nvidia.com/nemo/guardrails/latest/get-started/installation-guide)列出 macOS、CPU 和 Python 3.11–3.13。[Python 接口](https://docs.nvidia.com/nemo/guardrails/run-guardrailed-inference/using-python-apis/overview)优先评估 Guardrails 与 RailsConfig，旧 LLMRails 已弃用。先在独立环境验证依赖、无外部调用的输入和输出规则及失败行为。发生冲突时保留独立规则与 Mock 基线，不以模型判断替代权限检查。
+
+## 分阶段待办与验收条件
+
+每阶段都记录需求与设计、实现差异、自动测试、手工复核、学习练习及遗留问题。以下均为规划中。
+
+|阶段|任务|验收证据与备选方案|
+|---|---|---|
+|2 安全网关|先实现可配置的输入和输出规则、合成标识脱敏、审计，再评估 NeMo。另做身份校验、限流。云端适配器默认关闭，密钥只从环境读取。|每条用例断言处理动作、策略 ID、返回内容与日志隐私。云接口先用本地替身，付费调用另行确认。|
+|3 容器|经授权准备 [Docker Desktop Apple Silicon](https://docs.docker.com/desktop/setup/install/mac-install/)，核对许可、系统支持、Compose 和 ARM64 运行。构建最小镜像，设置健康检查和本机端口映射。|空环境 Compose 启动、检查日志、请求、停止。失败时记录镜像架构和容器状态，保留原生启动路径。|
+|4 CI/CD|PR 上执行格式、静态检查、单测、集成、依赖检查和镜像构建，验证 ARM64，归档产物。|保留成功与故意失败的运行证据，失败阻止交付。仅交付构建产物，不自动部署公网。|
+|5 本地集群|用 [kind](https://kind.sigs.k8s.io/docs/user/quick-start/) 部署单节点 Mock，配置 Deployment、Service、ConfigMap、Secret 示例、两类探针和资源限制。|记录访问、副本恢复、滚动更新和清理。官方所述 VM 至少 6 GB、建议 8 GB 针对构建 Kubernetes 等场景，实际按负载调整。|
+|6 监控与评估|Prometheus 采集计数、延迟直方图、错误、策略命中与资源指标，Grafana 查看真实流量。|保存脚本、原始样本、版本、图表和失败记录，完成实验 A、B 可执行组。|
+|7 本地推理|先评估 Ollama，再评估 [vLLM-Metal](https://docs.vllm.ai/projects/vllm-metal/en/latest/installation/)。后者要求 Apple Silicon、macOS 15+，计划在宿主机独立环境运行。|先核对模型支持和许可，再评估 3B–4B 量化候选。与集群高负载错开。记录 TTFT、吞吐和内存，失败保留 Ollama 或 Mock。|
+|8 发布|完善中英文 README、架构、部署、实验、第三方许可、AI 记录、演示与贡献说明。|新环境复现，核查密钥、隐私、许可证、测试与构建证据。正式推送或公开前取得项目所有者确认。|
+
+## 实验设计（无结果）
+
+- A 计划标注 60 条合成样本，正常、模拟敏感信息、无害指令冲突各 20 条。记录期望动作、命中规则与预期文本，按混淆矩阵统计 Precision、Recall、F1、误报率，另算脱敏正确率并逐条分析失败。
+- B 同一后端、负载、预热、并发与生成参数下，比较直连 G0、空策略网关 G1、规则 G2、NeMo G3。记录平均值、P50/P95、成功率、吞吐和资源。分开记录网络成本。
+- C 比较 Mock、云端、Ollama 与 vLLM-Metal。记录模型、量化、上下文、参数、硬件和不可控因素。Mock 仅作协议基线，非流式总耗时不能代替首 token 延迟。

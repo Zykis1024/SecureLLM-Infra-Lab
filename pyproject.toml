@@ -1,0 +1,28 @@
+[project]
+name = "securellm-infra-lab"
+version = "0.1.0"
+description = "Local FastAPI gateway with a deterministic mock model"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.135,<0.166",
+    "pydantic>=2.12,<2.15",
+    "uvicorn>=0.41,<1",
+]
+
+[dependency-groups]
+dev = [
+    "anyio>=4.12,<5",
+    "httpx>=0.28.1,<0.30",
+    "pytest>=9,<10",
+    "ruff>=0.15,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 96
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
