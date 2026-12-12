@@ -90,7 +90,8 @@ for ref in "$hello" "$alpine" "$python_image"; do
     d image inspect --format '{{.Id}} {{.Size}} {{index .RepoDigests 0}}' "$ref" >> "$out/images.txt"
 done
 begin hello
-run "$hello" | grep -F 'Hello from Docker!'
+greeting=$(run "$hello")
+[[ "$greeting" == *"Hello from Docker!"* ]]
 begin linux-arm64
 [[ $(run "$alpine" uname -sm) == 'Linux aarch64' ]]
 begin python
@@ -111,7 +112,10 @@ printf '%s' "$run_id" > "$work/build/marker"
 # Use an existing local Alpine base so the image can actually be executed.
 printf 'FROM %s\nCOPY marker /marker\nLABEL lab.securellm.phase31="%s"\n' "$alpine" "$run_id" > "$work/build/Dockerfile"
 existing=$(d image ls -q "$tag")
-[[ -z "$existing" ]]
+if [[ -n "$existing" ]]; then
+    echo '[FAIL] Temporary image tag already exists' >&2
+    exit 1
+fi
 limit=120 d buildx build --builder "$ctx" --platform linux/arm64 --load -t "$tag" "$work/build"
 [[ $(run "$tag" cat /marker) == "$run_id" ]]
 
