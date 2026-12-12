@@ -1,0 +1,352 @@
+{
+  "evaluation": {
+    "base_preloaded": true,
+    "cache_id": "CACHE_ID=securellm-ff013de08b1846fa8535bff5076d2a65",
+    "layer_cache_disabled_for_first": true,
+    "measurements": [
+      {
+        "cached_steps": 2,
+        "duration_ms": 166430.627,
+        "exit_code": 0,
+        "image_id": "sha256:37956cdb0a0230a06424ced02e3c77c791b8ca52850ea39bcfcfdfd67619c02d",
+        "image_size_bytes": 508146861,
+        "input_sha256": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+        "modified_input": false,
+        "run_id": "ff013de08b1846fa8535bff5076d2a65",
+        "scenario": "fresh-project-cache",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "evaluation",
+        "uv_step": "executed"
+      },
+      {
+        "cached_steps": 11,
+        "duration_ms": 833.476,
+        "exit_code": 0,
+        "image_id": "sha256:112675e045afcc9a68cf3386a1873641b0dc3ca8f94799cbc9a8e88261c5038f",
+        "image_size_bytes": 508146861,
+        "input_sha256": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+        "modified_input": false,
+        "run_id": "ff013de08b1846fa8535bff5076d2a65",
+        "scenario": "same-1",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "evaluation",
+        "uv_step": "cached"
+      },
+      {
+        "cached_steps": 11,
+        "duration_ms": 815.188,
+        "exit_code": 0,
+        "image_id": "sha256:4f25c56a132fbb8190032a550f9c7a36e8eb40b3699e4e628ffd3d3cfbb83f58",
+        "image_size_bytes": 508146861,
+        "input_sha256": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+        "modified_input": false,
+        "run_id": "ff013de08b1846fa8535bff5076d2a65",
+        "scenario": "same-2",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "evaluation",
+        "uv_step": "cached"
+      },
+      {
+        "cached_steps": 11,
+        "duration_ms": 808.544,
+        "exit_code": 0,
+        "image_id": "sha256:7090c4cc17f09a69dc67be9f7c9f1953fea050b84c1d2c1faf54a88a737871e6",
+        "image_size_bytes": 508146861,
+        "input_sha256": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+        "modified_input": false,
+        "run_id": "ff013de08b1846fa8535bff5076d2a65",
+        "scenario": "same-3",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "evaluation",
+        "uv_step": "cached"
+      }
+    ],
+    "target": "evaluation"
+  },
+  "hybrid": {
+    "base_preloaded": true,
+    "cache_id": "CACHE_ID=securellm-c34a2d93ccb94756ab8aa31fb5f5456e",
+    "layer_cache_disabled_for_first": true,
+    "measurements": [
+      {
+        "cached_steps": 2,
+        "duration_ms": 338281.854,
+        "exit_code": 0,
+        "image_id": "sha256:d4006558322acfa0def0b9adc821ca9ccea11b88afacf9ecd9d271efc9075956",
+        "image_size_bytes": 507779469,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "c34a2d93ccb94756ab8aa31fb5f5456e",
+        "scenario": "fresh-project-cache",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "hybrid",
+        "uv_step": "executed"
+      },
+      {
+        "cached_steps": 7,
+        "duration_ms": 2587.98,
+        "exit_code": 0,
+        "image_id": "sha256:5349be612ec0f2e7ce0cece7063c4711b9ecaa7f8cbe0389116cf8dd99d1a6ed",
+        "image_size_bytes": 507779469,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "c34a2d93ccb94756ab8aa31fb5f5456e",
+        "scenario": "same-1",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "hybrid",
+        "uv_step": "cached"
+      },
+      {
+        "cached_steps": 7,
+        "duration_ms": 794.546,
+        "exit_code": 0,
+        "image_id": "sha256:5e3a80ba91a197e3c2d3d8e88553eff8c648007eff8054eb994a3bb3519c8290",
+        "image_size_bytes": 507779469,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "c34a2d93ccb94756ab8aa31fb5f5456e",
+        "scenario": "same-2",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "hybrid",
+        "uv_step": "cached"
+      },
+      {
+        "cached_steps": 7,
+        "duration_ms": 785.462,
+        "exit_code": 0,
+        "image_id": "sha256:e243468f7ce17ccfbed0e8c1125954068c02b8d52b28fd0fee2f1c4b38d3a0ec",
+        "image_size_bytes": 507779469,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "c34a2d93ccb94756ab8aa31fb5f5456e",
+        "scenario": "same-3",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "hybrid",
+        "uv_step": "cached"
+      }
+    ],
+    "target": "hybrid"
+  },
+  "native": {
+    "base_preloaded": true,
+    "cache_id": "CACHE_ID=securellm-bd81234eec964e95be8f08e09f6ba249",
+    "incremental_validation": [
+      {
+        "image_id": "sha256:7cc9254ca3fc4928c5bd8df9095a16a4b00fd3cf2e7ed4d6b03a141c88aceff2",
+        "rounds": [
+          {
+            "differences": [],
+            "matches": 22,
+            "round": 1,
+            "total": 22
+          },
+          {
+            "differences": [],
+            "matches": 22,
+            "round": 2,
+            "total": 22
+          }
+        ],
+        "variant": "comment-bd81234eec964e95be8f08e09f6ba249-1"
+      },
+      {
+        "image_id": "sha256:07763a9a59f1130dac0e8b54b35c35e4385c4e5eeda72a16e378d71551f37a03",
+        "rounds": [
+          {
+            "differences": [],
+            "matches": 22,
+            "round": 1,
+            "total": 22
+          },
+          {
+            "differences": [],
+            "matches": 22,
+            "round": 2,
+            "total": 22
+          }
+        ],
+        "variant": "comment-bd81234eec964e95be8f08e09f6ba249-2"
+      },
+      {
+        "image_id": "sha256:9c9dcfe21e663c76e137097ba92b0a3d29c5b4af19365dd673517913bab88285",
+        "rounds": [
+          {
+            "differences": [],
+            "matches": 22,
+            "round": 1,
+            "total": 22
+          },
+          {
+            "differences": [],
+            "matches": 22,
+            "round": 2,
+            "total": 22
+          }
+        ],
+        "variant": "comment-bd81234eec964e95be8f08e09f6ba249-3"
+      }
+    ],
+    "layer_cache_disabled_for_first": true,
+    "measurements": [
+      {
+        "cached_steps": 2,
+        "duration_ms": 2425.709,
+        "exit_code": 0,
+        "image_id": "sha256:98cdeb2f8d2eb3c90a3ee8ad6af8b356026f3bb9e66e876ee6f797e76abb56e1",
+        "image_size_bytes": 230238379,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "bd81234eec964e95be8f08e09f6ba249",
+        "scenario": "fresh-project-cache",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "executed"
+      },
+      {
+        "cached_steps": 7,
+        "duration_ms": 223.012,
+        "exit_code": 0,
+        "image_id": "sha256:6d86c951efead9a7f00f35a54b117d3dfe307365028b1a7abac398e79bf1e8d4",
+        "image_size_bytes": 230238379,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "bd81234eec964e95be8f08e09f6ba249",
+        "scenario": "same-1",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "cached"
+      },
+      {
+        "cached_steps": 7,
+        "duration_ms": 213.319,
+        "exit_code": 0,
+        "image_id": "sha256:e507b392f4e1b311e100f1d18f6db63adaba4210636d63ebef42870aee1c62c7",
+        "image_size_bytes": 230238379,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "bd81234eec964e95be8f08e09f6ba249",
+        "scenario": "same-2",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "cached"
+      },
+      {
+        "cached_steps": 7,
+        "duration_ms": 224.246,
+        "exit_code": 0,
+        "image_id": "sha256:f694f36563b485c47d45ff9e8a8fc4e21b6c043ca56960f27e98e93e49bee931",
+        "image_size_bytes": 230238379,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "bd81234eec964e95be8f08e09f6ba249",
+        "scenario": "same-3",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "cached"
+      },
+      {
+        "cached_steps": 4,
+        "duration_ms": 498.199,
+        "exit_code": 0,
+        "image_id": "sha256:7cc9254ca3fc4928c5bd8df9095a16a4b00fd3cf2e7ed4d6b03a141c88aceff2",
+        "image_size_bytes": 230238486,
+        "input_sha256": "b303de1b5a8f11883be3b6647e08b5c1a4d87db358027e606d838923efab28c5",
+        "modified_input": true,
+        "run_id": "bd81234eec964e95be8f08e09f6ba249",
+        "scenario": "incremental-1",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "cached"
+      },
+      {
+        "cached_steps": 4,
+        "duration_ms": 642.568,
+        "exit_code": 0,
+        "image_id": "sha256:07763a9a59f1130dac0e8b54b35c35e4385c4e5eeda72a16e378d71551f37a03",
+        "image_size_bytes": 230238488,
+        "input_sha256": "8738089377f09cf4c44c4602a8fa4d95be9dbc695eb92e6f5ba0287700198eca",
+        "modified_input": true,
+        "run_id": "bd81234eec964e95be8f08e09f6ba249",
+        "scenario": "incremental-2",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "cached"
+      },
+      {
+        "cached_steps": 4,
+        "duration_ms": 671.965,
+        "exit_code": 0,
+        "image_id": "sha256:9c9dcfe21e663c76e137097ba92b0a3d29c5b4af19365dd673517913bab88285",
+        "image_size_bytes": 230238496,
+        "input_sha256": "8263c62f3091db641fd71e8d01b99b2fcc7a6d8ac94fb8196a1c879dfc38b357",
+        "modified_input": true,
+        "run_id": "bd81234eec964e95be8f08e09f6ba249",
+        "scenario": "incremental-3",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "cached"
+      },
+      {
+        "cached_steps": 6,
+        "duration_ms": 605.292,
+        "exit_code": 0,
+        "image_id": "sha256:a2658fdb09107245b1cabe397bb4a687a63374db1651f363e8715980629bfc1f",
+        "image_size_bytes": 230238379,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "bd81234eec964e95be8f08e09f6ba249",
+        "scenario": "prime-mount",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "executed"
+      },
+      {
+        "cached_steps": 6,
+        "duration_ms": 332.898,
+        "exit_code": 0,
+        "image_id": "sha256:ee42d79ac41be5c32cc1ea8cf72e7b27acbb80244e78df2d1cba3b815ed43030",
+        "image_size_bytes": 230238379,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "bd81234eec964e95be8f08e09f6ba249",
+        "scenario": "offline-sync-1",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "executed"
+      },
+      {
+        "cached_steps": 6,
+        "duration_ms": 318.368,
+        "exit_code": 0,
+        "image_id": "sha256:a060d54e21d57af75ac9ddf4f924dfce8e889e41341b349fed63c05f3bb0d655",
+        "image_size_bytes": 230238379,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "bd81234eec964e95be8f08e09f6ba249",
+        "scenario": "offline-sync-2",
+        "source_commit": "3684496012bc9487252da83eeed50697c7453cfa",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "executed"
+      }
+    ],
+    "target": "native"
+  }
+}

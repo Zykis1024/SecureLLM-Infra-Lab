@@ -1,0 +1,4 @@
+target,image_size_bytes,layer_count,venv_bytes,packages,delta_vs_old_native_bytes
+native,230238349,8,13485885,15,-217321
+hybrid,507778814,8,214028495,67,277323144
+evaluation,508148256,12,214028495,67,277692586

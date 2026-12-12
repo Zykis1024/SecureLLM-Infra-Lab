@@ -1,0 +1,139 @@
+{
+  "history": "experiments/phase-2.6",
+  "results": {
+    "first": [
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 50,
+        "experiment_id": "fa7bdb38e7884a398f187f2e258f6a83",
+        "historical_matches": 60,
+        "mode": "native",
+        "model_calls": 55,
+        "nemo_events": 0,
+        "results_sha256": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+        "valid": 60
+      },
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 60,
+        "experiment_id": "fa7bdb38e7884a398f187f2e258f6a83",
+        "historical_matches": 60,
+        "mode": "hybrid",
+        "model_calls": 50,
+        "nemo_events": 100,
+        "results_sha256": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+        "valid": 60
+      }
+    ],
+    "hybrid": [
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 60,
+        "experiment_id": "e357003ed2fd40e3a734fa0cc96938a0",
+        "historical_matches": 60,
+        "mode": "hybrid",
+        "model_calls": 50,
+        "nemo_events": 100,
+        "results_sha256": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+        "valid": 60
+      }
+    ],
+    "native": [
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 50,
+        "experiment_id": "bbaa8677de4a4f29a6c27b0ebc0f8306",
+        "historical_matches": 60,
+        "mode": "native",
+        "model_calls": 55,
+        "nemo_events": 0,
+        "results_sha256": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+        "valid": 60
+      }
+    ],
+    "second": [
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 50,
+        "experiment_id": "a59c33243c5f4dd4bb17ea0551a402b3",
+        "historical_matches": 60,
+        "mode": "native",
+        "model_calls": 55,
+        "nemo_events": 0,
+        "results_sha256": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+        "valid": 60
+      },
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 60,
+        "experiment_id": "a59c33243c5f4dd4bb17ea0551a402b3",
+        "historical_matches": 60,
+        "mode": "hybrid",
+        "model_calls": 50,
+        "nemo_events": 100,
+        "results_sha256": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+        "valid": 60
+      }
+    ]
+  }
+}
