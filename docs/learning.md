@@ -318,3 +318,7 @@ Protocol 描述“实现应提供哪些方法”。Adapter 将第三方接口转
 ## Phase 2.7 · 从分支到实验
 
 项目完成后，可先看[真实提交图](git-integration-plan.md)，再读[工作流](git-workflow.md)和[35 问](learning-phase-2.7.md)。结合[验收报告](phase-2.7-report.md)区分代码提交、归档提交和最终合并提交。本阶段操作和验证由 Codex 执行。
+
+## Phase 3.1 · Docker 环境
+
+从[45 问](learning-phase-3.1.md)梳理概念，再对照[架构图](architecture.md)、[脚本](../scripts/docker/)与[两轮实测](../experiments/phase-3.1/)复盘。重点区分客户端、引擎、容器、应用四层证据。

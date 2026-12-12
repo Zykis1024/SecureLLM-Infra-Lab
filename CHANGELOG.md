@@ -4,7 +4,11 @@
 
 ## Unreleased
 
-容器准备工作限于 [Docker 路线图](docs/docker-roadmap.md)。镜像、Compose 和部署仍待实施。
+正式应用镜像与服务编排按[路线图](docs/docker-roadmap.md)推进。
+
+## Phase 3.1 · Docker 环境基线
+
+2026-12-12 增加只读环境检查、隔离容器冒烟测试和 14 项离线测试。Linux ARM64 完成两轮验证，默认依赖通过临时容器导入检查。[验收依据](docs/phase-3.1-report.md)。
 
 ## Phase 2 · 安全网关
 

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "phase": "3.1",
+  "validation_date": "2026-12-12",
+  "source_commit": "364b12cb9ae91bdb671b411dfe6937c8a2006fe6",
+  "images": [
+    {
+      "reference": "hello-world:latest",
+      "image_id": "sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1",
+      "repo_digest": "hello-world@sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1",
+      "size_bytes": 17056,
+      "architecture": "arm64",
+      "os": "linux",
+      "purpose": "entry point"
+    },
+    {
+      "reference": "alpine:3.22",
+      "image_id": "sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+      "repo_digest": "alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+      "size_bytes": 13328653,
+      "architecture": "arm64",
+      "os": "linux",
+      "purpose": "lifecycle, build, DNS and storage"
+    },
+    {
+      "reference": "python:3.12-slim-bookworm",
+      "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "repo_digest": "python@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "size_bytes": 210791854,
+      "architecture": "arm64",
+      "os": "linux",
+      "purpose": "Python, HTTP and dependency verification"
+    }
+  ]
+}

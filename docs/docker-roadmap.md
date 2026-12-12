@@ -1,10 +1,10 @@
 # Phase 3 · 容器化计划
 
-**全部 Planned，尚未执行。** 以已经集成的 main 为参照。先确认运行环境和资源，再引入构建文件。沿用本地合成数据、临时身份、单 Worker 和回环端口限制。
+**3.1 环境验证完成，3.2 至 3.7 为计划。** 以已经集成的 main 为参照。先确认运行环境和资源，再引入构建文件。沿用本地合成数据、临时身份、单 Worker 和回环端口限制。
 
 |阶段|计划工作|进入下一步所需证据|
 |---|---|---|
-|3.1 环境 · Planned|检查 macOS 与 Apple Silicon ARM64、可用磁盘、内存、CPU 和虚拟化支持。确认 Docker Desktop、Engine、Compose 和 Buildx 各自版本、可用性与当前上下文|记录宿主与引擎架构，验证一个 Linux ARM64 容器可运行并退出，清理本次资源。区分原生与模拟执行|
+|[3.1 环境 · 通过](phase-3.1-report.md)|检查 macOS 与 Apple Silicon ARM64、可用磁盘、内存、CPU 和虚拟化支持。确认 Docker Desktop、Engine、Compose 和 Buildx 各自版本、可用性与当前上下文|记录宿主与引擎架构，验证一个 Linux ARM64 容器可运行并退出，清理本次资源。区分原生与模拟执行|
 |3.2 基础镜像 · Planned|为 Python 3.12、uv 锁定安装和 Uvicorn 设计 Dockerfile 与 .dockerignore。排除本机环境、Git、实验临时文件和身份配置|记录构建命令与镜像标识，端口只映射到宿主回环。复核健康检查、认证、成功聊天和停止|
 |3.3 优化 · Planned|用 BuildKit、多阶段构建与分层缓存区分 native、hybrid、evaluation 三个目标，验证 Linux ARM64 依赖分发包|同一设备记录冷启动构建、缓存构建、镜像大小与依赖差异，分别验证默认和增强模式|
 |3.4 运行安全 · Planned|非 Root、最小权限、只读根文件系统、必要临时写目录、运行时注入配置、CPU 与内存限制、软件物料清单|记录实际用户、文件权限与资源限制，核对物料清单，检查构建产物不含本地凭据，配置缺失时应停止|

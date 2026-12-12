@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "phase": "3.1",
+  "validation_date": "2026-12-12",
+  "source_commit": "364b12cb9ae91bdb671b411dfe6937c8a2006fe6",
+  "expected": {
+    "images": "three linux/arm64 images",
+    "hello": "Hello from Docker!",
+    "linux-arm64": "Linux aarch64",
+    "python": "CPython 3.12 ARM64, UTF-8 JSON and asyncio",
+    "compose": "temporary configuration parses",
+    "buildkit": "build, load and run image with unique marker",
+    "lifecycle": "create, start, logs, exec, stop, restart, retained file, remove, fresh layer",
+    "volume": "matching SHA-256 across two containers",
+    "bind": "readable, write rejected, host unchanged",
+    "http": "loopback only, HTTP 200 with unique body",
+    "dns": "bridge HTTP by alias with identical body",
+    "limits": "1 CPU and 268435456 bytes in inspect and cgroup v2",
+    "release": "unreachable after stop and removal",
+    "cleanup": "no labelled resources or temporary work directory"
+  },
+  "runs": [
+    {
+      "run_id": "472d8918064c4853b37078e9e83dac82",
+      "working_directory": "repository root",
+      "checks": [
+        {
+          "test": "images",
+          "required": true,
+          "duration_ms": 487,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "hello",
+          "required": true,
+          "duration_ms": 180,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "linux-arm64",
+          "required": true,
+          "duration_ms": 161,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "python",
+          "required": true,
+          "duration_ms": 307,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "compose",
+          "required": true,
+          "duration_ms": 102,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "buildkit",
+          "required": true,
+          "duration_ms": 485,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "lifecycle",
+          "required": true,
+          "duration_ms": 5059,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "volume",
+          "required": true,
+          "duration_ms": 475,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "bind",
+          "required": true,
+          "duration_ms": 172,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "http",
+          "required": true,
+          "duration_ms": 480,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "dns",
+          "required": true,
+          "duration_ms": 196,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "limits",
+          "required": true,
+          "duration_ms": 1197,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "release",
+          "required": true,
+          "duration_ms": 2312,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "cleanup",
+          "required": true,
+          "duration_ms": 653,
+          "exit_code": 0,
+          "status": "PASS"
+        }
+      ],
+      "stats": {
+        "cpu": "0.02%",
+        "memory": "16.79MiB / 256MiB",
+        "network_io": "2.37kB / 1.5kB",
+        "block_io": "0B / 1.93MB",
+        "pids": "1"
+      }
+    },
+    {
+      "run_id": "53d5844456794284b9aa1c7d21f16fda",
+      "working_directory": "outside checkout",
+      "checks": [
+        {
+          "test": "images",
+          "required": true,
+          "duration_ms": 502,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "hello",
+          "required": true,
+          "duration_ms": 185,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "linux-arm64",
+          "required": true,
+          "duration_ms": 171,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "python",
+          "required": true,
+          "duration_ms": 323,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "compose",
+          "required": true,
+          "duration_ms": 90,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "buildkit",
+          "required": true,
+          "duration_ms": 422,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "lifecycle",
+          "required": true,
+          "duration_ms": 5152,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "volume",
+          "required": true,
+          "duration_ms": 484,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "bind",
+          "required": true,
+          "duration_ms": 177,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "http",
+          "required": true,
+          "duration_ms": 464,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "dns",
+          "required": true,
+          "duration_ms": 211,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "limits",
+          "required": true,
+          "duration_ms": 1182,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "release",
+          "required": true,
+          "duration_ms": 2283,
+          "exit_code": 0,
+          "status": "PASS"
+        },
+        {
+          "test": "cleanup",
+          "required": true,
+          "duration_ms": 695,
+          "exit_code": 0,
+          "status": "PASS"
+        }
+      ],
+      "stats": {
+        "cpu": "0.02%",
+        "memory": "17.31MiB / 256MiB",
+        "network_io": "2.8kB / 1.5kB",
+        "block_io": "0B / 1.93MB",
+        "pids": "1"
+      }
+    }
+  ],
+  "optional": {
+    "linux_amd64_execution": "SKIP",
+    "linux_nemo_install": "SKIP",
+    "shellcheck": "SKIP"
+  },
+  "development_findings": [
+    "Offline test exposed lost CLI exit status through grep. Capture output before matching.",
+    "Explicitly stop on a pre-existing temporary tag. Both regression cases passed after correction."
+  ]
+}
