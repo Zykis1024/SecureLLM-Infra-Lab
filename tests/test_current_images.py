@@ -233,3 +233,19 @@ def test_blocked_preflight_skips_dependent_steps(tmp_path, monkeypatch, capsys):
     data = json.loads(capsys.readouterr().out)
     assert [r["status"] for r in data["checks"]] == ["UNAVAILABLE", "SKIP"]
     assert dispatch.call_count == 1
+
+
+def test_direct_control_uses_this_compose_run(tmp_path, monkeypatch):
+    from scripts.docker import compose
+
+    monkeypatch.chdir(tmp_path)
+    folder = tmp_path / "new-run"
+    folder.mkdir()
+    lab = Mock(run_id="control", out=Path("artifacts") / "phase-3.4" / "control")
+    monkeypatch.setattr(compose, "Run", Mock(return_value=lab))
+    monkeypatch.setattr(cfg, "selected", Mock(side_effect=LookupError("selection")))
+    with pytest.raises(LookupError, match="selection"):
+        compose.reference(CTX, "native", folder)
+    assert lab.out == folder / lab.run_id
+    assert lab.out.is_dir()
+    assert not (tmp_path / "artifacts").exists()

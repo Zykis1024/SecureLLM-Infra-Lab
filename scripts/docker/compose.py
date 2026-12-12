@@ -117,8 +117,9 @@ def manual(ctx, action, selection):
                 )
 
 
-def reference(ctx, mode):
+def reference(ctx, mode, out):
     lab = Run(ctx, mode, "hardened")
+    lab.out = out / lab.run_id
     lab.out.mkdir(mode=0o700)
     lab.image = cfg.selected()[mode]["image_id"]
     keys = parity.identities()
@@ -237,7 +238,7 @@ def main(ctx, args):
             for choice in selections:
                 single = choice != "dual"
                 if benchmark and single and number % 2:
-                    direct.append(reference(ctx, choice))
+                    direct.append(reference(ctx, choice, out))
                 with Project(ctx, cfg.modes(choice)).isolated() as p:
                     print("Compose", choice, number, p.name, flush=True)
                     p.report.update(selection=choice, round=number)
@@ -251,7 +252,7 @@ def main(ctx, args):
                     cycle = action == "lifecycle" or (benchmark and number == 3)
                     gw.exercise(p, choice, number, full, cycle)
                 if benchmark and single and not number % 2:
-                    direct.append(reference(ctx, choice))
+                    direct.append(reference(ctx, choice, out))
                 save()
     if action in ("evaluate", "storage-test", "verify"):
         with Project(ctx, ["evaluation", "review"]).isolated() as p:
