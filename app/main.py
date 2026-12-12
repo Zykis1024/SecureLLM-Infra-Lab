@@ -12,6 +12,7 @@ from starlette.exceptions import HTTPException
 from app.adapters import MockModel, ModelAdapter, complete_with_timeout
 from app.schemas import ChatRequest, ChatResponse, Choice, ErrorDetail, ErrorResponse, Reply
 from app.security.input_guard import check_input
+from app.security.output_guard import check_output
 from app.security.policies import Action
 
 
@@ -59,11 +60,18 @@ def create_app(adapter: ModelAdapter | None = None, *, timeout_seconds: float = 
         response_model=ChatResponse,
         responses={
             **{status: {"model": ErrorResponse} for status in (400, 422, 502, 504)},
-            403: {"model": ErrorResponse, "description": "Blocked by input policy"},
-            503: {"model": ErrorResponse, "description": "Input check unavailable"},
+            403: {
+                "model": ErrorResponse,
+                "description": "Rejected: input_policy_blocked or output_policy_blocked.",
+            },
+            503: {
+                "model": ErrorResponse,
+                "description": "Check unavailable: input_check_failed or output_check_failed.",
+            },
         },
     )
     async def chat(payload: ChatRequest) -> ChatResponse | JSONResponse:
+        """Check all input messages before generation and mask or block the final reply."""
         try:
             result = check_input(payload.messages)
         except Exception:
@@ -80,11 +88,23 @@ def create_app(adapter: ModelAdapter | None = None, *, timeout_seconds: float = 
             return error(504, "model_timeout", "Model response timed out.")
         except Exception:
             return error(502, "model_error", "Model request failed.")
+
+        # A policy decision must never trigger another generation attempt.
+        try:
+            output = check_output(text)
+            if output.action is Action.BLOCK:
+                return error(403, output.reason_code, "Response blocked by output policy.")
+            if output.processed_text is None:
+                raise ValueError("Missing checked reply")
+            reply = Reply(content=output.processed_text)
+        except Exception:
+            return error(503, "output_check_failed", "Output check unavailable.")
+
         return ChatResponse(
             id=f"chatcmpl-{uuid4().hex}",
             created=int(time()),
             model=payload.model,
-            choices=[Choice(message=Reply(content=text))],
+            choices=[Choice(message=reply)],
         )
 
     return api
