@@ -1,0 +1,396 @@
+{
+  "first": {
+    "evaluation": {
+      "checks": 162,
+      "fields": [
+        "Config.Cmd",
+        "Config.Entrypoint",
+        "Config.StopTimeout",
+        "Config.User",
+        "Config.WorkingDir",
+        "HostConfig.CapAdd",
+        "HostConfig.CapDrop",
+        "HostConfig.DeviceRequests",
+        "HostConfig.Devices",
+        "HostConfig.Init",
+        "HostConfig.IpcMode",
+        "HostConfig.Memory",
+        "HostConfig.NanoCpus",
+        "HostConfig.NetworkMode",
+        "HostConfig.PidMode",
+        "HostConfig.PidsLimit",
+        "HostConfig.Privileged",
+        "HostConfig.ReadonlyRootfs",
+        "HostConfig.SecurityOpt",
+        "HostConfig.Tmpfs",
+        "Image",
+        "cwd",
+        "effective_caps_zero",
+        "gid",
+        "healthcheck",
+        "home",
+        "interpreter",
+        "mounts",
+        "no_new_privileges",
+        "policy",
+        "ports",
+        "python_gid",
+        "python_uid",
+        "root_ro",
+        "sources_match",
+        "temp",
+        "uid"
+      ],
+      "image_id": "sha256:bae6c190788b24c362eb314f406cb027c3330fe91f3ff166e6480a2b8e9e7f20",
+      "observations": 6,
+      "observed": {
+        "Config.StopTimeout": 15,
+        "Config.User": "65532:65532",
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.Memory": 1073741824,
+        "HostConfig.NanoCpus": 1000000000,
+        "HostConfig.PidsLimit": 128,
+        "HostConfig.Privileged": false,
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        }
+      },
+      "process_observed": 1,
+      "run_id": "b5cd282411ee480e9ccf73f8c3aa6447",
+      "status": "PASS"
+    },
+    "hybrid": {
+      "checks": 148,
+      "fields": [
+        "Config.Cmd",
+        "Config.Entrypoint",
+        "Config.StopTimeout",
+        "Config.User",
+        "Config.WorkingDir",
+        "HostConfig.CapAdd",
+        "HostConfig.CapDrop",
+        "HostConfig.DeviceRequests",
+        "HostConfig.Devices",
+        "HostConfig.Init",
+        "HostConfig.IpcMode",
+        "HostConfig.Memory",
+        "HostConfig.NanoCpus",
+        "HostConfig.NetworkMode",
+        "HostConfig.PidMode",
+        "HostConfig.PidsLimit",
+        "HostConfig.Privileged",
+        "HostConfig.ReadonlyRootfs",
+        "HostConfig.SecurityOpt",
+        "HostConfig.Tmpfs",
+        "Image",
+        "cwd",
+        "effective_caps_zero",
+        "gid",
+        "healthcheck",
+        "home",
+        "interpreter",
+        "mounts",
+        "no_new_privileges",
+        "policy",
+        "ports",
+        "python_gid",
+        "python_uid",
+        "root_ro",
+        "sources_match",
+        "temp",
+        "uid"
+      ],
+      "image_id": "sha256:6007e14f11a3c960529da89f5f20e9642eadff5e56ccbc33b6fb1980748f9dc7",
+      "observations": 4,
+      "observed": {
+        "Config.StopTimeout": 15,
+        "Config.User": "65532:65532",
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.Memory": 1073741824,
+        "HostConfig.NanoCpus": 1000000000,
+        "HostConfig.PidsLimit": 128,
+        "HostConfig.Privileged": false,
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        }
+      },
+      "process_observed": 4,
+      "run_id": "4f78aa01b39048b999f6d58304c94b5b",
+      "status": "PASS"
+    },
+    "native": {
+      "checks": 148,
+      "fields": [
+        "Config.Cmd",
+        "Config.Entrypoint",
+        "Config.StopTimeout",
+        "Config.User",
+        "Config.WorkingDir",
+        "HostConfig.CapAdd",
+        "HostConfig.CapDrop",
+        "HostConfig.DeviceRequests",
+        "HostConfig.Devices",
+        "HostConfig.Init",
+        "HostConfig.IpcMode",
+        "HostConfig.Memory",
+        "HostConfig.NanoCpus",
+        "HostConfig.NetworkMode",
+        "HostConfig.PidMode",
+        "HostConfig.PidsLimit",
+        "HostConfig.Privileged",
+        "HostConfig.ReadonlyRootfs",
+        "HostConfig.SecurityOpt",
+        "HostConfig.Tmpfs",
+        "Image",
+        "cwd",
+        "effective_caps_zero",
+        "gid",
+        "healthcheck",
+        "home",
+        "interpreter",
+        "mounts",
+        "no_new_privileges",
+        "policy",
+        "ports",
+        "python_gid",
+        "python_uid",
+        "root_ro",
+        "sources_match",
+        "temp",
+        "uid"
+      ],
+      "image_id": "sha256:8a70aa2f8e865c8cb6cf3e685b85f9fcdbda895fda228a6c3a4240775be563b9",
+      "observations": 4,
+      "observed": {
+        "Config.StopTimeout": 15,
+        "Config.User": "65532:65532",
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.Memory": 1073741824,
+        "HostConfig.NanoCpus": 1000000000,
+        "HostConfig.PidsLimit": 128,
+        "HostConfig.Privileged": false,
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        }
+      },
+      "process_observed": 4,
+      "run_id": "03f2e141c569433698340c12df5eb728",
+      "status": "PASS"
+    }
+  },
+  "repeat": {
+    "evaluation": {
+      "checks": 162,
+      "fields": [
+        "Config.Cmd",
+        "Config.Entrypoint",
+        "Config.StopTimeout",
+        "Config.User",
+        "Config.WorkingDir",
+        "HostConfig.CapAdd",
+        "HostConfig.CapDrop",
+        "HostConfig.DeviceRequests",
+        "HostConfig.Devices",
+        "HostConfig.Init",
+        "HostConfig.IpcMode",
+        "HostConfig.Memory",
+        "HostConfig.NanoCpus",
+        "HostConfig.NetworkMode",
+        "HostConfig.PidMode",
+        "HostConfig.PidsLimit",
+        "HostConfig.Privileged",
+        "HostConfig.ReadonlyRootfs",
+        "HostConfig.SecurityOpt",
+        "HostConfig.Tmpfs",
+        "Image",
+        "cwd",
+        "effective_caps_zero",
+        "gid",
+        "healthcheck",
+        "home",
+        "interpreter",
+        "mounts",
+        "no_new_privileges",
+        "policy",
+        "ports",
+        "python_gid",
+        "python_uid",
+        "root_ro",
+        "sources_match",
+        "temp",
+        "uid"
+      ],
+      "image_id": "sha256:bae6c190788b24c362eb314f406cb027c3330fe91f3ff166e6480a2b8e9e7f20",
+      "observations": 6,
+      "observed": {
+        "Config.StopTimeout": 15,
+        "Config.User": "65532:65532",
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.Memory": 1073741824,
+        "HostConfig.NanoCpus": 1000000000,
+        "HostConfig.PidsLimit": 128,
+        "HostConfig.Privileged": false,
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        }
+      },
+      "process_observed": 1,
+      "run_id": "f3d9a75a0edf4620bbe0b07dc328b649",
+      "status": "PASS"
+    },
+    "hybrid": {
+      "checks": 148,
+      "fields": [
+        "Config.Cmd",
+        "Config.Entrypoint",
+        "Config.StopTimeout",
+        "Config.User",
+        "Config.WorkingDir",
+        "HostConfig.CapAdd",
+        "HostConfig.CapDrop",
+        "HostConfig.DeviceRequests",
+        "HostConfig.Devices",
+        "HostConfig.Init",
+        "HostConfig.IpcMode",
+        "HostConfig.Memory",
+        "HostConfig.NanoCpus",
+        "HostConfig.NetworkMode",
+        "HostConfig.PidMode",
+        "HostConfig.PidsLimit",
+        "HostConfig.Privileged",
+        "HostConfig.ReadonlyRootfs",
+        "HostConfig.SecurityOpt",
+        "HostConfig.Tmpfs",
+        "Image",
+        "cwd",
+        "effective_caps_zero",
+        "gid",
+        "healthcheck",
+        "home",
+        "interpreter",
+        "mounts",
+        "no_new_privileges",
+        "policy",
+        "ports",
+        "python_gid",
+        "python_uid",
+        "root_ro",
+        "sources_match",
+        "temp",
+        "uid"
+      ],
+      "image_id": "sha256:6007e14f11a3c960529da89f5f20e9642eadff5e56ccbc33b6fb1980748f9dc7",
+      "observations": 4,
+      "observed": {
+        "Config.StopTimeout": 15,
+        "Config.User": "65532:65532",
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.Memory": 1073741824,
+        "HostConfig.NanoCpus": 1000000000,
+        "HostConfig.PidsLimit": 128,
+        "HostConfig.Privileged": false,
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        }
+      },
+      "process_observed": 4,
+      "run_id": "413cabd2d053401eac7db1b3fdc17ba4",
+      "status": "PASS"
+    },
+    "native": {
+      "checks": 148,
+      "fields": [
+        "Config.Cmd",
+        "Config.Entrypoint",
+        "Config.StopTimeout",
+        "Config.User",
+        "Config.WorkingDir",
+        "HostConfig.CapAdd",
+        "HostConfig.CapDrop",
+        "HostConfig.DeviceRequests",
+        "HostConfig.Devices",
+        "HostConfig.Init",
+        "HostConfig.IpcMode",
+        "HostConfig.Memory",
+        "HostConfig.NanoCpus",
+        "HostConfig.NetworkMode",
+        "HostConfig.PidMode",
+        "HostConfig.PidsLimit",
+        "HostConfig.Privileged",
+        "HostConfig.ReadonlyRootfs",
+        "HostConfig.SecurityOpt",
+        "HostConfig.Tmpfs",
+        "Image",
+        "cwd",
+        "effective_caps_zero",
+        "gid",
+        "healthcheck",
+        "home",
+        "interpreter",
+        "mounts",
+        "no_new_privileges",
+        "policy",
+        "ports",
+        "python_gid",
+        "python_uid",
+        "root_ro",
+        "sources_match",
+        "temp",
+        "uid"
+      ],
+      "image_id": "sha256:8a70aa2f8e865c8cb6cf3e685b85f9fcdbda895fda228a6c3a4240775be563b9",
+      "observations": 4,
+      "observed": {
+        "Config.StopTimeout": 15,
+        "Config.User": "65532:65532",
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.Memory": 1073741824,
+        "HostConfig.NanoCpus": 1000000000,
+        "HostConfig.PidsLimit": 128,
+        "HostConfig.Privileged": false,
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        }
+      },
+      "process_observed": 4,
+      "run_id": "9ca6963c60b644e996c7e0c2035bc8c5",
+      "status": "PASS"
+    }
+  }
+}

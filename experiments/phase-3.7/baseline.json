@@ -1,0 +1,167 @@
+{
+  "counts": {
+    "compose": 93,
+    "default": 625,
+    "docker": 140,
+    "enhanced": 643,
+    "nemo": 18,
+    "operations": 67
+  },
+  "historical": {
+    "code": 0,
+    "duration_ms": 309817.165,
+    "finished_at": "2026-12-12T19:59:02.697346+00:00",
+    "operation": "verify",
+    "run_id": "bdeade01b0444e878e44250f178d690d",
+    "source_commit": "845c93c3fc1522582cf028acf9e92a127e6f2248",
+    "started_at": "2026-12-12T19:53:52.880566+00:00",
+    "summary": {
+      "FAIL": 0,
+      "PASS": 17,
+      "SKIP": 0,
+      "UNAVAILABLE": 0
+    },
+    "working_tree_clean": true
+  },
+  "image_check": "Original pinned references available. dev-check cleaned its trial references.",
+  "preclone": {
+    "clean": true,
+    "commands": [
+      {
+        "duration_ms": 8.907,
+        "exit": 0,
+        "make": "help",
+        "steps": []
+      },
+      {
+        "duration_ms": 4374.871,
+        "exit": 0,
+        "make": "setup-all",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1849.841,
+            "name": "sync",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 40.3,
+            "name": "deps",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 2369.497,
+            "name": "sync-nemo",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 41.323,
+            "name": "deps-nemo",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 692.335,
+        "exit": 0,
+        "make": "doctor-python",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 656.678,
+            "name": "doctor-python",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1767.476,
+        "exit": 0,
+        "make": "verify-fast",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 19.472,
+            "name": "lock",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 18.297,
+            "name": "deps",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 28.834,
+            "name": "lint",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 19.847,
+            "name": "format-check",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 90.23,
+            "name": "compile",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 40.288,
+            "name": "shell",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 7.455,
+            "name": "makefile",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 1489.208,
+            "name": "test-ops",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 872.186,
+        "exit": 0,
+        "make": "images",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 827.163,
+            "name": "images",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 89888.005,
+        "exit": 0,
+        "make": "dev-check",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 89829.17,
+            "name": "dev-check",
+            "status": "PASS"
+          }
+        ]
+      }
+    ],
+    "created_at": "2026-12-12T19:54:33.813987+00:00",
+    "local_clone": true,
+    "revision": "845c93c3fc1522582cf028acf9e92a127e6f2248",
+    "tree": "7e1cfb6b9038ae9cca23b330146f8406dd476507"
+  }
+}

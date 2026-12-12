@@ -1,0 +1,302 @@
+{
+  "commands": {
+    "build-current-BUILT": {
+      "maximum": 37065.247,
+      "median": 22450.351,
+      "minimum": 7835.454,
+      "n": 2,
+      "nonzero": 0,
+      "success": 2
+    },
+    "build-current-REUSED": {
+      "maximum": 1054.953,
+      "median": 1054.953,
+      "minimum": 1054.953,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "check": {
+      "maximum": 213.868,
+      "median": 213.868,
+      "minimum": 213.868,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "clean-current-expected-rejection": {
+      "maximum": 837.251,
+      "median": 837.251,
+      "minimum": 837.251,
+      "n": 1,
+      "nonzero": 1,
+      "success": 0
+    },
+    "doctor-current": {
+      "maximum": 1411.844,
+      "median": 1012.331,
+      "minimum": 948.569,
+      "n": 3,
+      "nonzero": 0,
+      "success": 3
+    },
+    "doctor-current-expected-rejection": {
+      "maximum": 1209.765,
+      "median": 1209.765,
+      "minimum": 1209.765,
+      "n": 1,
+      "nonzero": 1,
+      "success": 0
+    },
+    "doctor-historical": {
+      "maximum": 1665.267,
+      "median": 1665.267,
+      "minimum": 1665.267,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "doctor-python": {
+      "maximum": 807.273,
+      "median": 807.273,
+      "minimum": 807.273,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "down": {
+      "maximum": 1857.227,
+      "median": 1674.784,
+      "minimum": 1590.611,
+      "n": 9,
+      "nonzero": 0,
+      "success": 9
+    },
+    "evaluate-current": {
+      "maximum": 13151.861,
+      "median": 13151.861,
+      "minimum": 13151.861,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "health": {
+      "maximum": 1466.503,
+      "median": 1182.68,
+      "minimum": 1071.864,
+      "n": 15,
+      "nonzero": 0,
+      "success": 15
+    },
+    "help": {
+      "maximum": 7.902,
+      "median": 7.902,
+      "minimum": 7.902,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "integration-current": {
+      "maximum": 58232.08,
+      "median": 58232.08,
+      "minimum": 58232.08,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "logs": {
+      "maximum": 1309.063,
+      "median": 1309.063,
+      "minimum": 1309.063,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "logs TAIL=30": {
+      "maximum": 1104.422,
+      "median": 1104.422,
+      "minimum": 1104.422,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "ports": {
+      "maximum": 1292.749,
+      "median": 1282.732,
+      "minimum": 1061.107,
+      "n": 5,
+      "nonzero": 0,
+      "success": 5
+    },
+    "recreate": {
+      "maximum": 12730.428,
+      "median": 11707.902,
+      "minimum": 11389.934,
+      "n": 3,
+      "nonzero": 0,
+      "success": 3
+    },
+    "restart": {
+      "maximum": 5513.293,
+      "median": 5312.507,
+      "minimum": 4964.013,
+      "n": 3,
+      "nonzero": 0,
+      "success": 3
+    },
+    "setup-all-fresh": {
+      "maximum": 17741.878,
+      "median": 17741.878,
+      "minimum": 17741.878,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "setup-all-repeat": {
+      "maximum": 78.196,
+      "median": 78.196,
+      "minimum": 78.196,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "stats": {
+      "maximum": 4335.406,
+      "median": 4228.891,
+      "minimum": 4122.377,
+      "n": 2,
+      "nonzero": 0,
+      "success": 2
+    },
+    "status": {
+      "maximum": 1389.637,
+      "median": 1238.854,
+      "minimum": 1052.321,
+      "n": 5,
+      "nonzero": 0,
+      "success": 5
+    },
+    "test-compose": {
+      "maximum": 1070.313,
+      "median": 1070.313,
+      "minimum": 1070.313,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "test-docker": {
+      "maximum": 12714.545,
+      "median": 12714.545,
+      "minimum": 12714.545,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "test-nemo": {
+      "maximum": 1590.21,
+      "median": 1590.21,
+      "minimum": 1590.21,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "test-ops": {
+      "maximum": 1193.158,
+      "median": 1193.158,
+      "minimum": 1193.158,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "up-current-dual": {
+      "maximum": 12618.292,
+      "median": 12213.218,
+      "minimum": 11148.792,
+      "n": 3,
+      "nonzero": 0,
+      "success": 3
+    },
+    "up-current-hybrid": {
+      "maximum": 8074.511,
+      "median": 8066.609,
+      "minimum": 7945.347,
+      "n": 3,
+      "nonzero": 0,
+      "success": 3
+    },
+    "up-current-native": {
+      "maximum": 7331.844,
+      "median": 7016.246,
+      "minimum": 6818.917,
+      "n": 3,
+      "nonzero": 0,
+      "success": 3
+    },
+    "verify-compose": {
+      "maximum": 175942.542,
+      "median": 175942.542,
+      "minimum": 175942.542,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "verify-current": {
+      "maximum": 295296.243,
+      "median": 295296.243,
+      "minimum": 295296.243,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "verify-docker": {
+      "maximum": 95124.368,
+      "median": 95124.368,
+      "minimum": 95124.368,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "verify-fast": {
+      "maximum": 1675.896,
+      "median": 1675.896,
+      "minimum": 1675.896,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "verify-final": {
+      "maximum": 386371.309,
+      "median": 385869.584,
+      "minimum": 385367.859,
+      "n": 2,
+      "nonzero": 0,
+      "success": 2
+    },
+    "verify-historical": {
+      "maximum": 310418.326,
+      "median": 310418.326,
+      "minimum": 310418.326,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "verify-python": {
+      "maximum": 32273.13,
+      "median": 32273.13,
+      "minimum": 32273.13,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    },
+    "version": {
+      "maximum": 119.51,
+      "median": 119.51,
+      "minimum": 119.51,
+      "n": 1,
+      "nonzero": 0,
+      "success": 1
+    }
+  },
+  "scope": "Serial make wall time, macOS ARM64. Engine and BuildKit shared. Clean checkout has no project cache. Nonzero outcomes are deliberate interlocks. Earlier failures recorded separately.",
+  "unit": "ms"
+}

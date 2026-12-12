@@ -1,0 +1,148 @@
+{
+  "counts": {
+    "test": 649,
+    "test-compose": 93,
+    "test-docker": 140,
+    "test-enhanced": 667,
+    "test-nemo": 18,
+    "test-ops": 67
+  },
+  "workflows": {
+    "clean-verify-current": {
+      "code": 0,
+      "duration_ms": 295235.997,
+      "finished_at": "2026-12-12T20:17:23.550287+00:00",
+      "operation": "verify-current",
+      "run_id": "09f22289e7074fe5a22d17eaf8f8194b",
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "started_at": "2026-12-12T20:12:28.314609+00:00",
+      "summary": {
+        "FAIL": 0,
+        "PASS": 16,
+        "SKIP": 0,
+        "UNAVAILABLE": 0
+      },
+      "working_tree_clean": true
+    },
+    "clean-verify-fast": {
+      "code": 0,
+      "duration_ms": 1638.495,
+      "finished_at": "2026-12-12T20:11:05.524416+00:00",
+      "operation": "verify-fast",
+      "run_id": "6213038004e54d8fa2989f4176ecbcf0",
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "started_at": "2026-12-12T20:11:03.885945+00:00",
+      "summary": {
+        "FAIL": 0,
+        "PASS": 8,
+        "SKIP": 0,
+        "UNAVAILABLE": 0
+      },
+      "working_tree_clean": true
+    },
+    "first-verify-final": {
+      "code": 0,
+      "duration_ms": 385306.472,
+      "finished_at": "2026-12-12T20:23:48.984210+00:00",
+      "operation": "verify-final",
+      "run_id": "dbdaec73e26b46b4944ed32176517bb4",
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "started_at": "2026-12-12T20:17:23.678138+00:00",
+      "summary": {
+        "FAIL": 0,
+        "PASS": 17,
+        "SKIP": 0,
+        "UNAVAILABLE": 0
+      },
+      "working_tree_clean": true
+    },
+    "pinned-verify-historical": {
+      "code": 0,
+      "duration_ms": 310370.363,
+      "finished_at": "2026-12-12T20:35:27.624237+00:00",
+      "operation": "verify-historical",
+      "run_id": "7631a29202f94e7fa307ae9aa20da85b",
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "started_at": "2026-12-12T20:30:17.254074+00:00",
+      "summary": {
+        "FAIL": 0,
+        "PASS": 18,
+        "SKIP": 0,
+        "UNAVAILABLE": 0
+      },
+      "working_tree_clean": true
+    },
+    "repeat-verify-final": {
+      "code": 0,
+      "duration_ms": 386303.61,
+      "finished_at": "2026-12-12T20:30:15.423801+00:00",
+      "operation": "verify-final",
+      "run_id": "89517b14ccea4aed9935ddf1c27ee887",
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "started_at": "2026-12-12T20:23:49.117927+00:00",
+      "summary": {
+        "FAIL": 0,
+        "PASS": 17,
+        "SKIP": 0,
+        "UNAVAILABLE": 0
+      },
+      "working_tree_clean": true
+    },
+    "suites-verify-compose": {
+      "code": 0,
+      "duration_ms": 175905.596,
+      "finished_at": "2026-12-12T20:44:15.182843+00:00",
+      "operation": "verify-compose",
+      "run_id": "f103b27b16e6401293c01e1aae4c898b",
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "started_at": "2026-12-12T20:41:19.277251+00:00",
+      "summary": {
+        "FAIL": 0,
+        "PASS": 1,
+        "SKIP": 0,
+        "UNAVAILABLE": 0
+      },
+      "working_tree_clean": true
+    },
+    "suites-verify-docker": {
+      "code": 0,
+      "duration_ms": 95074.974,
+      "finished_at": "2026-12-12T20:41:19.204803+00:00",
+      "operation": "verify-docker",
+      "run_id": "4af527c316f54d7a9bfe72babfd46ed9",
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "started_at": "2026-12-12T20:39:44.128237+00:00",
+      "summary": {
+        "FAIL": 0,
+        "PASS": 4,
+        "SKIP": 0,
+        "UNAVAILABLE": 0
+      },
+      "working_tree_clean": true
+    },
+    "suites-verify-python": {
+      "code": 0,
+      "duration_ms": 32239.521,
+      "finished_at": "2026-12-12T20:39:44.077044+00:00",
+      "operation": "verify-python",
+      "run_id": "785e908bb1db4e1fa177b160de5dd6cf",
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "started_at": "2026-12-12T20:39:11.837582+00:00",
+      "summary": {
+        "FAIL": 0,
+        "PASS": 12,
+        "SKIP": 0,
+        "UNAVAILABLE": 0
+      },
+      "working_tree_clean": true
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "created_at": "2026-12-12T20:10:07.190779+00:00",
+  "images": {
+    "evaluation": {
+      "dependencies_sha256": "403dc69ec8766aa7922d1a9ddea5528c49babb0d4a1a5bf9af7d5e104ce95994",
+      "evidence": "2cd74adeff4243c98fdce6e2c80db53e",
+      "files_sha256": "5bf4bbbc0df49708140dbca225fa3c37988b9e64885f00f253cb8432f2f15fb3",
+      "image_id": "sha256:bae6c190788b24c362eb314f406cb027c3330fe91f3ff166e6480a2b8e9e7f20",
+      "inputs_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+      "layers": [
+        "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+        "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+        "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+        "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+        "sha256:a852d176d37104231c955e4baa17791e94deadfc3bfe12e0eaeea83bc2b5442c",
+        "sha256:890609eaa61de38004d66e0f2a36f0e1ae0d93aea25a17d0e858c9f789128a32",
+        "sha256:16e59aef543bc4c2fd06bc2bc7db21cf79d2bec452f843b95f13b1dbf938d3a7",
+        "sha256:54582fcd15376d68fe454cb3408cbbebc30b39cfa6c82983cb9ba29b758ec1a7",
+        "sha256:e02cd7672e75a65c7742b00973c354d7bc25049c550d8786e351aace7f8dcdd0",
+        "sha256:ef3c02b7646587e3fe46e13b32785db2534d907b7a58b801e5177839aada3d63",
+        "sha256:59dadad0fb48dc7992fb79cbe56828c9ef2edf4821ebc64ea232aae191d0a520",
+        "sha256:c62f94a38ab01834247c79ae1470527866579b7a9cc5a92c4bf7291673c780eb"
+      ],
+      "package_count": 67,
+      "platform": "linux/arm64",
+      "python": "3.12.16",
+      "size_bytes": 508148236,
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "target": "evaluation",
+      "versioned_reference": "securellm-evaluation:current-evaluation-97c30715346a-34aacac761d04c7783018b49b6ff1901"
+    },
+    "hybrid": {
+      "dependencies_sha256": "403dc69ec8766aa7922d1a9ddea5528c49babb0d4a1a5bf9af7d5e104ce95994",
+      "evidence": "d1c83e706e7d4136b55eb595f5def67b",
+      "files_sha256": "2a4b7940f4db717294987f51eb26b9a191641cd22842ac056a9215ab996260af",
+      "image_id": "sha256:6007e14f11a3c960529da89f5f20e9642eadff5e56ccbc33b6fb1980748f9dc7",
+      "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+      "layers": [
+        "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+        "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+        "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+        "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+        "sha256:a852d176d37104231c955e4baa17791e94deadfc3bfe12e0eaeea83bc2b5442c",
+        "sha256:890609eaa61de38004d66e0f2a36f0e1ae0d93aea25a17d0e858c9f789128a32",
+        "sha256:16e59aef543bc4c2fd06bc2bc7db21cf79d2bec452f843b95f13b1dbf938d3a7",
+        "sha256:54582fcd15376d68fe454cb3408cbbebc30b39cfa6c82983cb9ba29b758ec1a7"
+      ],
+      "package_count": 67,
+      "platform": "linux/arm64",
+      "python": "3.12.16",
+      "size_bytes": 507778804,
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "target": "hybrid",
+      "versioned_reference": "securellm-gateway:current-hybrid-97c30715346a-34aacac761d04c7783018b49b6ff1901"
+    },
+    "native": {
+      "dependencies_sha256": "80e8a98c53d24aac406354899606bd618ab32ed3d9187e12e5028802a4252a3e",
+      "evidence": "342097acda154545a3994d0886a432e9",
+      "files_sha256": "2a4b7940f4db717294987f51eb26b9a191641cd22842ac056a9215ab996260af",
+      "image_id": "sha256:8a70aa2f8e865c8cb6cf3e685b85f9fcdbda895fda228a6c3a4240775be563b9",
+      "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+      "layers": [
+        "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+        "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+        "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+        "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+        "sha256:a852d176d37104231c955e4baa17791e94deadfc3bfe12e0eaeea83bc2b5442c",
+        "sha256:890609eaa61de38004d66e0f2a36f0e1ae0d93aea25a17d0e858c9f789128a32",
+        "sha256:16e59aef543bc4c2fd06bc2bc7db21cf79d2bec452f843b95f13b1dbf938d3a7",
+        "sha256:0c77296a3aa618d3ac57281e57d88d9127ea52a2f973a09e03372cdf5e39394f"
+      ],
+      "package_count": 15,
+      "platform": "linux/arm64",
+      "python": "3.12.16",
+      "size_bytes": 230238370,
+      "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+      "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f",
+      "target": "native",
+      "versioned_reference": "securellm-gateway:current-native-97c30715346a-34aacac761d04c7783018b49b6ff1901"
+    }
+  },
+  "release": "34aacac761d04c7783018b49b6ff1901",
+  "source": {
+    "compose_sha256": "d2d09c6cfde235fcdd17347bbe885abc34f391a9cfdd293c51ce64ea751f614a",
+    "dockerfile_sha256": "2faae7f6abfa1d01e8316d288dc017ccdd066f25a4f242b8670f773c350c35e3",
+    "lock_sha256": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+    "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+    "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+    "source_tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f"
+  }
+}

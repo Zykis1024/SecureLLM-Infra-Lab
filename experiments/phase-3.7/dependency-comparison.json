@@ -1,0 +1,38 @@
+{
+  "evaluation": {
+    "components": 174,
+    "debian": 105,
+    "historical_image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+    "historical_matches": {
+      "debian": true,
+      "python": true,
+      "python_version": true
+    },
+    "python": 67,
+    "sha256": "403dc69ec8766aa7922d1a9ddea5528c49babb0d4a1a5bf9af7d5e104ce95994"
+  },
+  "hybrid": {
+    "components": 174,
+    "debian": 105,
+    "historical_image": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+    "historical_matches": {
+      "debian": true,
+      "python": true,
+      "python_version": true
+    },
+    "python": 67,
+    "sha256": "403dc69ec8766aa7922d1a9ddea5528c49babb0d4a1a5bf9af7d5e104ce95994"
+  },
+  "native": {
+    "components": 122,
+    "debian": 105,
+    "historical_image": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+    "historical_matches": {
+      "debian": true,
+      "python": true,
+      "python_version": true
+    },
+    "python": 15,
+    "sha256": "80e8a98c53d24aac406354899606bd618ab32ed3d9187e12e5028802a4252a3e"
+  }
+}

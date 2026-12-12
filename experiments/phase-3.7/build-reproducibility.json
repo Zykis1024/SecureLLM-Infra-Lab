@@ -1,0 +1,242 @@
+{
+  "first": {
+    "evaluation": {
+      "behavior": "PASS",
+      "build": {
+        "cached_steps": 2,
+        "duration_ms": 8419.142,
+        "exit_code": 0,
+        "image_id": "sha256:6f73a388df557d2a5180421589e715399b9417bb7ade8064927d9e9cec370c7f",
+        "image_size_bytes": 508148333,
+        "input_sha256": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+        "modified_input": false,
+        "run_id": "d814894552d644a5b6f7c2d28e033c3c",
+        "scenario": "independent",
+        "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+        "status": "PASS",
+        "target": "evaluation",
+        "uv_step": "executed"
+      },
+      "evidence": "d814894552d644a5b6f7c2d28e033c3c",
+      "image_id": "sha256:6f73a388df557d2a5180421589e715399b9417bb7ade8064927d9e9cec370c7f",
+      "layers": [
+        "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+        "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+        "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+        "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+        "sha256:a852d176d37104231c955e4baa17791e94deadfc3bfe12e0eaeea83bc2b5442c",
+        "sha256:567e50faf1a277d3a7d78b0f24670177f43b370333820ba65720bb8b53583279",
+        "sha256:6fb7426fe0b652491d497e2899c48d2dffda441731551259deb01dcbeaa410ca",
+        "sha256:676e1272573ab76e5b9e3e12b159201093679fb02f8233b841d3c8d3f6727eaf",
+        "sha256:941c32c477eebf77bdeaac73c7d1978fe61dc1a88fb98073d93ec4f76605f5ee",
+        "sha256:822b6c28316b6da7ae22cf971c5cabb44da200d76b008492f6552f23721e00d1",
+        "sha256:dea106e4e0cbe051a58ee3fa83e7898246d0036afd6a75f3963a5c2ad6ae74bc",
+        "sha256:164faf78727489ee302be8864f8a862fcf42ab84fc76dd1a4fbf541648f0d369"
+      ],
+      "matches": {
+        "dependencies_sha256": true,
+        "files_sha256": true,
+        "image_id": false,
+        "layers": false,
+        "platform": true,
+        "source_commit": true
+      }
+    },
+    "hybrid": {
+      "behavior": "PASS",
+      "build": {
+        "cached_steps": 2,
+        "duration_ms": 8856.364,
+        "exit_code": 0,
+        "image_id": "sha256:917609487d534be031f97462c7bec7000635fecda7dee4785c10290304c97f5d",
+        "image_size_bytes": 507778804,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "6c93bdb344704901a3f385a9264b30b4",
+        "scenario": "independent",
+        "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+        "status": "PASS",
+        "target": "hybrid",
+        "uv_step": "executed"
+      },
+      "evidence": "6c93bdb344704901a3f385a9264b30b4",
+      "image_id": "sha256:917609487d534be031f97462c7bec7000635fecda7dee4785c10290304c97f5d",
+      "layers": [
+        "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+        "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+        "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+        "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+        "sha256:a852d176d37104231c955e4baa17791e94deadfc3bfe12e0eaeea83bc2b5442c",
+        "sha256:eef23b344c456193be8ee6448558e1768fe1e54bc05785eca69aeb201c21a6ef",
+        "sha256:d533ec68315f4960e2e0e1d3ccfd58ce452b6f744680476e5037cc5e57ac79f5",
+        "sha256:721b0ed44d8812318f4287d9a00624faf9de017f8fa0166ac5d4a9e6a2d4e83f"
+      ],
+      "matches": {
+        "dependencies_sha256": true,
+        "files_sha256": true,
+        "image_id": false,
+        "layers": false,
+        "platform": true,
+        "source_commit": true
+      }
+    },
+    "native": {
+      "behavior": "PASS",
+      "build": {
+        "cached_steps": 2,
+        "duration_ms": 1787.83,
+        "exit_code": 0,
+        "image_id": "sha256:83518e09ef08c88db768ecb11d33e4ee0d821de4b0f39f879da8b45941e7e039",
+        "image_size_bytes": 230238378,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "7904c39362a34631b37a8968d24b0235",
+        "scenario": "independent",
+        "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "executed"
+      },
+      "evidence": "7904c39362a34631b37a8968d24b0235",
+      "image_id": "sha256:83518e09ef08c88db768ecb11d33e4ee0d821de4b0f39f879da8b45941e7e039",
+      "layers": [
+        "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+        "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+        "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+        "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+        "sha256:a852d176d37104231c955e4baa17791e94deadfc3bfe12e0eaeea83bc2b5442c",
+        "sha256:13248a90c783ac16ff34b75b72302def4255327b71494c1db6363772acc51360",
+        "sha256:4f26148401901f469d847297f3090ac9708af706215fa5b1f0893be7c1678ca2",
+        "sha256:839a0a42cb0378ad311b1eed5fc630ed4c713fbdea3bd34a6912a029bff50d9d"
+      ],
+      "matches": {
+        "dependencies_sha256": true,
+        "files_sha256": true,
+        "image_id": false,
+        "layers": false,
+        "platform": true,
+        "source_commit": true
+      }
+    }
+  },
+  "repeat": {
+    "evaluation": {
+      "behavior": "PASS",
+      "build": {
+        "cached_steps": 2,
+        "duration_ms": 8206.625,
+        "exit_code": 0,
+        "image_id": "sha256:b64fe695945400c122c939082af7c2a92202d0138ce08a749902f3723ea2cf0b",
+        "image_size_bytes": 508148415,
+        "input_sha256": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+        "modified_input": false,
+        "run_id": "e241917dbc46414f86d59240785ba76a",
+        "scenario": "independent",
+        "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+        "status": "PASS",
+        "target": "evaluation",
+        "uv_step": "executed"
+      },
+      "evidence": "e241917dbc46414f86d59240785ba76a",
+      "image_id": "sha256:b64fe695945400c122c939082af7c2a92202d0138ce08a749902f3723ea2cf0b",
+      "layers": [
+        "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+        "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+        "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+        "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+        "sha256:a852d176d37104231c955e4baa17791e94deadfc3bfe12e0eaeea83bc2b5442c",
+        "sha256:7cefaa5e9c255076859af606ad085fdd508699f2c26bb8c0ca1f72174f3d32a2",
+        "sha256:c061bb5dccaa7476b981366abb3d703dc16345f911b4923d2483cb79f21cb5da",
+        "sha256:3a111d08619bba4ef8f30e4b2ed8bdf14bcd950edd70133d4226b705dd6abd63",
+        "sha256:8fd2bdc7c455a1d4322f1b97b53b9ae959f7d5110eadc12cbcbfd9baa7dad40b",
+        "sha256:6ee2d241fd1540b40e7711d4f30b8bce0ba68358643e6fa814f2e9a99f246563",
+        "sha256:fae2fa53527b0a6e9cf6b7046f3016564a10dd5bc84b09c2d5f4c70066645b9e",
+        "sha256:aaf783170c024ee7e3279366216e20027137db35c36fbbd36e90c44211f92636"
+      ],
+      "matches": {
+        "dependencies_sha256": true,
+        "files_sha256": true,
+        "image_id": false,
+        "layers": false,
+        "platform": true,
+        "source_commit": true
+      }
+    },
+    "hybrid": {
+      "behavior": "PASS",
+      "build": {
+        "cached_steps": 2,
+        "duration_ms": 8343.038,
+        "exit_code": 0,
+        "image_id": "sha256:93eb3856841bf575bb130437f88eb39628bcf775c11a3b8c809bf0b70d5e9a54",
+        "image_size_bytes": 507779005,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "8de356ba7f4f474b83831a8d361b9d12",
+        "scenario": "independent",
+        "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+        "status": "PASS",
+        "target": "hybrid",
+        "uv_step": "executed"
+      },
+      "evidence": "8de356ba7f4f474b83831a8d361b9d12",
+      "image_id": "sha256:93eb3856841bf575bb130437f88eb39628bcf775c11a3b8c809bf0b70d5e9a54",
+      "layers": [
+        "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+        "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+        "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+        "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+        "sha256:a852d176d37104231c955e4baa17791e94deadfc3bfe12e0eaeea83bc2b5442c",
+        "sha256:bfdf5b2db1d057f30bc6863ce1bc9d1b8d5611852de89efa084baceb61104a65",
+        "sha256:b51718627ade3d08843e7565138a6015c4409dce0d7be1d27bab3cf201a29bbf",
+        "sha256:796680bb3bbb04d4910a8240b69d11a33e644e1e69ce86828b8da0107e22fa7c"
+      ],
+      "matches": {
+        "dependencies_sha256": true,
+        "files_sha256": true,
+        "image_id": false,
+        "layers": false,
+        "platform": true,
+        "source_commit": true
+      }
+    },
+    "native": {
+      "behavior": "PASS",
+      "build": {
+        "cached_steps": 2,
+        "duration_ms": 3729.757,
+        "exit_code": 0,
+        "image_id": "sha256:8cd1072d8e7bfc8e21c8d08519991f0614d8813aeb71423b4018a9d61ae614f5",
+        "image_size_bytes": 230238386,
+        "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "modified_input": false,
+        "run_id": "b72ad127554541eeb60b378c93be8fe6",
+        "scenario": "independent",
+        "source_commit": "97c30715346a28a52b65349f8405f404ebde2b15",
+        "status": "PASS",
+        "target": "native",
+        "uv_step": "executed"
+      },
+      "evidence": "b72ad127554541eeb60b378c93be8fe6",
+      "image_id": "sha256:8cd1072d8e7bfc8e21c8d08519991f0614d8813aeb71423b4018a9d61ae614f5",
+      "layers": [
+        "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+        "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+        "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+        "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+        "sha256:a852d176d37104231c955e4baa17791e94deadfc3bfe12e0eaeea83bc2b5442c",
+        "sha256:1ff49795f66c24bae451543d5d382d1fd4c45203cd94ea473b187be54c02e566",
+        "sha256:ae98f1b66e1f685c974facf1eba3a9af5badd7fb620806d62c270b862cd1d9ba",
+        "sha256:3854a01d72c11098ef3507f0925ded505f89ba539b6dfca26388cf5b91b92f62"
+      ],
+      "matches": {
+        "dependencies_sha256": true,
+        "files_sha256": true,
+        "image_id": false,
+        "layers": false,
+        "platform": true,
+        "source_commit": true
+      }
+    }
+  }
+}
