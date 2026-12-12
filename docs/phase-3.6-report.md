@@ -54,3 +54,5 @@ clean-dry-run 后清理匹配的 80 份字节码，再次清理为零。无全�
 [本地操作手册](operations-runbook.md)保留旧入口，新增 [Make 基础](makefile-fundamentals.md)、[服务操作](service-operations.md)和[100 问](learning-phase-3.6.md)。GitHub 基础 CI 在 Ubuntu 上运行既有检查，不包含 Desktop 全量验收。以实际 PR 的提交、检查和合并记录为准。
 
 仅覆盖单机、单实例内存额度和 Mock，未实测 Linux AMD64 容器，也未配置生产凭据托管、分布式调度、监控或高可用。下一阶段 3.7 重点是新环境复现与 Docker 交付总验收。
+
+[PR #14](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/14) 将本阶段工作提交至 main。[首轮 CI](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49016291718) 已通过，检查对象为文档提交 03d4d53。后续文档提交对应的最新检查及合并状态以 PR 时间线为准。代码审查覆盖 Make 变量传递、进程回收、状态归属、报告脱敏和历史兼容性，未以本地通过代替 GitHub 检查。
