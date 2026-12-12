@@ -109,15 +109,18 @@ def timings(build, root):
             entry.write_bytes(original + b"\n# " + case.encode() + b"\n")
             run(f"incremental-{i + 1}", variant=case)
         entry.write_bytes(original)
-        for i in (1, 2):
+        # Keep the mount available. Distinct equivalent boolean spellings force
+        # a new RUN cache key without disabling the package cache for the stage.
+        run("prime-mount", "--build-arg", "UV_OFFLINE=0")
+        require(rows[-1]["uv_step"] == "executed", "mount priming skipped")
+        for i, offline in enumerate(("true", "1"), 1):
             run(
                 f"offline-sync-{i}",
-                "--no-cache-filter",
-                "native-builder",
                 "--network=none",
                 "--build-arg",
-                "UV_OFFLINE=true",
+                f"UV_OFFLINE={offline}",
             )
+            require(rows[-1]["uv_step"] == "executed", "offline sync skipped")
     lab.save(
         "cache-observations",
         dict(
