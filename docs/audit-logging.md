@@ -6,7 +6,7 @@
 
 默认审计输出是 stdout 上的 JSON Lines，每条事件一行。Uvicorn 的启动等运行消息走 stderr。按 [README](../README.md) 使用 `--no-access-log`。不要把用户正文、查询参数或完整 HTTP 报文加入日志。调试时从响应头取出请求 ID，在审计流中按 `request_id` 等值分组，勿依赖相邻行。
 
-### 实测记录
+### Phase 2.3 历史实测记录（v1）
 
 以下三行来自本机 Swagger UI 的一次输入脱敏请求，HTTP 200。实际响应头为 `X-Request-ID: 2ff9e590-4029-4caa-b89e-559fe24ffabb`。
 
@@ -16,7 +16,7 @@
 {"event_schema_version":1,"timestamp":"2026-12-12T04:50:37.542+00:00","event_type":"request_completed","request_id":"2ff9e590-4029-4caa-b89e-559fe24ffabb","policy_version":"1.0.0","stage":"REQUEST","status_code":200,"duration_ms":0.857,"outcome":"SUCCESS"}
 ```
 
-## 事件结构 v1
+## 历史事件结构 v1
 
 |字段|类型|用途|
 |---|---|---|
@@ -35,7 +35,7 @@
 
 失败事件没有伪造的动作和命中 ID。完成事件只包含公共字段和末三项。事件使用固定字段和受控值构造，格式化前不接收请求体、回复或异常对象。
 
-## 单次请求的顺序
+## v1 单次请求的顺序
 
 |情形|INPUT|OUTPUT|完成结果|
 |---|---|---|---|
@@ -59,3 +59,41 @@
 - 编码或写入失败时仅尝试向 stderr 写固定 `audit_write_failed`。不会更改已决定的响应、补试模型或递归调用失败的输出函数。可能丢失事件，慢输出可能阻塞事件循环。没有持久化、不可抵赖、防篡改或合规保证。
 - 验收覆盖应用、测试进程与本地 Uvicorn。代理、客户端自身的调试日志和外部采集系统需独立评估。用 `.venv/bin/python -m tests.live_audit` 复验真实 stdout 和 stderr。
 - 未来可用 OpenTelemetry 关联跨服务调用。Prometheus 指标只使用阶段、动作等有限标签，逐请求 ID 留在日志或追踪数据中。Grafana 可展示聚合趋势。当前没有部署这些系统。
+
+## Phase 2.4 当前事件结构 v2
+
+event_schema_version 变为 2，内容规则的 policy_version 单独演进。消费者先区分版本。每条记录仍有 timestamp、request_id、event_type、stage、policy_version。认证成功的事件及其所有后续事件增加服务端 client_id。缺失认证、无效认证或认证异常时省略该字段。相同身份可以有多个独立请求。
+
+- authentication_decision 记录 SUCCESS 或 REJECTED。authentication_failed 表示组件异常。
+- rate_limit_decision 记录 ALLOWED 或 REJECTED，同时记录 limit、判定后 remaining、window_seconds。仅超额拒绝有 retry_after_seconds，与响应头 Retry-After 同为整数秒。rate_limit_failed 表示组件异常，不能据此推断剩余额度。
+- 两种组件故障均记录 COMPONENT_FAILED。沿用 security_decision 与检查失败事件。完成分类依请求上下文确定，无需读取响应正文。
+
+|场景|实际执行顺序，最后尝试写 request_completed|完成分类|
+|---|---|---|
+|成功或脱敏|认证通过 → 额度通过 → INPUT → OUTPUT|SUCCESS|
+|无可信身份|认证拒绝|UNAUTHENTICATED|
+|额度耗尽|认证通过 → 额度拒绝|RATE_LIMITED|
+|认证异常|authentication_failed|AUTHENTICATION_UNAVAILABLE|
+|限流异常|认证通过 → rate_limit_failed|RATE_LIMIT_UNAVAILABLE|
+|参数错误|认证通过 → 额度通过|INVALID_JSON 或 INVALID_REQUEST|
+|内容拒绝或检查异常|两次准入决定 → 直到发生拒绝或异常的阶段|POLICY_BLOCKED 或 CHECK_UNAVAILABLE|
+|模型失败|两次准入决定 → INPUT|MODEL_ERROR 或 MODEL_TIMEOUT|
+
+审计输出失败不改变认证与限流决定。禁止记录原始凭据、任何片段、校验摘要或完整环境。request_id 是高基数标识，client_id 的数量也会随规模增长。两者留在受控日志，凭据和摘要绝不用于指标标签。未来聚合可按有限状态码、阶段和结果统计。
+
+### 已审查的 v2 实测样本
+
+来自 tests.live_access 在回环地址的一次运行，依次为 401、200 和 429，按请求选取完整事件。只保留安全元数据。
+
+```jsonl
+{"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.808+00:00","event_type":"authentication_decision","request_id":"c92d520c-9480-4854-9d1d-a0158ba11726","policy_version":"1.0.0","stage":"AUTHENTICATION","outcome":"REJECTED","reason_code":"authentication_rejected"}
+{"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.808+00:00","event_type":"request_completed","request_id":"c92d520c-9480-4854-9d1d-a0158ba11726","policy_version":"1.0.0","stage":"REQUEST","status_code":401,"duration_ms":0.131,"outcome":"UNAUTHENTICATED"}
+{"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.809+00:00","event_type":"authentication_decision","request_id":"6fc08fd9-3121-4ae7-8086-21e3f76ed94e","policy_version":"1.0.0","stage":"AUTHENTICATION","outcome":"SUCCESS","reason_code":"authentication_succeeded","client_id":"client-a"}
+{"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.809+00:00","event_type":"rate_limit_decision","request_id":"6fc08fd9-3121-4ae7-8086-21e3f76ed94e","policy_version":"1.0.0","stage":"RATE_LIMIT","outcome":"ALLOWED","reason_code":"rate_limit_allowed","limit":3,"remaining":2,"window_seconds":10,"client_id":"client-a"}
+{"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.809+00:00","event_type":"security_decision","request_id":"6fc08fd9-3121-4ae7-8086-21e3f76ed94e","policy_version":"1.0.0","stage":"INPUT","action":"ALLOW","policy_ids":[],"reason_code":"input_allowed","client_id":"client-a"}
+{"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.809+00:00","event_type":"security_decision","request_id":"6fc08fd9-3121-4ae7-8086-21e3f76ed94e","policy_version":"1.0.0","stage":"OUTPUT","action":"ALLOW","policy_ids":[],"reason_code":"output_allowed","client_id":"client-a"}
+{"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.809+00:00","event_type":"request_completed","request_id":"6fc08fd9-3121-4ae7-8086-21e3f76ed94e","policy_version":"1.0.0","stage":"REQUEST","status_code":200,"duration_ms":0.461,"outcome":"SUCCESS","client_id":"client-a"}
+{"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.811+00:00","event_type":"authentication_decision","request_id":"b42f5687-df50-4147-9bc0-2ff0317c2e0d","policy_version":"1.0.0","stage":"AUTHENTICATION","outcome":"SUCCESS","reason_code":"authentication_succeeded","client_id":"client-a"}
+{"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.811+00:00","event_type":"rate_limit_decision","request_id":"b42f5687-df50-4147-9bc0-2ff0317c2e0d","policy_version":"1.0.0","stage":"RATE_LIMIT","outcome":"REJECTED","reason_code":"rate_limit_exceeded","limit":3,"remaining":0,"window_seconds":10,"retry_after_seconds":10,"client_id":"client-a"}
+{"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.811+00:00","event_type":"request_completed","request_id":"b42f5687-df50-4147-9bc0-2ff0317c2e0d","policy_version":"1.0.0","stage":"REQUEST","status_code":429,"duration_ms":0.101,"outcome":"RATE_LIMITED","client_id":"client-a"}
+```

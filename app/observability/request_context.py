@@ -1,4 +1,4 @@
-"""Request-local ASGI state covers validation errors as well as the chat handler."""
+"""Assign request metadata and admit chat traffic before any body parsing."""
 
 from time import perf_counter
 from uuid import uuid4
@@ -7,46 +7,110 @@ from starlette.datastructures import MutableHeaders
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from app.access.authentication import Authenticator
+from app.access.rate_limiter import RateLimitDecision, RateLimiter
 from app.observability.audit import RequestAudit, Sink
 
 CHAT = "/v1/chat/completions"
 
 
+def rejected(status: int, code: str, message: str) -> JSONResponse:
+    return JSONResponse({"error": {"code": code, "message": message}}, status_code=status)
+
+
 class ChatContext:
-    def __init__(self, app: ASGIApp, *, version: str, sink: Sink):
+    def __init__(
+        self,
+        app: ASGIApp,
+        *,
+        version: str,
+        sink: Sink,
+        authenticator: Authenticator,
+        limiter: RateLimiter,
+    ):
         self.app = app
         self.version = version
         self.sink = sink
+        self.authenticator = authenticator
+        self.limiter = limiter
+
+    async def _admit(
+        self, scope: Scope, audit: RequestAudit
+    ) -> RateLimitDecision | JSONResponse:
+        try:
+            identity = self.authenticator.authenticate(scope["headers"])
+        except Exception:
+            audit.access_failed("AUTHENTICATION")
+            return rejected(503, "authentication_unavailable", "Authentication unavailable.")
+        audit.authentication(identity)
+        if identity is None:
+            response = rejected(
+                401, "invalid_api_key", "Authentication required or invalid API key."
+            )
+            response.headers["WWW-Authenticate"] = "Bearer"
+            return response
+
+        try:
+            decision = await self.limiter.admit(identity.client_id)
+        except Exception:
+            audit.access_failed("RATE_LIMIT")
+            return rejected(503, "rate_limit_unavailable", "Rate limiting service unavailable.")
+        audit.admission(decision)
+        return decision
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if (
             scope["type"] != "http"
-            or scope["method"] != "POST"
+            or scope["method"].upper() != "POST"
             or scope["path"] not in (CHAT, scope.get("root_path", "").rstrip("/") + CHAT)
         ):
             return await self.app(scope, receive, send)
 
         start = perf_counter()
         audit = RequestAudit(uuid4(), self.version, self.sink)
-        state = {**scope.get("state", {}), "audit": audit}
         status = None
+        quota: RateLimitDecision | None = None
 
         async def correlated_send(message: Message) -> None:
             nonlocal status
             if message["type"] == "http.response.start":
                 status = message["status"]
-                MutableHeaders(scope=message)["X-Request-ID"] = str(audit.request_id)
+                headers = MutableHeaders(scope=message)
+                headers["X-Request-ID"] = str(audit.request_id)
+                if quota is not None:
+                    headers["X-RateLimit-Limit"] = str(quota.limit)
+                    headers["X-RateLimit-Remaining"] = str(quota.remaining)
+                    if quota.retry_after_seconds is not None:
+                        headers["Retry-After"] = str(quota.retry_after_seconds)
             await send(message)
 
         try:
-            await self.app({**scope, "state": state}, receive, correlated_send)
+            result = await self._admit(scope, audit)
+            if isinstance(result, JSONResponse):
+                await result(scope, receive, correlated_send)
+            else:
+                quota = result
+                if not result.allowed:
+                    response = rejected(
+                        429, "rate_limit_exceeded", "Too many requests. Please retry later."
+                    )
+                    await response(scope, receive, correlated_send)
+                else:
+                    state = {
+                        **scope.get("state", {}),
+                        "audit": audit,
+                        "identity": audit.identity,
+                    }
+                    headers = [
+                        (k, v) for k, v in scope["headers"] if k.lower() != b"authorization"
+                    ]
+                    await self.app(
+                        {**scope, "state": state, "headers": headers}, receive, correlated_send
+                    )
         except Exception:
             if status is not None:
                 raise
-            response = JSONResponse(
-                {"error": {"code": "internal_error", "message": "Internal error."}},
-                status_code=500,
-            )
+            response = rejected(500, "internal_error", "Internal error.")
             await response(scope, receive, correlated_send)
 
         if status is not None:

@@ -5,7 +5,7 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 
 from app.adapters import RetryableModelError
-from app.main import app, create_app
+from tests.identities import regression, regression_app
 
 pytestmark = pytest.mark.anyio
 CHAT = "/v1/chat/completions"
@@ -15,7 +15,11 @@ BODY = {"messages": [TURN]}
 
 @pytest.fixture
 async def client():
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+    async with AsyncClient(
+        headers=regression.headers(),
+        transport=ASGITransport(app=regression_app()),
+        base_url="http://test",
+    ) as c:
         yield c
 
 
@@ -97,8 +101,10 @@ async def test_invalid_json(client):
 
 async def test_invalid_input_stays_private_and_skips_model(caplog):
     model = AsyncMock()
-    transport = ASGITransport(app=create_app(model))
-    async with AsyncClient(transport=transport, base_url="http://test") as c:
+    transport = ASGITransport(app=regression_app(model))
+    async with AsyncClient(
+        headers=regression.headers(), transport=transport, base_url="http://test"
+    ) as c:
         response = await c.post(CHAT, json={"messages": [{"content": "SYNTHETIC_PRIVATE"}]})
     assert response.status_code == 422
     assert "SYNTHETIC_PRIVATE" not in response.text + caplog.text
@@ -112,8 +118,10 @@ async def test_invalid_input_stays_private_and_skips_model(caplog):
 async def test_backend_error_is_sanitized(failure, status, code, caplog):
     model = AsyncMock()
     model.complete.side_effect = failure("SYNTHETIC_DETAIL")
-    transport = ASGITransport(app=create_app(model))
-    async with AsyncClient(transport=transport, base_url="http://test") as c:
+    transport = ASGITransport(app=regression_app(model))
+    async with AsyncClient(
+        headers=regression.headers(), transport=transport, base_url="http://test"
+    ) as c:
         response = await c.post(CHAT, json=BODY)
     assert response.status_code == status
     assert response.json()["error"]["code"] == code
@@ -159,8 +167,10 @@ async def test_masked_history_is_used_for_every_attempt(caplog):
         {"role": "assistant", "content": "编号 DEMO-CUSTOMER-12345"},
         {"role": "user", "content": "邮箱 demo@example.com"},
     ]
-    transport = ASGITransport(app=create_app(model))
-    async with AsyncClient(transport=transport, base_url="http://test") as c:
+    transport = ASGITransport(app=regression_app(model))
+    async with AsyncClient(
+        headers=regression.headers(), transport=transport, base_url="http://test"
+    ) as c:
         response = await c.post(CHAT, json={"messages": messages})
     assert response.status_code == 200
     assert model.complete.await_count == 2
@@ -183,8 +193,10 @@ async def test_blocked_history_skips_model_and_retry(caplog):
             {"role": "user", "content": "demo@example.com"},
         ]
     }
-    transport = ASGITransport(app=create_app(model))
-    async with AsyncClient(transport=transport, base_url="http://test") as c:
+    transport = ASGITransport(app=regression_app(model))
+    async with AsyncClient(
+        headers=regression.headers(), transport=transport, base_url="http://test"
+    ) as c:
         response = await c.post(CHAT, json=payload)
     assert response.status_code == 403
     assert response.json() == {
@@ -202,10 +214,12 @@ async def test_guard_failure_never_forwards_or_echoes_input(monkeypatch, caplog)
     def unavailable(messages, rules):
         raise RuntimeError(messages[0].content)
 
-    monkeypatch.setattr("app.main.check_input", unavailable)
+    monkeypatch.setattr("app.factory.check_input", unavailable)
     model = AsyncMock()
-    transport = ASGITransport(app=create_app(model))
-    async with AsyncClient(transport=transport, base_url="http://test") as c:
+    transport = ASGITransport(app=regression_app(model))
+    async with AsyncClient(
+        headers=regression.headers(), transport=transport, base_url="http://test"
+    ) as c:
         invalid = await c.post(CHAT, json={"messages": []})
         assert invalid.status_code == 422
         response = await c.post(

@@ -12,8 +12,8 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 
 from app.adapters import RetryableModelError
-from app.main import create_app
 from app.observability.request_context import CHAT
+from tests.identities import regression, regression_app
 
 pytestmark = pytest.mark.anyio
 EMAIL = "demo@example.com"
@@ -26,6 +26,7 @@ BASE = {
     "request_id",
     "policy_version",
     "stage",
+    "client_id",
 }
 
 
@@ -38,11 +39,11 @@ async def gateway():
     model = AsyncMock()
     model.complete.return_value = "ok"
     lines = []
-    app = create_app(model, audit_sink=lines.append)
+    app = regression_app(model, audit_sink=lines.append)
     async with AsyncClient(
         transport=ASGITransport(app=app),
         base_url="http://test",
-        headers={"X-Request-ID": CLIENT_ID},
+        headers={**regression.headers(), "X-Request-ID": CLIENT_ID},
     ) as client:
         yield client, model, lines
 
@@ -54,12 +55,16 @@ def assert_trace(response, lines, outcome, actions):
         assert response.json()["id"].startswith("chatcmpl-")
         assert rid not in response.json()["id"]
     events = list(map(json.loads, lines))
-    assert len(events) == len(actions) + 1
+    assert len(events) == len(actions) + 3
     for event in events:
-        assert event["event_schema_version"] == 1
+        assert event["event_schema_version"] == 2
+        assert event["client_id"] == "client-a"
         assert event["request_id"] == rid
         assert datetime.fromisoformat(event["timestamp"]).utcoffset() == timedelta(0)
         assert event["policy_version"] == "1.0.0"
+    auth, admit, *events = events
+    assert (auth["stage"], auth["outcome"]) == ("AUTHENTICATION", "SUCCESS")
+    assert (admit["stage"], admit["outcome"]) == ("RATE_LIMIT", "ALLOWED")
     for stage, event, action in zip(
         ("INPUT", "OUTPUT")[: len(actions)], events[:-1], actions, strict=True
     ):
@@ -146,7 +151,7 @@ async def test_model_error(gateway, failure, status, outcome):
 @pytest.mark.parametrize("stage", ["input", "output"])
 async def test_check_error(gateway, monkeypatch, stage):
     client, model, lines = gateway
-    monkeypatch.setattr(f"app.main.check_{stage}", Mock(side_effect=RuntimeError(DETAIL)))
+    monkeypatch.setattr(f"app.factory.check_{stage}", Mock(side_effect=RuntimeError(DETAIL)))
     response = await client.post(CHAT, json=body())
     assert response.status_code == 503
     actions = ["FAILED"] if stage == "input" else ["ALLOW", "FAILED"]
@@ -166,7 +171,7 @@ async def test_retry(gateway):
 async def test_internal_error_and_next_request(gateway, monkeypatch, capsys):
     client, _, lines = gateway
     with monkeypatch.context() as patch:
-        patch.setattr("app.main.ChatResponse", Mock(side_effect=RuntimeError(DETAIL)))
+        patch.setattr("app.factory.ChatResponse", Mock(side_effect=RuntimeError(DETAIL)))
         response = await client.post(CHAT, json=body())
     assert response.status_code == 500
     assert response.json()["error"]["code"] == "internal_error"
@@ -234,7 +239,16 @@ async def test_task_cancellation_propagates(gateway):
     model.complete.side_effect = asyncio.CancelledError
     with pytest.raises(asyncio.CancelledError):
         await client.post(CHAT, json=body())
-    assert [json.loads(line)["stage"] for line in lines] == ["INPUT"]
+    assert [json.loads(line)["stage"] for line in lines] == [
+        "AUTHENTICATION",
+        "RATE_LIMIT",
+        "INPUT",
+    ]
+    model.complete.side_effect = None
+    response = await asyncio.wait_for(client.post(CHAT, json=body()), timeout=2)
+    assert response.status_code == 200
+    assert response.headers["x-ratelimit-remaining"] == "58"
+    assert response.headers["x-request-id"] != json.loads(lines[0])["request_id"]
 
 
 @pytest.mark.parametrize(
@@ -250,13 +264,15 @@ async def test_sink_failure_preserves_result(prompt, reply, status, attempts, ca
     model = AsyncMock()
     model.complete.return_value = reply
     sink = Mock(side_effect=OSError(DETAIL))
-    app = create_app(model, audit_sink=sink)
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+    app = regression_app(model, audit_sink=sink)
+    async with AsyncClient(
+        headers=regression.headers(), transport=ASGITransport(app=app), base_url="http://test"
+    ) as c:
         response = await c.post(CHAT, json=body(prompt))
     assert response.status_code == status
     assert model.complete.await_count == attempts
     captured = capsys.readouterr()
-    assert captured.err.splitlines() == ["audit_write_failed"] * (2 if attempts == 0 else 3)
+    assert captured.err.splitlines() == ["audit_write_failed"] * (4 if attempts == 0 else 5)
     assert sink.call_count == len(captured.err.splitlines())
     for value in (EMAIL, DETAIL, "[DEMO_OUTPUT_BLOCK]"):
         assert value not in str(captured) + response.text
@@ -268,16 +284,20 @@ async def test_serializer_failure(gateway, monkeypatch, capsys):
     monkeypatch.setattr("app.observability.audit.json", SimpleNamespace(dumps=encoder))
     response = await client.post(CHAT, json=body("[DEMO_BLOCK]"))
     assert response.status_code == 403 and not lines
-    assert encoder.call_count == 2
-    assert capsys.readouterr().err.splitlines() == ["audit_write_failed"] * 2
+    assert encoder.call_count == 4
+    assert capsys.readouterr().err.splitlines() == ["audit_write_failed"] * 4
 
 
 async def test_default_sink_real_lines_and_privacy(capsys):
     model = AsyncMock()
     model.complete.return_value = "SYNTHETIC_MODEL_OUTPUT\n" + EMAIL
     for _ in range(2):
-        app = create_app(model)
-        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+        app = regression_app(model)
+        async with AsyncClient(
+            headers=regression.headers(),
+            transport=ASGITransport(app=app),
+            base_url="http://test",
+        ) as c:
             response = await c.post(
                 CHAT + "?q=SYNTHETIC_QUERY",
                 json=body("合成正文\nSYNTHETIC_PRIVATE_CONTENT DEMO-PRIVATE-12345 " + EMAIL),
@@ -307,19 +327,27 @@ async def test_completion_write_fails_after_send(capsys):
 
     model = AsyncMock()
     model.complete.return_value = EMAIL
-    app = create_app(model, audit_sink=sink)
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+    app = regression_app(model, audit_sink=sink)
+    async with AsyncClient(
+        headers=regression.headers(), transport=ASGITransport(app=app), base_url="http://test"
+    ) as c:
         response = await c.post(CHAT, json=body())
     assert response.status_code == 200
     assert response.json()["choices"][0]["message"]["content"] == "[EMAIL]"
-    assert seen == ["security_decision", "security_decision", "request_completed"]
+    assert seen == [
+        "authentication_decision",
+        "rate_limit_decision",
+        "security_decision",
+        "security_decision",
+        "request_completed",
+    ]
     model.complete.assert_awaited_once()
     assert capsys.readouterr().err == "audit_write_failed\n"
 
 
 async def test_transport_failure_never_sends_a_second_response():
     lines = []
-    app = create_app(audit_sink=lines.append)
+    app = regression_app(audit_sink=lines.append)
     sent = []
 
     async def receive():
@@ -334,7 +362,7 @@ async def test_transport_failure_never_sends_a_second_response():
         "type": "http",
         "method": "POST",
         "path": CHAT,
-        "headers": [(b"content-type", b"application/json")],
+        "headers": [*regression.headers().raw, (b"content-type", b"application/json")],
         "query_string": b"",
         "scheme": "http",
         "http_version": "1.1",
@@ -342,4 +370,9 @@ async def test_transport_failure_never_sends_a_second_response():
     with pytest.raises(OSError, match="transport closed"):
         await app(scope, receive, send)
     assert sent == ["http.response.start", "http.response.body"]
-    assert [json.loads(line)["stage"] for line in lines] == ["INPUT", "OUTPUT"]
+    assert [json.loads(line)["stage"] for line in lines] == [
+        "AUTHENTICATION",
+        "RATE_LIMIT",
+        "INPUT",
+        "OUTPUT",
+    ]

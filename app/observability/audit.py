@@ -8,6 +8,8 @@ from datetime import UTC, datetime
 from typing import Literal
 from uuid import UUID
 
+from app.access.authentication import ClientIdentity
+from app.access.rate_limiter import RateLimitDecision
 from app.security.policies import DEFAULT_INPUT, DEFAULT_OUTPUT, Action
 
 type Sink = Callable[[str], None]
@@ -21,6 +23,8 @@ REASONS = {Action.ALLOW: "allowed", Action.MASK: "masked", Action.BLOCK: "policy
 OUTCOMES = {
     200: "SUCCESS",
     400: "INVALID_JSON",
+    401: "UNAUTHENTICATED",
+    429: "RATE_LIMITED",
     403: "POLICY_BLOCKED",
     422: "INVALID_REQUEST",
     502: "MODEL_ERROR",
@@ -34,16 +38,18 @@ def stdout_line(line: str) -> None:
     sys.stdout.flush()
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(slots=True)
 class RequestAudit:
     request_id: UUID
     version: str
     sink: Sink
+    identity: ClientIdentity | None = None
+    unavailable: Literal["AUTHENTICATION_UNAVAILABLE", "RATE_LIMIT_UNAVAILABLE"] | None = None
 
     def _emit(self, event_type: str, stage: str, **metadata: object) -> None:
         try:
             event = {
-                "event_schema_version": 1,
+                "event_schema_version": 2,
                 "timestamp": datetime.now(UTC).isoformat(timespec="milliseconds"),
                 "event_type": event_type,
                 "request_id": str(self.request_id),
@@ -51,6 +57,8 @@ class RequestAudit:
                 "stage": stage,
                 **metadata,
             }
+            if self.identity is not None:
+                event["client_id"] = self.identity.client_id
             self.sink(json.dumps(event, separators=(",", ":"), allow_nan=False))
         except Exception:
             # Isolate encoding and output errors. Do not reuse the failing sink.
@@ -58,6 +66,44 @@ class RequestAudit:
                 sys.stderr.write("audit_write_failed\n")
             except Exception:
                 pass
+
+    def authentication(self, identity: ClientIdentity | None) -> None:
+        self.identity = identity
+        self._emit(
+            "authentication_decision",
+            "AUTHENTICATION",
+            outcome="SUCCESS" if identity else "REJECTED",
+            reason_code="authentication_succeeded" if identity else "authentication_rejected",
+        )
+
+    def admission(self, decision: RateLimitDecision) -> None:
+        self._emit(
+            "rate_limit_decision",
+            "RATE_LIMIT",
+            outcome="ALLOWED" if decision.allowed else "REJECTED",
+            reason_code="rate_limit_allowed" if decision.allowed else "rate_limit_exceeded",
+            limit=decision.limit,
+            remaining=decision.remaining,
+            window_seconds=decision.window_seconds,
+            **(
+                {}
+                if decision.allowed
+                else {"retry_after_seconds": decision.retry_after_seconds}
+            ),
+        )
+
+    def access_failed(self, stage: Literal["AUTHENTICATION", "RATE_LIMIT"]) -> None:
+        self.unavailable = (
+            "AUTHENTICATION_UNAVAILABLE"
+            if stage == "AUTHENTICATION"
+            else "RATE_LIMIT_UNAVAILABLE"
+        )
+        self._emit(
+            stage.lower() + "_failed",
+            stage,
+            outcome="COMPONENT_FAILED",
+            reason_code=self.unavailable.lower(),
+        )
 
     def decision(self, stage: Stage, action: Action, ids: tuple[str, ...]) -> None:
         self._emit(
@@ -77,5 +123,7 @@ class RequestAudit:
             "REQUEST",
             status_code=status,
             duration_ms=round(duration_ms, 3),
-            outcome=OUTCOMES.get(status, "INTERNAL_ERROR"),
+            outcome=self.unavailable
+            if status == 503 and self.unavailable
+            else OUTCOMES.get(status, "INTERNAL_ERROR"),
         )

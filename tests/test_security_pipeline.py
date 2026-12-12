@@ -7,10 +7,10 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 
 from app.adapters import RetryableModelError
-from app.main import create_app
 from app.schemas import Message
 from app.security.output_guard import check_output
 from app.security.policies import DEFAULT_OUTPUT
+from tests.identities import regression, regression_app
 
 pytestmark = pytest.mark.anyio
 CHAT = "/v1/chat/completions"
@@ -27,14 +27,16 @@ def model():
 @pytest.fixture
 def output_check(monkeypatch):
     spy = Mock(wraps=check_output)
-    monkeypatch.setattr("app.main.check_output", spy)
+    monkeypatch.setattr("app.factory.check_output", spy)
     return spy
 
 
 @pytest.fixture
 async def client(model):
-    transport = ASGITransport(app=create_app(model))
-    async with AsyncClient(transport=transport, base_url="http://test") as c:
+    transport = ASGITransport(app=regression_app(model))
+    async with AsyncClient(
+        headers=regression.headers(), transport=transport, base_url="http://test"
+    ) as c:
         yield c
 
 
@@ -85,7 +87,7 @@ async def test_input_stop_skips_both_model_and_output(
     client, model, output_check, monkeypatch, broken
 ):
     if broken:
-        monkeypatch.setattr("app.main.check_input", Mock(side_effect=RuntimeError()))
+        monkeypatch.setattr("app.factory.check_input", Mock(side_effect=RuntimeError()))
     response = await chat(client, "[DEMO_BLOCK]")
     assert response.status_code == (503 if broken else 403)
     model.complete.assert_not_called()

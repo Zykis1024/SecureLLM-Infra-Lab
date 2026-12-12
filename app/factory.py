@@ -1,0 +1,193 @@
+"""FastAPI entry point. Request bodies and backend errors stay out of logs."""
+
+from http import HTTPStatus
+from pathlib import Path
+from time import time
+from uuid import uuid4
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException
+
+from app.access.authentication import Authenticator
+from app.access.config import AccessConfig, load_access
+from app.access.rate_limiter import RateLimiter, SlidingWindow
+from app.adapters import MockModel, ModelAdapter, complete_with_timeout
+from app.observability.audit import RequestAudit, Sink, stdout_line
+from app.observability.request_context import CHAT, ChatContext
+from app.schemas import ChatRequest, ChatResponse, Choice, ErrorDetail, ErrorResponse, Reply
+from app.security.input_guard import check_input
+from app.security.output_guard import check_output
+from app.security.policies import Action
+from app.security.policy_loader import DEFAULT_PATH, load_security_policy
+
+
+def error(status: int, code: str, message: str) -> JSONResponse:
+    body = ErrorResponse(error=ErrorDetail(code=code, message=message))
+    return JSONResponse(status_code=status, content=body.model_dump())
+
+
+def invalid_request(_: Request, exc: RequestValidationError) -> JSONResponse:
+    # Never expose Pydantic's input, arbitrary field names or validator context.
+    issue = exc.errors()[0]
+    if issue["type"] == "json_invalid":
+        return error(400, "invalid_json", "Malformed JSON body.")
+    if issue["type"] == "extra_forbidden":
+        return error(422, "invalid_request", "Unsupported field in request.")
+    hints = {
+        "model": "Only model 'mock' is supported.",
+        "stream": "Only stream=false is supported.",
+        "messages": "Send 1 to 32 messages ending with a user message.",
+        "role": "Role must be system, user or assistant.",
+        "content": "Content must be nonblank text of at most 4096 characters.",
+    }
+    hint = hints.get(issue["loc"][-1], "Expected a JSON object with a messages list.")
+    return error(422, "invalid_request", hint)
+
+
+def create_app(
+    adapter: ModelAdapter | None = None,
+    *,
+    timeout_seconds: float = 2,
+    policy_path: Path = DEFAULT_PATH,
+    audit_sink: Sink = stdout_line,
+    access: AccessConfig | None = None,
+    limiter: RateLimiter | None = None,
+) -> FastAPI:
+    policy = load_security_policy(policy_path)
+    settings = load_access() if access is None else access
+    backend = MockModel() if adapter is None else adapter
+    api = FastAPI(title="SecureLLM-Infra-Lab", version="0.1.0")
+    api.add_middleware(
+        ChatContext,
+        version=policy.policy_version,
+        sink=audit_sink,
+        authenticator=Authenticator(settings),
+        limiter=SlidingWindow(settings) if limiter is None else limiter,
+    )
+    api.add_exception_handler(RequestValidationError, invalid_request)
+
+    @api.exception_handler(HTTPException)
+    async def http_error(_: Request, exc: HTTPException) -> JSONResponse:
+        response = error(exc.status_code, "http_error", HTTPStatus(exc.status_code).phrase)
+        if exc.headers:
+            response.headers.update(exc.headers)
+        return response
+
+    @api.get("/health")
+    async def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    headers = {
+        "X-Request-ID": {
+            "description": "Server-generated request correlation ID.",
+            "schema": {"type": "string", "format": "uuid"},
+        }
+    }
+    quota_headers = {
+        **headers,
+        "X-RateLimit-Limit": {
+            "description": "Requests per window",
+            "schema": {"type": "integer"},
+        },
+        "X-RateLimit-Remaining": {
+            "description": "Remaining after admission",
+            "schema": {"type": "integer"},
+        },
+    }
+    response_headers = {
+        401: {
+            **headers,
+            "WWW-Authenticate": {"schema": {"type": "string", "example": "Bearer"}},
+        },
+        429: {
+            **quota_headers,
+            "Retry-After": {
+                "description": "Seconds until next available slot",
+                "schema": {"type": "integer", "minimum": 1},
+            },
+        },
+    }
+    errors = {
+        401: "Bearer authentication required: invalid_api_key.",
+        429: "Request quota exhausted: rate_limit_exceeded.",
+        400: "Malformed JSON: invalid_json.",
+        403: "Rejected: input_policy_blocked or output_policy_blocked.",
+        422: "Validation failed: invalid_request.",
+        500: "Internal error: internal_error.",
+        502: "Backend error: model_error.",
+        503: (
+            "Component failure: authentication_unavailable, rate_limit_unavailable, "
+            "input_check_failed or output_check_failed. Quota headers follow admission only."
+        ),
+        504: "Backend timeout: model_timeout.",
+    }
+
+    @api.post(
+        CHAT,
+        response_model=ChatResponse,
+        openapi_extra={"security": [{"BearerAuth": []}]},
+        responses={
+            200: {"headers": quota_headers},
+            **{
+                status: {
+                    "model": ErrorResponse,
+                    "description": detail,
+                    "headers": response_headers.get(status, quota_headers),
+                }
+                for status, detail in errors.items()
+            },
+        },
+    )
+    async def chat(request: Request, payload: ChatRequest) -> ChatResponse | JSONResponse:
+        """Check all input messages before generation and mask or block the final reply."""
+        audit: RequestAudit = request.state.audit
+        try:
+            result = check_input(payload.messages, policy.input)
+        except Exception:
+            audit.failed("INPUT")
+            return error(503, "input_check_failed", "Input check unavailable.")
+        audit.decision("INPUT", result.action, result.policy_ids)
+        if result.action is Action.BLOCK:
+            return error(403, result.reason_code, "Request blocked by input policy.")
+
+        try:
+            text = await complete_with_timeout(
+                backend, result.processed_messages, timeout_seconds
+            )
+        except TimeoutError:
+            return error(504, "model_timeout", "Model response timed out.")
+        except Exception:
+            return error(502, "model_error", "Model request failed.")
+
+        # A policy decision must never trigger another generation attempt.
+        try:
+            output = check_output(text, policy.output)
+            if output.action is Action.BLOCK:
+                reply = None
+            else:
+                if output.processed_text is None:
+                    raise ValueError("Missing checked reply")
+                reply = Reply(content=output.processed_text)
+        except Exception:
+            audit.failed("OUTPUT")
+            return error(503, "output_check_failed", "Output check unavailable.")
+
+        audit.decision("OUTPUT", output.action, output.policy_ids)
+        if reply is None:
+            return error(403, output.reason_code, "Response blocked by output policy.")
+        return ChatResponse(
+            id=f"chatcmpl-{uuid4().hex}",
+            created=int(time()),
+            model=payload.model,
+            choices=[Choice(message=reply)],
+        )
+
+    # Document the ASGI check without asking FastAPI to authenticate a second time.
+    api.openapi()["components"].setdefault("securitySchemes", {})["BearerAuth"] = {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "API Key",
+    }
+    return api
