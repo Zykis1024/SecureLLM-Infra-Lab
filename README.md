@@ -2,9 +2,9 @@
 
 大模型安全服务与云原生工程实践平台 · Secure LLM Serving & Cloud-Native Engineering
 
-当前里程碑为 **Phase 1 · 本地 Mock 网关**。用 FastAPI 接收一组文本消息，校验后交给可替换的模型适配器。Mock 给最后一条用户消息加上 `Mock: ` 前缀。无需模型下载、API 密钥、GPU 或 Docker。
+当前里程碑为 **Phase 2.1 · Mock 网关输入检查**。用 FastAPI 接收一组文本消息，校验结构、检查所有消息后，将允许的内容交给模型适配器。Mock 给最后一条用户消息加上 `Mock: ` 前缀。无需模型下载、API 密钥、GPU 或 Docker。
 
-**只用合成数据，本机运行。** 回复会回显文本。当前没有鉴权、限流、输入输出安全策略、持久化或审计。不要对外开放，勿输入真实敏感信息。
+**只用合成数据，本机运行。** 回复会回显文本。演示规则只覆盖少量合成格式。没有鉴权、限流、输出检查、持久化或审计。不要对外开放，勿输入真实敏感信息。
 
 ## 本地启动与首次请求
 
@@ -29,6 +29,29 @@ curl --noproxy '*' -sS -w '\n' -H 'Content-Type: application/json' \
 
 健康检查应返回 `{"status":"ok"}`。聊天应返回 HTTP 200，`choices[0].message.content` 为 `Mock: 你好`。每次都有独立的 `id` 和以秒计的 Unix 时间戳 `created`。可查看 [Swagger UI](http://127.0.0.1:8000/docs) 或 [OpenAPI JSON](http://127.0.0.1:8000/openapi.json)。离线时用 curl，Swagger UI 的浏览器资源可能需要联网。
 
+## 试一遍输入检查
+
+在上面启动的同一服务上，把下面的 JSON 粘贴到 Swagger 的 POST 接口，点击 Try it out 后替换请求体并执行。也可以在第二个终端运行以下命令。
+
+```bash
+for body in \
+  '{"messages":[{"role":"user","content":"请介绍一下Docker"}]}' \
+  '{"messages":[{"role":"user","content":"邮箱 demo@example.com，编号 DEMO-CUSTOMER-12345"}]}' \
+  '{"messages":[{"role":"user","content":"[DEMO_BLOCK]"}]}'
+do
+  curl --noproxy '*' -sS -w ' HTTP %{http_code}\n' -H 'Content-Type: application/json' \
+    -d "$body" http://127.0.0.1:8000/v1/chat/completions
+done
+```
+
+|动作|预期 HTTP|查看回复文本或错误码|
+|---|---|---|
+|ALLOW|200|`Mock: 请介绍一下Docker`|
+|MASK|200|`Mock: 邮箱 [EMAIL]，编号 [CUSTOMER_ID]`|
+|BLOCK|403|`input_policy_blocked`，不调用模型|
+
+检查器先查所有角色的 `[DEMO_BLOCK]` 字面标记，再替换测试邮箱（example.com、example.org、example.net）及 `DEMO-CUSTOMER-`、`DEMO-PRIVATE-` 后跟五位数字的演示编号。内部编号如 `DEMO-PRIVATE-67890` 替换为 `[PRIVATE_ID]`。未命中的文本会原样进入模型。见[规则范围与误判示例](docs/security.md)和[本阶段测试证据](docs/phase-2.1-report.md)。
+
 ## 接口范围
 
 - `GET /health` 仅检查进程能否响应。
@@ -51,9 +74,11 @@ curl --noproxy '*' -i -H 'Content-Type: application/json' \
 |HTTP|error.code|含义|
 |---|---|---|
 |400|invalid_json|JSON 语法错误|
+|403|input_policy_blocked|命中合成拒绝标记|
 |422|invalid_request|字段不满足约定|
 |404、405|http_error|路径或请求方法错误|
 |502|model_error|模型调用失败|
+|503|input_check_failed|输入检查异常，未调用模型|
 |504|model_timeout|模型调用超时|
 
 ## 开发验证

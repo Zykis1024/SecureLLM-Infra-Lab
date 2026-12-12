@@ -11,6 +11,8 @@ from starlette.exceptions import HTTPException
 
 from app.adapters import MockModel, ModelAdapter, complete_with_timeout
 from app.schemas import ChatRequest, ChatResponse, Choice, ErrorDetail, ErrorResponse, Reply
+from app.security.input_guard import check_input
+from app.security.policies import Action
 
 
 def error(status: int, code: str, message: str) -> JSONResponse:
@@ -55,11 +57,25 @@ def create_app(adapter: ModelAdapter | None = None, *, timeout_seconds: float = 
     @api.post(
         "/v1/chat/completions",
         response_model=ChatResponse,
-        responses={status: {"model": ErrorResponse} for status in (400, 422, 502, 504)},
+        responses={
+            **{status: {"model": ErrorResponse} for status in (400, 422, 502, 504)},
+            403: {"model": ErrorResponse, "description": "Blocked by input policy"},
+            503: {"model": ErrorResponse, "description": "Input check unavailable"},
+        },
     )
     async def chat(payload: ChatRequest) -> ChatResponse | JSONResponse:
         try:
-            text = await complete_with_timeout(backend, payload.messages, timeout_seconds)
+            result = check_input(payload.messages)
+        except Exception:
+            # Never forward unverified messages or expose the exception text.
+            return error(503, "input_check_failed", "Input check unavailable.")
+        if result.action is Action.BLOCK:
+            return error(403, result.reason_code, "Request blocked by input policy.")
+
+        try:
+            text = await complete_with_timeout(
+                backend, result.processed_messages, timeout_seconds
+            )
         except TimeoutError:
             return error(504, "model_timeout", "Model response timed out.")
         except Exception:
