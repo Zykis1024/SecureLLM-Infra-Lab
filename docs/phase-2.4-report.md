@@ -95,3 +95,15 @@ GET /health 公开返回 200。HTTPX 检查 /docs、/openapi.json，进程内测
 ## 范围与下一步
 
 本机单进程、非流式 Mock 已验证。重启重置窗口，暂无共享额度、生产密钥托管、细粒度授权、持久审计或真实推理。未验证多 Worker、Kubernetes、生产负载或真实模型。下一阶段可利用现有输入输出检查点、策略快照、准入与故障审计评估 NeMo Guardrails 兼容性。尚未安装或启动相关工作。
+
+## GitHub 交付记录
+
+[私有仓库](https://github.com/Zykis1024/SecureLLM-Infra-Lab) · [feat/auth-rate-limit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/auth-rate-limit) · [PR #4](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/4) · [全部提交](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/4/commits)
+
+创建时已核对作者及仓库所有者均为 Zykis1024。PR 开放，来源 feat/auth-rate-limit，目标 feat/policy-audit，涉及 32 个文件。未合并、未发布。创建时的三次提交如下。
+
+- [67b2bfd](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/67b2bfd24501284bf7601a89bb47b0c84032299d) 认证配置、身份验证和精确滑动窗口。
+- [0a9b19f](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/0a9b19f0bb1896a6f890ee43651360d0eef1a6d0) 聊天准入、审计、OpenAPI 和测试。
+- [3d652c9](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/3d652c92dbbde614042a4788ce2555b895d860bc) 技术文档和验收证据。
+
+首次推送后，本地与远程指向 3d652c9，四条上游分支保持原值。创建 PR 后补录本节与路线图，交付记录提交可在[提交列表](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/4/commits)中查看。

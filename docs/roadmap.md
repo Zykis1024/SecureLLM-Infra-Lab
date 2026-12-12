@@ -10,6 +10,7 @@
 |2.1|44 项通过|feat/input-security · c2836a4|[#1](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/1) 开放|否|否|
 |2.2|74 项通过|[feat/output-security](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/output-security) 已推送|[#2](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/2) 开放，目标 feat/input-security|否|否|
 |2.3|150 项通过，真实 HTTP 和 Swagger 已验证|[feat/policy-audit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/policy-audit) 已推送|[#3](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/3) 开放，目标 feat/output-security|否|否|
+|2.4|238 项通过，真实 HTTP 并发和 Swagger 401 已验证|[feat/auth-rate-limit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/auth-rate-limit) 已推送|[#4](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/4) 开放，目标 feat/policy-audit|否|否|
 
 上游 PR 合并后，需要依次复核输出、审计和访问控制分支的 PR 目标与提交差异，必要时调整到 main 并重新验证。当前没有自动合并或发布步骤。
 
