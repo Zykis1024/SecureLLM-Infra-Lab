@@ -68,3 +68,15 @@
 - Ruff 报告导入顺序、行长和 zip 缺少明确长度约束。调整格式和严格配对后通过。
 - 传输失败测试最初缺少 application/json 类型头，实际走到请求校验。补齐后确认仅发送一次响应头，断开时没有生成成功完成事件。
 - 只覆盖本地合成规则、Mock 和非流式请求。没有外部日志、生产持久化、语义效果或正式性能验证。策略切换依赖新实例，版本需人为维护。同步输出可能阻塞或丢事件。下一阶段可复用请求上下文和结构化事件加入身份认证与限流，当前尚未实施。
+
+## GitHub 交付
+
+私有仓库 [Zykis1024/SecureLLM-Infra-Lab](https://github.com/Zykis1024/SecureLLM-Infra-Lab) 中，Zykis1024 已创建 [PR #3](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/3)，由 [feat/policy-audit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/policy-audit) 指向 `feat/output-security`，开放待审。推送后核对 main、输入和输出分支，均保持基线。无 PR 合并，未发布。
+
+|已推送的实现及验收提交|范围|
+|---|---|
+|[431d6ef](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/431d6efe35971e7da83dea197e5f21dff161b673)|策略加载、校验、编译及双向规则|
+|[1f3b57a](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/1f3b57a667b08a97162553677078dc628db2cbaf)|请求关联、审计、接口集成和测试|
+|[0fb87d0](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/0fb87d08568de83010b08a74fafa6d9811112cb1)|架构、手册、学习资料和验证记录|
+
+创建 PR 后补录本节和[路线图](roadmap.md)。提交前检查了全部 28 个文件，常见凭据和个人路径模式未命中，相对链接、JSON、JSON Lines、YAML 和 Bash 示例检查通过，配置手册的临时策略示例实际输出 `1.0.0 MASK` 与 `1.0.1 BLOCK`。
