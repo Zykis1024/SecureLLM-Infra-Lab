@@ -1,6 +1,6 @@
 # 技术选型与实施计划
 
-2026-12-12 · Phase 2.6 · 当前架构与历次决策
+2026-12-12 · Phase 2.7 · 当前架构与历次决策
 
 ## 本次边界
 
@@ -381,3 +381,65 @@ flowchart LR
 |037|只归档无正文观测，从逐例记录生成表格与 SVG|复算分类指标无需模型，复核处理文本需重跑合成集|
 
 [评测系统](security-evaluation.md) · [实验 A 验收](phase-2.6-report.md)
+
+## Phase 2.7 · 从应用工厂到可复核的结果
+
+[应用工厂](../app/factory.py)在启动时装配策略、访问控制、适配器和审计输出。每次聊天单独分配请求上下文。下图压缩了鉴权成功后的四条分支，省略连续审计事件。原生模式跳过 IORails，混合模式在两次原生检查后分别增加 IORails。检查故障返回 503，模型调用失败和请求校验沿用各自错误路径。
+
+```mermaid
+sequenceDiagram
+    participant C as 客户端
+    participant G as FastAPI
+    participant I as 输入检查
+    participant M as 模型适配器
+    participant O as 输出检查
+    C->>G: 已认证聊天请求
+    G->>I: 限流与校验通过
+    alt 输入拒绝
+        I-->>G: BLOCK
+        G-->>C: 403，模型未调用
+    else 输入允许或脱敏
+        alt 输入脱敏
+            I-->>G: MASK，返回替换后的消息
+        else 普通请求
+            I-->>G: ALLOW
+        end
+        G->>M: 已检查消息
+        M-->>G: 完整候选回复
+        G->>O: 独立检查
+        alt 输出拒绝
+            O-->>G: BLOCK
+            G-->>C: 403，丢弃候选正文
+        else 正常完成
+            O-->>G: ALLOW 或 MASK
+            G-->>C: 200，交付最终文本
+        end
+    end
+```
+
+```mermaid
+sequenceDiagram
+    participant E as 评测器
+    participant G as 应用工厂与网关
+    participant D as 观测与核对
+    loop 主轮及独立复验
+        loop native 与 hybrid
+            E->>G: 同一版本策略与独立实例
+            loop 每条合成样本
+                E->>G: ASGI 请求
+                G-->>D: 审计与模型边界
+                G-->>E: 响应
+                E->>D: 按请求 ID 核对动作
+            end
+        end
+        D-->>E: 按样本 ID 配对，分别核对公共标签与模式契约
+    end
+    E->>E: 复验稳定文件，运行元数据独立保留
+```
+
+|ADR|决定|取舍|
+|---|---|---|
+|038|按依赖顺序用双亲合并提交集成，保留 CI|主线增加合并节点，原始实验提交和分支仍可直接查询|
+|039|历史主轮保持原样，新轮次记录稳定文件摘要与独立运行身份|减少重复归档，查看新轮次完整原始文件需要本机产物或重新运行|
+
+[集成图](git-integration-plan.md) · [后续开发流程](git-workflow.md) · [复验结果](phase-2.7-report.md)
