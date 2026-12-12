@@ -1,0 +1,210 @@
+"""Bounded local operations with allow-listed terminal and JSON output."""
+
+import argparse
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+from contextlib import nullcontext, redirect_stderr, redirect_stdout
+from datetime import UTC, datetime
+from pathlib import Path
+from time import monotonic
+from uuid import uuid4
+
+from . import environment as env
+from . import tasks
+from .core import OUT, ROOT, Failure, atomic, cleanup, execute, lock, require, safe
+
+
+def elapsed(t):
+    return round((monotonic() - t) * 1000, 3)
+
+
+def now():
+    return datetime.now(UTC).isoformat()
+
+
+def tail_value(value):
+    require(
+        re.fullmatch(r"[1-9][0-9]{0,2}", value) and int(value) <= 200, "TAIL must be 1..200", 2
+    )
+    return int(value)
+
+
+def command(name):
+    if name == "shell":
+        for script in tasks.SCRIPTS:
+            execute(["/bin/bash", "-n", script])
+        return {"scripts": len(tasks.SCRIPTS)}
+    argv = tasks.COMMANDS[name]
+    overrides = {}
+    if name in ("sync", "sync-nemo"):
+        target = ".venv" if name == "sync" else ".venv-nemo"
+        overrides["UV_PROJECT_ENVIRONMENT"] = str(safe(Path(target)))
+    if name.startswith("test"):
+        argv = [*argv, "--tb=short"]
+    output = execute(argv, timeout=1200, env=overrides)
+    result = {}
+    if name.startswith("test"):
+        counts = {
+            key: int(count)
+            for count, key in re.findall(r"(\d+) (passed|failed|skipped|errors?)\b", output)
+        }
+        require(counts.get("passed"), "Missing test summary", 6)
+        result.update(counts)
+    if argv[0] == tasks.COMPOSE:
+        runs = re.findall(r"^Evidence: artifacts/phase-3\.5/([a-f0-9]{32})$", output, re.M)
+        if name != "compose-validate":
+            require(len(runs) == 1, "Expected Compose evidence", 6)
+            data = json.loads(
+                safe(Path("artifacts/phase-3.5") / runs[0] / "observations.json").read_text()
+            )
+            ps = data["projects"]
+            require(
+                data["passed"] and ps and all(r["cleanup"] for r in ps),
+                "Incomplete verification",
+                6,
+            )
+            result.update(
+                evidence=runs[0],
+                projects=len(ps),
+                cleaned=True,
+                http_matches=sum(req["matches"] for r in ps for req in r["requests"]),
+                dns=sum(len(r.get("dns", [])) for r in ps),
+                reproduced=any(r.get("reproduced") for r in ps),
+            )
+    if name == "smoke":
+        require("Result: PASS" in output, "Smoke result missing", 6)
+    return result
+
+
+def dispatch(name, tail):
+    if name in tasks.COMMANDS or name == "shell":
+        return command(name)
+    if name in ("clean", "clean-dry-run"):
+        return cleanup(name == "clean")
+    if name in tasks.SERVICES | tasks.IMAGES:
+        ctx, _ = env.docker()
+        if name in tasks.IMAGES:
+            return env.images(ctx, name)
+        from .services import manage
+
+        return manage(ctx, name, tail)
+    return env.doctor(name)
+
+
+def check(name, tail):
+    start = monotonic()
+    record = dict(name=name, status="PASS", code=0)
+    try:
+        with open(os.devnull, "w") as quiet, redirect_stdout(quiet), redirect_stderr(quiet):
+            record["details"] = dispatch(name, tail)
+    except Failure as exc:
+        record.update(
+            code=exc.code, raw_exit=exc.raw, hint=exc.hint, details=getattr(exc, "details", {})
+        )
+    except subprocess.TimeoutExpired:
+        record.update(code=124, hint="Command timed out. Inspect managed state.")
+    except (Exception, SystemExit) as exc:
+        record.update(
+            code=6,
+            error=type(exc).__name__,
+            hint="Check setup-all, doctor and managed resource ownership.",
+        )
+    record["duration_ms"] = elapsed(start)
+    if record["code"]:
+        record["status"] = "UNAVAILABLE" if record["code"] == 3 else "FAIL"
+    return record
+
+
+def run(op, as_json=False):
+    require(
+        ROOT == Path.cwd() and (ROOT / "compose.yaml").is_file(), "Run from repository root", 2
+    )
+    require(__debug__, "Optimized Python is unsupported", 2)
+    tail = tail_value(os.environ.get("TAIL") or "50") if op == "logs" else 50
+    started = monotonic()
+    checks = []
+    data = dict(
+        schema_version=1,
+        phase="3.6",
+        operation=op,
+        run_id=uuid4().hex,
+        started_at=now(),
+        checks=checks,
+    )
+    if op.startswith("verify"):
+        data.update(
+            source_commit=execute(["git", "rev-parse", "HEAD"]),
+            working_tree_clean=not execute(["git", "status", "--porcelain"]),
+        )
+    exclusive = op in tasks.SERVICES or op in (
+        "clean",
+        "setup",
+        "setup-nemo",
+        "setup-all",
+        "format",
+    )
+    with lock() if exclusive else nullcontext():
+        for name in tasks.PLANS.get(op, [op]):
+            if not as_json:
+                print("[RUN]", name, flush=True)
+            if name in ("deps", "deps-nemo") and any(
+                c["name"] == ("sync" if name == "deps" else "sync-nemo") and c["code"]
+                for c in checks
+            ):
+                row = dict(name=name, status="SKIP", code=0, hint="Sync failed")
+            else:
+                row = check(name, tail)
+            checks.append(row)
+            if not as_json:
+                print(json.dumps(row, ensure_ascii=False), flush=True)
+    code = next((r["code"] for r in checks if r["code"]), 0)
+    data.update(
+        status="FAIL" if code else "PASS",
+        code=code,
+        finished_at=now(),
+        duration_ms=elapsed(started),
+        summary={
+            s: sum(r["status"] == s for r in checks)
+            for s in ("PASS", "FAIL", "SKIP", "UNAVAILABLE")
+        },
+    )
+    if op.startswith("verify"):
+        dest = OUT / data["run_id"] / "summary.json"
+        atomic(dest, data)
+        if not as_json:
+            print("Evidence", dest)
+    if as_json:
+        print(json.dumps(data))
+    else:
+        print(data["status"], op, data["summary"], data["duration_ms"], "ms")
+    return code
+
+
+def interrupt(*_):
+    raise KeyboardInterrupt
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("operation", choices=sorted(tasks.PUBLIC))
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    signal.signal(signal.SIGTERM, interrupt)
+    try:
+        return run(args.operation, args.json)
+    except KeyboardInterrupt:
+        code, hint = 130, "Interrupted. Check make status."
+    except Failure as exc:
+        code, hint = exc.code, exc.hint
+    except OSError:
+        code, hint = 1, "Local operation failed. Check file permissions."
+    print(json.dumps(dict(status="FAIL", code=code, hint=hint)))
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
