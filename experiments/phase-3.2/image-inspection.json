@@ -1,0 +1,94 @@
+{
+  "architecture": "arm64",
+  "cmd": [
+    "python",
+    "-m",
+    "uvicorn",
+    "app.main:app",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--no-access-log",
+    "--workers",
+    "1"
+  ],
+  "healthcheck": {
+    "Interval": 10000000000,
+    "Retries": 3,
+    "StartInterval": 1000000000,
+    "StartPeriod": 5000000000,
+    "Test": [
+      "CMD",
+      "python",
+      "-c",
+      "import http.client,json,sys; c=http.client.HTTPConnection('127.0.0.1',8000,timeout=2); c.request('GET','/health'); r=c.getresponse(); sys.exit(0 if r.status==200 and json.load(r)=={'status':'ok'} else 1)"
+    ],
+    "Timeout": 3000000000
+  },
+  "image_id": "sha256:f246f54560b48d7c8876092c440e8977c9a02fb0a182c99660357f32bb9b9084",
+  "image_size_bytes": 230455670,
+  "layer_count": 9,
+  "os": "linux",
+  "ports": [
+    "8000/tcp"
+  ],
+  "reference": "securellm-gateway:native",
+  "runtime": {
+    "architecture": "aarch64",
+    "files": {
+      "app/__init__.py": "5a08feafe5ff468245a402a69a7ecd009caf85f6547fbef35e9bea4a7488deb6",
+      "app/access/__init__.py": "3952e69d39782ec921aee4b702d1b258eadfaca9199b9b9cb8770ac5300c56f0",
+      "app/access/authentication.py": "59e20d5de7ccf8d549c6e4d6842980d176b5442ffec24255b89e0201cd42e920",
+      "app/access/config.py": "72dff99a73fdaec655757f10fc935d0f5cac8443ad2e9e7670fddda7ecc387dd",
+      "app/access/rate_limiter.py": "6b4e78113f0bc7044d4814c2a40cdd73800d5883a8f9a8b695a41a6a5996ff9b",
+      "app/adapters.py": "bc84f1f90f4441e781ea0547f198c4c69335f79416e4b48585e59e2c515f4237",
+      "app/factory.py": "36531b2695bbfa23177b6e9b353f09cb7bacc8b38f9d05159e3a3776f764107b",
+      "app/main.py": "7a6d97f21336610f0c32e1e8922c2ad5ac434e16e87c80b91101ef1364376dbd",
+      "app/observability/__init__.py": "7f6387ac354c5f0c44900a8cd0cd0bcb8e27bee9628f76a5d7b1629fdb55db26",
+      "app/observability/audit.py": "da4fa804a2e6327691b8643a3ec1b02c6f834ab4b1559922e2190ce0d1001e6b",
+      "app/observability/request_context.py": "828df0821e8bc02f267e6d1660024ea3d14e68b1cc1526dcf1172a0cb568ab1e",
+      "app/schemas.py": "f1951f800e2739a480c6ee6f572b7e7594658225faee7f0a622b286ec094e9cf",
+      "app/security/__init__.py": "f96f3ed86186c70cdac0c3a68d774f8225b78d167b24bec8bfe9c1af5e9fdca1",
+      "app/security/input_guard.py": "8801e01ce70ab8eb35a018cea296a59488e1cf93caecc09007a79b4c411cca78",
+      "app/security/nemo.py": "29c776749bf98a2323b7d9161f47b57a865ed8eb3d1a90254c241da3cdcf0e41",
+      "app/security/output_guard.py": "d9fec30a10264ad9389ffccc313cf086a1fc76c2a098d272a191595057ab2f4b",
+      "app/security/pipeline.py": "2d3b5b9cf876b794f70f450cc719770d08984aecda3f611835eafa530e5a9b5f",
+      "app/security/policies.py": "6415746867f2cdffbac1cc9656d29020421b37e7ba3d3f868c8eb49baf978a89",
+      "app/security/policy_config.py": "89e47968e94b170e56823ae0b8021904f9dcbfaf2ce14acc9b5456db0edf52f5",
+      "app/security/policy_loader.py": "12666ca969814793bf583d2b89748e12464eae680413aa0580301faccf22af7a",
+      "config/nemo/markers.yaml": "0b4cbc93740c7f84e5880a5b06a5809b8a49d62d7721be8a950c79e80dc7f445",
+      "config/security.yaml": "1db0110e919903a26f5ae2e85ce88ff2190298eeee60609272c5da1f08a9f20b"
+    },
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "fastapi": "0.165.2",
+      "h11": "0.16.0",
+      "idna": "3.22",
+      "opentelemetry-api": "1.46.1",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyyaml": "6.0.4",
+      "starlette": "1.10.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "uvicorn": "0.56.0"
+    },
+    "paths": [
+      ".venv",
+      "app",
+      "config",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "prefix": "/app/.venv",
+    "python_version": "3.12.16",
+    "uid": 65532
+  },
+  "source_commit": "1f7af8325a65db3fdf5939388036b70c86629eb1",
+  "user": "65532:65532",
+  "workdir": "/app"
+}

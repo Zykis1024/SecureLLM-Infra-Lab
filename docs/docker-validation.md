@@ -53,4 +53,8 @@ docker --context desktop-linux run --rm --platform linux/arm64 --cpus 2 --memory
     /tmp/env/bin/ruff --version'
 ```
 
-[实测版本](../experiments/phase-3.1/environment-summary.json)只覆盖默认依赖与开发组。尚未验证正式应用、Hybrid 或 Compose 服务启动。
+[实测版本](../experiments/phase-3.1/environment-summary.json)只覆盖默认依赖与开发组。该探针不覆盖正式应用、Hybrid 或 Compose 服务启动。
+
+## Phase 3.2 应用镜像
+
+上文记录 Phase 3.1 的环境探针。本阶段另用 [Native 运行手册](docker-runtime.md) 中的三个入口验证真实应用。先核对 [26 个输入](../experiments/phase-3.2/build-manifest.json)，再核对标签、架构、用户、依赖和文件，最后在动态端口验证 HTTP、审计、额度、退出和重建。任一关键步骤失败即中止。本机实测见[报告](phase-3.2-report.md)，默认离线测试不连接 Engine。

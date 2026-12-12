@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 3.1
+**大模型安全网关与云原生工程实验室** · Phase 3.2
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -13,13 +13,33 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |已实现，已合入 main|认证、单进程限流、请求校验、双向检查、YAML 策略、结构化审计|本机回环、单 Worker、非流式 Mock|
 |实验性，已合入 main|可选 NeMo IORails 与双模式评测|60 条预标注合成数据，仅验证确定性规则|
 |已验证环境|Docker Desktop 4.102.0、Engine 29.10.1、Compose 5.8.1、Buildx 0.39.0、BuildKit 0.35.1|M5 上 Linux ARM64 两轮各 14 项，Compose 仅配置解析|
-|计划中|应用镜像、服务编排、交付流水线、Kubernetes、监控、真实推理|当前网关仍在宿主机运行|
+|已验证应用|Native 网关镜像、运行时临时身份、容器健康探针、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
+|计划中|增强镜像、服务编排、交付流水线、Kubernetes、监控、真实推理|见路线图|
+
+## Native Gateway Containerization Verified
+
+Hybrid Image Planned · Docker Compose Planned · Kubernetes Planned
+
+### Docker Quick Start · Native Image Build
+
+启动本机 Mac ARM64 Docker Desktop 并准备下方快速开始中的默认 .venv。使用干净的 Git 工作树。第三个命令会自动创建临时身份、启动网关和本机对照服务、执行验证并清理资源。
+
+```bash
+./scripts/docker/build-native.sh
+./scripts/docker/inspect-native.sh
+./scripts/docker/test-native.sh
+```
+
+- [Dockerfile](Dockerfile) 和[构建说明](docs/dockerfile.md)使用锁定依赖及白名单上下文。
+- [运行配置](docs/docker-runtime.md)经进程环境注入临时摘要，仅映射回环端口。Docker Healthcheck 访问 /health。
+- [应用验收](docs/phase-3.2-report.md)和[行为对照](docs/docker-behavior-parity.md)合计 44/44。镜像 230455670 字节，三次独立新建的首次 HTTP 成功中位数 690.287 ms，Healthy 中位数 1269.543 ms。
+- [镜像说明](docs/docker-native-image.md) · [启动数据](experiments/phase-3.2/startup-measurements.csv) · [复盘 50 问](docs/learning-phase-3.2.md)
 
 ## Docker 环境验证
 
-Docker Environment Verified · Application Containerization Planned
+Docker Environment Verified
 
-在 macOS ARM64 上启动 Docker Desktop 后，可分别执行只读检查和隔离验证。第二条会按需下载三个官方镜像，使用临时容器、卷、网络和回环端口。正式应用镜像将在 Phase 3.2 实施。
+在 macOS ARM64 上启动 Docker Desktop 后，可分别执行只读检查和隔离验证。第二条会按需下载三个官方镜像，使用临时容器、卷、网络和回环端口。正式应用镜像由上面的独立脚本验证。
 
 ```bash
 ./scripts/docker/check-environment.sh
@@ -219,4 +239,4 @@ uv pip check --cache-dir .uv-cache
 
 ## 局限、安全与后续计划
 
-当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)构建 Native 应用镜像。
+当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)优化镜像并验证双模式构建。

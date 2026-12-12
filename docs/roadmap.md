@@ -12,6 +12,7 @@
 |2.6|[安全效果评测](phase-2.6-report.md)|[#6](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/6) 已合入 main|b395a33 → c637d18|
 |2.7|[主线集成与验收](phase-2.7-report.md)|[#7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 已合入 main|51c6b0e → 56e8b39|
 |3.1|[Docker 环境](phase-3.1-report.md)|[PR #8](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/8) · 两轮实机验证通过|验证版本 364b12c|
+|3.2|[Native 镜像](phase-3.2-report.md)|[PR #9](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/9) · ARM64 双轮对照通过|构建源 1f7af83 · 实验归档 4211108|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
@@ -19,7 +20,6 @@
 
 |阶段|工作|验收方向|
 |---|---|---|
-|3.2|FastAPI 基础容器化|构建、启动与回环 HTTP|
 |3.3|镜像优化与双模式构建|镜像体积、构建时间与缓存|
 |3.4|容器运行安全|最小权限、运行时配置与资源|
 |3.5|Docker Compose|服务发现、挂载与健康检查|

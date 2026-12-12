@@ -4,7 +4,13 @@
 
 ## Unreleased
 
-正式应用镜像与服务编排按[路线图](docs/docker-roadmap.md)推进。
+双模式镜像、部署加固和编排按[路线图](docs/docker-roadmap.md)推进。
+
+## Phase 3.2 · Native 应用容器化
+
+- 新增固定摘要的 Dockerfile、默认拒绝的构建上下文、三条本地脚本和离线回归。
+- 归档[两轮 HTTP 对照与启动测量](experiments/phase-3.2/)，补充[验收说明](docs/phase-3.2-report.md)、架构决策和学习资料。
+- 保持既有应用与锁文件不变。只在本地加载 Linux ARM64 镜像。
 
 ## Phase 3.1 · Docker 环境基线
 

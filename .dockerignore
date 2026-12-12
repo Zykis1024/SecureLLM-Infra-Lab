@@ -1,0 +1,8 @@
+# Closed by default. Keep tests, local environments and credentials outside the context.
+**
+!pyproject.toml
+!uv.lock
+!app/*.py
+!app/**/*.py
+!config/security.yaml
+!config/nemo/markers.yaml

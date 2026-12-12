@@ -1,6 +1,6 @@
 # 技术选型与实施计划
 
-2026-12-12 · Phase 3.1 · 当前架构与历次决策
+2026-12-12 · Phase 3.2 · 当前架构与历次决策
 
 ## 本次边界
 
@@ -54,12 +54,12 @@ flowchart LR
 
 ## 分阶段待办与验收条件
 
-每阶段都记录需求与设计、实现差异、自动测试、手工复核、学习练习及遗留问题。以下均为规划中。
+每阶段都记录需求与设计、实现差异、自动测试、手工复核、学习练习及遗留问题。以下按阶段列出已验证能力和待验收计划，当前进度见[路线图](roadmap.md)。
 
 |阶段|任务|验收证据与备选方案|
 |---|---|---|
 |2 安全网关|已实现外部配置、双向检查和结构化审计。已验证可选 NeMo 正则检查。已验证身份校验与单进程限流。云端适配器默认关闭，密钥只从环境读取。|每条用例断言处理动作、策略 ID、返回内容与日志隐私。云接口先用本地替身，付费调用另行确认。|
-|3 容器|经授权准备 [Docker Desktop Apple Silicon](https://docs.docker.com/desktop/setup/install/mac-install/)，核对许可、系统支持、Compose 和 ARM64 运行。构建最小镜像，设置健康检查和本机端口映射。|空环境 Compose 启动、检查日志、请求、停止。失败时记录镜像架构和容器状态，保留原生启动路径。|
+|3 容器|经授权准备 [Docker Desktop Apple Silicon](https://docs.docker.com/desktop/setup/install/mac-install/)，核对许可、系统支持、Compose 和 ARM64 运行。Native 镜像、健康检查和回环映射已验证，Compose 服务编排待实施。|空环境 Compose 启动、检查日志、请求、停止。失败时记录镜像架构和容器状态，保留原生启动路径。|
 |4 CI/CD|PR 上执行格式、静态检查、单测、集成、依赖检查和镜像构建，验证 ARM64，归档产物。|保留成功与故意失败的运行证据，失败阻止交付。仅交付构建产物，不自动部署公网。|
 |5 本地集群|用 [kind](https://kind.sigs.k8s.io/docs/user/quick-start/) 部署单节点 Mock，配置 Deployment、Service、ConfigMap、Secret 示例、两类探针和资源限制。|记录访问、副本恢复、滚动更新和清理。官方所述 VM 至少 6 GB、建议 8 GB 针对构建 Kubernetes 等场景，实际按负载调整。|
 |6 监控与评估|Prometheus 采集计数、延迟直方图、错误、策略命中与资源指标，Grafana 查看真实流量。|保存脚本、原始样本、版本、图表和失败记录，完成实验 A、B 可执行组。|
@@ -501,3 +501,109 @@ flowchart TD
 |045|默认测试需能在没有 Desktop 时运行。使用 CLI 替身并单独执行真实冒烟|离线可复现故障，不能证明 Engine 行为。每次平台变更需复跑实机测试|
 
 [实际证据](../experiments/phase-3.1/) · [验证手册](docker-validation.md)
+
+## Phase 3.2 · Native 交付
+
+### 镜像构建
+
+```mermaid
+flowchart LR
+  S[干净 Git 提交] --> W[白名单和文件摘要]
+  W --> B[本机 BuildKit ARM64]
+  P[Python slim] --> B
+  U[挂载固定版 uv] --> B
+  B --> D[锁定安装生产依赖] --> C[复制 app 和 config] --> I[提交标签]
+  I --> T[断网检查] --> A[本机 native 别名]
+```
+
+### 数据路径
+
+```mermaid
+flowchart LR
+  H[Mac 客户端] --> L[回环随机端口]
+  subgraph VM[Desktop Linux ARM64]
+    L --> E[Docker 发布端口]
+    subgraph N[Native 无宿主挂载]
+      E --> V[Uvicorn 8000]
+      V --> F[FastAPI] --> G[认证和限流] --> I[输入检查] --> M[Mock] --> O[输出检查]
+      F --> A[stdout 审计]
+      Q[标准库健康探针] --> V
+    end
+  end
+```
+
+### HTTP 时序
+
+```mermaid
+sequenceDiagram
+  participant C as 本机客户端
+  participant G as 网关
+  participant P as Native 策略
+  participant M as Mock
+  participant A as 审计
+  C->>G: POST 聊天
+  G->>A: 请求 ID 与认证决策
+  alt 身份无效
+    G-->>C: 401
+  else 身份有效
+    G->>A: 额度决策
+    alt 额度用尽
+      G-->>C: 429
+    else 请求有效且额度可用
+      G->>P: 校验后的消息
+      P->>A: 输入决策
+      alt 输入拒绝
+        G-->>C: 403
+      else 输入通过
+        G->>M: 处理后的消息
+        M-->>G: 最后一条消息的回显
+        G->>P: 输出检查
+        P->>A: 输出决策
+        G-->>C: 200 或 403
+      end
+    end
+  end
+  G->>A: 完成事件
+```
+
+### 生命周期与探针
+
+```mermaid
+flowchart LR
+  create --> start --> running
+  running -->|独立采样| HTTP[HTTP Ready]
+  running --> starting --> healthy
+  starting --> unhealthy
+  healthy --> unhealthy --> healthy
+  running -->|TERM| exited -->|restart| start
+  exited --> removed -->|新 ID| create
+```
+
+### 对照实验
+
+```mermaid
+flowchart TD
+  S[每轮同一组合成样本] --> H[宿主回环]
+  S --> D[容器回环]
+  H --> A[响应和审计断言]
+  D --> B[响应和审计断言]
+  A --> C[校验动态字段后规范化]
+  B --> C
+  C --> M[逐场景比较和归档]
+```
+
+### 决策记录
+
+|ADR|背景和候选|选择及依据|收益、局限与后续|
+|---|---|---|---|
+|046|需要 Linux 二进制包，可选 Alpine 或 Debian|Bookworm Slim 已有 ARM64 安装证据|复用 glibc wheel，仍须维护摘要|
+|047|增强 SDK 会改变运行条件，可一次构建全部|先以 Native 建立小依赖基准|易定位故障，Hybrid 待独立测量|
+|048|安装可临时解析或跟随项目锁|uv --locked 保持分发版本|依赖漂移会失败，升级需重验|
+|049|宿主 venv 复制快但 ABI 存疑|容器内重新同步环境|能跨系统，依赖 Linux wheel 可用性|
+|050|源码变动频繁，可一次复制所有文件|先复制锁及依赖清单|复用安装步骤，新增构建输入需改清单|
+|051|Shell 包装会增加中间进程|exec 启动直达 Uvicorn|便于信号处理，动态参数需显式配置|
+|052|多 Worker 会分割内存额度|每容器一个 Worker|限流可解释，扩展需共享状态|
+|053|身份随运行变化，可打包或注入|创建时传入短期合成摘要|避免固化，管理员仍能读，后续引入秘密管理|
+|054|镜像可增装 curl 或复用解释器|标准库探测 JSON|无新增包，探针本身有调度和启动成本|
+|055|仅检查进程无法验证语义|两端回环 HTTP 与审计比对|能发现运行差异，覆盖范围受样本限制，后续补评测|
+|056|发布范围尚未确定，可立即上传镜像或只留本机|本机 load，私有 Git 只存构建定义和证据|不公开制品，跨机需重建，远端分发留待授权|
