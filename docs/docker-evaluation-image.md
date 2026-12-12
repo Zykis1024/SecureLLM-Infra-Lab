@@ -23,3 +23,7 @@ docker run --rm --network=none securellm-evaluation:latest validate
 同条件复现比较条件、样本、汇总与差异表。跨环境检查另行核对每条观察、指标与关键报告摘要，只允许来源、平台、解释器和锁等明列字段变化。目标阶段的教学标记是否符合业务标签，与调用契约是否正确分开统计。详见[评测结果](../experiments/phase-3.3/evaluation-comparison.json)。
 
 任务退出非零时检查输出目录必须尚不存在、数据集完整性、来源记录和 SDK。超短任务可能在 stats 采样前结束，空快照表示未测得。
+
+## Phase 3.4 · 容器运行验证
+
+`./scripts/docker/runtime.sh test evaluation` 禁用网络，四次独立导出绑定到各自目录，再以只读方式输入两轮报告。详见[写入生命周期](docker-readonly-filesystem.md)。

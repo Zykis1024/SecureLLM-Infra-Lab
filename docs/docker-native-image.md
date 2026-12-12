@@ -25,3 +25,7 @@ Native 指现有 Python 原生策略。应用接收文本、检查内容并由 M
 /app/.venv 提供 FastAPI 0.165.2、Pydantic 2.14.4、PyYAML 6.0.4、Uvicorn 0.56.0 及传递依赖。镜像检查在断网临时容器中导入模块、核验解释器、15 个包的清单、20 个 Python 文件和两份配置。pytest、Ruff、HTTPX、NeMo 均未进入运行环境。pyproject.toml 和 uv.lock 仅在安装阶段使用。应用启动从 config/security.yaml 加载策略 1.0.0，创建不可变快照。
 
 单 Worker 维持限流一致性。身份由运行时临时注入，健康探针访问内部回环，宿主只发布回环随机端口。验证后通过 stop 发送 TERM、检查关闭与端口、移除测试容器。见[运行手册](docker-runtime.md)与[实测清单](../experiments/phase-3.3/dependency-comparison.json)。
+
+## Phase 3.4 · 容器运行验证
+
+`./scripts/docker/runtime.sh test native` 使用原始固定镜像验证只读根和临时目录。两轮各 22 项。缺少 NeMo 时如果指定增强模式，预期拒绝启动。详见[启动记录](../experiments/phase-3.4/native-validation.json)。

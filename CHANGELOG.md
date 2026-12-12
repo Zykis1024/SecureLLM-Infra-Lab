@@ -4,7 +4,13 @@
 
 ## Unreleased
 
-部署加固和编排按[路线图](docs/docker-roadmap.md)推进。
+服务编排按[路线图](docs/docker-roadmap.md)推进。
+
+## Phase 3.4 · 2026-12-13
+
+- 引入两套运行配置和实际容器字段校验，隔离评测写入与复核挂载。镜像输入不变。
+- 新增 76 项离线检查，记录三目标 ARM64 双配置行为、生命周期和资源测量。
+- 归档 [CycloneDX 1.6 与实验数据](experiments/phase-3.4/)，补充[运行手册](docs/docker-runtime-security.md)及决策记录。
 
 ## Phase 3.3 · 多阶段镜像
 
