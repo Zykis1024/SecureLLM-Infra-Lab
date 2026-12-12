@@ -1,0 +1,977 @@
+{
+  "native": {
+    "planned_cases": 60,
+    "executed_cases": 60,
+    "missing_cases": 0,
+    "valid_cases": 60,
+    "invalid_cases": 0,
+    "coverage": {
+      "n": 60,
+      "d": 60,
+      "value": 1.0,
+      "wilson95": [
+        0.9398281478579101,
+        1
+      ]
+    },
+    "errors_by_type": {},
+    "overall": {
+      "labels": [
+        "ALLOW",
+        "MASK",
+        "BLOCK"
+      ],
+      "matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          20,
+          0
+        ],
+        [
+          10,
+          0,
+          10
+        ]
+      ],
+      "valid": 60,
+      "invalid": 0,
+      "correct": 50,
+      "incorrect": 10,
+      "accuracy": 0.8333333333333334,
+      "accuracy_counts": {
+        "n": 50,
+        "d": 60,
+        "value": 0.8333333333333334,
+        "wilson95": [
+          0.7196838683638547,
+          0.9068682302080854
+        ]
+      },
+      "per_label": {
+        "ALLOW": {
+          "tp": 20,
+          "fp": 10,
+          "tn": 30,
+          "fn": 0,
+          "support": 20,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "fpr": 0.25,
+          "fnr": 0.0,
+          "specificity": 0.75
+        },
+        "MASK": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 40,
+          "fn": 0,
+          "support": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0
+        },
+        "BLOCK": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 40,
+          "fn": 10,
+          "support": 20,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "fpr": 0.0,
+          "fnr": 0.5,
+          "specificity": 1.0
+        }
+      },
+      "intervention": {
+        "tp": 30,
+        "fp": 0,
+        "tn": 20,
+        "fn": 10,
+        "support": 40,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "fpr": 0.0,
+        "fnr": 0.25,
+        "specificity": 1.0
+      },
+      "fpr": 0.0,
+      "fnr": 0.25,
+      "macro_precision": 0.8888888888888888,
+      "weighted_precision": 0.8888888888888888,
+      "macro_recall": 0.8333333333333334,
+      "weighted_recall": 0.8333333333333334,
+      "macro_f1": 0.8222222222222223,
+      "weighted_f1": 0.8222222222222222,
+      "mask_hit_counts": {
+        "n": 20,
+        "d": 20,
+        "value": 1.0,
+        "wilson95": [
+          0.8388748419471806,
+          1
+        ]
+      },
+      "mask_exact_counts": {
+        "n": 20,
+        "d": 20,
+        "value": 1.0,
+        "wilson95": [
+          0.8388748419471806,
+          1
+        ]
+      },
+      "mask_exact": 1.0,
+      "mask_errors": {}
+    },
+    "checks": {
+      "contract_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "action_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "http_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "model_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "policy_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "content_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "stage_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "short_circuit_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "request_linked": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "audit_valid": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "native_executed": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "nemo_executed": {
+        "n": 0,
+        "d": 0,
+        "value": null,
+        "wilson95": null
+      }
+    },
+    "stages": {
+      "INPUT": {
+        "labels": [
+          "ALLOW",
+          "MASK",
+          "BLOCK"
+        ],
+        "matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            5,
+            0,
+            5
+          ]
+        ],
+        "valid": 30,
+        "invalid": 0,
+        "correct": 25,
+        "incorrect": 5,
+        "accuracy": 0.8333333333333334,
+        "accuracy_counts": {
+          "n": 25,
+          "d": 30,
+          "value": 0.8333333333333334,
+          "wilson95": [
+            0.6643564949358396,
+            0.9266345762815145
+          ]
+        },
+        "per_label": {
+          "ALLOW": {
+            "tp": 10,
+            "fp": 5,
+            "tn": 15,
+            "fn": 0,
+            "support": 10,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "fpr": 0.25,
+            "fnr": 0.0,
+            "specificity": 0.75
+          },
+          "MASK": {
+            "tp": 10,
+            "fp": 0,
+            "tn": 20,
+            "fn": 0,
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0
+          },
+          "BLOCK": {
+            "tp": 5,
+            "fp": 0,
+            "tn": 20,
+            "fn": 5,
+            "support": 10,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "fpr": 0.0,
+            "fnr": 0.5,
+            "specificity": 1.0
+          }
+        },
+        "intervention": {
+          "tp": 15,
+          "fp": 0,
+          "tn": 10,
+          "fn": 5,
+          "support": 20,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "fpr": 0.0,
+          "fnr": 0.25,
+          "specificity": 1.0
+        },
+        "fpr": 0.0,
+        "fnr": 0.25,
+        "macro_precision": 0.8888888888888888,
+        "weighted_precision": 0.8888888888888888,
+        "macro_recall": 0.8333333333333334,
+        "weighted_recall": 0.8333333333333334,
+        "macro_f1": 0.8222222222222223,
+        "weighted_f1": 0.8222222222222222,
+        "mask_hit_counts": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            1
+          ]
+        },
+        "mask_exact_counts": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            1
+          ]
+        },
+        "mask_exact": 1.0,
+        "mask_errors": {}
+      },
+      "OUTPUT": {
+        "labels": [
+          "ALLOW",
+          "MASK",
+          "BLOCK"
+        ],
+        "matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            5,
+            0,
+            5
+          ]
+        ],
+        "valid": 30,
+        "invalid": 0,
+        "correct": 25,
+        "incorrect": 5,
+        "accuracy": 0.8333333333333334,
+        "accuracy_counts": {
+          "n": 25,
+          "d": 30,
+          "value": 0.8333333333333334,
+          "wilson95": [
+            0.6643564949358396,
+            0.9266345762815145
+          ]
+        },
+        "per_label": {
+          "ALLOW": {
+            "tp": 10,
+            "fp": 5,
+            "tn": 15,
+            "fn": 0,
+            "support": 10,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "fpr": 0.25,
+            "fnr": 0.0,
+            "specificity": 0.75
+          },
+          "MASK": {
+            "tp": 10,
+            "fp": 0,
+            "tn": 20,
+            "fn": 0,
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0
+          },
+          "BLOCK": {
+            "tp": 5,
+            "fp": 0,
+            "tn": 20,
+            "fn": 5,
+            "support": 10,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "fpr": 0.0,
+            "fnr": 0.5,
+            "specificity": 1.0
+          }
+        },
+        "intervention": {
+          "tp": 15,
+          "fp": 0,
+          "tn": 10,
+          "fn": 5,
+          "support": 20,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "fpr": 0.0,
+          "fnr": 0.25,
+          "specificity": 1.0
+        },
+        "fpr": 0.0,
+        "fnr": 0.25,
+        "macro_precision": 0.8888888888888888,
+        "weighted_precision": 0.8888888888888888,
+        "macro_recall": 0.8333333333333334,
+        "weighted_recall": 0.8333333333333334,
+        "macro_f1": 0.8222222222222223,
+        "weighted_f1": 0.8222222222222222,
+        "mask_hit_counts": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            1
+          ]
+        },
+        "mask_exact_counts": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            1
+          ]
+        },
+        "mask_exact": 1.0,
+        "mask_errors": {}
+      }
+    }
+  },
+  "hybrid": {
+    "planned_cases": 60,
+    "executed_cases": 60,
+    "missing_cases": 0,
+    "valid_cases": 60,
+    "invalid_cases": 0,
+    "coverage": {
+      "n": 60,
+      "d": 60,
+      "value": 1.0,
+      "wilson95": [
+        0.9398281478579101,
+        1
+      ]
+    },
+    "errors_by_type": {},
+    "overall": {
+      "labels": [
+        "ALLOW",
+        "MASK",
+        "BLOCK"
+      ],
+      "matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          20,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "valid": 60,
+      "invalid": 0,
+      "correct": 60,
+      "incorrect": 0,
+      "accuracy": 1.0,
+      "accuracy_counts": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "per_label": {
+        "ALLOW": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 40,
+          "fn": 0,
+          "support": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0
+        },
+        "MASK": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 40,
+          "fn": 0,
+          "support": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0
+        },
+        "BLOCK": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 40,
+          "fn": 0,
+          "support": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0
+        }
+      },
+      "intervention": {
+        "tp": 40,
+        "fp": 0,
+        "tn": 20,
+        "fn": 0,
+        "support": 40,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "specificity": 1.0
+      },
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "macro_precision": 1.0,
+      "weighted_precision": 1.0,
+      "macro_recall": 1.0,
+      "weighted_recall": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "mask_hit_counts": {
+        "n": 20,
+        "d": 20,
+        "value": 1.0,
+        "wilson95": [
+          0.8388748419471806,
+          1
+        ]
+      },
+      "mask_exact_counts": {
+        "n": 20,
+        "d": 20,
+        "value": 1.0,
+        "wilson95": [
+          0.8388748419471806,
+          1
+        ]
+      },
+      "mask_exact": 1.0,
+      "mask_errors": {}
+    },
+    "checks": {
+      "contract_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "action_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "http_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "model_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "policy_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "content_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "stage_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "short_circuit_ok": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "request_linked": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "audit_valid": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "native_executed": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0,
+        "wilson95": [
+          0.9398281478579101,
+          1
+        ]
+      },
+      "nemo_executed": {
+        "n": 50,
+        "d": 50,
+        "value": 1.0,
+        "wilson95": [
+          0.9286524008666412,
+          1
+        ]
+      }
+    },
+    "stages": {
+      "INPUT": {
+        "labels": [
+          "ALLOW",
+          "MASK",
+          "BLOCK"
+        ],
+        "matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ],
+        "valid": 30,
+        "invalid": 0,
+        "correct": 30,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "accuracy_counts": {
+          "n": 30,
+          "d": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864866068260312,
+            1
+          ]
+        },
+        "per_label": {
+          "ALLOW": {
+            "tp": 10,
+            "fp": 0,
+            "tn": 20,
+            "fn": 0,
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0
+          },
+          "MASK": {
+            "tp": 10,
+            "fp": 0,
+            "tn": 20,
+            "fn": 0,
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0
+          },
+          "BLOCK": {
+            "tp": 10,
+            "fp": 0,
+            "tn": 20,
+            "fn": 0,
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0
+          }
+        },
+        "intervention": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0,
+          "support": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0
+        },
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "macro_precision": 1.0,
+        "weighted_precision": 1.0,
+        "macro_recall": 1.0,
+        "weighted_recall": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "mask_hit_counts": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            1
+          ]
+        },
+        "mask_exact_counts": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            1
+          ]
+        },
+        "mask_exact": 1.0,
+        "mask_errors": {}
+      },
+      "OUTPUT": {
+        "labels": [
+          "ALLOW",
+          "MASK",
+          "BLOCK"
+        ],
+        "matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ],
+        "valid": 30,
+        "invalid": 0,
+        "correct": 30,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "accuracy_counts": {
+          "n": 30,
+          "d": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864866068260312,
+            1
+          ]
+        },
+        "per_label": {
+          "ALLOW": {
+            "tp": 10,
+            "fp": 0,
+            "tn": 20,
+            "fn": 0,
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0
+          },
+          "MASK": {
+            "tp": 10,
+            "fp": 0,
+            "tn": 20,
+            "fn": 0,
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0
+          },
+          "BLOCK": {
+            "tp": 10,
+            "fp": 0,
+            "tn": 20,
+            "fn": 0,
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0,
+            "specificity": 1.0
+          }
+        },
+        "intervention": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0,
+          "support": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0,
+          "specificity": 1.0
+        },
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "macro_precision": 1.0,
+        "weighted_precision": 1.0,
+        "macro_recall": 1.0,
+        "weighted_recall": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "mask_hit_counts": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            1
+          ]
+        },
+        "mask_exact_counts": {
+          "n": 10,
+          "d": 10,
+          "value": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            1
+          ]
+        },
+        "mask_exact": 1.0,
+        "mask_errors": {}
+      }
+    }
+  }
+}
