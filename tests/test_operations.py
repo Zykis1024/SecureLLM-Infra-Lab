@@ -395,3 +395,61 @@ def test_rotation(op, new_id, monkeypatch):
     monkeypatch.setattr(services, "describe", Mock())
     services.change(p, rows, op)
     internal.assert_called_once_with(p, "native", "private", op == "recreate")
+
+
+def test_bootstrap_prefers_managed_python(tmp_path):
+    folder = tmp_path / "checkout with spaces" / "scripts" / "ops"
+    folder.mkdir(parents=True)
+    script = folder / "run.sh"
+    script.write_bytes((ROOT / "scripts/ops/run.sh").read_bytes())
+    uv = folder / "uv"
+    uv.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+    uv.chmod(0o700)
+    result = subprocess.run(
+        ["/bin/bash", script, "setup-all"],
+        env={"PATH": f"{folder}:/usr/bin:/bin"},
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=True,
+    )
+    assert result.stdout.splitlines() == [
+        "run",
+        "--offline",
+        "--no-project",
+        "--python",
+        "3.12",
+        "python",
+        "-B",
+        "-m",
+        "scripts.ops",
+        "setup-all",
+    ]
+
+
+@pytest.mark.parametrize("problem", ["timeout", "status", "malformed", "incorrect"])
+def test_health_rejects_bad_response(problem, monkeypatch):
+    client = Mock()
+    if problem == "timeout":
+        client.get.side_effect = services.httpx.ReadTimeout("test timeout")
+    else:
+        response = client.get.return_value
+        response.status_code = 503 if problem == "status" else 200
+        if problem == "malformed":
+            response.json.side_effect = ValueError
+        else:
+            response.json.return_value = {"status": "bad" if problem == "incorrect" else "ok"}
+    factory = Mock()
+    factory.return_value.__enter__ = Mock(return_value=client)
+    factory.return_value.__exit__ = Mock(return_value=False)
+    monkeypatch.setattr(services.httpx, "Client", factory)
+    row = {"url": "http://127.0.0.1:1"}
+    assert not services.check_http(row)
+    client.get.assert_called_once_with("/health", timeout=1)
+    assert row["http_ok"] is False and row["http_ms"] >= 0
+
+
+def test_pipeline_failure_is_not_hidden():
+    with pytest.raises(core.Failure) as error:
+        core.execute(["/bin/bash", "-o", "pipefail", "-c", "exit 9 | cat"])
+    assert error.value.raw == 9
