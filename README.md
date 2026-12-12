@@ -1,8 +1,44 @@
 # SecureLLM-Infra-Lab
 
-大模型安全服务与云原生工程实践平台 · Phase 2.6
+**大模型安全网关与云原生工程实验室** · Phase 2.7
 
-FastAPI 网关给一次聊天分配请求 ID，认证调用者，按身份检查滑动窗口额度，再校验消息、处理输入、调用 Mock 并检查完整输出。审计流仅记录必要元数据。
+A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
+
+[快速开始](#quick-start) · [评测结果](#evaluation-results) · [阶段验收](docs/phase-2.7-report.md) · [架构决策](docs/architecture.md) · [路线图](docs/roadmap.md)
+
+## 开发状态与核心功能
+
+|状态|能力|验证边界|
+|---|---|---|
+|已实现，已合入 main|认证、单进程限流、请求校验、双向检查、YAML 策略、结构化审计|本机回环、单 Worker、非流式 Mock|
+|实验性，已合入 main|可选 NeMo IORails 与双模式评测|60 条预标注合成数据，仅验证确定性规则|
+|计划中|Docker、Compose、交付流水线、Kubernetes、监控、真实推理|当前仅有基础 CI，尚未验证容器|
+
+## 系统架构与安全处理顺序
+
+```mermaid
+flowchart TD
+    C[本机客户端] --> G[FastAPI 请求 ID]
+    G --> A[身份认证与限流] --> V[校验消息] --> I[原生输入检查]
+    I -->|native| M[模型适配器与 Mock]
+    I -->|hybrid| NI[NeMo 输入] --> M
+    M --> O[原生输出检查]
+    O -->|native| R[返回响应]
+    O -->|hybrid| NO[NeMo 输出] --> R
+    A & I & O & NI & NO -.-> L[脱敏审计元数据]
+    T[评测器] --> G
+    R & L --> D[逐例核对与配对指标]
+```
+
+图中展示成功路径。任一检查拒绝即终止后续处理。详见[异常路径和时序](docs/architecture.md)。应用采用 Python 3.12、FastAPI、Pydantic 和 Uvicorn，uv 锁定依赖，pytest 与 Ruff 执行测试和代码检查。
+
+|目录|职责|
+|---|---|
+|[app](app/)|[访问控制](app/access/)、[内容策略](app/security/)、[审计](app/observability/)与应用工厂|
+|[config](config/)|原生策略与可选 NeMo 标记|
+|[datasets](datasets/) · [evaluation](evaluation/) · [experiments](experiments/)|版本化数据、评测程序、脱敏结果与复核依据|
+|[tests](tests/) · [integration](integration/)|默认测试、回环验证与真实 SDK 集成测试|
+|[docs](docs/)|验收、设计、操作指南与学习资料|
 
 **接口变更**　`POST /v1/chat/completions` 现在要求 `Authorization: Bearer <API_KEY>`。JSON 请求与成功响应格式保持不变。旧客户端必须补充认证头。仅使用合成数据，在回环地址运行单个 Worker。Mock 会回显未命中规则的内容，切勿使用真实个人信息或第三方密钥。
 
@@ -15,30 +51,7 @@ FastAPI 网关给一次聊天分配请求 ID，认证调用者，按身份检查
 
 两种模式都先认证、限流、校验请求。原生规则检查全部角色，执行脱敏和拒绝。NeMo 使用本地确定性正则检查已处理的最后一条 user 消息和最终 assistant 回复。拒绝立即结束，检查故障返回 503。当前只验证合成标记，不推断真实内容的语义风险。
 
-## Phase 2.6 · 在同一组合成样本上比较决策
-
-60 条预标注样本包含 20 条普通消息、20 条虚构敏感字段、20 条教学标记。每类一半检查输入，一半独立检查输出。评测器通过 ASGI 调用现有应用，按审计与模型边界核对动作，按样本 ID 配对。两轮独立执行结果一致。
-
-|公共标签|原生|混合|
-|---|---:|---:|
-|三分类正确|50/60|60/60|
-|完整脱敏正确|20/20|20/20|
-|模式契约通过|60/60|60/60|
-
-![合成集上的配对分类指标](experiments/phase-2.6/figures/metrics.svg)
-
-十条差异全部来自 NeMo 专属教学标记。实际效果受出题配额影响，无法外推真实内容安全能力。下一步计划核验 ARM64 Docker 与 Compose。
-
-按下文准备开发环境后，在项目根目录运行。输出路径须为新目录。
-
-```bash
-.venv/bin/python -m evaluation validate
-.venv-nemo/bin/python -m evaluation run --mode both --output artifacts/demo
-```
-
-[实验验收](docs/phase-2.6-report.md) · [主轮与复验](experiments/phase-2.6/README.md) · [样本标注](datasets/security/v1/README.md) · [复现手册](docs/security-evaluation.md) · [指标定义](docs/evaluation-metrics.md) · [32 问](docs/learning-phase-2.6.md)
-
-## 首次运行
+## Quick Start
 
 在仓库根目录准备 Python 3.12 和 [uv](https://docs.astral.sh/uv/)。首次同步需要 PyPI 或完整缓存。
 
@@ -84,7 +97,7 @@ UV_PROJECT_ENVIRONMENT=.venv-nemo uv sync --locked --extra nemo --no-build --cac
 
 最后一条命令自动使用两套临时服务配置和一个故障注入实例，打印经过筛选的事件与计数。对照用例中，普通合成消息在两种模式下均返回 200。输入含 `[DEMO_NEMO_INPUT_BLOCK]` 或固定模型独立回复含 `[DEMO_NEMO_OUTPUT_BLOCK]` 时，默认规则返回 200，混合模式返回 403。仅使用合成数据。
 
-### 启动独立服务
+## Configuration · 独立服务
 
 按[认证手册](docs/authentication.md)在本机设置服务端摘要注册表。缺少有效配置时，默认应用会在启动前停止。`.env.example` 只展示变量名称，不会自动加载。
 
@@ -117,7 +130,7 @@ curl --noproxy '*' -i -H 'Content-Type: application/json' \
 
 [Swagger UI](http://127.0.0.1:8000/docs) 和 [OpenAPI JSON](http://127.0.0.1:8000/openapi.json) 可直接查看。Swagger 中选择 **Authorize → BearerAuth**，仅输入本项目临时测试值，执行完后 **Logout**，不要复制附带凭据的命令或截图。浏览器资源可能需要联网。用完按 Ctrl+C 关闭服务。
 
-## 行为与错误
+## API Reference · 行为与错误
 
 只接受 `model=mock`、`stream=false`，两项均可省略。`messages` 允许 1–32 条，每条仅有 role 和 content，角色为 system、user 或 assistant，最后一条必须为 user。正文去掉首尾空白后为 1–4096 个字符。当前没有整个 HTTP 请求的字节数上限。
 
@@ -143,7 +156,32 @@ curl --noproxy '*' -i -H 'Content-Type: application/json' \
 
 用响应头 `X-Request-ID` 在 JSON 行中关联身份、额度、输入、输出及完成阶段。服务端逻辑 `client_id` 可跨请求复用。认证拒绝事件无可信身份。禁止在日志中保存凭据、摘要及消息正文。
 
-## 开发验证与资料
+## Evaluation Results
+
+60 条预标注样本包含 20 条普通消息、20 条虚构敏感字段、20 条教学标记。每类一半检查输入，一半独立检查输出。评测器通过 ASGI 调用现有应用，按审计与模型边界核对动作，按样本 ID 配对。两轮独立执行结果一致。
+
+|公共标签|原生|混合|
+|---|---:|---:|
+|三分类正确|50/60|60/60|
+|完整脱敏正确|20/20|20/20|
+|模式契约通过|60/60|60/60|
+
+![合成集上的配对分类指标](experiments/phase-2.6/figures/metrics.svg)
+
+十条差异全部来自 NeMo 专属教学标记。实际效果受出题配额影响，无法外推真实内容安全能力。下一步计划核验 ARM64 Docker 与 Compose。
+
+### 复现方法
+
+按上文准备两个开发环境后，在项目根目录运行。输出路径须为新目录。
+
+```bash
+.venv/bin/python -m evaluation validate
+.venv-nemo/bin/python -m evaluation run --mode both --output artifacts/demo
+```
+
+[实验验收](docs/phase-2.6-report.md) · [主轮与复验](experiments/phase-2.6/README.md) · [样本标注](datasets/security/v1/README.md) · [复现手册](docs/security-evaluation.md) · [指标定义](docs/evaluation-metrics.md) · [32 问](docs/learning-phase-2.6.md)
+
+## 自动化测试与开发流程
 
 ```bash
 uv lock --cache-dir .uv-cache --check --offline
@@ -153,9 +191,18 @@ uv pip check --cache-dir .uv-cache
 .venv/bin/python -m pytest -v -W error
 ```
 
+默认、增强、NeMo 专项测试分别通过 325、343、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
+
+从最新 main 创建短期分支，先完成本地验证，再提交 PR。[基础 CI](.github/workflows/ci.yml) 运行默认环境检查，增强测试和回环验证需另行执行。详见[贡献流程](CONTRIBUTING.md)与[集成记录](docs/git-integration-plan.md)。
+
+## 文档索引
+
+- [变更记录](CHANGELOG.md) · [Phase 2 技术总结](docs/phase-2-summary.md) · [Git 工作流](docs/git-workflow.md) · [学习 35 问](docs/learning-phase-2.7.md)
 - [Phase 2.5 验收报告](docs/phase-2.5-report.md) · [NeMo 手册](docs/nemo-guardrails.md) · [兼容性与依赖](docs/nemo-compatibility.md) · [安全引擎](docs/security-engine.md)
 - [Phase 2.4 验收报告](docs/phase-2.4-report.md) · [Phase 2.3 基线](docs/phase-2.3-report.md) · [环境](docs/verification.md)
 - [认证](docs/authentication.md) · [限流](docs/rate-limiting.md) · [内容策略](docs/policy-configuration.md) · [审计](docs/audit-logging.md)
 - [架构](docs/architecture.md) · [安全边界](docs/security.md) · [学习](docs/learning.md) · [AI 开发记录](docs/ai-development-log.md) · [路线图](docs/roadmap.md)
 
-当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。
+## 局限、安全与后续计划
+
+当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)核验 ARM64 环境。

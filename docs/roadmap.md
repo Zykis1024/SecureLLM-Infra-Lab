@@ -1,38 +1,34 @@
-# 项目路线图
+# 开发路线与主线状态
 
-2026-12-12 · 本地验收和远程交付分别记录。只有对应证据已产生时才更新状态。
-
-## GitHub 交付
-
-|阶段|本地功能与测试|远程分支|PR|进入 main|正式发布|
-|---|---|---|---|---|---|
-|0–1|原生 Mock 通过|main · 67816bb|初始提交|是|否|
-|2.1|44 项通过|feat/input-security · c2836a4|[#1](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/1) 开放|否|否|
-|2.2|74 项通过|[feat/output-security](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/output-security) 已推送|[#2](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/2) 开放，目标 feat/input-security|否|否|
-|2.3|150 项通过，真实 HTTP 和 Swagger 已验证|[feat/policy-audit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/policy-audit) 已推送|[#3](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/3) 开放，目标 feat/output-security|否|否|
-|2.4|238 项通过，真实 HTTP 并发和 Swagger 401 已验证|[feat/auth-rate-limit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/auth-rate-limit) 已推送|[#4](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/4) 开放，目标 feat/policy-audit|否|否|
-|2.5|默认 284、增强 301 项通过，IORails 双向规则与真实 HTTP 已验证|[feat/nemo-guardrails](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/nemo-guardrails) 已推送|[#5](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/5) 开放，目标 feat/auth-rate-limit|否|否|
-|2.6|[实验 A](phase-2.6-report.md) 325 / 343 项通过，双轮复验一致|[feat/security-evaluation](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/security-evaluation) 已推送|[#6](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/6) 开放，目标 feat/nemo-guardrails|否|否|
-
-上游 PR 合并后，需要依次复核输出、审计、访问控制和 NeMo 分支的 PR 目标与提交差异，必要时调整到 main 并重新验证。当前没有自动合并或发布步骤。
-
-## 功能与验收依据
-
-|阶段|状态|范围与证据|依赖或阻塞|
+|阶段|范围与验收|PR 与状态|原始头 → main 合并提交|
 |---|---|---|---|
-|0|原生检查通过，容器核验阻塞|[环境与规划](verification.md)|Docker 运行环境待准备|
-|1|已实现且测试通过|[FastAPI、Mock 和测试基线](verification.md)|Python 3.12 与 uv|
-|2.1|已实现且测试通过|[输入检查](phase-2.1-report.md)|依赖网关，PR 待审查|
-|2.2|已实现且测试通过|[输出检查与双向验证](phase-2.2-report.md)|依赖输入分支|
-|2.3|已实现且测试通过|[双向策略与审计，实测 HTTP 和 Swagger](phase-2.3-report.md)|依赖输出分支|
-|2.4|已实现且测试通过|[认证与限流，真实 HTTP、并发和 Swagger 401](phase-2.4-report.md)|依赖策略与审计分支|
-|2.5|已实现且测试通过|[默认 284 项，增强 301 项，真实 IORails、HTTP 和兼容性复验](phase-2.5-report.md)|依赖访问控制分支，增强环境可选|
-|2.6|本地验收通过|[实验 A](phase-2.6-report.md) 60 条、两轮 240 次，325 / 343 项通过|既有规则与 Mock，下一步核验 Docker|
-|3|规划中|Docker ARM64 镜像与 Compose 复现|容器环境未核验|
-|4|规划中|CI/CD、检查失败与构建产物证据|可复现容器构建|
-|5|规划中|kind 部署、健康探针、恢复与滚动更新|容器、kind 与 kubectl|
-|6|规划中|监控与性能评测，保留真实指标|可运行服务与评测负载|
-|7|规划中|本地推理与后端比较|模型许可、资源与兼容性核验|
-|8|规划中|GitHub 发布、双语文档与复现报告|隐私、密钥、许可证检查和发布确认|
+|0|[原生环境](verification.md)|原生已验证，容器待核验|—|
+|1|[FastAPI 与 Mock](verification.md)|已进入 main|67816bb|
+|2.1|[输入检查](phase-2.1-report.md)|[#1](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/1) 已合入 main|c2836a4 → 5ee073c|
+|2.2|[输出检查](phase-2.2-report.md)|[#2](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/2) 已合入 main|4fc2eaf → 97d56e6|
+|2.3|[策略与审计](phase-2.3-report.md)|[#3](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/3) 已合入 main|e506187 → 3b014c7|
+|2.4|[身份与限流](phase-2.4-report.md)|[#4](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/4) 已合入 main|afdb94e → 30aec6d|
+|2.5|[NeMo Guardrails](phase-2.5-report.md)|[#5](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/5) 已合入 main|24b7964 → 7ba2d71|
+|2.6|[安全效果评测](phase-2.6-report.md)|[#6](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/6) 已合入 main|b395a33 → c637d18|
+|2.7|[主线集成与验收](phase-2.7-report.md)|六项合并与复验完成，工程整理见下文|实验基线 c637d18|
 
-详细技术方案见[架构与实验规划](architecture.md)。实验 B 与 C 尚未开展。
+[工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
+
+## 后续阶段（均为计划）
+
+|阶段|工作|验收方向|
+|---|---|---|
+|3.1|环境准备|ARM64、Engine、Compose、Buildx、Linux 运行|
+|3.2|FastAPI 基础容器化|构建、启动与回环 HTTP|
+|3.3|镜像优化与双模式构建|镜像体积、构建时间与缓存|
+|3.4|容器运行安全|最小权限、运行时配置与资源|
+|3.5|Docker Compose|服务发现、挂载与健康检查|
+|3.6|自动化运维|可重复启动、状态与清理|
+|3.7|容器综合验收|与本机逐项对照并复现实验|
+|4|扩展现有基础 CI 至构建交付|检查失败处理、镜像和构建证据|
+|5|Kubernetes|kind、探针、恢复与滚动更新|
+|6|可观测性与性能评测|基于实测负载的指标与报告|
+|7|本地真实模型推理|许可、资源、后端比较|
+|8|项目发布与成果整理|双语资料、复现、隐私、许可证和公开授权|
+
+[容器准备清单](docker-roadmap.md) · [架构与实验规划](architecture.md)。实验 B 与 C 尚未开展。

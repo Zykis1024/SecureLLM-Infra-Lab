@@ -1,0 +1,45 @@
+# 开发与验证
+
+从已同步的 main 创建短期分支。业务逻辑放在 app，策略放在 config，默认回归放在 tests，需真实 SDK 的检查放在 integration。evaluation 维护评分工具，datasets 保存版本化标签，experiments 只收录审查过的实验依据，docs 保存设计和验收。
+
+## 环境和检查
+
+在仓库根目录使用 Python 3.12 和 uv，首次同步需依赖源或完整缓存。增强环境单独安装，勿改动全局环境。
+
+```bash
+uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
+UV_PROJECT_ENVIRONMENT=.venv-nemo uv sync --locked --extra nemo --no-build --cache-dir .uv-cache --python .venv/bin/python
+uv lock --cache-dir .uv-cache --offline --check
+uv pip check --cache-dir .uv-cache --python .venv/bin/python
+uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+.venv/bin/python -m pytest -q -W error tests
+.venv-nemo/bin/python -m pytest -q -W error tests integration
+.venv-nemo/bin/python -m pytest -q -W error integration -m nemo
+```
+
+下列检查使用临时身份和动态回环端口，需本机监听权限。不要传入真实身份材料。
+
+```bash
+.venv/bin/python -W error -m tests.live_audit
+.venv/bin/python -W error -m tests.live_access
+.venv-nemo/bin/python -W error -m tests.live_nemo
+.venv-nemo/bin/python -W error -m tests.live_evaluation
+.venv/bin/python -m evaluation validate
+.venv/bin/python -m evaluation reproduce --first experiments/phase-2.6 --second experiments/phase-2.6/repeat
+```
+
+## 分支与 PR
+
+1. 先确认工作区干净、远端正确，再快进本地 main。按用途使用 feat/、fix/、docs/ 或 chore/ 分支。
+2. 用类型注解表达接口，明确错误、超时、关闭和日志边界。变更行为时增加对应测试，保持 native 可单独运行。按需更新文档与锁文件。
+3. 只暂存已审查的路径，检查 `git diff --cached --check` 和内容差异。推荐 Conventional Commits，例如 `feat: add output checks`、`fix: preserve message order`、`docs: explain quotas`、`test: cover masked replies`。还可用 refactor、build、ci、chore、perf 标明意图。
+4. 推送功能分支，默认向 main 提 PR，说明动机、范围、复现命令、实际结果、兼容性和限制。按[工作流](docs/git-workflow.md)检查远端规则与审查状态。合并、删除分支、发布和可见性变更分别遵循当次授权。
+5. 区分本地检查和 GitHub Actions。当前 [CI](.github/workflows/ci.yml)在 Ubuntu 运行默认依赖、app/tests 质量与编译检查及默认 pytest。增强环境与回环实验另行验证。
+
+## 数据与证据
+
+先按照[标注卡](datasets/security/v1/README.md)冻结合成样本，再运行[实验](docs/security-evaluation.md)。更正标签需另建版本并保留原因。临时输出放在 artifacts，提交前核对数据、配置、依赖摘要与执行提交。归档不得含认证信息或真实正文。参阅[安全维护说明](SECURITY.md)。
+
+同步更新 README、变更记录和阶段报告。AI 辅助工作需在[开发记录](docs/ai-development-log.md)中区分用户要求、工具实际执行、人工复核和未验证事项。
