@@ -1,5 +1,7 @@
 # 从一次请求理解网关
 
+[Phase 3.3 复盘 60 问](learning-phase-3.3.md)配套[三目标构建图与决策](architecture.md)。建议先对比两个网关的依赖，再读离线重装与行为复现实验。
+
 早期练习保留对应阶段语境，供项目完成后复盘。当前启动需先按[认证手册](authentication.md)配置，旧的匿名聊天示例将得到 401。可从 [README](../README.md) 的隔离实例开始。
 
 ## Phase 0 · 先确认运行的是哪个 Python

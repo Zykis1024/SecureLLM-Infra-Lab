@@ -58,3 +58,7 @@ docker --context desktop-linux run --rm --platform linux/arm64 --cpus 2 --memory
 ## Phase 3.2 应用镜像
 
 上文记录 Phase 3.1 的环境探针。本阶段另用 [Native 运行手册](docker-runtime.md) 中的三个入口验证真实应用。先核对 [26 个输入](../experiments/phase-3.2/build-manifest.json)，再核对标签、架构、用户、依赖和文件，最后在动态端口验证 HTTP、审计、额度、退出和重建。任一关键步骤失败即中止。本机实测见[报告](phase-3.2-report.md)，默认离线测试不连接 Engine。
+
+## Phase 3.3 三目标
+
+先执行环境与基础设施检查。用[三目标工具](../scripts/docker/README.md)构建，随后对每个目标执行 inspect 与 test。核对[清单](../experiments/phase-3.3/build-manifest.json)中的源码、镜像 ID 和输入摘要。服务需完成两轮回环请求、重建、重启和错误配置。批任务需同时通过断网复现和历史逐样本对照。独立构建及缓存实验见[测量方法](docker-image-benchmarks.md)。

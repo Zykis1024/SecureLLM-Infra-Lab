@@ -1,5 +1,7 @@
 # NeMo Guardrails 兼容性记录
 
+[Linux ARM64 实测](docker-hybrid-image.md)使用 Python 3.12.16、NeMo Guardrails 0.25.0 与断网初始化。Hybrid 与 Evaluation 均安装 67 个包。Native 不安装 SDK。下面的宿主环境记录单独保留。
+
 2026-12-12 · Apple M5 · 24 GiB · macOS 27.2.1 arm64 · uv 0.13.1
 
 ## 版本与环境

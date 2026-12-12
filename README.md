@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 3.2
+**大模型安全网关与云原生工程实验室** · Phase 3.3
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -13,27 +13,41 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |已实现，已合入 main|认证、单进程限流、请求校验、双向检查、YAML 策略、结构化审计|本机回环、单 Worker、非流式 Mock|
 |实验性，已合入 main|可选 NeMo IORails 与双模式评测|60 条预标注合成数据，仅验证确定性规则|
 |已验证环境|Docker Desktop 4.102.0、Engine 29.10.1、Compose 5.8.1、Buildx 0.39.0、BuildKit 0.35.1|M5 上 Linux ARM64 两轮各 14 项，Compose 仅配置解析|
-|已验证应用|Native 网关镜像、运行时临时身份、容器健康探针、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
-|计划中|增强镜像、服务编排、交付流水线、Kubernetes、监控、真实推理|见路线图|
+|已验证应用|Native 与 Hybrid 网关镜像、独立 Evaluation、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
+|计划中|运行安全加固、服务编排、交付流水线、Kubernetes、监控、真实推理|见路线图|
 
-## Native Gateway Containerization Verified
+## Multi-stage Docker Build · Linux ARM64 已验证
 
-Hybrid Image Planned · Docker Compose Planned · Kubernetes Planned
+[统一 Dockerfile](Dockerfile) 从固定摘要的 Python 3.12 Slim 构建三个目标。uv 只在构建时使用。网关沿用单 Worker 和 Mock，评测容器执行 CLI 后退出。
 
-### Docker Quick Start · Native Image Build
+|目标|本机镜像|大小 MiB|验证结果|
+|---|---|---:|---|
+|[Native Gateway Image](docs/docker-native-image.md)|securellm-gateway:native|219.57|15 个包，宿主与容器 44/44 一致|
+|[Hybrid Gateway Image](docs/docker-hybrid-image.md)|securellm-gateway:hybrid|484.26|67 个包，真实 NeMo 0.25.0，48/48 一致|
+|[Evaluation Image](docs/docker-evaluation-image.md)|securellm-evaluation:latest|484.61|67 个包，断网复现双模式 60 条样本|
 
-启动本机 Mac ARM64 Docker Desktop 并准备下方快速开始中的默认 .venv。使用干净的 Git 工作树。第三个命令会自动创建临时身份、启动网关和本机对照服务、执行验证并清理资源。
+### Docker Quick Start
+
+在已启动的本机 ARM64 Docker Desktop、干净工作树和 Python 3.12 下执行。以下同步准备宿主测试环境。首次构建需要网络，镜像只保留在本机。仅需基础模式时，执行第一条同步后使用 `./scripts/docker/build-native.sh`。
 
 ```bash
-./scripts/docker/build-native.sh
-./scripts/docker/inspect-native.sh
-./scripts/docker/test-native.sh
+uv sync --locked --no-build --python 3.12
+UV_PROJECT_ENVIRONMENT=.venv-nemo uv sync --locked --no-build --extra nemo --python 3.12
+./scripts/docker/check-environment.sh
+./scripts/docker/build-images.sh all
+for target in native hybrid evaluation; do
+    "./scripts/docker/inspect-$target.sh" || exit 1
+    "./scripts/docker/test-$target.sh" || exit 1
+done
 ```
 
-- [Dockerfile](Dockerfile) 和[构建说明](docs/dockerfile.md)使用锁定依赖及白名单上下文。
-- [运行配置](docs/docker-runtime.md)经进程环境注入临时摘要，仅映射回环端口。Docker Healthcheck 访问 /health。
-- [应用验收](docs/phase-3.2-report.md)和[行为对照](docs/docker-behavior-parity.md)合计 44/44。镜像 230455670 字节，三次独立新建的首次 HTTP 成功中位数 690.287 ms，Healthy 中位数 1269.543 ms。
-- [镜像说明](docs/docker-native-image.md) · [启动数据](experiments/phase-3.2/startup-measurements.csv) · [复盘 50 问](docs/learning-phase-3.2.md)
+### 验证与复现
+
+- [本地手动运行](docs/docker-runtime.md) · [工具和退出状态](scripts/docker/README.md) · [HTTP 对照方法](docs/docker-behavior-parity.md)
+- [多阶段构建](docs/docker-multi-stage-build.md) · [BuildKit 缓存](docs/docker-build-cache.md) · [镜像体积](docs/docker-image-optimization.md)
+- [复建层次](docs/docker-reproducibility.md) · [测量方法](docs/docker-image-benchmarks.md) · [实测数据](experiments/phase-3.3/) · [验收报告](docs/phase-3.3-report.md) · [60 问](docs/learning-phase-3.3.md)
+
+三次新建到 HTTP 首次成功的中位数分别为 697.568 和 1278.174 ms，仅描述本机。旧版 [Native 报告](docs/phase-3.2-report.md)保留历史参照。
 
 ## Docker 环境验证
 
@@ -225,7 +239,7 @@ uv pip check --cache-dir .uv-cache
 .venv/bin/python -m pytest -v -W error
 ```
 
-默认、增强、NeMo 专项测试分别通过 339、357、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
+默认、增强、NeMo 专项测试分别通过 389、407、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
 
 从最新 main 创建短期分支，先完成本地验证，再提交 PR。[基础 CI](.github/workflows/ci.yml) 运行默认环境检查，增强测试和回环验证需另行执行。详见[贡献流程](CONTRIBUTING.md)与[集成记录](docs/git-integration-plan.md)。
 
@@ -239,4 +253,4 @@ uv pip check --cache-dir .uv-cache
 
 ## 局限、安全与后续计划
 
-当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)优化镜像并验证双模式构建。
+当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)开展 3.4 运行安全加固。

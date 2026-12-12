@@ -1,5 +1,7 @@
 # 从源码到 Native 镜像
 
+当前构建请看[多阶段设计](docker-multi-stage-build.md)和[缓存实验](docker-build-cache.md)。先安装依赖，再将同路径虚拟环境复制进目标。下文保存 3.2 单阶段设计作为历史对照。
+
 [正式文件](../Dockerfile)在项目根目录。下面是 1f7af83 的完整构建定义。解释指令时对照 [Dockerfile 参考](https://docs.docker.com/reference/dockerfile/) 和 [uv 容器集成指南](https://docs.astral.sh/uv/guides/integration/docker/)。
 
 ```dockerfile
