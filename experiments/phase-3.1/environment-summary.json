@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "phase": "3.1",
+  "validation_date": "2026-12-12",
+  "source_commit": "364b12cb9ae91bdb671b411dfe6937c8a2006fe6",
+  "host": {
+    "os": "macOS 27.2.1",
+    "architecture": "arm64",
+    "chip": "Apple M5",
+    "cpu_count": 10,
+    "memory_gib": 24,
+    "hypervisor_support": true,
+    "translated": false,
+    "initial_free_disk_gib": 668,
+    "initial_memory_free_percent": 49,
+    "bash": "3.2.57"
+  },
+  "docker": {
+    "desktop_version": "4.102.0",
+    "build": "247973",
+    "installer_sha256": "c9a34fff8702323ded38d525421d4f3e95530413f7ce540f975d1713193f4567",
+    "context": "desktop-linux",
+    "client_version": "29.10.1",
+    "engine_version": "29.10.1",
+    "api": "1.57",
+    "client_platform": "darwin/arm64",
+    "engine_os": "linux",
+    "engine_architecture": "arm64",
+    "kernel": "7.0.14-linuxkit",
+    "cpu_count": 10,
+    "memory_bytes": 8319430656,
+    "storage": "overlayfs",
+    "cgroup_version": 2,
+    "compose_version": "5.8.1",
+    "buildx_version": "0.39.0",
+    "builder_driver": "docker",
+    "buildkit_version": "0.35.1",
+    "vmm_backend": null,
+    "initial_images": 0,
+    "retained_images": 3,
+    "reported_image_mb": 226.9,
+    "build_cache_mb_at_validation": 4.19
+  },
+  "python": {
+    "host": "3.12.15",
+    "container": "3.12.16",
+    "uv": "0.13.1",
+    "locked_default_imports": {
+      "fastapi": "0.165.2",
+      "uvicorn": "0.56.0",
+      "pydantic": "2.14.4",
+      "httpx": "0.29.0",
+      "yaml": "6.0.4",
+      "pytest": "9.2.0"
+    },
+    "ruff": "0.17.7",
+    "linux_nemo_import": null
+  }
+}
