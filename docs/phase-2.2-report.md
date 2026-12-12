@@ -63,6 +63,12 @@
 
 8001 的模型固定生成「测试邮箱 demo@example.com，」和「客户编号 DEMO-CUSTOMER-12345。」两行。8002 的固定回复包含演示拒绝标记与模拟邮箱。两种模型都不依赖输入，客户端无法设置回复。另在 Chrome Swagger 中实际发送普通请求与输出标记，分别得到 200、403，并核对了 403 和 503 的两组错误码说明。三个进程均已关闭。检查器异常由进程内替身模拟。
 
+## GitHub 交付记录
+
+提交前核对了 15 个变更文件，常见凭据、个人邮箱与本机路径检查未发现匹配。虚拟环境、缓存、日志和本地环境文件未纳入提交。已核对文档内的相对链接、JSON 示例和 Bash 语法。
+
+[实现与测试](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/480f4ef45bb13f0a452dd2d22bff31c739ea9a3f)和[技术文档与验收记录](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/0de222bb990f0b133366276c33e2393e39918eae)已推送到私有仓库。[PR #2](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/2) 从 `feat/output-security` 指向 `feat/input-security`，开放待审。推送后核对了远程分支，输入分支仍为 `c2836a4`，main 仍为 `67816bb`。两个 PR 均未合并。
+
 ## 已知局限与后续
 
 仅覆盖合成格式和非流式文本。未命中的内容可原样返回，引用标记也会触发拒绝。未覆盖真实供应商、流式传输或外部日志，未测语义风险识别率。Phase 2.3 可基于现有阶段、动作、原因及规则编号设计配置和审计，尚未实施。
