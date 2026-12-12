@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-12",
+  "platform": "macOS 27.2.1 arm64",
+  "python": "3.12.15",
+  "runs": [
+    {
+      "commit": "b395a3316c7529ea52d977e4f756934047d9063d",
+      "tests": {
+        "default": {
+          "passed": 325,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 2.89
+        },
+        "enhanced": {
+          "passed": 343,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 3.63
+        },
+        "nemo": {
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 1.03
+        }
+      },
+      "ruff": "pass",
+      "lock": "pass",
+      "pip_check": "pass",
+      "archive": "pass",
+      "loopback": {
+        "live_audit": 35,
+        "live_access": 38,
+        "live_nemo": 33,
+        "live_evaluation": 24
+      }
+    },
+    {
+      "commit": "c637d18149628aecc56d24ef4f3ee4762eede880",
+      "tests": {
+        "default": {
+          "passed": 325,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 2.78
+        },
+        "enhanced": {
+          "passed": 343,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 3.55
+        },
+        "nemo": {
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 0.99
+        }
+      },
+      "ruff": "pass",
+      "lock": "pass",
+      "pip_check": "pass",
+      "archive": "pass",
+      "loopback": {
+        "live_audit": 35,
+        "live_access": 38,
+        "live_nemo": 33,
+        "live_evaluation": 24
+      }
+    }
+  ]
+}
