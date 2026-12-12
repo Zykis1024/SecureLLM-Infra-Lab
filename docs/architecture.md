@@ -1,6 +1,6 @@
 # 技术选型与实施计划
 
-2026-12-12 · Phase 2.4 · 当前架构与历次决策
+2026-12-12 · Phase 2.5 · 当前架构与历次决策
 
 ## 本次边界
 
@@ -10,10 +10,10 @@
 flowchart LR
   C[本机客户端] --> U[Uvicorn] --> F[ASGI 入口]
   F --> H[健康检查]
-  F --> X[生成请求 ID] --> I[认证] --> Q[按身份限流] --> V[Pydantic 请求校验] --> G[检查所有消息]
+  F --> X[生成请求 ID] --> I[认证] --> Q[按身份限流] --> V[Pydantic 请求校验] --> G[全部消息原生检查及可选 NeMo 输入检查]
   G -->|ALLOW 或 MASK| B[超时与有限重试] --> A[模型接口] --> M[Mock]
   G -->|BLOCK 403 或检查异常 503| E[结构化错误]
-  M --> O[输出检查]
+  M --> O[原生及可选 NeMo 输出检查]
   O -->|ALLOW 或 MASK| R[ChatResponse 序列化] --> C
   O -->|BLOCK 403 或检查异常 503| E
   I -->|401 或 503| E
@@ -34,7 +34,7 @@ flowchart LR
 1. `schemas.py` 先校验结构。失败时按原有契约返回 400 或 422。
 2. `security/policies.py` 定义动作和静态规则。`security/input_guard.py` 只接收已校验的消息序列，返回动作、原因、策略编号和新的消息序列。规则不依赖 FastAPI 或特定模型。
 3. `main.py` 将拒绝和检查异常分别映射到 403、503。其余请求只将 `processed_messages` 交给 `complete_with_timeout`，补试继续使用同一份处理结果。
-4. `adapters.py` 仍只负责模型调用。后续若评估 NeMo，可沿用输入检查的结果约定，并独立验证异常行为和延迟。输出检查位于模型返回和响应封装之间。NeMo 尚未安装。
+4. `adapters.py` 仍只负责模型调用。后续若评估 NeMo，可沿用输入检查的结果约定，并独立验证异常行为和延迟。输出检查位于模型返回和响应封装之间。当时尚未安装 NeMo。
 
 **ADR 005 · 先判拒绝，再处理可放行文本**。扫描整段对话，遇到拒绝标记立刻停止，不留部分结果。校验、输入检查和后端异常各有独立响应，便于区分失败位置。详见[规则说明](security.md)。
 
@@ -58,7 +58,7 @@ flowchart LR
 
 |阶段|任务|验收证据与备选方案|
 |---|---|---|
-|2 安全网关|已实现外部配置、双向检查和结构化审计。后续评估 NeMo。已验证身份校验与单进程限流。云端适配器默认关闭，密钥只从环境读取。|每条用例断言处理动作、策略 ID、返回内容与日志隐私。云接口先用本地替身，付费调用另行确认。|
+|2 安全网关|已实现外部配置、双向检查和结构化审计。已验证可选 NeMo 正则检查。已验证身份校验与单进程限流。云端适配器默认关闭，密钥只从环境读取。|每条用例断言处理动作、策略 ID、返回内容与日志隐私。云接口先用本地替身，付费调用另行确认。|
 |3 容器|经授权准备 [Docker Desktop Apple Silicon](https://docs.docker.com/desktop/setup/install/mac-install/)，核对许可、系统支持、Compose 和 ARM64 运行。构建最小镜像，设置健康检查和本机端口映射。|空环境 Compose 启动、检查日志、请求、停止。失败时记录镜像架构和容器状态，保留原生启动路径。|
 |4 CI/CD|PR 上执行格式、静态检查、单测、集成、依赖检查和镜像构建，验证 ARM64，归档产物。|保留成功与故意失败的运行证据，失败阻止交付。仅交付构建产物，不自动部署公网。|
 |5 本地集群|用 [kind](https://kind.sigs.k8s.io/docs/user/quick-start/) 部署单节点 Mock，配置 Deployment、Service、ConfigMap、Secret 示例、两类探针和资源限制。|记录访问、副本恢复、滚动更新和清理。官方所述 VM 至少 6 GB、建议 8 GB 针对构建 Kubernetes 等场景，实际按负载调整。|
@@ -252,3 +252,110 @@ flowchart LR
 |021 扣费点|按成功结果、模型调用或外部请求记账|准入即记一次，覆盖错误请求，补试不多扣|与实际计算成本不同，后续可增加 Token 预算|
 |022 事件演进|v1 无调用者，隐式扩展会影响消费者|显式 v2 记录可选身份和独立决定，保留请求关联|读端要识别版本，后续评估兼容迁移|
 |023 部署边界|本地实验可以用进程状态或共享服务|单 Worker 配合协议接口，避免额外部署依赖|重启清空，多副本需共享原子操作和独立故障验证|
+
+## Phase 2.5 · 可选 NeMo 引擎
+
+[检查接口与职责](security-engine.md) · [配置](policy-configuration.md) · [兼容性](nemo-compatibility.md) · [实测](phase-2.5-report.md)
+
+### 加载与生命周期
+
+```mermaid
+flowchart TD
+    A[create_app] --> B[校验访问配置、内容策略、模式和超时]
+    B --> C{运行模式}
+    C -->|native| D[仅原生检查]
+    C -->|hybrid| E[验证演示标记与 SDK 版本]
+    E --> F[关闭使用统计，加载可选包与日志过滤]
+    F --> G[RailsConfig 和 Guardrails 强制 IORails]
+    G --> H[lifespan 启动实例]
+    H & D --> J[接受请求]
+    J --> K[退出时释放已启动资源]
+    B & E & G & H -->|失败| X[终止启动]
+```
+
+### 两种模式的完整时序
+
+```mermaid
+sequenceDiagram
+    participant C as 客户端
+    participant G as ChatContext 和路由
+    participant P as Pipeline
+    participant R as IORails
+    participant M as 模型适配器
+    participant A as 审计
+    C->>G: POST 聊天
+    G->>G: UUID、认证、限流
+    G->>A: 认证和额度结果
+    G->>P: 校验后的消息
+    P->>P: 原生全消息检查
+    P->>A: 原生输入决定
+    opt hybrid
+        P->>R: 已处理消息副本，INPUT
+        R-->>P: 独立检查结果
+        P->>A: NeMo 输入决定
+    end
+    P-->>G: 已处理消息
+    G->>M: 生成，暂时故障可补试一次
+    M-->>G: 最终完整回复
+    G->>P: 输出检查
+    P->>A: 原生输出决定
+    opt hybrid
+        P->>R: 已处理的 assistant 回复，OUTPUT
+        R-->>P: 独立检查结果
+        P->>A: NeMo 输出决定
+    end
+    P-->>G: 通过全部检查的回复
+    G-->>C: 200 和响应头
+    G->>A: request_completed
+```
+
+### 拒绝与故障时序
+
+```mermaid
+sequenceDiagram
+    participant C as 客户端
+    participant G as 网关
+    participant N as NeMo
+    participant M as 模型
+    participant A as 审计
+    C->>G: 认证、额度、参数和原生输入通过
+    G->>N: INPUT
+    alt 输入拒绝
+        N-->>G: BLOCK
+        G->>A: INPUT nemo BLOCK
+        G-->>C: 403，无生成
+    else 输入通过且原生输出通过
+        G->>M: 已检查的消息
+        M-->>G: 完整输出
+        G->>N: OUTPUT
+        alt 输出拒绝
+            N-->>G: BLOCK
+            G->>A: OUTPUT nemo BLOCK
+            G-->>C: 403，丢弃输出
+        else 输出检查异常或超时
+            G->>A: OUTPUT security_check_failed
+            G-->>C: 503，不补试生成
+        end
+    else 输入检查异常或超时
+        G->>A: INPUT security_check_failed
+        G-->>C: 503，无生成
+    end
+    G->>A: 正常发完响应后记录一次完成
+```
+
+认证、额度与参数校验仍然先于 Pipeline，任何原生 BLOCK 均跳过同方向的 NeMo。每实例一个引擎，每次检查单独传递副本与显式方向。多个请求共享引擎生命周期，审计与身份存储在各自请求中。后续容器可以使用同一锁文件分开构建默认和增强环境。多副本的额度共享与引擎容量需独立验证。正式效果评测将固定 Mock 和策略快照，按检查器与阶段比较。
+
+### 决策记录
+
+|ADR|背景与候选方案|选择与理由|代价、边界和下一步|
+|---|---|---|---|
+|024 框架|继续只用原生规则，或验证第三方运行时|引入 NeMo 的确定性正则，获得可独立对照的执行路径|依赖变大，仅验证标记，语义能力另评|
+|025 模式|替代原生、并联或顺序组合|native 默认，hybrid 先原生再 NeMo，保留所有角色脱敏及拒绝优先级|增加检查开销，后续评测增量效果|
+|026 安装|强制安装或可选 extra|隔离环境验证后单锁文件可选安装，默认不导入 SDK|锁文件覆盖更多平台，升级重跑双环境|
+|027 调用|SDK 接管生成或只执行检查|check_async 显式指定方向，保留原有模型补试与超时|需维护结果映射，真实模型接入另验|
+|028 边界|路由直接依赖 SDK 或 Adapter|Protocol 与适配器隔离 SDK，工厂组装 Pipeline|增加一个接口，后续按真实需求扩展|
+|029 故障|异常忽略、切换引擎或中止|hybrid 强制 IORails，配置错误停止启动，检查故障 503|可用性降低，切换模式需显式重启|
+|030 生命周期|按请求构造或实例复用|lifespan 管理异步资源，每次传消息副本|仅验证小规模并发，后续验证队列资源和取消|
+|031 真实验证|仅使用替身或增加真包专项|真实引擎、临时配置对照和 HTTP 计数证明调用|额外环境与运行时间，升级需重新验证|
+|032 隐私|复制框架日志或选择必要元数据|源日志过滤与固定告警，禁止正文与异常详情|诊断粒度下降，后续评估受控故障计数|
+|033 审计|修改原有事件数或显式区分版本|native 保留 v2，hybrid v3 可有两条同阶段记录|消费者需识别版本和引擎，后续统一迁移|

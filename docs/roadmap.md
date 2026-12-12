@@ -12,7 +12,7 @@
 |2.3|150 项通过，真实 HTTP 和 Swagger 已验证|[feat/policy-audit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/policy-audit) 已推送|[#3](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/3) 开放，目标 feat/output-security|否|否|
 |2.4|238 项通过，真实 HTTP 并发和 Swagger 401 已验证|[feat/auth-rate-limit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/auth-rate-limit) 已推送|[#4](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/4) 开放，目标 feat/policy-audit|否|否|
 
-上游 PR 合并后，需要依次复核输出、审计和访问控制分支的 PR 目标与提交差异，必要时调整到 main 并重新验证。当前没有自动合并或发布步骤。
+上游 PR 合并后，需要依次复核输出、审计、访问控制和 NeMo 分支的 PR 目标与提交差异，必要时调整到 main 并重新验证。当前没有自动合并或发布步骤。
 
 ## 功能与验收依据
 
@@ -24,7 +24,7 @@
 |2.2|已实现且测试通过|[输出检查与双向验证](phase-2.2-report.md)|依赖输入分支|
 |2.3|已实现且测试通过|[双向策略与审计，实测 HTTP 和 Swagger](phase-2.3-report.md)|依赖输出分支|
 |2.4|已实现且测试通过|[认证与限流，真实 HTTP、并发和 Swagger 401](phase-2.4-report.md)|依赖策略与审计分支|
-|2.5|规划中|NeMo 集成评估，记录兼容性与限制|独立环境验证|
+|2.5|已实现且测试通过|[默认 284 项，增强 301 项，真实 IORails、HTTP 和兼容性复验](phase-2.5-report.md)|依赖访问控制分支，增强环境可选|
 |2.6|规划中|安全效果实验与失败样本报告|合成样本标注和固定策略|
 |3|规划中|Docker ARM64 镜像与 Compose 复现|容器环境未核验|
 |4|规划中|CI/CD、检查失败与构建产物证据|可复现容器构建|
