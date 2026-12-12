@@ -1,0 +1,244 @@
+[
+  {
+    "project": "securellm-p35-7c924fbbc9f340829967e2a970d6ea61",
+    "run_id": "7c924fbbc9f340829967e2a970d6ea61",
+    "selection": "native",
+    "round": 1,
+    "timings": {
+      "create_ms": 101.378,
+      "ready_ms": 1368.67,
+      "stop_ms": 409.992,
+      "down_ms": 146.699
+    },
+    "lifecycle": [],
+    "exit_codes": {
+      "gateway-native": 0
+    }
+  },
+  {
+    "project": "securellm-p35-95a881ba93014cb2a1839fd04f2b1a12",
+    "run_id": "95a881ba93014cb2a1839fd04f2b1a12",
+    "selection": "hybrid",
+    "round": 1,
+    "timings": {
+      "create_ms": 95.773,
+      "ready_ms": 1329.85,
+      "stop_ms": 360.233,
+      "down_ms": 139.176
+    },
+    "lifecycle": [],
+    "exit_codes": {
+      "gateway-hybrid": 0
+    }
+  },
+  {
+    "project": "securellm-p35-f1dfd38517cc42229e83d28f6a309ddd",
+    "run_id": "f1dfd38517cc42229e83d28f6a309ddd",
+    "selection": "dual",
+    "round": 1,
+    "timings": {
+      "create_ms": 105.693,
+      "ready_ms": 1509.64,
+      "stop_ms": 430.935,
+      "down_ms": 148.081
+    },
+    "lifecycle": [],
+    "exit_codes": {
+      "gateway-native": 0,
+      "gateway-hybrid": 0
+    }
+  },
+  {
+    "project": "securellm-p35-fdf1f1a06e1643068c7a73c1f2e74ae2",
+    "run_id": "fdf1f1a06e1643068c7a73c1f2e74ae2",
+    "selection": "native",
+    "round": 2,
+    "timings": {
+      "create_ms": 107.236,
+      "ready_ms": 1420.598,
+      "stop_ms": 383.509,
+      "down_ms": 137.298
+    },
+    "lifecycle": [],
+    "exit_codes": {
+      "gateway-native": 0
+    }
+  },
+  {
+    "project": "securellm-p35-ed5deaf5a0f54a2aa8764b31e37b6f22",
+    "run_id": "ed5deaf5a0f54a2aa8764b31e37b6f22",
+    "selection": "hybrid",
+    "round": 2,
+    "timings": {
+      "create_ms": 95.534,
+      "ready_ms": 1462.888,
+      "stop_ms": 426.47,
+      "down_ms": 148.095
+    },
+    "lifecycle": [],
+    "exit_codes": {
+      "gateway-hybrid": 0
+    }
+  },
+  {
+    "project": "securellm-p35-10a28f6dbd4d4003b2d7156aa49a8f93",
+    "run_id": "10a28f6dbd4d4003b2d7156aa49a8f93",
+    "selection": "dual",
+    "round": 2,
+    "timings": {
+      "create_ms": 121.087,
+      "ready_ms": 2649.722,
+      "stop_ms": 467.932,
+      "down_ms": 147.289
+    },
+    "lifecycle": [],
+    "exit_codes": {
+      "gateway-native": 0,
+      "gateway-hybrid": 0
+    }
+  },
+  {
+    "project": "securellm-p35-348e3700aecf4c2196c55c9f8c332c6c",
+    "run_id": "348e3700aecf4c2196c55c9f8c332c6c",
+    "selection": "native",
+    "round": 3,
+    "timings": {
+      "create_ms": 96.534,
+      "ready_ms": 1359.735,
+      "repeat_up_ms": 715.455,
+      "start_ms": 1250.046,
+      "restart_ms": 1575.428,
+      "recreate_ms": 1558.981,
+      "stop_ms": 438.308,
+      "down_ms": 146.96
+    },
+    "lifecycle": [
+      {
+        "operation": "stop",
+        "before": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+        "after": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+        "duration_ms": 398.723
+      },
+      {
+        "operation": "start",
+        "before": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+        "after": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+        "duration_ms": 1250.046
+      },
+      {
+        "operation": "restart",
+        "before": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+        "after": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+        "duration_ms": 1575.428
+      },
+      {
+        "operation": "recreate",
+        "before": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+        "after": "16480b3d2cbf3d724074dfc659e6cfe52227a761fe8d2604e307533d49708efa",
+        "duration_ms": 1558.981
+      }
+    ],
+    "peers_unchanged": [],
+    "quota_elapsed_ms": 1721.683,
+    "exit_codes": {
+      "gateway-native": 0
+    }
+  },
+  {
+    "project": "securellm-p35-d39ab96c4f574c978dfa6ebb355825ba",
+    "run_id": "d39ab96c4f574c978dfa6ebb355825ba",
+    "selection": "hybrid",
+    "round": 3,
+    "timings": {
+      "create_ms": 95.929,
+      "ready_ms": 1462.661,
+      "repeat_up_ms": 712.602,
+      "start_ms": 1338.522,
+      "restart_ms": 1608.284,
+      "recreate_ms": 1793.073,
+      "stop_ms": 394.111,
+      "down_ms": 139.747
+    },
+    "lifecycle": [
+      {
+        "operation": "stop",
+        "before": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+        "after": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+        "duration_ms": 442.242
+      },
+      {
+        "operation": "start",
+        "before": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+        "after": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+        "duration_ms": 1338.522
+      },
+      {
+        "operation": "restart",
+        "before": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+        "after": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+        "duration_ms": 1608.284
+      },
+      {
+        "operation": "recreate",
+        "before": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+        "after": "35b5c83e852a7c75e4806e3644a60163077ac425349d7c95841092ef514f39a2",
+        "duration_ms": 1793.073
+      }
+    ],
+    "peers_unchanged": [],
+    "quota_elapsed_ms": 1756.697,
+    "exit_codes": {
+      "gateway-hybrid": 0
+    }
+  },
+  {
+    "project": "securellm-p35-f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+    "run_id": "f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+    "selection": "dual",
+    "round": 3,
+    "timings": {
+      "create_ms": 97.953,
+      "ready_ms": 1494.657,
+      "repeat_up_ms": 836.177,
+      "start_ms": 1258.076,
+      "restart_ms": 1582.732,
+      "recreate_ms": 1581.066,
+      "stop_ms": 475.504,
+      "down_ms": 160.819
+    },
+    "lifecycle": [
+      {
+        "operation": "stop",
+        "before": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+        "after": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+        "duration_ms": 391.983
+      },
+      {
+        "operation": "start",
+        "before": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+        "after": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+        "duration_ms": 1258.076
+      },
+      {
+        "operation": "restart",
+        "before": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+        "after": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+        "duration_ms": 1582.732
+      },
+      {
+        "operation": "recreate",
+        "before": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+        "after": "f526b5e41bdfd614df634b30e797e0e88422ff253518e9ff2b0289cd68dd590e",
+        "duration_ms": 1581.066
+      }
+    ],
+    "peers_unchanged": [
+      "gateway-hybrid"
+    ],
+    "quota_elapsed_ms": 1743.266,
+    "exit_codes": {
+      "gateway-native": 0,
+      "gateway-hybrid": 0
+    }
+  }
+]

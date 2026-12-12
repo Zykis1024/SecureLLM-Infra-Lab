@@ -1,0 +1,176 @@
+[
+  {
+    "project": "securellm-p35-7c924fbbc9f340829967e2a970d6ea61",
+    "run_id": "7c924fbbc9f340829967e2a970d6ea61",
+    "selection": "native",
+    "round": 1,
+    "network": "securellm-p35-7c924fbbc9f340829967e2a970d6ea61_gateway-network",
+    "source": "integration-client",
+    "target_port": 8000,
+    "lookup": [
+      {
+        "service": "gateway-native",
+        "match": true,
+        "health_only": false,
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843"
+      }
+    ],
+    "http_passed": true
+  },
+  {
+    "project": "securellm-p35-95a881ba93014cb2a1839fd04f2b1a12",
+    "run_id": "95a881ba93014cb2a1839fd04f2b1a12",
+    "selection": "hybrid",
+    "round": 1,
+    "network": "securellm-p35-95a881ba93014cb2a1839fd04f2b1a12_gateway-network",
+    "source": "integration-client",
+    "target_port": 8000,
+    "lookup": [
+      {
+        "service": "gateway-hybrid",
+        "match": true,
+        "health_only": false,
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843"
+      }
+    ],
+    "http_passed": true
+  },
+  {
+    "project": "securellm-p35-f1dfd38517cc42229e83d28f6a309ddd",
+    "run_id": "f1dfd38517cc42229e83d28f6a309ddd",
+    "selection": "dual",
+    "round": 1,
+    "network": "securellm-p35-f1dfd38517cc42229e83d28f6a309ddd_gateway-network",
+    "source": "integration-client",
+    "target_port": 8000,
+    "lookup": [
+      {
+        "service": "gateway-native",
+        "match": true,
+        "health_only": false,
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843"
+      },
+      {
+        "service": "gateway-hybrid",
+        "match": true,
+        "health_only": false,
+        "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0"
+      }
+    ],
+    "http_passed": true
+  },
+  {
+    "project": "securellm-p35-fdf1f1a06e1643068c7a73c1f2e74ae2",
+    "run_id": "fdf1f1a06e1643068c7a73c1f2e74ae2",
+    "selection": "native",
+    "round": 2,
+    "network": "securellm-p35-fdf1f1a06e1643068c7a73c1f2e74ae2_gateway-network",
+    "source": "integration-client",
+    "target_port": 8000,
+    "lookup": [
+      {
+        "service": "gateway-native",
+        "match": true,
+        "health_only": false,
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843"
+      }
+    ],
+    "http_passed": true
+  },
+  {
+    "project": "securellm-p35-ed5deaf5a0f54a2aa8764b31e37b6f22",
+    "run_id": "ed5deaf5a0f54a2aa8764b31e37b6f22",
+    "selection": "hybrid",
+    "round": 2,
+    "network": "securellm-p35-ed5deaf5a0f54a2aa8764b31e37b6f22_gateway-network",
+    "source": "integration-client",
+    "target_port": 8000,
+    "lookup": [
+      {
+        "service": "gateway-hybrid",
+        "match": true,
+        "health_only": false,
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843"
+      }
+    ],
+    "http_passed": true
+  },
+  {
+    "project": "securellm-p35-10a28f6dbd4d4003b2d7156aa49a8f93",
+    "run_id": "10a28f6dbd4d4003b2d7156aa49a8f93",
+    "selection": "dual",
+    "round": 2,
+    "network": "securellm-p35-10a28f6dbd4d4003b2d7156aa49a8f93_gateway-network",
+    "source": "integration-client",
+    "target_port": 8000,
+    "lookup": [
+      {
+        "service": "gateway-native",
+        "match": true,
+        "health_only": false,
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843"
+      },
+      {
+        "service": "gateway-hybrid",
+        "match": true,
+        "health_only": false,
+        "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0"
+      }
+    ],
+    "http_passed": true
+  },
+  {
+    "project": "securellm-p35-348e3700aecf4c2196c55c9f8c332c6c",
+    "run_id": "348e3700aecf4c2196c55c9f8c332c6c",
+    "selection": "native",
+    "round": 3,
+    "network": "securellm-p35-348e3700aecf4c2196c55c9f8c332c6c_gateway-network",
+    "source": "integration-client",
+    "target_port": 8000,
+    "lookup": [
+      {
+        "service": "gateway-native",
+        "match": true,
+        "health_only": true,
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843"
+      }
+    ],
+    "http_passed": true
+  },
+  {
+    "project": "securellm-p35-d39ab96c4f574c978dfa6ebb355825ba",
+    "run_id": "d39ab96c4f574c978dfa6ebb355825ba",
+    "selection": "hybrid",
+    "round": 3,
+    "network": "securellm-p35-d39ab96c4f574c978dfa6ebb355825ba_gateway-network",
+    "source": "integration-client",
+    "target_port": 8000,
+    "lookup": [
+      {
+        "service": "gateway-hybrid",
+        "match": true,
+        "health_only": true,
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843"
+      }
+    ],
+    "http_passed": true
+  },
+  {
+    "project": "securellm-p35-f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+    "run_id": "f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+    "selection": "dual",
+    "round": 3,
+    "network": "securellm-p35-f7fcf61e8d3b4ad7bbdccc0526ff8c2d_gateway-network",
+    "source": "integration-client",
+    "target_port": 8000,
+    "lookup": [
+      {
+        "service": "gateway-native",
+        "match": true,
+        "health_only": true,
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843"
+      }
+    ],
+    "http_passed": true
+  }
+]

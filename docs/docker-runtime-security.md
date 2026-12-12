@@ -16,3 +16,7 @@ Dockerfile 选择解释器、依赖、代码和默认身份。构建得到的镜
 [权限](docker-least-privilege.md)、[写入](docker-readonly-filesystem.md)、[资源](docker-resource-management.md)和[配置](docker-runtime-configuration.md)各有独立证据。`test` 只运行加固组，`compare` 还检查同镜像两组行为。旧脚本继续保留历史行为。
 
 本次仅限本机 Linux ARM64、单进程 Mock。没有验证多租户、集群策略、生产凭据托管或长期运行。回环端口约束入站发布范围，bridge 服务仍可能有外向连接。
+
+## Phase 3.5 · Compose
+
+[编排迁移](docker-compose-runtime.md)保留权限和资源限制，按工作负载另行核对网络、文件与卷。短任务仅保留有限的进程证据。

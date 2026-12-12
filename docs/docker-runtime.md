@@ -58,3 +58,7 @@ run 合并 create 和 start。名称便于人读，ID 精确标识容器，镜�
 ## Phase 3.4 · 容器运行验证
 
 如需正式运行约束，使用 `./scripts/docker/runtime.sh compare native`。本页原始手动命令不自动套用加固参数。新结果按运行编号存入 artifacts/phase-3.4，字段含义见[配置管理](docker-runtime-configuration.md)。
+
+## Phase 3.5 · Compose
+
+独立运行以外可通过[项目启动器](docker-compose-lifecycle.md)管理两套实例。手动和验收项目分别持有生命周期。

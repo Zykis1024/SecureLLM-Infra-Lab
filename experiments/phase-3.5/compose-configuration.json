@@ -1,0 +1,235 @@
+{
+  "services": {
+    "evaluation": {
+      "profiles": [
+        "evaluation"
+      ],
+      "restart": "no",
+      "cap_drop": [
+        "ALL"
+      ],
+      "cpus": 1,
+      "command": [
+        "validate"
+      ],
+      "entrypoint": null,
+      "image": "securellm-evaluation:dba0d2236f6a",
+      "init": false,
+      "mem_limit": "1073741824",
+      "network_mode": "none",
+      "pids_limit": 128,
+      "pull_policy": "never",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges=true"
+      ],
+      "stop_grace_period": "15s",
+      "tmpfs": [
+        "/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      ],
+      "user": "65532:65532",
+      "mounts": [
+        [
+          "volume",
+          "/var/tmp",
+          false
+        ]
+      ]
+    },
+    "evaluation-reader": {
+      "profiles": [
+        "review"
+      ],
+      "restart": "no",
+      "cap_drop": [
+        "ALL"
+      ],
+      "cpus": 1,
+      "command": null,
+      "entrypoint": null,
+      "image": "securellm-evaluation:dba0d2236f6a",
+      "init": false,
+      "mem_limit": "1073741824",
+      "network_mode": "none",
+      "pids_limit": 128,
+      "pull_policy": "never",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges=true"
+      ],
+      "stop_grace_period": "15s",
+      "tmpfs": [
+        "/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      ],
+      "user": "65532:65532",
+      "mounts": [
+        [
+          "volume",
+          "/var/tmp",
+          true
+        ]
+      ]
+    },
+    "gateway-hybrid": {
+      "profiles": [
+        "hybrid"
+      ],
+      "restart": "no",
+      "cap_drop": [
+        "ALL"
+      ],
+      "cpus": 1,
+      "command": null,
+      "entrypoint": null,
+      "image": "securellm-gateway:hybrid-dba0d2236f6a",
+      "init": false,
+      "mem_limit": "1073741824",
+      "networks": {
+        "gateway-network": null
+      },
+      "pids_limit": 128,
+      "pull_policy": "never",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges=true"
+      ],
+      "stop_grace_period": "15s",
+      "tmpfs": [
+        "/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      ],
+      "user": "65532:65532",
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "mounts": [],
+      "rate": [
+        "1",
+        "3"
+      ]
+    },
+    "gateway-native": {
+      "profiles": [
+        "native"
+      ],
+      "restart": "no",
+      "cap_drop": [
+        "ALL"
+      ],
+      "cpus": 1,
+      "command": null,
+      "entrypoint": null,
+      "image": "securellm-gateway:native-dba0d2236f6a",
+      "init": false,
+      "mem_limit": "1073741824",
+      "networks": {
+        "gateway-network": null
+      },
+      "pids_limit": 128,
+      "pull_policy": "never",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges=true"
+      ],
+      "stop_grace_period": "15s",
+      "tmpfs": [
+        "/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      ],
+      "user": "65532:65532",
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "mounts": [],
+      "rate": [
+        "1",
+        "3"
+      ]
+    },
+    "integration-client": {
+      "profiles": [
+        "integration"
+      ],
+      "restart": "no",
+      "cap_drop": [
+        "ALL"
+      ],
+      "cpus": 1,
+      "command": [
+        "native"
+      ],
+      "entrypoint": [
+        "python",
+        "-m",
+        "compose_client"
+      ],
+      "image": "securellm-evaluation:dba0d2236f6a",
+      "init": false,
+      "mem_limit": "1073741824",
+      "networks": {
+        "gateway-network": null
+      },
+      "pids_limit": 128,
+      "pull_policy": "never",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges=true"
+      ],
+      "stop_grace_period": "15s",
+      "tmpfs": [
+        "/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      ],
+      "user": "65532:65532",
+      "mounts": [
+        [
+          "bind",
+          "/app/compose_client.py",
+          true
+        ],
+        [
+          "bind",
+          "/app/parity.py",
+          true
+        ]
+      ]
+    }
+  },
+  "profile_matrix": {
+    "default": [],
+    "native": [
+      "gateway-native"
+    ],
+    "hybrid": [
+      "gateway-hybrid"
+    ],
+    "native+hybrid": [
+      "gateway-hybrid",
+      "gateway-native"
+    ],
+    "evaluation": [
+      "evaluation"
+    ],
+    "integration": [
+      "integration-client"
+    ],
+    "review": [
+      "evaluation-reader"
+    ]
+  },
+  "validation_ms": 399.657,
+  "effective_sha256": "83d57fab9eea2852090948af15723faf830ddd2f81ccca8bca52c31e13333d47",
+  "policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+  "compose_sha256": "d2d09c6cfde235fcdd17347bbe885abc34f391a9cfdd293c51ce64ea751f614a",
+  "client_inputs": {
+    "integration/compose/client.py": "38b4262d9e5a842c6803c4dd8aec636162ba6c4a6b0f86296726685480f0ec5c",
+    "scripts/docker/parity.py": "a0cb65453a8f4a016045aa2ff81073132813fe1c7fe55ea23cea8d330eafc2cc"
+  }
+}

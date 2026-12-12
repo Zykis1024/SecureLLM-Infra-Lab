@@ -21,3 +21,7 @@
 ## Phase 3.4 · 容器运行验证
 
 [运行组对照](../experiments/phase-3.4/behavior-parity.json)先逐轮核对宿主和容器，再比较两组完整规范化对象。数据保留用例名和摘要。不同模式的期望动作可能不同，不能把模式差异记成运行配置回归。
+
+## Phase 3.5 · Compose
+
+[通道比较](../experiments/phase-3.5/behavior-parity.json)增加服务名访问与双实例重放。独立镜像比较使用历史加固摘要。

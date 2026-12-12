@@ -66,3 +66,7 @@ docker --context desktop-linux run --rm --platform linux/arm64 --cpus 2 --memory
 ## Phase 3.4 · 容器运行验证
 
 先运行 `./scripts/docker/runtime.sh validate` 检查策略，再用 `./scripts/docker/runtime.sh inspect all` 核对实际实例，最后用 compare all 对照行为。前两项均不能单独替代[正式验收](phase-3.4-report.md)。
+
+## Phase 3.5 · Compose
+
+[多服务验证](phase-3.5-report.md)在历史冒烟之外增加了 93 项离线检查、跨容器 HTTP 和卷重读。运行 ./scripts/docker/compose.sh verify。

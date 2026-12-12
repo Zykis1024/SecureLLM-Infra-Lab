@@ -78,3 +78,7 @@
 ## Phase 3.4 · 容器运行验证
 
 加固入口只使用本地正式镜像，回环发布服务端口，离线作业关闭网络。默认手动运行不会继承这些选项。详见[运行边界](docker-runtime-security.md)及[受控写入](docker-readonly-filesystem.md)。
+
+## Phase 3.5 · Compose
+
+[Compose 约束](docker-compose-runtime.md)仅适合本机合成测试。回环发布不隔离同桥客户端，禁用外部凭据，配额没有全局一致性。

@@ -1,0 +1,24 @@
+{
+  "main": "c70f727d13881be6eea61ac178762db044656897",
+  "branch": "infra/docker-compose-orchestration",
+  "previous_heads": 12,
+  "tests_before": {
+    "default": 465,
+    "enhanced": 483,
+    "nemo": 18,
+    "docker": 140,
+    "smoke": 14
+  },
+  "tests_after": {
+    "default": 558,
+    "enhanced": 576,
+    "nemo": 18,
+    "docker": 140,
+    "compose": 93
+  },
+  "historical_evidence": [
+    "phase-2.6",
+    "phase-3.3",
+    "phase-3.4"
+  ]
+}

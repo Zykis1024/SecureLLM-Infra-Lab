@@ -23,3 +23,7 @@
 ## Phase 3.4 · 容器运行验证
 
 `./scripts/docker/runtime.sh test hybrid` 在 1 GiB、只读根和 64 MiB 临时目录下验证 SDK 初始化。额外两项请求检查输入、输出规则和审计，见[验收结果](../experiments/phase-3.4/hybrid-validation.json)。
+
+## Phase 3.5 · Compose
+
+[Hybrid 服务](docker-compose-architecture.md)独立加载 NeMo。双网关下也执行 48 项契约对照，限流状态不共享。

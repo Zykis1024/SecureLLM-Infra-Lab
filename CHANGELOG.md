@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+### 2026-12-13 · Phase 3.5
+
+- 用 Compose 编排 Native、Hybrid、离线评测、只读复核与临时客户端。复用原镜像和加固策略。
+- 增加 93 项离线检查，以及服务发现、跨容器 HTTP、定向替换、卷持久化与资源实验。[验收记录](docs/phase-3.5-report.md)。
+
 服务编排按[路线图](docs/docker-roadmap.md)推进。
 
 ## Phase 3.4 · 2026-12-13

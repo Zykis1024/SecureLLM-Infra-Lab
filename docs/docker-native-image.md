@@ -29,3 +29,7 @@ Native 指现有 Python 原生策略。应用接收文本、检查内容并由 M
 ## Phase 3.4 · 容器运行验证
 
 `./scripts/docker/runtime.sh test native` 使用原始固定镜像验证只读根和临时目录。两轮各 22 项。缺少 NeMo 时如果指定增强模式，预期拒绝启动。详见[启动记录](../experiments/phase-3.4/native-validation.json)。
+
+## Phase 3.5 · Compose
+
+[Native 服务](docker-compose-profiles.md)固定历史标签并通过实际 ID 复核。内部 8000 由动态回环端口映射。

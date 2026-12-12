@@ -1,0 +1,239 @@
+{
+  "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+  "jobs": [
+    {
+      "service": "evaluation",
+      "command": "validate",
+      "duration_ms": 703.915,
+      "container": "c86628c5c1605ec66c2b7af04804e186851d24c5b8748652a2e1aa0d88a9ec02",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation",
+      "command": "run",
+      "duration_ms": 743.164,
+      "container": "a1ad53e8470f224db1176c2eead3ebb3ce019468d126152b52979b8ed94363bd",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation-reader",
+      "command": "read",
+      "duration_ms": 188.713,
+      "container": "5748ab3ed2faa5a2f51d2747e96207562b3922c2a455e9117541410192d333f2",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation",
+      "command": "run",
+      "duration_ms": 1224.97,
+      "container": "13afd19b4ebd67d930bcdf6dfb12d159aba74211058f5a9c65a5c8164cc0153b",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation-reader",
+      "command": "read",
+      "duration_ms": 183.758,
+      "container": "54c21c3850b77f92e680641b415edcd7b0235d23b3edeff3905889b3a57094ee",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation",
+      "command": "run",
+      "duration_ms": 1247.681,
+      "container": "715014c972f825f9e79a418d659df4be5e60f4bb7ff34afd652104e231123e5c",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation-reader",
+      "command": "read",
+      "duration_ms": 182.46,
+      "container": "84d8ce92218dd6d70da9fb6c3f210924da774186310b06fcfb2d3aa4fa4b21c3",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation-reader",
+      "command": "read",
+      "duration_ms": 190.775,
+      "container": "1b8f95550c194a98e366a69b59c15031f9d3e31c0101688b6aaaa43e11be240a",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation",
+      "command": "run",
+      "duration_ms": 1261.401,
+      "container": "04bd01df934b77c6698153df42e76135ac9f33429d3a54c13c427382d122f558",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation-reader",
+      "command": "read",
+      "duration_ms": 192.623,
+      "container": "3c940baeb4f1fef1a3f4e7db77ee591564fab59f3b35d96925174c29544714a9",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation-reader",
+      "command": "reproduce",
+      "duration_ms": 682.57,
+      "container": "44757674b2dc09bbbad5297015f71eca3b9656126081bbb6737378d2b33f3e72",
+      "exit_code": 0,
+      "oom_killed": false
+    },
+    {
+      "service": "evaluation-reader",
+      "command": "read",
+      "duration_ms": 184.092,
+      "container": "1a7a54aa077d4d4e40fdd896ff7a0afc6fcdae3e8e5d0039ce43059f2ea41e1b",
+      "exit_code": 0,
+      "oom_killed": false
+    }
+  ],
+  "dataset_sha256": "6f27470e6c9041f37e1dfa34194e14d0e3f6fc28537e01678dc7b719085d13a3",
+  "results": {
+    "native": [
+      {
+        "mode": "native",
+        "valid": 60,
+        "contract": 60,
+        "correct": 50,
+        "model_calls": 55,
+        "nemo_events": 0,
+        "historical_matches": 60,
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "results_sha256": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+        "experiment_id": "67d5dc946c6b4273be3be30d4e2ca3a7"
+      }
+    ],
+    "hybrid": [
+      {
+        "mode": "hybrid",
+        "valid": 60,
+        "contract": 60,
+        "correct": 60,
+        "model_calls": 50,
+        "nemo_events": 100,
+        "historical_matches": 60,
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "results_sha256": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+        "experiment_id": "3f5a7bac2b144fb89916d6aaf781971b"
+      }
+    ],
+    "first": [
+      {
+        "mode": "native",
+        "valid": 60,
+        "contract": 60,
+        "correct": 50,
+        "model_calls": 55,
+        "nemo_events": 0,
+        "historical_matches": 60,
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "results_sha256": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+        "experiment_id": "54a0165551c340d18ba2fc28d8bfd725"
+      },
+      {
+        "mode": "hybrid",
+        "valid": 60,
+        "contract": 60,
+        "correct": 60,
+        "model_calls": 50,
+        "nemo_events": 100,
+        "historical_matches": 60,
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "results_sha256": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+        "experiment_id": "54a0165551c340d18ba2fc28d8bfd725"
+      }
+    ],
+    "second": [
+      {
+        "mode": "native",
+        "valid": 60,
+        "contract": 60,
+        "correct": 50,
+        "model_calls": 55,
+        "nemo_events": 0,
+        "historical_matches": 60,
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "results_sha256": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+        "experiment_id": "0b249736123246299404b134d371f723"
+      },
+      {
+        "mode": "hybrid",
+        "valid": 60,
+        "contract": 60,
+        "correct": 60,
+        "model_calls": 50,
+        "nemo_events": 100,
+        "historical_matches": 60,
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "results_sha256": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+        "experiment_id": "0b249736123246299404b134d371f723"
+      }
+    ]
+  },
+  "reproduced": true
+}
