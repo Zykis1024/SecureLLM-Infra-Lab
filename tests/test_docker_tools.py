@@ -151,3 +151,11 @@ def test_http_timeout(monkeypatch):
 
 def test_deadline():
     assert probe.bounded(0, [sys.executable, "-c", "import time; time.sleep(10)"]) == 124
+
+
+@pytest.mark.parametrize("mode", ["missing", "engine", "remote"])
+def test_native_preflight_from_outside_project(tools, mode):
+    result = tools(mode, "test-native.sh")
+    assert result.returncode == 2
+    assert "[BLOCKED]" in result.stderr
+    assert "Evidence:" not in result.stdout

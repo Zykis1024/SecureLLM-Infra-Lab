@@ -133,7 +133,7 @@ class Local:
         require((raw["Os"], raw["Architecture"]) == ("linux", "arm64"), "image platform")
         require(
             c["Cmd"] == COMMAND.split()
-            and not c["Entrypoint"]
+            and not c.get("Entrypoint")
             and c["WorkingDir"] == "/app"
             and c["User"] == "65532:65532"
             and not c.get("Volumes")
