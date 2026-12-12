@@ -15,7 +15,7 @@
 |3.2|[Native 镜像](phase-3.2-report.md)|[PR #9](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/9) · ARM64 双轮对照通过|构建源 1f7af83 · 实验归档 4211108 · 合并 3bac8be|
 |3.3|[三个目标与缓存](phase-3.3-report.md)|[PR #10](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/10) · [ARM64 三目标通过](../experiments/phase-3.3/)|正式镜像 dba0d22 · 缓存与独立复建 3684496|
 |3.4|[容器运行安全](phase-3.4-report.md)|[PR #11](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/11) · 三目标双配置验证通过|工具 2f53b76 · 归档 f4210d3 · 合并 c70f727|
-|3.5|[Docker Compose](phase-3.5-report.md)|ARM64 多服务与离线持久化通过|工具 6e757f6 · 归档 d4ec116|
+|3.5|[Docker Compose](phase-3.5-report.md)|[PR #12](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/12) · ARM64 多服务与离线持久化通过|工具 6e757f6 · 归档 d4ec116|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 

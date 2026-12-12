@@ -32,3 +32,9 @@
 `./scripts/docker/compose.sh verify` 之外，手动 up dual、status、down 已互相验证。默认 558、增强 576、NeMo 18、Docker 离线 140、Compose 离线 93、基础冒烟 14，集合重叠。锁文件、依赖、Ruff、编译、Shell、历史数据与双轮复现通过。离线测试曾因 HTTP 测试替身缺少上下文管理接口而失败，补齐替身后复测。未把预验收记录混入正式数据。
 
 [启动和资源原始统计](docker-compose-benchmarks.md)使用三次启动，健康中位数约 1.369、1.463 和 1.510 秒，双服务短请求期两网关内存合计约 103 MiB。未测 AMD64、生产并发、高可用或真实推理。进程配额不共享，卷初始化依赖本机驱动，生产密钥和 Kubernetes 需要另行设计。可进入 3.6 统一运维入口设计，本阶段未实现该计划。
+
+## 代码集成与资源复核
+
+[PR #12](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/12) 的[首轮检查](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49009414219)通过。现有工作流在 Ubuntu 上验证默认 Python 环境，实机数据来自本地 ARM64，最终提交状态以 PR 为准。复核了服务选择、端口范围、启动与退出、临时身份处理、卷的读写归属及归档范围。三份历史 SBOM 均通过 CycloneDX 1.6 Schema 核验。
+
+合并前完整回归结束时无 Compose 项目、容器、用户网络、卷或运行中构建。保留 3.2 原始标签和 3.3 三组正式引用。系统显示镜像 563.2 MB、构建缓存 6.081 GB。合并后再测 main，并在没有其他工作时恢复 Desktop 初态。
