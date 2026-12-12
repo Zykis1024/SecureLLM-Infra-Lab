@@ -2,9 +2,9 @@
 
 大模型安全服务与云原生工程实践平台 · Secure LLM Serving & Cloud-Native Engineering
 
-当前里程碑为 **Phase 2.1 · Mock 网关输入检查**。用 FastAPI 接收一组文本消息，校验结构、检查所有消息后，将允许的内容交给模型适配器。Mock 给最后一条用户消息加上 `Mock: ` 前缀。无需模型下载、API 密钥、GPU 或 Docker。
+当前里程碑为 **Phase 2.2 · 非流式输入与输出检查**。用 FastAPI 接收一组文本消息，校验结构、检查所有消息后，将允许的内容交给模型适配器。Mock 给最后一条用户消息加上 `Mock: ` 前缀。网关再检查完整回复，只有放行或脱敏后的文本才会进入成功响应。无需模型下载、API 密钥、GPU 或 Docker。
 
-**只用合成数据，本机运行。** 回复会回显文本。演示规则只覆盖少量合成格式。没有鉴权、限流、输出检查、持久化或审计。不要对外开放，勿输入真实敏感信息。
+**只用合成数据，本机运行。** 回复会回显文本。演示规则只覆盖少量合成格式。没有鉴权、限流、持久化或审计。不要对外开放，勿输入真实敏感信息。
 
 ## 本地启动与首次请求
 
@@ -50,7 +50,25 @@ done
 |MASK|200|`Mock: 邮箱 [EMAIL]，编号 [CUSTOMER_ID]`|
 |BLOCK|403|`input_policy_blocked`，不调用模型|
 
-检查器先查所有角色的 `[DEMO_BLOCK]` 字面标记，再替换测试邮箱（example.com、example.org、example.net）及 `DEMO-CUSTOMER-`、`DEMO-PRIVATE-` 后跟五位数字的演示编号。内部编号如 `DEMO-PRIVATE-67890` 替换为 `[PRIVATE_ID]`。未命中的文本会原样进入模型。见[规则范围与误判示例](docs/security.md)和[本阶段测试证据](docs/phase-2.1-report.md)。
+检查器先查所有角色的 `[DEMO_BLOCK]` 字面标记，再替换测试邮箱（example.com、example.org、example.net）及 `DEMO-CUSTOMER-`、`DEMO-PRIVATE-` 后跟五位数字的演示编号。内部编号如 `DEMO-PRIVATE-67890` 替换为 `[PRIVATE_ID]`。未命中的文本会原样进入模型。见[规则范围与误判示例](docs/security.md)和[输入检查报告](docs/phase-2.1-report.md)。
+
+## 独立验证输出检查
+
+网关对输入和输出分别执行 BLOCK、MASK 或 ALLOW。输入标记 `[DEMO_BLOCK]` 会阻止调用模型。输出标记 `[DEMO_OUTPUT_BLOCK]` 仅在模型回复中触发拒绝，此时不会重新生成。两端共享邮箱和编号脱敏规则。
+
+普通 Mock 回显的邮箱可能在输入阶段就已替换。要单独验证输出检查，在项目根目录另开终端，启动仅位于 tests 下的固定回复应用。使用同一条普通消息请求它，模型返回的合成邮箱和客户编号来自测试替身。
+
+```bash
+.venv/bin/python -m uvicorn fixed_replies:masked_app --app-dir tests --host 127.0.0.1 --port 8001 --no-access-log
+```
+
+```bash
+curl --noproxy '*' -sS -w ' HTTP %{http_code}\n' -H 'Content-Type: application/json' \
+  -d '{"messages":[{"role":"user","content":"请返回一条模拟客户信息"}]}' \
+  http://127.0.0.1:8001/v1/chat/completions
+```
+
+预期 HTTP 200，回复第一行是「测试邮箱 [EMAIL]，」，第二行是「客户编号 [CUSTOMER_ID]。」。按 Ctrl+C 停止测试进程。把启动命令中的 `masked_app` 改成 `blocked_app`，将启动和请求端口都改为 8002，重试同一请求应得到 403 和 `output_policy_blocked`。用完按 Ctrl+C。测试应用在启动时指定回复，正式 API 没有控制返回内容的调试参数。
 
 ## 接口范围
 
@@ -74,11 +92,13 @@ curl --noproxy '*' -i -H 'Content-Type: application/json' \
 |HTTP|error.code|含义|
 |---|---|---|
 |400|invalid_json|JSON 语法错误|
-|403|input_policy_blocked|命中合成拒绝标记|
+|403|input_policy_blocked|输入拒绝，模型未执行|
+|403|output_policy_blocked|输出拒绝，不返回原文|
 |422|invalid_request|字段不满足约定|
 |404、405|http_error|路径或请求方法错误|
 |502|model_error|模型调用失败|
 |503|input_check_failed|输入检查异常，未调用模型|
+|503|output_check_failed|输出检查异常，停止返回模型文本|
 |504|model_timeout|模型调用超时|
 
 ## 开发验证
@@ -92,6 +112,8 @@ uv pip check --cache-dir .uv-cache
 .venv/bin/ruff format --check app tests
 .venv/bin/python -m pytest -q -W error
 ```
+
+本机已通过 74 项自动化测试，并以 HTTPX 和 Swagger UI 验证真实服务。范围、限制与记录见 [Phase 2.2 报告](docs/phase-2.2-report.md)。外部策略配置和审计尚在规划中，见[路线图](docs/roadmap.md)。
 
 ## 阅读顺序
 
