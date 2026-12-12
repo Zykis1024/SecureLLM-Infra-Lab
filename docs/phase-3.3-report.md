@@ -47,6 +47,6 @@ Network none，HTTPX ASGI，容器独立导出与复核。数据集 security/v1�
 
 ## 集成与后续
 
-[按开发分支查询 PR](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pulls?q=is%3Apr+head%3Ainfra%2Fmulti-stage-images) · [GitHub Actions](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/workflows/ci.yml)。PR Head、合并提交和对应检查以远程记录为准。
+[PR #10](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/10) 以 main 为目标。[实验归档 901413d](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/901413d) 与文档 fdb4ab2 均在首次提交范围内。[首次 CI](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/48951079594) 通过。后续仅补充集成记录，最终 Head、合并提交及检查以 [PR 检查](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/10/checks)和 [main 工作流](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/workflows/ci.yml?query=branch%3Amain) 为准。
 
 本次只覆盖 ARM64、本机回环与 Mock。未检验 AMD64、真实模型、多副本、生产密钥或跨容器 HTTP 评测。Phase 3.4 可复用三目标与回归入口，独立检查权限、文件系统和资源边界。本轮未开展该阶段。
