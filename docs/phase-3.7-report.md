@@ -48,3 +48,5 @@
 `390559e` 分离 Compose 引用，`c694798` 增加运维入口，`5208ae2` 增加离线验证，`97c3071` 修复克隆问题。实验归档记录的是合并前结果。PR、主线 Actions、最终 Git 身份和 Docker 状态在远程合并后核验，单列在交付回执。已有 CI 只验证 Python 基础范围，不能替代本机 Docker 证据。
 
 本机可进入[下一阶段设计](ci-cd-readiness.md)。未验证空引擎、AMD64、生产推理、跨主机容错和真实吞吐。见[阶段总结](phase-3-final-report.md)。
+
+[PR #15](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/15) · 实验归档提交 567b21b，首版文档 9b8c732。该版本的 [CI 检查](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49024159694) 已通过。最后一次文档更新与合并后结果以对应提交的 Actions 为准。

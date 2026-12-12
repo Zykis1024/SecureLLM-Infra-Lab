@@ -26,3 +26,5 @@
 |T01|3.7|[Documentation](../experiments/phase-3.7/../../docs/docker-engineering-overview.md)|文档覆盖|技术资料和问答已编写|PASS|Mermaid 仅查结构|
 |U01|3.7|[GitHub Integration](../experiments/phase-3.7/../../docs/phase-3.7-report.md)|合并与主线检查|实验归档时尚未合并|PARTIAL|以 GitHub PR 与最终回执为准|
 |V01|3.7|[Phase 4 Readiness](../experiments/phase-3.7/../../docs/ci-cd-readiness.md)|识别执行器差距|已区分本机和 Ubuntu|PASS|未实施交付|
+
+[PR #15](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/15) · U01 在归档切面为 PARTIAL。完整检查与合并状态请查看关联 PR。
