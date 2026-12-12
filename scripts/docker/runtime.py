@@ -78,7 +78,7 @@ def create(lab, image, settings, publish=True):
         "--name",
         "native-" + uuid4().hex,
         "--memory",
-        "512m",
+        "1g",
         "--cpus",
         "1",
         *options,
@@ -125,7 +125,9 @@ def logs(lab, cid):
 
 
 def stop(lab, cid, port, suite):
+    stopping = monotonic()
     lab.docker("stop", "-t", "10", cid)
+    suite.stop_ms = elapsed(stopping)
     result = state(lab, cid, "{{.State.Status}} {{.State.OOMKilled}} {{.State.ExitCode}}")
     assert result in ("exited false 0", "exited false 143")
     stdout, err = logs(lab, cid)
@@ -144,7 +146,11 @@ def bad_configs(lab, image):
         ("empty", {REGISTRY: "{}"}, "auth_registry_empty"),
         ("malformed", {REGISTRY: "{"}, "auth_config_invalid"),
         ("invalid-limit", {**valid, LIMIT: "0"}, "rate_limit_config_invalid"),
-        ("hybrid", {**valid, MODE: "hybrid"}, "nemo_dependency_missing"),
+        (
+            ("hybrid", {**valid, MODE: "hybrid"}, "nemo_dependency_missing")
+            if lab.target == "native"
+            else ("mode", {**valid, MODE: "invalid"}, "guardrails_mode_invalid")
+        ),
     ):
         t0 = monotonic()
         cid = create(lab, image, settings, False)
@@ -171,7 +177,7 @@ def bad_configs(lab, image):
 
 def lifecycle(lab, image):
     keys = identities()
-    suite = Suite(keys, window=180)
+    suite = Suite(keys, window=180, mode=lab.target)
     t0 = monotonic()
     cid = create(lab, image, keys.settings(limit=1, window=180))
     created = elapsed(t0)
@@ -188,12 +194,14 @@ def lifecycle(lab, image):
         suite.post(c, "first", payload(), 200, "SYNTHETIC_CHAT", ALLOW, "restart")
         suite.post(c, "exhausted", payload(), 429, "rate_limit_exceeded", who="restart")
     code = stop(lab, cid, port, suite)
+    timing["stop_ms"] = suite.stop_ms
     url, port, restart = start(lab, cid, monotonic())
     with httpx.Client(base_url=url, trust_env=False) as c:
         suite.post(c, "after-restart", payload(), 200, "SYNTHETIC_CHAT", ALLOW, "restart")
         assert monotonic() - before < 180
     restart["exit_code"] = stop(lab, cid, port, suite)
     lab.docker("rm", cid)
+    restart["stop_ms"] = suite.stop_ms
     return dict(create_ms=created, **timing, exit_code=code), restart, stats, suite.timings
 
 
@@ -203,8 +211,8 @@ def validate(lab, image):
     requests = []
     for n in (1, 2):
         keys = identities()
-        baseline = host(keys)
-        suite = Suite(keys)
+        baseline = host(keys, lab.target)
+        suite = Suite(keys, mode=lab.target)
         t0 = monotonic()
         cid = create(lab, image, keys.settings(limit=1, window=WINDOW))
         created = elapsed(t0)
@@ -213,13 +221,21 @@ def validate(lab, image):
             suite.run(client)
         code = stop(lab, cid, port, suite)
         lab.docker("rm", cid)
-        rows.append(dict(create_ms=created, **timing, exit_code=code))
+        rows.append(dict(create_ms=created, **timing, stop_ms=suite.stop_ms, exit_code=code))
         result = compare(baseline, suite.records)
+        assert result["total"] == (24 if lab.target == "hybrid" else 22)
         rounds.append(dict(round=n, **result))
         requests.append(suite.timings)
         lab.save(
             "behavior-parity",
-            dict(version=1, image_id=image, limit=1, window_seconds=WINDOW, rounds=rounds),
+            dict(
+                version=1,
+                mode=lab.target,
+                image_id=image,
+                limit=1,
+                window_seconds=WINDOW,
+                rounds=rounds,
+            ),
         )
         print(
             "Round",

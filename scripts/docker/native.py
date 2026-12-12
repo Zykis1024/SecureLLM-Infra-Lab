@@ -1,6 +1,5 @@
 """Local-only image management. Invoke through the preflighted Bash entry points."""
 
-import hashlib
 import json
 import os
 import re
@@ -8,19 +7,27 @@ import signal
 import subprocess
 import sys
 from contextlib import contextmanager
-from datetime import UTC, datetime
 from pathlib import Path
-from tempfile import TemporaryDirectory
-from time import monotonic
 from uuid import uuid4
 
-TAG = "securellm-gateway:native"
-SOURCE = "https://github.com/Zykis1024/SecureLLM-Infra-Lab"
-OWNER = "org.opencontainers.image.source"
-REV = "org.opencontainers.image.revision"
-LABEL = "lab.securellm.phase32"
-INPUTS = ("Dockerfile", ".dockerignore", "uv.lock", "pyproject.toml")
-CONFIG = ("config/security.yaml", "config/nemo/markers.yaml")
+from .images import (
+    DIGEST,
+    INPUTS,
+    OWNER,
+    REV,
+    SOURCE,
+    TARGETS,
+    VARIANT,
+    Build,
+    encoded,
+    inputs,
+    require,
+    sha,
+    tag,
+)
+
+TAG = tag("native")
+LABEL = "lab.securellm.phase33"
 COMMAND = (
     "python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log --workers 1"
 )
@@ -28,42 +35,44 @@ PROBE = """
 import hashlib, json, platform, sys, os
 from pathlib import Path
 from importlib.metadata import distributions
-import fastapi, uvicorn, yaml, pydantic, app.factory
+import fastapi, uvicorn, yaml, pydantic, app.factory, shutil
+if "nemoguardrails" in {d.name.lower() for d in distributions()}:
+    from app.security.nemo import NemoAdapter
+    import asyncio
+    async def check():
+        rail=NemoAdapter()
+        await rail.startup()
+        assert rail.ready
+        await rail.shutdown()
+    asyncio.run(check())
+batch=Path("evaluation").exists()
+if batch:
+    from evaluation.source import image_source
+    source=image_source()
+def bytes_under(folder):
+    return sum(p.stat().st_size for p in Path(folder).rglob("*")
+               if p.is_file() and not p.is_symlink())
+
 print(json.dumps(dict(
     python_version=platform.python_version(), architecture=platform.machine(),
     packages={d.name.lower():d.version for d in distributions()},
+    source=source if batch else None, uv=bool(shutil.which("uv")),
+    bytes={x:bytes_under(x) for x in (".venv","app","config","datasets","evaluation")},
     paths=sorted(p.name for p in Path.cwd().iterdir()),
     files={str(p):hashlib.sha256(p.read_bytes()).hexdigest()
-           for base in ('app','config') for p in Path(base).rglob('*') if p.is_file()},
+           for base in ('app','config','datasets','evaluation')
+           for p in Path(base).rglob('*') if p.is_file()},
     uid=os.getuid(), prefix=sys.prefix)))
 """
 
 
-def require(ok, message):
-    if not ok:
-        raise RuntimeError(message)
-
-
-def inputs():
-    files = [Path(s) for s in INPUTS + CONFIG] + sorted(Path("app").rglob("*.py"))
-    require(Path("app/main.py") in files, "app entry")
-    require(
-        all(f.is_file() and not f.is_symlink() and f.resolve() == f.absolute() for f in files),
-        "build inputs missing or indirect",
-    )
-    return {str(f): hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
-
-
-def git(*args):
-    return subprocess.check_output(["git", *args], text=True, timeout=20).strip()
-
-
 class Local:
-    def __init__(self, ctx):
+    def __init__(self, ctx, target="native"):
+        self.target = target
         self.ctx = ctx
         self.run_id = uuid4().hex
         self.label = f"{LABEL}={self.run_id}"
-        self.out = Path("artifacts/phase-3.2") / self.run_id
+        self.out = Path("artifacts/phase-3.3") / self.run_id
 
     def save(self, name, value):
         (self.out / f"{name}.json").write_text(
@@ -117,199 +126,140 @@ class Local:
             )
             require(
                 labels.get(OWNER) == SOURCE
-                and labels.get("lab.securellm.variant") == "native"
-                and (not revision or labels.get(REV) == revision),
+                and labels.get(VARIANT) == self.target
+                and (
+                    not revision
+                    or (labels.get(REV) or labels.get("lab.securellm.parent")) == revision
+                ),
                 "image tag conflict",
             )
 
-    def inspect(self, ref=TAG):
+    def inspect(self, ref=None):
+        ref = ref or tag(self.target)
+        self.protect(ref)
         raw = json.loads(self.docker("image", "inspect", ref))[0]
         c = raw["Config"]
-        labels = c["Labels"] or {}
+        labels = c["Labels"]
+        files = inputs(self.target)
         require(
-            labels.get(OWNER) == SOURCE and labels.get("lab.securellm.variant") == "native",
-            "image ownership",
+            labels[OWNER] == SOURCE
+            and labels[VARIANT] == self.target
+            and labels[DIGEST] == sha(encoded(files))
+            and re.fullmatch("[a-f0-9]{40}", labels[REV]),
+            "image origin or input drift",
         )
-        require((raw["Os"], raw["Architecture"]) == ("linux", "arm64"), "image platform")
+        require((raw["Os"], raw["Architecture"]) == ("linux", "arm64"), "platform")
         require(
-            c["Cmd"] == COMMAND.split()
-            and not c.get("Entrypoint")
-            and c["WorkingDir"] == "/app"
-            and c["User"] == "65532:65532"
-            and not c.get("Volumes")
-            and sorted(c["ExposedPorts"]) == ["8000/tcp"],
-            "runtime settings",
+            c["User"] == "65532:65532" and c["WorkingDir"] == "/app" and not c.get("Volumes"),
+            "runtime",
         )
-        require(
-            [e for e in c["Env"] if e.startswith("SECURELLM_")]
-            == ["SECURELLM_GUARDRAILS_MODE=native"],
-            "unexpected application environment",
-        )
-        health = c["Healthcheck"]
-        require(
-            health["Test"][:3] == ["CMD", "python", "-c"]
-            and "/health" in health["Test"][3]
-            and health["Retries"] == 3,
-            "health probe",
-        )
+        batch = self.target == "evaluation"
+        health = c.get("Healthcheck")
+        ports = sorted(c.get("ExposedPorts") or {})
+        settings = [x for x in c["Env"] if x.startswith("SECURELLM_")]
+        if batch:
+            require(
+                not health
+                and not ports
+                and not settings
+                and c["Cmd"] == ["--help"]
+                and c["Entrypoint"] == ["python", "-m", "evaluation"],
+                "batch contract",
+            )
+        else:
+            require(
+                c["Cmd"] == COMMAND.split()
+                and not c.get("Entrypoint")
+                and ports == ["8000/tcp"]
+                and settings == ["SECURELLM_GUARDRAILS_MODE=" + self.target]
+                and health["Test"][:3] == ["CMD", "python", "-c"]
+                and "/health" in health["Test"][3]
+                and health["Retries"] == 3,
+                "gateway contract",
+            )
         data = json.loads(
             self.docker(
                 "run",
                 "--rm",
                 "--pull=never",
                 "--network=none",
+                "--memory",
+                "1g",
+                "--cpus",
+                "1",
                 "--label",
                 self.label,
-                raw["Id"],
+                "--entrypoint",
                 "python",
+                raw["Id"],
                 "-c",
                 PROBE,
+                timeout=60,
             )
         )
-        expected = {k: v for k, v in inputs().items() if k not in INPUTS}
-        require(
-            data["paths"] == [".venv", "app", "config", "pyproject.toml", "uv.lock"]
-            and data["files"] == expected,
-            "image files",
-        )
+        expected = {k: v for k, v in files.items() if k not in INPUTS}
+        paths = {".venv", "app", "config"}
+        if batch:
+            paths.update(("datasets", "evaluation", "uv.lock"))
+            require(
+                data["source"]["git_commit"] == labels[REV]
+                and data["source"]["build_inputs_sha256"] == labels[DIGEST],
+                "source record",
+            )
+        require(set(data["paths"]) == paths and data["files"] == expected, "image files")
         require(
             data["uid"] == 65532
             and data["python_version"].startswith("3.12.")
             and data["prefix"] == "/app/.venv"
-            and data["architecture"] == "aarch64",
-            "image interpreter",
+            and data["architecture"] == "aarch64"
+            and not data["uv"],
+            "interpreter",
         )
-        packages = set(data["packages"])
+        packages = data["packages"]
         require(
-            {"uvicorn", "fastapi", "pydantic", "pyyaml"} <= packages
-            and not packages.intersection({"pytest", "ruff", "httpx", "nemoguardrails", "uv"}),
-            "runtime packages",
+            {"uvicorn", "fastapi", "pydantic", "pyyaml"} <= packages.keys()
+            and not {"pytest", "ruff", "uv"}.intersection(packages),
+            "packages",
         )
+        if self.target == "native":
+            require(not {"httpx", "nemoguardrails"}.intersection(packages), "native isolation")
+        else:
+            require(packages["nemoguardrails"] == "0.25.0", "SDK")
+        if batch:
+            require("httpx" in packages, "batch dependencies")
         result = dict(
+            target=self.target,
             reference=ref,
             image_id=raw["Id"],
             source_commit=labels[REV],
             os=raw["Os"],
             architecture=raw["Architecture"],
             image_size_bytes=raw["Size"],
-            layer_count=len(raw["RootFS"]["Layers"]),
+            layers=raw["RootFS"]["Layers"],
             user=c["User"],
             workdir=c["WorkingDir"],
             cmd=c["Cmd"],
+            entrypoint=c.get("Entrypoint"),
             healthcheck=health,
-            ports=sorted(c["ExposedPorts"]),
+            ports=ports,
+            package_count=len(packages),
             runtime=data,
         )
         self.save("image-inspection", result)
         print(
-            "[PASS]",
-            ref,
-            raw["Id"],
-            raw["Size"],
-            "bytes",
-            data["python_version"],
-            data["packages"],
+            "[PASS]", self.target, raw["Id"], raw["Size"], len(packages), "packages", flush=True
         )
         return result
 
     def build(self):
-        hashes = inputs()
-        require(not git("status", "--porcelain"), "clean checkout required")
-        rev = git("rev-parse", "HEAD")
-        require(
-            set(git("ls-files", "--", *hashes).splitlines()) == set(hashes), "untracked input"
-        )
-        version = f"{TAG}-{rev[:12]}"
-        self.protect(TAG)
-        self.protect(version, rev)
-        dockerfile = Path("Dockerfile").read_text()
-        base, digest = dockerfile.split()[1].split("@")
-        uv = re.search(r"from=(ghcr.io/astral-sh/uv:[^,]+)", dockerfile)[1]
-        builder = self.docker("buildx", "inspect", self.ctx)
-        kit = re.search(r"BuildKit version:\s+(\S+)", builder)[1]
-        values = []
-        # Export only approved inputs, even if a developer has ignored local files.
-        with TemporaryDirectory() as scratch:
-            for name, sha in hashes.items():
-                content = Path(name).read_bytes()
-                require(hashlib.sha256(content).hexdigest() == sha, "input changed")
-                target = Path(scratch) / name
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(content)
-            for i in range(2):
-                start = monotonic()
-                output = self.docker(
-                    "buildx",
-                    "build",
-                    "--builder",
-                    self.ctx,
-                    "--platform",
-                    "linux/arm64",
-                    "--load",
-                    "--progress=plain",
-                    "--label",
-                    f"{OWNER}={SOURCE}",
-                    "--label",
-                    f"{REV}={rev}",
-                    "--label",
-                    "lab.securellm.variant=native",
-                    "-t",
-                    version,
-                    scratch,
-                    timeout=600,
-                    both=True,
-                )
-                elapsed = round(monotonic() - start, 3)
-                iid = self.docker("image", "inspect", "--format", "{{.Id}}", version)
-                values.append(
-                    dict(
-                        attempt=i + 1,
-                        duration_seconds=elapsed,
-                        image_id=iid,
-                        exit_code=0,
-                        cached_steps=output.count(" CACHED"),
-                    )
-                )
-                print(values[-1], flush=True)
-        result = self.inspect(version)
-        require(
-            result["source_commit"] == rev
-            and hashes == inputs()
-            and not git("status", "--porcelain"),
-            "build drift",
-        )
-        self.protect(TAG)
-        self.docker("tag", result["image_id"], TAG)
-        require(
-            self.docker("image", "inspect", "--format", "{{.Id}}", TAG) == result["image_id"],
-            "alias mismatch",
-        )
-        self.save(
-            "build-manifest",
-            dict(
-                schema_version="1.0",
-                phase="3.2",
-                source_commit=rev,
-                built_at=datetime.now(UTC).isoformat(),
-                working_tree_clean=True,
-                driver="docker",
-                buildkit=kit,
-                build_platform="linux/arm64",
-                base_image=base,
-                base_image_digest=digest,
-                uv_image=uv,
-                uv_version=uv.split(":")[1].split("@")[0],
-                input_sha256=hashes,
-                context_file_bytes=sum(Path(n).stat().st_size for n in hashes),
-                python_version=result["runtime"]["python_version"],
-                image_id=result["image_id"],
-                image_size_bytes=result["image_size_bytes"],
-                layer_count=result["layer_count"],
-                references=[version, TAG],
-                published_registry_digest=None,
-                builds=values,
-            ),
-        )
+        Build(self).deliver()
+
+    def validate(self, image):
+        if self.target == "evaluation":
+            from .batch import validate
+        else:
+            from .runtime import validate
+        validate(self, image)
 
 
 def interrupt(signum, frame):
@@ -321,22 +271,27 @@ def main():
         raise RuntimeError("Verification requires assertions")
     signal.signal(signal.SIGTERM, interrupt)
     signal.signal(signal.SIGINT, interrupt)
-    ctx, action = sys.argv[1:]
-    require(ctx in {"desktop-linux", "default"}, "context")
-    lab = Local(ctx)
-    lab.out.mkdir(mode=0o700, parents=True)
-    print("Evidence:", lab.out, flush=True)
-    with lab.resources():
-        if action == "build":
-            lab.build()
-        elif action == "inspect":
-            lab.inspect()
-        elif action == "test":
-            from .runtime import validate
+    ctx, action, target = sys.argv[1:]
+    require(
+        ctx in {"desktop-linux", "default"} and target in (*TARGETS, "all"), "context/target"
+    )
+    for choice in TARGETS if target == "all" else (target,):
+        lab = Local(ctx, choice)
+        lab.out.mkdir(mode=0o700, parents=True)
+        print(choice, "Evidence:", lab.out, flush=True)
+        with lab.resources():
+            if action == "build":
+                lab.build()
+            elif action == "inspect":
+                lab.inspect()
+            elif action == "test":
+                lab.validate(lab.inspect()["image_id"])
+            elif action in ("benchmark", "reproduce"):
+                from .benchmark import measure
 
-            validate(lab, lab.inspect()["image_id"])
-        else:
-            raise SystemExit(2)
+                measure(lab, action)
+            else:
+                raise SystemExit(2)
 
 
 if __name__ == "__main__":

@@ -9,6 +9,8 @@ from uuid import UUID
 
 from app.observability.request_context import CHAT
 from app.schemas import ChatResponse, ErrorResponse
+from app.security.nemo import MARKERS, read_markers
+from app.security.pipeline import MODE
 from tests.identities import Identities
 from tests.live_audit import CLIENT_ID, CUSTOMER, EMAIL, PRIVATE, service
 
@@ -55,7 +57,8 @@ def normalized(body, status, answer):
 
 
 class Suite:
-    def __init__(self, keys, window=WINDOW):
+    def __init__(self, keys, window=WINDOW, mode="native"):
+        self.mode = mode
         self.keys = keys
         self.window = window
         self.records = {}
@@ -157,6 +160,24 @@ class Suite:
             "output_policy_blocked",
             ("ALLOW", "BLOCK"),
         )
+        if self.mode == "hybrid":
+            markers = read_markers(MARKERS)
+            self.post(
+                client,
+                "nemo-input",
+                payload(markers.input_marker),
+                403,
+                "input_policy_blocked",
+                ("ALLOW",),
+            )
+            self.post(
+                client,
+                "nemo-output",
+                payload(markers.output_marker),
+                403,
+                "output_policy_blocked",
+                ALLOW,
+            )
         self.post(client, "missing-auth", payload(), 401, "invalid_api_key", who=None)
         self.post(client, "malformed", b'{"SYNTHETIC_JSON":', 400, "invalid_json")
         for name, body in {
@@ -196,7 +217,12 @@ class Suite:
         for line in stdout.splitlines():
             e = json.loads(line)
             assert datetime.fromisoformat(e.pop("timestamp")).tzinfo
-            assert e["event_schema_version"] == 2 and e["policy_version"] == "1.0.0"
+            assert e["policy_version"] == "1.0.0"
+            if self.mode == "hybrid":
+                assert e["event_schema_version"] == 3 and e["engine_mode"] == "hybrid"
+                assert e["engine_config_version"] == "1.0.0"
+            else:
+                assert e["event_schema_version"] == 2 and "engine_mode" not in e
             groups[e.pop("request_id")].append(e)
         assert groups.keys() == self.expected.keys()
         for rid, (name, who, status, actions, retry) in self.expected.items():
@@ -212,21 +238,37 @@ class Suite:
                 assert rate["limit"] == 1 and rate["remaining"] == 0
                 assert rate["window_seconds"] == self.window
                 assert rate.pop("retry_after_seconds", None) == retry
-            assert [e["stage"] for e in checks] == ["INPUT", "OUTPUT"][: len(actions)]
+            trace = []
+            for stage, action in zip(("INPUT", "OUTPUT")[: len(actions)], actions, strict=True):
+                trace.append((stage, "native", action))
+                if self.mode == "hybrid" and action != "BLOCK":
+                    blocked = name == "nemo-" + stage.lower()
+                    trace.append((stage, "nemo", "BLOCK" if blocked else "ALLOW"))
+            assert [
+                (e["stage"], e.get("engine", "native"), e["action"]) for e in checks
+            ] == trace
+            for e in checks:
+                if self.mode == "hybrid":
+                    assert e["engine"] in {"native", "nemo"}
+                if e.get("engine") == "nemo":
+                    assert e.pop("duration_ms") >= 0
             assert all(e["event_type"] == "security_decision" for e in checks)
-            assert tuple(e["action"] for e in checks) == actions
+            if self.mode == "hybrid":
+                self.records[name]["trace"] = trace
             assert end["event_type"] == "request_completed" and end["status_code"] == status
             assert end.pop("duration_ms") >= 0
             self.records[name].update(audit=digest(events), events=len(events), actions=actions)
 
 
-def host(keys):
-    suite = Suite(keys)
+def host(keys, mode="native"):
+    suite = Suite(keys, mode=mode)
 
     def verify(directory, expected, version):
         suite.audit((directory / "stdout").read_text(), (directory / "stderr").read_text())
 
-    with service("access", env=keys.child_env(limit=1, window=WINDOW), verify=verify) as (
+    with service(
+        "access", env={**keys.child_env(limit=1, window=WINDOW), MODE: mode}, verify=verify
+    ) as (
         client,
         _,
     ):
