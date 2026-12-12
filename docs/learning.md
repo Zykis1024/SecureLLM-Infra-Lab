@@ -336,3 +336,7 @@ Protocol 描述“实现应提供哪些方法”。Adapter 将第三方接口转
 ## Phase 3.5 · Compose
 
 [80 问](learning-phase-3.5.md)从服务名、容器 ID 和端口区别开始，最后结合真实替换实验理解状态边界。
+
+## Phase 3.6 · 运维
+
+从[100 问](learning-phase-3.6.md)进入[Make 基础](makefile-fundamentals.md)，再结合[操作手册](operations-runbook.md)和[架构](operations-architecture.md)复盘。

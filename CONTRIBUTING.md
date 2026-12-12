@@ -43,3 +43,9 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 先按照[标注卡](datasets/security/v1/README.md)冻结合成样本，再运行[实验](docs/security-evaluation.md)。更正标签需另建版本并保留原因。临时输出放在 artifacts，提交前核对数据、配置、依赖摘要与执行提交。归档不得含认证信息或真实正文。参阅[安全维护说明](SECURITY.md)。
 
 同步更新 README、变更记录和阶段报告。AI 辅助工作需在[开发记录](docs/ai-development-log.md)中区分用户要求、工具实际执行、人工复核和未验证事项。
+
+## Phase 3.6 开发约定
+
+从已同步的 main 创建独立主题分支。在仓库根目录用 make help 查找入口。准备本机 Python 3.12 和 uv，make setup-all 同步 .venv 与 .venv-nemo。提交前先 make check、make test，增强变更再 make test-enhanced 和 make test-nemo。入口变更要同步帮助和 tests/test_operations.py。
+
+实机变更按[手册](docs/operations-runbook.md)核对 Desktop、镜像和配置。新克隆先 make dev-check，历史环境另跑 make verify。PR 区分未执行、受阻和通过，列出平台、来源、命令、退出与清理证据。报告使用相对链接，标明实测和模拟。新增独立阶段目录，不改历史归档，不提交 artifacts、私有日志或凭据。
