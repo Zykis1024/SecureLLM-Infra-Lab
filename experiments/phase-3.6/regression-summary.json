@@ -1,0 +1,46 @@
+{
+  "benchmark": {
+    "cleaned": true,
+    "dns": 3,
+    "evidence": "aa3a1d0b9be84dd08c12b351ac32dd86",
+    "http_matches": 0,
+    "projects": 9,
+    "reproduced": false
+  },
+  "compose": {
+    "cleaned": true,
+    "dns": 11,
+    "evidence": "ea7ecdb5adf1437daafd15bd761ff5e6",
+    "http_matches": 184,
+    "projects": 10,
+    "reproduced": true
+  },
+  "full_steps": 17,
+  "make_default": {
+    "checks": [],
+    "exit": 0,
+    "group": "formal",
+    "kind": "make",
+    "ms": 8.079,
+    "name": "default",
+    "round": 1
+  },
+  "nested": true,
+  "pre_bootstrap_tests": {
+    "test": 619,
+    "test-compose": 93,
+    "test-docker": 140,
+    "test-enhanced": 637,
+    "test-nemo": 18,
+    "test-ops": 61
+  },
+  "smoke": "PASS",
+  "tests": {
+    "test": 625,
+    "test-compose": 93,
+    "test-docker": 140,
+    "test-enhanced": 643,
+    "test-nemo": 18,
+    "test-ops": 67
+  }
+}

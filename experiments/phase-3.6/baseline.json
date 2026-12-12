@@ -1,0 +1,37 @@
+{
+  "compose_run": "677732ac907b45609dff16168a42a601",
+  "historical_tests": {
+    "compose": 93,
+    "default": 558,
+    "docker": 140,
+    "enhanced": 576,
+    "nemo": 18,
+    "smoke": 14
+  },
+  "main": "1f829ede240d743ada6b15a9c65783f95e8b15a9",
+  "sha256": {
+    "Dockerfile": "2faae7f6abfa1d01e8316d288dc017ccdd066f25a4f242b8670f773c350c35e3",
+    "Makefile": "a5a1363f7b2fb363a94bc3c7afc711865a07682e2b908502a2a1529e88b2ac23",
+    "compose.yaml": "d2d09c6cfde235fcdd17347bbe885abc34f391a9cfdd293c51ce64ea751f614a",
+    "config/docker/runtime.yaml": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+    "scripts/ops/__init__.py": "1704f276a2b23f7e5414e33e80f524683a5b01ac28c607221c9cc09df6654655",
+    "scripts/ops/__main__.py": "6498b0e8a330251dec483e59c26f0935d043ebb949a855342e633570ea204fe7",
+    "scripts/ops/core.py": "1d1c03594aece72713e9b17704af54773aa52fbc00c76f90aca8754950e27fdc",
+    "scripts/ops/environment.py": "76503db0a6204598b8da7264b9d88dbd208eadc5978c82f2de8d37f512d56c39",
+    "scripts/ops/run.sh": "e155aded264c3d021a0747241a3d82fc5a2a21b67dc55e583025f6963045455b",
+    "scripts/ops/services.py": "b82037415d4f36877fb80194c2d284e04c89a06c1d026f19836f71d218a787fc",
+    "scripts/ops/tasks.py": "27d3ec3afdeb3928863d543f53c33bdb2e92cc41310152ab9e5062154d98ed16",
+    "tests/test_operations.py": "a6d7eb01ccaeafd67f32daaebdcf91254c8bb9cedc37faf1c7130e5a4b126716",
+    "uv.lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742"
+  },
+  "tool_revisions": {
+    "acceptance": "53bbe5692a4054892cadce0c2a8505ed01415588",
+    "bootstrap-regression": "4450bd969519c3c3c8c762dd743b31121421d903",
+    "controls": "53bbe5692a4054892cadce0c2a8505ed01415588",
+    "formal": "53bbe5692a4054892cadce0c2a8505ed01415588",
+    "paired": "53bbe5692a4054892cadce0c2a8505ed01415588",
+    "repeat": "4450bd969519c3c3c8c762dd743b31121421d903",
+    "supplement": "53bbe5692a4054892cadce0c2a8505ed01415588",
+    "twice": "4450bd969519c3c3c8c762dd743b31121421d903"
+  }
+}

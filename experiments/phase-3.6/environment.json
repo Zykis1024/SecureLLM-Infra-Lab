@@ -1,0 +1,155 @@
+{
+  "current": [
+    {
+      "architecture": "arm64",
+      "image_id": "sha256:3a95c7695d4972e1db359ce8d8d0bdef5a9c9406283ac94194f710a1f8cbcf89",
+      "image_size_bytes": 230238352,
+      "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+      "os": "linux",
+      "package_count": 15,
+      "python": "3.12.16",
+      "reference": "temporary",
+      "result": "BUILT_AND_TESTED_TEMPORARILY",
+      "source_commit": "53bbe5692a4054892cadce0c2a8505ed01415588",
+      "target": "native"
+    },
+    {
+      "architecture": "arm64",
+      "image_id": "sha256:e0912d636b7f36ee76aa3f73d18809f0aaf92b65fd5fb5d9b1e8be91259b9b10",
+      "image_size_bytes": 507778797,
+      "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+      "os": "linux",
+      "package_count": 67,
+      "python": "3.12.16",
+      "reference": "temporary",
+      "result": "BUILT_AND_TESTED_TEMPORARILY",
+      "source_commit": "53bbe5692a4054892cadce0c2a8505ed01415588",
+      "target": "hybrid"
+    },
+    {
+      "architecture": "arm64",
+      "image_id": "sha256:6090fc1d0f14b8858cbb6d0bf539b2fc90b1fc570dfa82cb9fe0efb0b49dc7be",
+      "image_size_bytes": 508148249,
+      "input_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+      "os": "linux",
+      "package_count": 67,
+      "python": "3.12.16",
+      "reference": "temporary",
+      "result": "BUILT_AND_TESTED_TEMPORARILY",
+      "source_commit": "53bbe5692a4054892cadce0c2a8505ed01415588",
+      "target": "evaluation"
+    }
+  ],
+  "desktop": "4.102.0",
+  "desktop_initial": "stopped",
+  "doctor": {
+    "bash": "3.2.57",
+    "branch": "infra/docker-operations-automation",
+    "clean": true,
+    "commit": "53bbe5692a4054892cadce0c2a8505ed01415588",
+    "context": "desktop-linux",
+    "cpus": 10,
+    "default": "3.12.15",
+    "deps": true,
+    "deps-nemo": true,
+    "directory": "repository root",
+    "docker": "PASS",
+    "engine": [
+      "CLI 29.10.1 API 1.57 darwin/arm64 / Engine 29.10.1 API 1.57 linux/arm64",
+      "CPUs 10 memory 8319430656 storage overlayfs cgroup 2",
+      "Docker Compose version v5.8.1",
+      "github.com/docker/buildx v0.39.0 360040a78d6113dc84e5d4dcdf0f438e1be7a41f",
+      "BuildKit version: v0.35.1"
+    ],
+    "enhanced": "3.12.15",
+    "files": {
+      "Dockerfile": true,
+      "compose.yaml": true,
+      "config/docker/runtime.yaml": true
+    },
+    "free_bytes": 706073362432,
+    "git": "2.54.0",
+    "images": [
+      {
+        "available": true,
+        "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+        "id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+        "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "matches": true,
+        "reference": "securellm-gateway:native-dba0d2236f6a",
+        "target": "native"
+      },
+      {
+        "available": true,
+        "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+        "id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+        "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "matches": true,
+        "reference": "securellm-gateway:hybrid-dba0d2236f6a",
+        "target": "hybrid"
+      },
+      {
+        "available": true,
+        "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+        "id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+        "input_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+        "matches": true,
+        "reference": "securellm-evaluation:dba0d2236f6a",
+        "target": "evaluation"
+      }
+    ],
+    "lock": true,
+    "machine": "arm64",
+    "make": "3.81",
+    "manual_record": false,
+    "nemo": "0.25.0",
+    "os": "27.2.1",
+    "pytest": "9.2.0",
+    "python": "3.12.15",
+    "ram_bytes": 25769803776,
+    "ruff": "0.17.7",
+    "system": "Darwin",
+    "uv": "0.13.1"
+  },
+  "pinned": [
+    {
+      "architecture": "arm64",
+      "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+      "image_size_bytes": 230238349,
+      "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+      "os": "linux",
+      "package_count": 15,
+      "python": "3.12.16",
+      "reference": "securellm-gateway:native-dba0d2236f6a",
+      "result": "REUSED",
+      "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "target": "native"
+    },
+    {
+      "architecture": "arm64",
+      "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+      "image_size_bytes": 507778814,
+      "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+      "os": "linux",
+      "package_count": 67,
+      "python": "3.12.16",
+      "reference": "securellm-gateway:hybrid-dba0d2236f6a",
+      "result": "REUSED",
+      "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "target": "hybrid"
+    },
+    {
+      "architecture": "arm64",
+      "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "image_size_bytes": 508148256,
+      "input_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+      "os": "linux",
+      "package_count": 67,
+      "python": "3.12.16",
+      "reference": "securellm-evaluation:dba0d2236f6a",
+      "result": "REUSED",
+      "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "target": "evaluation"
+    }
+  ]
+}

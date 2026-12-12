@@ -1,0 +1,436 @@
+[
+  {
+    "description": "List tasks (default)",
+    "direct": true,
+    "group": "General",
+    "name": "help",
+    "nested": false
+  },
+  {
+    "description": "Show project and tool versions",
+    "direct": true,
+    "group": "General",
+    "name": "version",
+    "nested": true
+  },
+  {
+    "description": "Report Python and Docker prerequisites",
+    "direct": true,
+    "group": "General",
+    "name": "doctor",
+    "nested": true
+  },
+  {
+    "description": "Check the two Python environments",
+    "direct": true,
+    "group": "General",
+    "name": "doctor-python",
+    "nested": true
+  },
+  {
+    "description": "Check local Desktop, tools and images",
+    "direct": true,
+    "group": "General",
+    "name": "doctor-docker",
+    "nested": true
+  },
+  {
+    "description": "Check environment and managed state",
+    "direct": true,
+    "group": "General",
+    "name": "diagnose",
+    "nested": true
+  },
+  {
+    "description": "Sync locked default environment",
+    "direct": true,
+    "group": "Environment",
+    "name": "setup",
+    "nested": false
+  },
+  {
+    "description": "Sync locked NeMo environment",
+    "direct": true,
+    "group": "Environment",
+    "name": "setup-nemo",
+    "nested": false
+  },
+  {
+    "description": "Prepare both virtual environments",
+    "direct": true,
+    "group": "Environment",
+    "name": "setup-all",
+    "nested": false
+  },
+  {
+    "description": "Run Ruff checks",
+    "direct": true,
+    "group": "Quality",
+    "name": "lint",
+    "nested": true
+  },
+  {
+    "description": "Check formatting",
+    "direct": true,
+    "group": "Quality",
+    "name": "format-check",
+    "nested": true
+  },
+  {
+    "description": "Apply formatting to project Python files",
+    "direct": true,
+    "group": "Quality",
+    "name": "format",
+    "nested": false
+  },
+  {
+    "description": "Compile project modules",
+    "direct": true,
+    "group": "Quality",
+    "name": "compile",
+    "nested": true
+  },
+  {
+    "description": "Check lock, dependencies, Ruff, Python and shell",
+    "direct": true,
+    "group": "Quality",
+    "name": "check",
+    "nested": false
+  },
+  {
+    "description": "Run default tests",
+    "direct": true,
+    "group": "Testing",
+    "name": "test",
+    "nested": true
+  },
+  {
+    "description": "Run enhanced tests and integrations",
+    "direct": true,
+    "group": "Testing",
+    "name": "test-enhanced",
+    "nested": true
+  },
+  {
+    "description": "Run real SDK tests",
+    "direct": true,
+    "group": "Testing",
+    "name": "test-nemo",
+    "nested": true
+  },
+  {
+    "description": "Run historical offline Docker tests",
+    "direct": true,
+    "group": "Testing",
+    "name": "test-docker",
+    "nested": true
+  },
+  {
+    "description": "Run offline Compose tests",
+    "direct": true,
+    "group": "Testing",
+    "name": "test-compose",
+    "nested": true
+  },
+  {
+    "description": "Run offline operations tests",
+    "direct": true,
+    "group": "Testing",
+    "name": "test-ops",
+    "nested": true
+  },
+  {
+    "description": "Run default and enhanced suites",
+    "direct": true,
+    "group": "Testing",
+    "name": "test-all",
+    "nested": false
+  },
+  {
+    "description": "Validate and reuse the three historical images",
+    "direct": true,
+    "group": "Images",
+    "name": "build",
+    "nested": true
+  },
+  {
+    "description": "Validate and reuse historical Native",
+    "direct": true,
+    "group": "Images",
+    "name": "build-native",
+    "nested": true
+  },
+  {
+    "description": "Validate and reuse historical Hybrid",
+    "direct": true,
+    "group": "Images",
+    "name": "build-hybrid",
+    "nested": true
+  },
+  {
+    "description": "Validate and reuse historical Evaluation",
+    "direct": true,
+    "group": "Images",
+    "name": "build-evaluation",
+    "nested": true
+  },
+  {
+    "description": "Build and test current HEAD under temporary tags",
+    "direct": true,
+    "group": "Images",
+    "name": "dev-check",
+    "nested": true
+  },
+  {
+    "description": "List project image identities and availability",
+    "direct": true,
+    "group": "Images",
+    "name": "images",
+    "nested": true
+  },
+  {
+    "description": "Probe all pinned images",
+    "direct": true,
+    "group": "Images",
+    "name": "inspect",
+    "nested": true
+  },
+  {
+    "description": "Probe Native",
+    "direct": true,
+    "group": "Images",
+    "name": "inspect-native",
+    "nested": true
+  },
+  {
+    "description": "Probe Hybrid",
+    "direct": true,
+    "group": "Images",
+    "name": "inspect-hybrid",
+    "nested": true
+  },
+  {
+    "description": "Probe Evaluation",
+    "direct": true,
+    "group": "Images",
+    "name": "inspect-evaluation",
+    "nested": true
+  },
+  {
+    "description": "Run infrastructure smoke checks",
+    "direct": true,
+    "group": "Images",
+    "name": "smoke",
+    "nested": true
+  },
+  {
+    "description": "Validate local runtime policy",
+    "direct": true,
+    "group": "Images",
+    "name": "runtime-validate",
+    "nested": true
+  },
+  {
+    "description": "Inspect hardened runtimes",
+    "direct": true,
+    "group": "Images",
+    "name": "runtime-inspect",
+    "nested": true
+  },
+  {
+    "description": "Test all hardened profiles",
+    "direct": true,
+    "group": "Images",
+    "name": "runtime-test",
+    "nested": true
+  },
+  {
+    "description": "Test hardened Native",
+    "direct": true,
+    "group": "Images",
+    "name": "runtime-test-native",
+    "nested": true
+  },
+  {
+    "description": "Test hardened Hybrid",
+    "direct": true,
+    "group": "Images",
+    "name": "runtime-test-hybrid",
+    "nested": true
+  },
+  {
+    "description": "Test hardened Evaluation",
+    "direct": true,
+    "group": "Images",
+    "name": "runtime-test-evaluation",
+    "nested": true
+  },
+  {
+    "description": "Check Compose configuration and profiles",
+    "direct": true,
+    "group": "Services",
+    "name": "compose-validate",
+    "nested": true
+  },
+  {
+    "description": "Start Native",
+    "direct": true,
+    "group": "Services",
+    "name": "up",
+    "nested": true
+  },
+  {
+    "description": "Start Native",
+    "direct": true,
+    "group": "Services",
+    "name": "up-native",
+    "nested": true
+  },
+  {
+    "description": "Start Hybrid",
+    "direct": true,
+    "group": "Services",
+    "name": "up-hybrid",
+    "nested": true
+  },
+  {
+    "description": "Start both gateways",
+    "direct": true,
+    "group": "Services",
+    "name": "up-dual",
+    "nested": true
+  },
+  {
+    "description": "Show managed service states and endpoints",
+    "direct": true,
+    "group": "Services",
+    "name": "status",
+    "nested": true
+  },
+  {
+    "description": "Show current loopback API URLs",
+    "direct": true,
+    "group": "Services",
+    "name": "ports",
+    "nested": true
+  },
+  {
+    "description": "Check HTTP and Docker health",
+    "direct": true,
+    "group": "Services",
+    "name": "health",
+    "nested": true
+  },
+  {
+    "description": "Show only sanitized event summaries (TAIL=1..200)",
+    "direct": true,
+    "group": "Services",
+    "name": "logs",
+    "nested": true
+  },
+  {
+    "description": "Sample service CPU, memory, PIDs and IO",
+    "direct": true,
+    "group": "Services",
+    "name": "stats",
+    "nested": true
+  },
+  {
+    "description": "Restart managed gateways",
+    "direct": true,
+    "group": "Services",
+    "name": "restart",
+    "nested": true
+  },
+  {
+    "description": "Replace managed gateways and rotate synthetic identities",
+    "direct": true,
+    "group": "Services",
+    "name": "recreate",
+    "nested": true
+  },
+  {
+    "description": "Remove the managed manual project",
+    "direct": true,
+    "group": "Services",
+    "name": "down",
+    "nested": true
+  },
+  {
+    "description": "Run offline paired evaluation and export",
+    "direct": true,
+    "group": "Evaluation",
+    "name": "evaluate",
+    "nested": true
+  },
+  {
+    "description": "Compare archived paired results",
+    "direct": true,
+    "group": "Evaluation",
+    "name": "reproduce",
+    "nested": true
+  },
+  {
+    "description": "Run two rounds of dual gateway HTTP contracts",
+    "direct": true,
+    "group": "Evaluation",
+    "name": "integration",
+    "nested": true
+  },
+  {
+    "description": "Measure three local topologies",
+    "direct": true,
+    "group": "Evaluation",
+    "name": "benchmark",
+    "nested": true
+  },
+  {
+    "description": "Run quality and operations tests without Docker",
+    "direct": true,
+    "group": "Verification",
+    "name": "verify-fast",
+    "nested": false
+  },
+  {
+    "description": "Check both environments and all Python tests",
+    "direct": true,
+    "group": "Verification",
+    "name": "verify-python",
+    "nested": false
+  },
+  {
+    "description": "Run real infrastructure and hardened checks",
+    "direct": true,
+    "group": "Verification",
+    "name": "verify-docker",
+    "nested": false
+  },
+  {
+    "description": "Run the full ten-project Compose suite",
+    "direct": true,
+    "group": "Verification",
+    "name": "verify-compose",
+    "nested": true
+  },
+  {
+    "description": "Run full acceptance with a JSON report",
+    "direct": true,
+    "group": "Verification",
+    "name": "verify",
+    "nested": false
+  },
+  {
+    "description": "Preview disposable Python cache files",
+    "direct": true,
+    "group": "Maintenance",
+    "name": "clean-dry-run",
+    "nested": true
+  },
+  {
+    "description": "Remove only eligible local Python bytecode",
+    "direct": true,
+    "group": "Maintenance",
+    "name": "clean",
+    "nested": true
+  }
+]

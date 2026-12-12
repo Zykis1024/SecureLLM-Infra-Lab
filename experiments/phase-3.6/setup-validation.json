@@ -1,0 +1,302 @@
+{
+  "existing": [
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 10.576,
+          "name": "sync",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 7.176,
+          "name": "deps",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "formal",
+      "kind": "make",
+      "ms": 50.291,
+      "name": "setup",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 11.557,
+          "name": "sync-nemo",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 8.763,
+          "name": "deps-nemo",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "formal",
+      "kind": "make",
+      "ms": 52.213,
+      "name": "setup-nemo",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 10.014,
+          "name": "sync",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 6.84,
+          "name": "deps",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 10.255,
+          "name": "sync-nemo",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 9.153,
+          "name": "deps-nemo",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "formal",
+      "kind": "make",
+      "ms": 68.18,
+      "name": "setup-all",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 10.434,
+          "name": "sync",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 7.125,
+          "name": "deps",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "formal",
+      "kind": "make",
+      "ms": 51.776,
+      "name": "setup",
+      "round": 2
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 10.927,
+          "name": "sync-nemo",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 8.554,
+          "name": "deps-nemo",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "formal",
+      "kind": "make",
+      "ms": 51.215,
+      "name": "setup-nemo",
+      "round": 2
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 9.749,
+          "name": "sync",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 6.753,
+          "name": "deps",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 10.288,
+          "name": "sync-nemo",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 8.597,
+          "name": "deps-nemo",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "formal",
+      "kind": "make",
+      "ms": 67.069,
+      "name": "setup-all",
+      "round": 2
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 18.409,
+          "name": "sync",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 10.748,
+          "name": "deps",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 22.204,
+          "name": "sync-nemo",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 16.595,
+          "name": "deps-nemo",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "bootstrap-regression",
+      "kind": "make",
+      "ms": 99.212,
+      "name": "setup-all",
+      "round": 1
+    }
+  ],
+  "isolated_snapshot": {
+    "bootstrap": [
+      {
+        "exit": 0,
+        "ms": 5283.118,
+        "name": "setup-all"
+      },
+      {
+        "exit": 0,
+        "ms": 75.145,
+        "name": "setup-all"
+      },
+      {
+        "exit": 0,
+        "ms": 398.98,
+        "name": "format"
+      },
+      {
+        "exit": 0,
+        "ms": 56.663,
+        "name": "format-check"
+      }
+    ],
+    "dry_runs": [
+      "help",
+      "version",
+      "doctor",
+      "doctor-python",
+      "doctor-docker",
+      "diagnose",
+      "setup",
+      "setup-nemo",
+      "setup-all",
+      "lint",
+      "format-check",
+      "format",
+      "compile",
+      "check",
+      "test",
+      "test-enhanced",
+      "test-nemo",
+      "test-docker",
+      "test-compose",
+      "test-ops",
+      "test-all",
+      "build",
+      "build-native",
+      "build-hybrid",
+      "build-evaluation",
+      "dev-check",
+      "images",
+      "inspect",
+      "inspect-native",
+      "inspect-hybrid",
+      "inspect-evaluation",
+      "smoke",
+      "runtime-validate",
+      "runtime-inspect",
+      "runtime-test",
+      "runtime-test-native",
+      "runtime-test-hybrid",
+      "runtime-test-evaluation",
+      "compose-validate",
+      "up",
+      "up-native",
+      "up-hybrid",
+      "up-dual",
+      "status",
+      "ports",
+      "health",
+      "logs",
+      "stats",
+      "restart",
+      "recreate",
+      "down",
+      "evaluate",
+      "reproduce",
+      "integration",
+      "benchmark",
+      "verify-fast",
+      "verify-python",
+      "verify-docker",
+      "verify-compose",
+      "verify",
+      "clean-dry-run",
+      "clean"
+    ]
+  }
+}

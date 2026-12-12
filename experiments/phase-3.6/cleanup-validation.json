@@ -1,0 +1,94 @@
+{
+  "clean": [
+    {
+      "action": "deleted",
+      "by_root": {
+        "app": 20,
+        "evaluation": 8,
+        "integration": 3,
+        "scripts": 22,
+        "tests": 27
+      },
+      "bytes_before": null,
+      "count": 80,
+      "protected": "environments, data, evidence and Docker resources",
+      "scope": "tracked Python modules only"
+    },
+    {
+      "action": "deleted",
+      "by_root": {},
+      "bytes_before": null,
+      "count": 0,
+      "protected": "environments, data, evidence and Docker resources",
+      "scope": "tracked Python modules only"
+    }
+  ],
+  "manually_released": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2
+  ],
+  "preview": {
+    "action": "preview",
+    "by_root": {
+      "app": 20,
+      "evaluation": 8,
+      "integration": 3,
+      "scripts": 22,
+      "tests": 27
+    },
+    "bytes_before": 757323,
+    "count": 80,
+    "protected": "environments, data, evidence and Docker resources",
+    "scope": "tracked Python modules only"
+  },
+  "projects": [
+    {
+      "cleanup": true,
+      "project": "securellm-p35-9ee26ec6c557486da00b15342cb2d824"
+    },
+    {
+      "cleanup": true,
+      "project": "securellm-p35-ff8d50122ea244f2b7da5dbc87aba490"
+    },
+    {
+      "cleanup": true,
+      "project": "securellm-p35-ae2bc0cc440c4a3aa7b83400261745b2"
+    },
+    {
+      "cleanup": true,
+      "project": "securellm-p35-4c963205d4bb4b83b8bd9387d6506856"
+    },
+    {
+      "cleanup": true,
+      "project": "securellm-p35-85ff392ac5e24815a323c772b6e14e6d"
+    },
+    {
+      "cleanup": true,
+      "project": "securellm-p35-928c74421bea48b78c019118b6867177"
+    },
+    {
+      "cleanup": true,
+      "project": "securellm-p35-3b1b1a49b3db4f38a5c13099885a9fdf"
+    },
+    {
+      "cleanup": true,
+      "project": "securellm-p35-204f9c09f0b343df9d0a27cb8b39cafb"
+    },
+    {
+      "cleanup": true,
+      "project": "securellm-p35-cfc003d890984e058c45c6e902fbfa9f"
+    },
+    {
+      "cleanup": true,
+      "project": "securellm-p35-aee0a5796c3240c4b8aba68ba1997917"
+    }
+  ]
+}

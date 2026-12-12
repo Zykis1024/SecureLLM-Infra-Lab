@@ -1,0 +1,58 @@
+{
+  "expected_failures": [
+    {
+      "checks": [
+        {
+          "code": 4,
+          "details": {},
+          "duration_ms": 673.251,
+          "hint": "Mode conflict. Stop the current project explicitly.",
+          "name": "up-native",
+          "raw_exit": null,
+          "status": "FAIL"
+        }
+      ],
+      "exit": 2,
+      "group": "formal",
+      "kind": "make",
+      "ms": 724.871,
+      "name": "up-native",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 5,
+          "details": {},
+          "duration_ms": 659.604,
+          "hint": "No managed service. Use make up.",
+          "name": "health",
+          "raw_exit": null,
+          "status": "FAIL"
+        }
+      ],
+      "exit": 2,
+      "group": "formal",
+      "kind": "make",
+      "ms": 704.442,
+      "name": "health",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 2,
+          "hint": "TAIL must be 1..200",
+          "status": "FAIL"
+        }
+      ],
+      "exit": 2,
+      "group": "formal",
+      "kind": "make",
+      "ms": 33.815,
+      "name": "logs TAIL=9999",
+      "round": 1
+    }
+  ],
+  "simulated": "tests/test_operations.py: ownership, child exit, invalid state, interrupt, timeout, partial cleanup, readiness"
+}

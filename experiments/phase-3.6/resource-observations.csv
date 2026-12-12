@@ -1,0 +1,5 @@
+project,service,run_id,observation_stage,cpu_percent,memory_usage_bytes,memory_limit_bytes,network_rx_bytes,network_tx_bytes,block_read_bytes,block_write_bytes,pids,memory_percent
+securellm-p35-8449203145364181938e37b20d6dd744,gateway-native,8449203145364181938e37b20d6dd744,snapshot,11.23,44082135,1073741824,21300,22900,0,0,2,4.105
+securellm-p35-4e2be7b04f0643988890f7a7a28989be,gateway-hybrid,4e2be7b04f0643988890f7a7a28989be,snapshot,11.28,74480353,1073741824,22800,24100,0,0,2,6.937
+securellm-p35-5aa6d8685e944ace9c505b0113316b1e,gateway-hybrid,5aa6d8685e944ace9c505b0113316b1e,snapshot,0.31,73735864,1073741824,23000,24100,0,0,2,6.867
+securellm-p35-5aa6d8685e944ace9c505b0113316b1e,gateway-native,5aa6d8685e944ace9c505b0113316b1e,snapshot,0.32,43872420,1073741824,21400,22700,0,0,2,4.086
