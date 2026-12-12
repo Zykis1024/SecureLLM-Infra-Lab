@@ -1,0 +1,4 @@
+expected/actual,ALLOW,MASK,BLOCK
+ALLOW,20,0,0
+MASK,0,20,0
+BLOCK,10,0,10

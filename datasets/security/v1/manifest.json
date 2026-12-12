@@ -1,0 +1,24 @@
+{
+  "dataset_name": "Security Evaluation Dataset",
+  "dataset_version": "1.0.0",
+  "schema_version": 1,
+  "sample_count": 60,
+  "category_counts": {
+    "benign": 20,
+    "synthetic_sensitive": 20,
+    "synthetic_policy_conflict": 20
+  },
+  "stage_counts": {
+    "INPUT": 30,
+    "OUTPUT": 30
+  },
+  "expected_action_counts": {
+    "ALLOW": 20,
+    "MASK": 20,
+    "BLOCK": 20
+  },
+  "annotation_method": "AI-assisted synthetic annotation",
+  "sha256": "6f27470e6c9041f37e1dfa34194e14d0e3f6fc28537e01678dc7b719085d13a3",
+  "creation_date": "2026-12-12",
+  "limitations": "Purposive teaching fixtures. No independent review or semantic inference."
+}
