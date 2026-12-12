@@ -1,0 +1,250 @@
+{
+  "native": {
+    "create_ms": {
+      "count": 3,
+      "minimum": 96.534,
+      "median": 101.378,
+      "maximum": 107.236,
+      "docker": {
+        "count": 3,
+        "minimum": 31.672,
+        "median": 31.933,
+        "maximum": 35.598
+      },
+      "delta_ms": 69.445,
+      "change_percent": 217.471
+    },
+    "ready_ms": {
+      "count": 3,
+      "minimum": 1359.735,
+      "median": 1368.67,
+      "maximum": 1420.598
+    },
+    "stop_ms": {
+      "count": 3,
+      "minimum": 383.509,
+      "median": 409.992,
+      "maximum": 438.308,
+      "docker": {
+        "count": 3,
+        "minimum": 256.689,
+        "median": 261.827,
+        "maximum": 269.246
+      },
+      "delta_ms": 148.165,
+      "change_percent": 56.589
+    },
+    "down_ms": {
+      "count": 3,
+      "minimum": 137.298,
+      "median": 146.699,
+      "maximum": 146.96
+    },
+    "restart_ms": {
+      "count": 1,
+      "minimum": 1575.428,
+      "median": 1575.428,
+      "maximum": 1575.428
+    },
+    "recreate_ms": {
+      "count": 1,
+      "minimum": 1558.981,
+      "median": 1558.981,
+      "maximum": 1558.981
+    },
+    "running_ms": {
+      "count": 3,
+      "minimum": 329.481,
+      "median": 343.031,
+      "maximum": 405.993,
+      "docker": {
+        "count": 3,
+        "minimum": 106.002,
+        "median": 107.853,
+        "maximum": 108.921
+      },
+      "delta_ms": 235.178,
+      "change_percent": 218.054
+    },
+    "http_ms": {
+      "count": 3,
+      "minimum": 769.307,
+      "median": 788.201,
+      "maximum": 846.471,
+      "docker": {
+        "count": 3,
+        "minimum": 645.141,
+        "median": 657.728,
+        "maximum": 672.309
+      },
+      "delta_ms": 130.473,
+      "change_percent": 19.837
+    },
+    "healthy_ms": {
+      "count": 3,
+      "minimum": 1359.735,
+      "median": 1368.67,
+      "maximum": 1420.598,
+      "docker": {
+        "count": 3,
+        "minimum": 1238.65,
+        "median": 1244.247,
+        "maximum": 1253.415
+      },
+      "delta_ms": 124.423,
+      "change_percent": 10.0
+    }
+  },
+  "hybrid": {
+    "create_ms": {
+      "count": 3,
+      "minimum": 95.534,
+      "median": 95.773,
+      "maximum": 95.929,
+      "docker": {
+        "count": 3,
+        "minimum": 34.24,
+        "median": 37.036,
+        "maximum": 37.593
+      },
+      "delta_ms": 58.737,
+      "change_percent": 158.594
+    },
+    "ready_ms": {
+      "count": 3,
+      "minimum": 1329.85,
+      "median": 1462.661,
+      "maximum": 1462.888
+    },
+    "stop_ms": {
+      "count": 3,
+      "minimum": 360.233,
+      "median": 394.111,
+      "maximum": 426.47,
+      "docker": {
+        "count": 3,
+        "minimum": 360.973,
+        "median": 395.671,
+        "maximum": 430.926
+      },
+      "delta_ms": -1.56,
+      "change_percent": -0.394
+    },
+    "down_ms": {
+      "count": 3,
+      "minimum": 139.176,
+      "median": 139.747,
+      "maximum": 148.095
+    },
+    "restart_ms": {
+      "count": 1,
+      "minimum": 1608.284,
+      "median": 1608.284,
+      "maximum": 1608.284
+    },
+    "recreate_ms": {
+      "count": 1,
+      "minimum": 1793.073,
+      "median": 1793.073,
+      "maximum": 1793.073
+    },
+    "running_ms": {
+      "count": 3,
+      "minimum": 335.654,
+      "median": 339.188,
+      "maximum": 341.406,
+      "docker": {
+        "count": 3,
+        "minimum": 108.424,
+        "median": 111.252,
+        "maximum": 112.108
+      },
+      "delta_ms": 227.936,
+      "change_percent": 204.883
+    },
+    "http_ms": {
+      "count": 3,
+      "minimum": 1297.548,
+      "median": 1299.06,
+      "maximum": 1304.009,
+      "docker": {
+        "count": 3,
+        "minimum": 1177.01,
+        "median": 1178.486,
+        "maximum": 1183.723
+      },
+      "delta_ms": 120.574,
+      "change_percent": 10.231
+    },
+    "healthy_ms": {
+      "count": 3,
+      "minimum": 1329.85,
+      "median": 1462.661,
+      "maximum": 1462.888,
+      "docker": {
+        "count": 3,
+        "minimum": 1201.391,
+        "median": 1208.207,
+        "maximum": 1342.381
+      },
+      "delta_ms": 254.454,
+      "change_percent": 21.06
+    }
+  },
+  "dual": {
+    "create_ms": {
+      "count": 3,
+      "minimum": 97.953,
+      "median": 105.693,
+      "maximum": 121.087
+    },
+    "ready_ms": {
+      "count": 3,
+      "minimum": 1494.657,
+      "median": 1509.64,
+      "maximum": 2649.722
+    },
+    "stop_ms": {
+      "count": 3,
+      "minimum": 430.935,
+      "median": 467.932,
+      "maximum": 475.504
+    },
+    "down_ms": {
+      "count": 3,
+      "minimum": 147.289,
+      "median": 148.081,
+      "maximum": 160.819
+    },
+    "restart_ms": {
+      "count": 1,
+      "minimum": 1582.732,
+      "median": 1582.732,
+      "maximum": 1582.732
+    },
+    "recreate_ms": {
+      "count": 1,
+      "minimum": 1581.066,
+      "median": 1581.066,
+      "maximum": 1581.066
+    },
+    "running_ms": {
+      "count": 3,
+      "minimum": 500.253,
+      "median": 515.932,
+      "maximum": 532.694
+    },
+    "http_ms": {
+      "count": 3,
+      "minimum": 1470.288,
+      "median": 1479.125,
+      "maximum": 1500.548
+    },
+    "healthy_ms": {
+      "count": 3,
+      "minimum": 1494.657,
+      "median": 1509.64,
+      "maximum": 2649.722
+    }
+  }
+}

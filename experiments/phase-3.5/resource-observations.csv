@@ -1,0 +1,13 @@
+selection,service,run_id,observation_stage,cpu_percent,memory_usage_bytes,memory_limit_bytes,network_rx_bytes,network_tx_bytes,block_read_bytes,block_write_bytes,pids
+native,gateway-native,348e3700aecf4c2196c55c9f8c332c6c,idle,0.27,37979423,1073741824,2840,1380,0,0,1
+native,gateway-native,348e3700aecf4c2196c55c9f8c332c6c,during,1.29,38493225,1073741824,8970,7410,0,0,1
+native,gateway-native,348e3700aecf4c2196c55c9f8c332c6c,after,0.32,38493225,1073741824,8970,7410,0,0,1
+hybrid,gateway-hybrid,d39ab96c4f574c978dfa6ebb355825ba,idle,0.27,67979182,1073741824,3210,1650,0,0,1
+hybrid,gateway-hybrid,d39ab96c4f574c978dfa6ebb355825ba,during,1.76,68503470,1073741824,9280,7680,0,0,1
+hybrid,gateway-hybrid,d39ab96c4f574c978dfa6ebb355825ba,after,0.29,68503470,1073741824,9280,7680,0,0,1
+dual,gateway-hybrid,f7fcf61e8d3b4ad7bbdccc0526ff8c2d,idle,0.23,67989668,1073741824,5060,2400,0,0,1
+dual,gateway-native,f7fcf61e8d3b4ad7bbdccc0526ff8c2d,idle,0.27,37947965,1073741824,2580,1380,0,0,1
+dual,gateway-hybrid,f7fcf61e8d3b4ad7bbdccc0526ff8c2d,during,1.68,69185044,1073741824,11200,8420,0,0,1
+dual,gateway-native,f7fcf61e8d3b4ad7bbdccc0526ff8c2d,during,1.2,38734397,1073741824,8650,7410,0,0,1
+dual,gateway-hybrid,f7fcf61e8d3b4ad7bbdccc0526ff8c2d,after,0.38,69185044,1073741824,11200,8420,0,0,1
+dual,gateway-native,f7fcf61e8d3b4ad7bbdccc0526ff8c2d,after,0.32,38734397,1073741824,8690,7450,0,0,1

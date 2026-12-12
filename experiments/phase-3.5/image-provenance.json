@@ -1,0 +1,35 @@
+{
+  "evaluation": {
+    "versioned_reference": "securellm-evaluation:dba0d2236f6a",
+    "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+    "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+    "inputs_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+    "installed_package_count": 67,
+    "platform": "linux/arm64",
+    "python_version": "3.12.16",
+    "nemo_version": "0.25.0",
+    "image_size_bytes": 508148256
+  },
+  "hybrid": {
+    "versioned_reference": "securellm-gateway:hybrid-dba0d2236f6a",
+    "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+    "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+    "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+    "installed_package_count": 67,
+    "platform": "linux/arm64",
+    "python_version": "3.12.16",
+    "nemo_version": "0.25.0",
+    "image_size_bytes": 507778814
+  },
+  "native": {
+    "versioned_reference": "securellm-gateway:native-dba0d2236f6a",
+    "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+    "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+    "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+    "installed_package_count": 15,
+    "platform": "linux/arm64",
+    "python_version": "3.12.16",
+    "nemo_version": null,
+    "image_size_bytes": 230238349
+  }
+}

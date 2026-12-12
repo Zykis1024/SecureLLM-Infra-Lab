@@ -1,0 +1,1013 @@
+{
+  "field_comparisons": 1396,
+  "expected_equals_observed": [
+    {
+      "Image": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": null,
+      "Config.Cmd": [
+        "python",
+        "-m",
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--no-access-log",
+        "--workers",
+        "1"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": true,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "<project>_gateway-network",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [
+        "127.0.0.1::8000"
+      ],
+      "mounts": [],
+      "sources_match": true,
+      "restart": "no",
+      "uid": 65532,
+      "gid": 65532,
+      "python_uid": 65532,
+      "python_gid": 65532,
+      "home": "/tmp",
+      "cwd": "/app",
+      "temp": "/tmp",
+      "interpreter": "/app/.venv",
+      "policy": true,
+      "root_ro": true,
+      "no_new_privileges": 1,
+      "effective_caps_zero": true
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python",
+        "-m",
+        "compose_client"
+      ],
+      "Config.Cmd": [
+        "native"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "<project>_gateway-network",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/app/compose_client.py",
+          "bind",
+          false
+        ],
+        [
+          "/app/parity.py",
+          "bind",
+          false
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": null,
+      "Config.Cmd": [
+        "python",
+        "-m",
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--no-access-log",
+        "--workers",
+        "1"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": true,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "<project>_gateway-network",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [
+        "127.0.0.1::8000"
+      ],
+      "mounts": [],
+      "sources_match": true,
+      "restart": "no",
+      "uid": 65532,
+      "gid": 65532,
+      "python_uid": 65532,
+      "python_gid": 65532,
+      "home": "/tmp",
+      "cwd": "/app",
+      "temp": "/tmp",
+      "interpreter": "/app/.venv",
+      "policy": true,
+      "root_ro": true,
+      "no_new_privileges": 1,
+      "effective_caps_zero": true
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python",
+        "-m",
+        "compose_client"
+      ],
+      "Config.Cmd": [
+        "hybrid"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "<project>_gateway-network",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/app/compose_client.py",
+          "bind",
+          false
+        ],
+        [
+          "/app/parity.py",
+          "bind",
+          false
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python",
+        "-m",
+        "evaluation"
+      ],
+      "Config.Cmd": [
+        "validate"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "none",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/var/tmp",
+          "volume",
+          true
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python",
+        "-m",
+        "evaluation"
+      ],
+      "Config.Cmd": [
+        "run",
+        "--mode",
+        "native",
+        "--output",
+        "/var/tmp/24c8283a2bbf4b93a073d86114a53a48/native"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "none",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/var/tmp",
+          "volume",
+          true
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python"
+      ],
+      "Config.Cmd": [
+        "verified helper",
+        "c57e0f95e65383421b092a1d06fec2350e9711735a64f1f1c8a4d232119636fc"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "none",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/var/tmp",
+          "volume",
+          false
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python",
+        "-m",
+        "evaluation"
+      ],
+      "Config.Cmd": [
+        "run",
+        "--mode",
+        "hybrid",
+        "--output",
+        "/var/tmp/24c8283a2bbf4b93a073d86114a53a48/hybrid"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "none",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/var/tmp",
+          "volume",
+          true
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python"
+      ],
+      "Config.Cmd": [
+        "verified helper",
+        "cdb253be5acbc1a702ec022661d08d8f9579ce5dadcb22a0c5478767f157b5a0"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "none",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/var/tmp",
+          "volume",
+          false
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python",
+        "-m",
+        "evaluation"
+      ],
+      "Config.Cmd": [
+        "run",
+        "--mode",
+        "both",
+        "--output",
+        "/var/tmp/24c8283a2bbf4b93a073d86114a53a48/first"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "none",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/var/tmp",
+          "volume",
+          true
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python"
+      ],
+      "Config.Cmd": [
+        "verified helper",
+        "9f611ef125d4cd685747b8171d248163e16bdbd60971828f02764d966becc4e1"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "none",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/var/tmp",
+          "volume",
+          false
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python",
+        "-m",
+        "evaluation"
+      ],
+      "Config.Cmd": [
+        "run",
+        "--mode",
+        "both",
+        "--output",
+        "/var/tmp/24c8283a2bbf4b93a073d86114a53a48/second"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "none",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/var/tmp",
+          "volume",
+          true
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python"
+      ],
+      "Config.Cmd": [
+        "verified helper",
+        "364f9ce7b63cbb11752065b513116ea2d91737030b512abb0b4214476731e578"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "none",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/var/tmp",
+          "volume",
+          false
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    },
+    {
+      "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "Config.User": "65532:65532",
+      "Config.Entrypoint": [
+        "python",
+        "-m",
+        "evaluation"
+      ],
+      "Config.Cmd": [
+        "reproduce",
+        "--first",
+        "/var/tmp/24c8283a2bbf4b93a073d86114a53a48/first",
+        "--second",
+        "/var/tmp/24c8283a2bbf4b93a073d86114a53a48/second"
+      ],
+      "Config.WorkingDir": "/app",
+      "Config.StopTimeout": 15,
+      "healthcheck": false,
+      "HostConfig.Privileged": false,
+      "HostConfig.CapAdd": [],
+      "HostConfig.CapDrop": [
+        "ALL"
+      ],
+      "HostConfig.SecurityOpt": [
+        "no-new-privileges=true"
+      ],
+      "HostConfig.ReadonlyRootfs": true,
+      "HostConfig.PidMode": "",
+      "HostConfig.IpcMode": "private",
+      "HostConfig.NetworkMode": "none",
+      "HostConfig.Devices": [],
+      "HostConfig.DeviceRequests": [],
+      "HostConfig.NanoCpus": 1000000000,
+      "HostConfig.Memory": 1073741824,
+      "HostConfig.PidsLimit": 128,
+      "HostConfig.Tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+      },
+      "HostConfig.Init": false,
+      "ports": [],
+      "mounts": [
+        [
+          "/var/tmp",
+          "volume",
+          false
+        ]
+      ],
+      "sources_match": true,
+      "restart": "no"
+    }
+  ],
+  "observations": [
+    {
+      "project": "securellm-p35-7c924fbbc9f340829967e2a970d6ea61",
+      "service": "gateway-native",
+      "container": "b0c8c60a2079591ce2e9088a1db7624d1f411beee2a33c14835e33ce62066909",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-7c924fbbc9f340829967e2a970d6ea61",
+      "service": "integration-client",
+      "container": "89d77a0af1b1ee77f48fae4cdf5c82e66bb5ee18b47b5822035154fc5680670a",
+      "process": false,
+      "template": 1
+    },
+    {
+      "project": "securellm-p35-95a881ba93014cb2a1839fd04f2b1a12",
+      "service": "gateway-hybrid",
+      "container": "25ec0190c1dd6837925db8f814a9c94fddb3ed6e3598e009598d3d65126fba31",
+      "process": true,
+      "template": 2
+    },
+    {
+      "project": "securellm-p35-95a881ba93014cb2a1839fd04f2b1a12",
+      "service": "integration-client",
+      "container": "9c832ba24c21a8b5edb927bd78109ea199c246aa0582704aeea1e1d99574cb6b",
+      "process": false,
+      "template": 3
+    },
+    {
+      "project": "securellm-p35-f1dfd38517cc42229e83d28f6a309ddd",
+      "service": "gateway-native",
+      "container": "7214bfc4d81c2b89fcceb0212211b2bc31720939d0d16444e2a7133a8e18749a",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-f1dfd38517cc42229e83d28f6a309ddd",
+      "service": "gateway-hybrid",
+      "container": "813e894619d1bc4b0cd8af95a675a4a71fdc2df20103589655b7d234569c232a",
+      "process": true,
+      "template": 2
+    },
+    {
+      "project": "securellm-p35-f1dfd38517cc42229e83d28f6a309ddd",
+      "service": "integration-client",
+      "container": "dacc1701f1e23e09c496364f509a6fa9e98dc0a4ca66fbee03edb97f43bade22",
+      "process": false,
+      "template": 1
+    },
+    {
+      "project": "securellm-p35-f1dfd38517cc42229e83d28f6a309ddd",
+      "service": "integration-client",
+      "container": "6c808beecdf4c5750415a200698dd774bf27a67719405efad4c691bdde1f31a6",
+      "process": false,
+      "template": 3
+    },
+    {
+      "project": "securellm-p35-fdf1f1a06e1643068c7a73c1f2e74ae2",
+      "service": "gateway-native",
+      "container": "99a2fc374e5dc3b7cf36442f9df0a72a79afc57f465fd9d42105c64cb9d2d698",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-fdf1f1a06e1643068c7a73c1f2e74ae2",
+      "service": "integration-client",
+      "container": "52bce643f528b828d92b4fa110bea79f5d44446351d5241443fc4272f49a0ca0",
+      "process": false,
+      "template": 1
+    },
+    {
+      "project": "securellm-p35-ed5deaf5a0f54a2aa8764b31e37b6f22",
+      "service": "gateway-hybrid",
+      "container": "d9b1a8e5adeed596d7d6174855282acb4f2a5ef83e070c189ba2a588f1ca6e93",
+      "process": true,
+      "template": 2
+    },
+    {
+      "project": "securellm-p35-ed5deaf5a0f54a2aa8764b31e37b6f22",
+      "service": "integration-client",
+      "container": "f68c8a817a695347ab047152226be42788ca715e04a53f3c6e1b96877aad7236",
+      "process": false,
+      "template": 3
+    },
+    {
+      "project": "securellm-p35-10a28f6dbd4d4003b2d7156aa49a8f93",
+      "service": "gateway-native",
+      "container": "74e18da5cf0a259083dcf2722088a5b8c614be51523090e205b94a3c603e12de",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-10a28f6dbd4d4003b2d7156aa49a8f93",
+      "service": "gateway-hybrid",
+      "container": "03a5fe97917dcdef8990dcd86cb2c0def945173f3ac7deaab81ea2c7c00c378f",
+      "process": true,
+      "template": 2
+    },
+    {
+      "project": "securellm-p35-10a28f6dbd4d4003b2d7156aa49a8f93",
+      "service": "integration-client",
+      "container": "f5d5c7346dde65dba4400f2d7fc83c3bb264eae3f73d1aac9b418d21496d2a3a",
+      "process": false,
+      "template": 1
+    },
+    {
+      "project": "securellm-p35-10a28f6dbd4d4003b2d7156aa49a8f93",
+      "service": "integration-client",
+      "container": "05013374cfdc69851008bf61c11e8ada1c38b3e2502cd768ae5ba80d35973f81",
+      "process": false,
+      "template": 3
+    },
+    {
+      "project": "securellm-p35-348e3700aecf4c2196c55c9f8c332c6c",
+      "service": "gateway-native",
+      "container": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-348e3700aecf4c2196c55c9f8c332c6c",
+      "service": "gateway-native",
+      "container": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-348e3700aecf4c2196c55c9f8c332c6c",
+      "service": "gateway-native",
+      "container": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-348e3700aecf4c2196c55c9f8c332c6c",
+      "service": "gateway-native",
+      "container": "16480b3d2cbf3d724074dfc659e6cfe52227a761fe8d2604e307533d49708efa",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-348e3700aecf4c2196c55c9f8c332c6c",
+      "service": "integration-client",
+      "container": "3178299765e2e96487ab1218d93e3df97cc444d6b2ed461e5093bcc307b1b6d2",
+      "process": false,
+      "template": 1
+    },
+    {
+      "project": "securellm-p35-d39ab96c4f574c978dfa6ebb355825ba",
+      "service": "gateway-hybrid",
+      "container": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+      "process": true,
+      "template": 2
+    },
+    {
+      "project": "securellm-p35-d39ab96c4f574c978dfa6ebb355825ba",
+      "service": "gateway-hybrid",
+      "container": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+      "process": true,
+      "template": 2
+    },
+    {
+      "project": "securellm-p35-d39ab96c4f574c978dfa6ebb355825ba",
+      "service": "gateway-hybrid",
+      "container": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+      "process": true,
+      "template": 2
+    },
+    {
+      "project": "securellm-p35-d39ab96c4f574c978dfa6ebb355825ba",
+      "service": "gateway-hybrid",
+      "container": "35b5c83e852a7c75e4806e3644a60163077ac425349d7c95841092ef514f39a2",
+      "process": true,
+      "template": 2
+    },
+    {
+      "project": "securellm-p35-d39ab96c4f574c978dfa6ebb355825ba",
+      "service": "integration-client",
+      "container": "f385513295695d9aaf1797154b5c46188230bcf409245d42fd4be97b7842a7f8",
+      "process": false,
+      "template": 3
+    },
+    {
+      "project": "securellm-p35-f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+      "service": "gateway-native",
+      "container": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+      "service": "gateway-hybrid",
+      "container": "d1ad34d358e02e4229f28d5b2471f1ce431ab72edd0010d4d33d552c221c5fae",
+      "process": true,
+      "template": 2
+    },
+    {
+      "project": "securellm-p35-f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+      "service": "gateway-native",
+      "container": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+      "service": "gateway-native",
+      "container": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+      "service": "gateway-native",
+      "container": "f526b5e41bdfd614df634b30e797e0e88422ff253518e9ff2b0289cd68dd590e",
+      "process": true,
+      "template": 0
+    },
+    {
+      "project": "securellm-p35-f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+      "service": "integration-client",
+      "container": "25e9bbf5097d265997cce6703fe3391cb7ca23ada39bc8cce7661698bff225d8",
+      "process": false,
+      "template": 1
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation",
+      "container": "c86628c5c1605ec66c2b7af04804e186851d24c5b8748652a2e1aa0d88a9ec02",
+      "process": false,
+      "template": 4
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation",
+      "container": "a1ad53e8470f224db1176c2eead3ebb3ce019468d126152b52979b8ed94363bd",
+      "process": false,
+      "template": 5
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation-reader",
+      "container": "5748ab3ed2faa5a2f51d2747e96207562b3922c2a455e9117541410192d333f2",
+      "process": false,
+      "template": 6
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation",
+      "container": "13afd19b4ebd67d930bcdf6dfb12d159aba74211058f5a9c65a5c8164cc0153b",
+      "process": false,
+      "template": 7
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation-reader",
+      "container": "54c21c3850b77f92e680641b415edcd7b0235d23b3edeff3905889b3a57094ee",
+      "process": false,
+      "template": 8
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation",
+      "container": "715014c972f825f9e79a418d659df4be5e60f4bb7ff34afd652104e231123e5c",
+      "process": false,
+      "template": 9
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation-reader",
+      "container": "84d8ce92218dd6d70da9fb6c3f210924da774186310b06fcfb2d3aa4fa4b21c3",
+      "process": false,
+      "template": 10
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation-reader",
+      "container": "1b8f95550c194a98e366a69b59c15031f9d3e31c0101688b6aaaa43e11be240a",
+      "process": false,
+      "template": 10
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation",
+      "container": "04bd01df934b77c6698153df42e76135ac9f33429d3a54c13c427382d122f558",
+      "process": false,
+      "template": 11
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation-reader",
+      "container": "3c940baeb4f1fef1a3f4e7db77ee591564fab59f3b35d96925174c29544714a9",
+      "process": false,
+      "template": 12
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation-reader",
+      "container": "44757674b2dc09bbbad5297015f71eca3b9656126081bbb6737378d2b33f3e72",
+      "process": false,
+      "template": 13
+    },
+    {
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "service": "evaluation-reader",
+      "container": "1a7a54aa077d4d4e40fdd896ff7a0afc6fcdae3e8e5d0039ce43059f2ea41e1b",
+      "process": false,
+      "template": 10
+    }
+  ]
+}

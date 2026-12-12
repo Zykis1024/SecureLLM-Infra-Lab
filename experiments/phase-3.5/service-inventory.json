@@ -1,0 +1,475 @@
+[
+  {
+    "project": "securellm-p35-7c924fbbc9f340829967e2a970d6ea61",
+    "run_id": "7c924fbbc9f340829967e2a970d6ea61",
+    "selection": "native",
+    "round": 1,
+    "gateways": [
+      {
+        "service": "gateway-native",
+        "container": "b0c8c60a2079591ce2e9088a1db7624d1f411beee2a33c14835e33ce62066909",
+        "url": "http://127.0.0.1:63520",
+        "health": "healthy",
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      }
+    ],
+    "jobs": [
+      {
+        "service": "integration-client",
+        "command": "native",
+        "duration_ms": 3884.092,
+        "container": "89d77a0af1b1ee77f48fae4cdf5c82e66bb5ee18b47b5822035154fc5680670a",
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "profiles": [
+      "native"
+    ]
+  },
+  {
+    "project": "securellm-p35-95a881ba93014cb2a1839fd04f2b1a12",
+    "run_id": "95a881ba93014cb2a1839fd04f2b1a12",
+    "selection": "hybrid",
+    "round": 1,
+    "gateways": [
+      {
+        "service": "gateway-hybrid",
+        "container": "25ec0190c1dd6837925db8f814a9c94fddb3ed6e3598e009598d3d65126fba31",
+        "url": "http://127.0.0.1:63557",
+        "health": "healthy",
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      }
+    ],
+    "jobs": [
+      {
+        "service": "integration-client",
+        "command": "hybrid",
+        "duration_ms": 3890.654,
+        "container": "9c832ba24c21a8b5edb927bd78109ea199c246aa0582704aeea1e1d99574cb6b",
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "profiles": [
+      "hybrid"
+    ]
+  },
+  {
+    "project": "securellm-p35-f1dfd38517cc42229e83d28f6a309ddd",
+    "run_id": "f1dfd38517cc42229e83d28f6a309ddd",
+    "selection": "dual",
+    "round": 1,
+    "gateways": [
+      {
+        "service": "gateway-native",
+        "container": "7214bfc4d81c2b89fcceb0212211b2bc31720939d0d16444e2a7133a8e18749a",
+        "url": "http://127.0.0.1:63579",
+        "health": "healthy",
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      },
+      {
+        "service": "gateway-hybrid",
+        "container": "813e894619d1bc4b0cd8af95a675a4a71fdc2df20103589655b7d234569c232a",
+        "url": "http://127.0.0.1:63580",
+        "health": "healthy",
+        "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      }
+    ],
+    "jobs": [
+      {
+        "service": "integration-client",
+        "command": "native",
+        "duration_ms": 3894.531,
+        "container": "dacc1701f1e23e09c496364f509a6fa9e98dc0a4ca66fbee03edb97f43bade22",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "integration-client",
+        "command": "hybrid",
+        "duration_ms": 3893.314,
+        "container": "6c808beecdf4c5750415a200698dd774bf27a67719405efad4c691bdde1f31a6",
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "profiles": [
+      "native",
+      "hybrid"
+    ]
+  },
+  {
+    "project": "securellm-p35-fdf1f1a06e1643068c7a73c1f2e74ae2",
+    "run_id": "fdf1f1a06e1643068c7a73c1f2e74ae2",
+    "selection": "native",
+    "round": 2,
+    "gateways": [
+      {
+        "service": "gateway-native",
+        "container": "99a2fc374e5dc3b7cf36442f9df0a72a79afc57f465fd9d42105c64cb9d2d698",
+        "url": "http://127.0.0.1:63630",
+        "health": "healthy",
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      }
+    ],
+    "jobs": [
+      {
+        "service": "integration-client",
+        "command": "native",
+        "duration_ms": 3871.367,
+        "container": "52bce643f528b828d92b4fa110bea79f5d44446351d5241443fc4272f49a0ca0",
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "profiles": [
+      "native"
+    ]
+  },
+  {
+    "project": "securellm-p35-ed5deaf5a0f54a2aa8764b31e37b6f22",
+    "run_id": "ed5deaf5a0f54a2aa8764b31e37b6f22",
+    "selection": "hybrid",
+    "round": 2,
+    "gateways": [
+      {
+        "service": "gateway-hybrid",
+        "container": "d9b1a8e5adeed596d7d6174855282acb4f2a5ef83e070c189ba2a588f1ca6e93",
+        "url": "http://127.0.0.1:63657",
+        "health": "healthy",
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      }
+    ],
+    "jobs": [
+      {
+        "service": "integration-client",
+        "command": "hybrid",
+        "duration_ms": 3931.394,
+        "container": "f68c8a817a695347ab047152226be42788ca715e04a53f3c6e1b96877aad7236",
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "profiles": [
+      "hybrid"
+    ]
+  },
+  {
+    "project": "securellm-p35-10a28f6dbd4d4003b2d7156aa49a8f93",
+    "run_id": "10a28f6dbd4d4003b2d7156aa49a8f93",
+    "selection": "dual",
+    "round": 2,
+    "gateways": [
+      {
+        "service": "gateway-native",
+        "container": "74e18da5cf0a259083dcf2722088a5b8c614be51523090e205b94a3c603e12de",
+        "url": "http://127.0.0.1:63707",
+        "health": "healthy",
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      },
+      {
+        "service": "gateway-hybrid",
+        "container": "03a5fe97917dcdef8990dcd86cb2c0def945173f3ac7deaab81ea2c7c00c378f",
+        "url": "http://127.0.0.1:63709",
+        "health": "healthy",
+        "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      }
+    ],
+    "jobs": [
+      {
+        "service": "integration-client",
+        "command": "native",
+        "duration_ms": 3887.864,
+        "container": "f5d5c7346dde65dba4400f2d7fc83c3bb264eae3f73d1aac9b418d21496d2a3a",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "integration-client",
+        "command": "hybrid",
+        "duration_ms": 3896.226,
+        "container": "05013374cfdc69851008bf61c11e8ada1c38b3e2502cd768ae5ba80d35973f81",
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "profiles": [
+      "native",
+      "hybrid"
+    ]
+  },
+  {
+    "project": "securellm-p35-348e3700aecf4c2196c55c9f8c332c6c",
+    "run_id": "348e3700aecf4c2196c55c9f8c332c6c",
+    "selection": "native",
+    "round": 3,
+    "gateways": [
+      {
+        "service": "gateway-native",
+        "container": "da3b6be004af140aaa264e1abe5bef9138e95fdb1e2a2e20fd7a600c16f0a0ef",
+        "url": "http://127.0.0.1:63751",
+        "health": "healthy",
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+        "replacement": {
+          "cid": "16480b3d2cbf3d724074dfc659e6cfe52227a761fe8d2604e307533d49708efa",
+          "url": "http://127.0.0.1:63774",
+          "running_ms": 545.828,
+          "http_ms": 980.761,
+          "healthy_ms": 1558.963,
+          "service": "gateway-native"
+        },
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      }
+    ],
+    "jobs": [
+      {
+        "service": "integration-client",
+        "command": "native",
+        "duration_ms": 672.714,
+        "container": "3178299765e2e96487ab1218d93e3df97cc444d6b2ed461e5093bcc307b1b6d2",
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "profiles": [
+      "native"
+    ]
+  },
+  {
+    "project": "securellm-p35-d39ab96c4f574c978dfa6ebb355825ba",
+    "run_id": "d39ab96c4f574c978dfa6ebb355825ba",
+    "selection": "hybrid",
+    "round": 3,
+    "gateways": [
+      {
+        "service": "gateway-hybrid",
+        "container": "e3208d6e4c308853e2087a5a93b0b12b2617b51b3d4172a3c6b2c891d204598f",
+        "url": "http://127.0.0.1:63799",
+        "health": "healthy",
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+        "replacement": {
+          "cid": "35b5c83e852a7c75e4806e3644a60163077ac425349d7c95841092ef514f39a2",
+          "url": "http://127.0.0.1:63837",
+          "running_ms": 663.684,
+          "http_ms": 1627.593,
+          "healthy_ms": 1793.057,
+          "service": "gateway-hybrid"
+        },
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      }
+    ],
+    "jobs": [
+      {
+        "service": "integration-client",
+        "command": "hybrid",
+        "duration_ms": 667.797,
+        "container": "f385513295695d9aaf1797154b5c46188230bcf409245d42fd4be97b7842a7f8",
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "profiles": [
+      "hybrid"
+    ]
+  },
+  {
+    "project": "securellm-p35-f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+    "run_id": "f7fcf61e8d3b4ad7bbdccc0526ff8c2d",
+    "selection": "dual",
+    "round": 3,
+    "gateways": [
+      {
+        "service": "gateway-native",
+        "container": "c416aa373aa0d998787bd82ba0bffc93918ee68a882e3f8371c5bcfbaa715dfa",
+        "url": "http://127.0.0.1:63853",
+        "health": "healthy",
+        "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+        "replacement": {
+          "cid": "f526b5e41bdfd614df634b30e797e0e88422ff253518e9ff2b0289cd68dd590e",
+          "url": "http://127.0.0.1:63916",
+          "running_ms": 565.349,
+          "http_ms": 1006.503,
+          "healthy_ms": 1581.043,
+          "service": "gateway-native"
+        },
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      },
+      {
+        "service": "gateway-hybrid",
+        "container": "d1ad34d358e02e4229f28d5b2471f1ce431ab72edd0010d4d33d552c221c5fae",
+        "url": "http://127.0.0.1:63854",
+        "health": "healthy",
+        "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+        "final_exit_code": 0,
+        "final_oom_killed": false,
+        "shutdown_complete": true,
+        "port_released": true
+      }
+    ],
+    "jobs": [
+      {
+        "service": "integration-client",
+        "command": "native",
+        "duration_ms": 687.493,
+        "container": "25e9bbf5097d265997cce6703fe3391cb7ca23ada39bc8cce7661698bff225d8",
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "profiles": [
+      "native",
+      "hybrid"
+    ]
+  },
+  {
+    "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+    "run_id": "24c8283a2bbf4b93a073d86114a53a48",
+    "selection": "offline",
+    "round": 0,
+    "gateways": [],
+    "jobs": [
+      {
+        "service": "evaluation",
+        "command": "validate",
+        "duration_ms": 703.915,
+        "container": "c86628c5c1605ec66c2b7af04804e186851d24c5b8748652a2e1aa0d88a9ec02",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation",
+        "command": "run",
+        "duration_ms": 743.164,
+        "container": "a1ad53e8470f224db1176c2eead3ebb3ce019468d126152b52979b8ed94363bd",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation-reader",
+        "command": "read",
+        "duration_ms": 188.713,
+        "container": "5748ab3ed2faa5a2f51d2747e96207562b3922c2a455e9117541410192d333f2",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation",
+        "command": "run",
+        "duration_ms": 1224.97,
+        "container": "13afd19b4ebd67d930bcdf6dfb12d159aba74211058f5a9c65a5c8164cc0153b",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation-reader",
+        "command": "read",
+        "duration_ms": 183.758,
+        "container": "54c21c3850b77f92e680641b415edcd7b0235d23b3edeff3905889b3a57094ee",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation",
+        "command": "run",
+        "duration_ms": 1247.681,
+        "container": "715014c972f825f9e79a418d659df4be5e60f4bb7ff34afd652104e231123e5c",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation-reader",
+        "command": "read",
+        "duration_ms": 182.46,
+        "container": "84d8ce92218dd6d70da9fb6c3f210924da774186310b06fcfb2d3aa4fa4b21c3",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation-reader",
+        "command": "read",
+        "duration_ms": 190.775,
+        "container": "1b8f95550c194a98e366a69b59c15031f9d3e31c0101688b6aaaa43e11be240a",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation",
+        "command": "run",
+        "duration_ms": 1261.401,
+        "container": "04bd01df934b77c6698153df42e76135ac9f33429d3a54c13c427382d122f558",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation-reader",
+        "command": "read",
+        "duration_ms": 192.623,
+        "container": "3c940baeb4f1fef1a3f4e7db77ee591564fab59f3b35d96925174c29544714a9",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation-reader",
+        "command": "reproduce",
+        "duration_ms": 682.57,
+        "container": "44757674b2dc09bbbad5297015f71eca3b9656126081bbb6737378d2b33f3e72",
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "service": "evaluation-reader",
+        "command": "read",
+        "duration_ms": 184.092,
+        "container": "1a7a54aa077d4d4e40fdd896ff7a0afc6fcdae3e8e5d0039ce43059f2ea41e1b",
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "profiles": [
+      "evaluation",
+      "review"
+    ]
+  }
+]
