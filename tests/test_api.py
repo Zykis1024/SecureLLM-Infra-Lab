@@ -214,7 +214,7 @@ async def test_guard_failure_never_forwards_or_echoes_input(monkeypatch, caplog)
     def unavailable(messages, rules):
         raise RuntimeError(messages[0].content)
 
-    monkeypatch.setattr("app.factory.check_input", unavailable)
+    monkeypatch.setattr("app.security.pipeline.check_input", unavailable)
     model = AsyncMock()
     transport = ASGITransport(app=regression_app(model))
     async with AsyncClient(

@@ -151,7 +151,9 @@ async def test_model_error(gateway, failure, status, outcome):
 @pytest.mark.parametrize("stage", ["input", "output"])
 async def test_check_error(gateway, monkeypatch, stage):
     client, model, lines = gateway
-    monkeypatch.setattr(f"app.factory.check_{stage}", Mock(side_effect=RuntimeError(DETAIL)))
+    monkeypatch.setattr(
+        f"app.security.pipeline.check_{stage}", Mock(side_effect=RuntimeError(DETAIL))
+    )
     response = await client.post(CHAT, json=body())
     assert response.status_code == 503
     actions = ["FAILED"] if stage == "input" else ["ALLOW", "FAILED"]

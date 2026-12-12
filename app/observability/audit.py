@@ -44,12 +44,13 @@ class RequestAudit:
     version: str
     sink: Sink
     identity: ClientIdentity | None = None
+    rail_version: str | None = None
     unavailable: Literal["AUTHENTICATION_UNAVAILABLE", "RATE_LIMIT_UNAVAILABLE"] | None = None
 
     def _emit(self, event_type: str, stage: str, **metadata: object) -> None:
         try:
             event = {
-                "event_schema_version": 2,
+                "event_schema_version": 3 if self.rail_version else 2,
                 "timestamp": datetime.now(UTC).isoformat(timespec="milliseconds"),
                 "event_type": event_type,
                 "request_id": str(self.request_id),
@@ -57,6 +58,11 @@ class RequestAudit:
                 "stage": stage,
                 **metadata,
             }
+            if self.rail_version:
+                event["engine_mode"] = "hybrid"
+                event["engine_config_version"] = self.rail_version
+                if stage in ("INPUT", "OUTPUT"):
+                    event.setdefault("engine", "native")
             if self.identity is not None:
                 event["client_id"] = self.identity.client_id
             self.sink(json.dumps(event, separators=(",", ":"), allow_nan=False))
@@ -113,6 +119,27 @@ class RequestAudit:
             policy_ids=[key for key in ids if key in RULE_IDS[stage]],
             reason_code=f"{stage.lower()}_{REASONS[action]}",
         )
+
+    def rail_event(
+        self, stage: Stage, action: Action | None, elapsed: float, timeout: bool = False
+    ) -> None:
+        metadata = {"engine": "nemo", "duration_ms": round(elapsed * 1000, 3)}
+        if action is None:
+            self._emit(
+                "security_check_failed",
+                stage,
+                reason_code="nemo_check_timeout" if timeout else "nemo_check_failed",
+                **metadata,
+            )
+        else:
+            self._emit(
+                "security_decision",
+                stage,
+                action=action,
+                policy_ids=[f"NEMO_{stage}_REGEX"] if action is Action.BLOCK else [],
+                reason_code=f"{stage.lower()}_{REASONS[action]}",
+                **metadata,
+            )
 
     def failed(self, stage: Stage) -> None:
         self._emit("security_check_failed", stage, reason_code=f"{stage.lower()}_check_failed")
