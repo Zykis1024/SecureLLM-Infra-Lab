@@ -38,3 +38,97 @@ git status --short --branch
 |Address already in use|端口已被占用|把服务和 curl 的端口一起改为 8001。|
 |Operation not permitted 或 curl 连接失败|运行环境是否允许回环监听和访问，服务终端是否仍在运行|在允许本地联网的终端启动并请求同一地址，保留 127.0.0.1。|
 |400 或 422|JSON 引号、Content-Type、最后一条消息|先复制 README 示例，再一次改一个字段。|
+
+## Phase 2.1 · 模型到底收到了什么
+
+假设最后一条消息是「联系 demo@example.com」。Pydantic 先判断字段是否合法。输入检查器将邮箱换为 `[EMAIL]`，模型收到「联系 [EMAIL]」。只看 Mock 的回复无法证明历史消息也被处理。为此，[API 测试](../tests/test_api.py)用 AsyncMock 记录模型每次调用的参数，核对所有角色与重试数据。拒绝时则断言一次都没调用。
+
+### 从代码理解 Python
+
+|概念|在本项目里找什么|
+|---|---|
+|模块与包|一个可导入的 Python 文件是一个模块。`app/security/` 是放置相关模块的包。`__init__.py` 标记常规包，这里也用它说明目录用途。|
+|Enum|枚举把可选值集中到一个类型。[Action](../app/security/policies.py) 用 StrEnum 定义三种字符串动作，避免在各处手写动作名。|
+|dataclass|自动生成构造、比较等方法。[GuardResult](../app/security/input_guard.py) 用它携带结果。frozen 限制字段重新赋值，内部 Message 仍可变，所以创建独立副本。|
+|BaseModel|[Message](../app/schemas.py) 继承 Pydantic BaseModel，运行时检查角色、文本长度等约束。|
+|类型注解|`Sequence[Message]` 提示函数接受有顺序的消息集合，`-> GuardResult` 描述返回类型。注解本身通常不执行运行时校验。|
+|正则表达式|用模式描述一类文本。例如 `[0-9]{5}` 匹配五位数字。`subn` 同时给出替换后文本与替换次数。|
+|高内聚与低耦合|规则定义放一起，检查器只负责判断和生成新消息。HTTP 状态码由路由决定，替换模型无需改规则。|
+
+### 从输入到输出
+
+输入防护（Input Guardrails）决定内容能否进入模型。识别是找出符合指定格式的片段，脱敏是将片段换成占位符。安全策略把条件映射到动作。普通文本 ALLOW，匹配演示字段 MASK，命中拒绝标记 BLOCK。只要任意一条消息需要拒绝，就不应发送其他消息。
+
+输出防护（Output Guardrails）会检查模型自己生成的回复。仅检查输入无法覆盖模型新生成的内容，输出检查留待 Phase 2.2。固定模式容易复现，也可能误报正常文本或漏掉未覆盖格式，见[示例](security.md)。以后评估 NeMo 时要在相同输入、相同后端下比较覆盖范围、误报、延迟和失败行为，再决定是否接入。
+
+### 跟着这一次分支开发学习 Git
+
+分支是指向某个提交的可移动名称。`main` 是默认分支，`HEAD` 通常指向当前分支。`origin` 是本地为 GitHub 仓库保存的简称。`origin/main` 是本地上一次得知的远程位置，可能过时。开始时两个分支共享 `67816bb`，新提交只推进当前功能分支。下面记录本次流程，无需重复创建分支或推送。
+
+|命令|为什么用、状态如何变化|本地影响 / GitHub 影响|常见问题|
+|---|---|---|---|
+|`git status`|查看当前分支及已暂存、未暂存、未跟踪文件|只读查看 / 无|若有意外修改，先确认归属|
+|`git branch -vv`|查看星号所在分支及跟踪关系|只读查看 / 无|没有上游时先确认远端|
+|`git remote -v`|检查拉取和推送地址是否属于指定仓库|只读查看 / 无|地址错误时暂停推送|
+|`git log --oneline -5`|找出当前起点和最近提交|只读查看 / 无|看不到预期提交时检查分支|
+|`git ls-remote --heads origin`|向 GitHub 查询实时分支编号|无文件改动 / 只读|私有仓库访问失败时核对账号|
+|`git switch -c feat/input-security`|新建分支并移动 HEAD，起点相同时内容不变|改本地分支，切换时可能更新文件 / 无|同名分支已存在时先检查，不覆盖|
+|`git diff`、`git diff --cached`|依次比较工作区与暂存区、暂存区与上次提交|只读查看 / 无|未跟踪文件通常不会显示，结合 status|
+|`git add -- app/main.py`|示范将指定文件的当前版本放入暂存区|改本地索引 / 无|之后又编辑的内容需重新检查和暂存|
+|`git commit -m "…"`|把暂存区保存为新提交，当前分支前移|改本地历史 / 无|无可提交内容时看暂存差异|
+|`git push -u origin feat/input-security`|上传提交并建立跟踪关系|改跟踪配置 / 创建或更新远程功能分支|远端有新提交时先比较历史，不强推|
+
+Pull Request（PR）让仓库所有者比较来源分支和目标分支。Code Review 是核对变更是否满足需求、测试是否有效、是否有遗漏。创建 PR 会新增远程审查记录，主分支内容保持原状。Merge 会把改动合入目标分支。两边同时修改同一段代码而 Git 无法自动协调时会出现合并冲突，需要理解两边意图、整理结果并重新测试。本阶段只审查，不执行合并。
+
+### 五个手动练习
+
+前三项共用一次启动。先在项目根目录按 [README](../README.md) 同步依赖，运行以下命令。在浏览器打开 [Swagger UI](http://127.0.0.1:8000/docs)，展开绿色 POST，点击 **Try it out**，每次完整替换请求体，点 **Execute** 查看 **Server response**。完成后在服务终端按 Ctrl+C。
+
+```bash
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+**1 · 正常放行**
+
+```json
+{"messages":[{"role":"user","content":"请介绍一下Docker"}]}
+```
+
+预期 200，回复为 `Mock: 请介绍一下Docker`。体会 ALLOW 会保留正常文本。如果出现 422，检查 JSON 和最后一条角色。
+
+**2 · 模拟邮箱脱敏**
+
+```json
+{"messages":[{"role":"user","content":"联系 demo@example.com"}]}
+```
+
+预期 200，回复为 `Mock: 联系 [EMAIL]`。输入框保留原文，模型只收到替换值。若响应仍回显邮箱，确认分支、域名和运行中的服务版本。
+
+**3 · 拒绝优先**
+
+```json
+{"messages":[{"role":"user","content":"demo@example.com [DEMO_BLOCK]"}]}
+```
+
+预期 403 和 `input_policy_blocked`。理解拒绝优先于脱敏。若返回 200，检查方括号、大小写以及端口。
+
+**4 · 复跑质量检查**
+
+```bash
+.venv/bin/python -m pytest -v -W error
+.venv/bin/ruff check app tests
+.venv/bin/ruff format --check app tests
+```
+
+本次应看到 44 项通过、静态检查通过和 11 个文件格式符合要求。pytest 验证行为，Ruff 检查代码与格式。找不到解释器时先确认当前目录并按 README 同步。
+
+**5 · 审查这次 PR**
+
+打开[私有仓库的 PR 列表](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pulls)，选择来源为 `feat/input-security`、目标为 `main` 的开放 PR。查看 **Commits**，再在 **Files changed** 找到 `app/main.py` 与 `tests/test_api.py`。对照以下命令。
+
+```bash
+git log --oneline main..feat/input-security
+git diff main...feat/input-security -- app/main.py tests/test_api.py
+```
+
+预期看到检查发生在模型调用前，拒绝或异常分支提前返回，补试只用处理后的内容。检查对应测试是否验证实际调用参数。页面显示 404 时确认登录账号和私有仓库权限。练习到审查为止，保留 PR 开放。
