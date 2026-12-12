@@ -20,3 +20,7 @@ M5 宿主有 24 GiB 统一内存。Docker Desktop 的 Linux 虚拟机向 Engine 
 ## Phase 3.5 · Compose
 
 [双网关采样](docker-compose-benchmarks.md)按服务记录 CPU、字节和任务数，每项有独立预算，不能用网关合计代替虚拟机总占用。
+
+## Phase 3.7
+
+先 make down，再用 make clean-current 移除本检出的当前标签。历史标签与 BuildKit 缓存始终保留。 参见[工作流选择](docker-workflows.md)。

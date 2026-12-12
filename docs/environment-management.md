@@ -14,3 +14,7 @@
 同步使用 [uv sync](https://docs.astral.sh/uv/concepts/projects/sync/) 的 --locked 和 --no-build。锁不一致时查明 pyproject.toml 与 uv.lock 差异，不隐式升级。重复同步会修正环境，勿在项目虚拟环境私装额外软件。`make test` 只需默认环境，`make verify-python` 需要两套。
 
 实机路线针对 Apple Silicon 与本地 Docker Desktop。准备这两套环境并开启 Desktop 后运行 `make images`。镜像缺失时 `make doctor` 会报告缺项。干净的新克隆可使用 `make dev-check` 从当前提交构建和验证三个临时目标，需要 Dockerfile 固定基础输入及可访问的依赖或缓存。完成后临时标签删除。历史复现实验和手动 Compose 仍需原始固定镜像，详见[运行手册](operations-runbook.md)。
+
+## Phase 3.7
+
+Python 双环境不含镜像。新克隆在同步后独立构建，勿复制其他检出的 artifacts。旧镜像只用于历史模式。 参见[工作流选择](docker-workflows.md)。

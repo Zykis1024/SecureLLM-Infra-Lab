@@ -13,3 +13,7 @@
 [参数解析](https://docs.python.org/3.12/library/argparse.html)只接受公开动作。[子进程](https://docs.python.org/3.12/library/subprocess.html)使用参数列表和超时，预检命令采用固定 Bash 片段。验收步骤记录执行顺序和原始失败码，独立步骤继续，最终保留失败。诊断概要见 [故障手册](troubleshooting.md)。
 
 `artifacts/phase-3.5/manual.json` 只记录手动项目选择。真实资源、端口和健康度从引擎读取。工具不会管理远端集群或接管其他检出目录。状态与锁见[并发设计](idempotency-and-concurrency.md)。
+
+## Phase 3.7
+
+发布记录单独保存在 artifacts/phase-3.7/current.json。保留原服务记录体系，用管理器与发布身份核对选择。 参见[工作流选择](docker-workflows.md)。

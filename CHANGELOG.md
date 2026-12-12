@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 3.7 · 2026-12-13
+
+新增当前镜像工作流、独立复建、来源核对与最终验收。修复干净检出缺少旧阶段目录时的 Compose 对照。保留历史引用、锁文件和 CI。见[报告](docs/phase-3.7-report.md)。
+
 按阶段记录工程变化。阶段号与 Python 包版本分别管理。这里没有创建正式 Release 或版本标签。
 
 ## Unreleased

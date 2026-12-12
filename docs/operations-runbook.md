@@ -58,3 +58,7 @@ make clean
 ```
 
 reproduce 对照已有双轮结果，evaluate 在断网任务容器中执行评测。verify 包含完整 Compose 流程，已跑过的单项会再次执行。检查控制台 Evidence 指向的 summary.json、非零退出与项目清理标记。只留脱敏归档。
+
+## Phase 3.7
+
+新检出先 make build-current 和 make doctor-current。如需常驻网关使用 make up-current-dual，结束后 make down。使用历史命令前核对原件。 参见[工作流选择](docker-workflows.md)。

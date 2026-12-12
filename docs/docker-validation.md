@@ -70,3 +70,7 @@ docker --context desktop-linux run --rm --platform linux/arm64 --cpus 2 --memory
 ## Phase 3.5 · Compose
 
 [多服务验证](phase-3.5-report.md)在历史冒烟之外增加了 93 项离线检查、跨容器 HTTP 和卷重读。运行 ./scripts/docker/compose.sh verify。
+
+## Phase 3.7
+
+make verify-current 包含直接容器和编排对照，make verify-final 再执行独立构建，历史基准使用 make verify-historical。 参见[工作流选择](docker-workflows.md)。

@@ -49,3 +49,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 从已同步的 main 创建独立主题分支。在仓库根目录用 make help 查找入口。准备本机 Python 3.12 和 uv，make setup-all 同步 .venv 与 .venv-nemo。提交前先 make check、make test，增强变更再 make test-enhanced 和 make test-nemo。入口变更要同步帮助和 tests/test_operations.py。
 
 实机变更按[手册](docs/operations-runbook.md)核对 Desktop、镜像和配置。新克隆先 make dev-check，历史环境另跑 make verify。PR 区分未执行、受阻和通过，列出平台、来源、命令、退出与清理证据。报告使用相对链接，标明实测和模拟。新增独立阶段目录，不改历史归档，不提交 artifacts、私有日志或凭据。
+
+## 当前容器测试
+
+请先在干净提交运行 make setup-all、make build-current 和 make verify-current。涉及构建或来源变化时运行 make verify-final。新结论按新目录归档，保留原始来源和失败证据。[指南](docs/docker-fresh-clone.md)
