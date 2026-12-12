@@ -1,0 +1,953 @@
+{
+  "operations": [
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "bash": "3.2.57",
+            "branch": "infra/docker-operations-automation",
+            "clean": true,
+            "commit": "4450bd969519c3c3c8c762dd743b31121421d903",
+            "context": "desktop-linux",
+            "cpus": 10,
+            "default": "3.12.15",
+            "deps": true,
+            "deps-nemo": true,
+            "directory": "repository root",
+            "docker": "PASS",
+            "engine": [
+              "CLI 29.10.1 API 1.57 darwin/arm64 / Engine 29.10.1 API 1.57 linux/arm64",
+              "CPUs 10 memory 8319430656 storage overlayfs cgroup 2",
+              "Docker Compose version v5.8.1",
+              "github.com/docker/buildx v0.39.0 360040a78d6113dc84e5d4dcdf0f438e1be7a41f",
+              "BuildKit version: v0.35.1"
+            ],
+            "enhanced": "3.12.15",
+            "files": {
+              "Dockerfile": true,
+              "compose.yaml": true,
+              "config/docker/runtime.yaml": true
+            },
+            "free_bytes": 705382477824,
+            "git": "2.54.0",
+            "images": [
+              {
+                "available": true,
+                "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+                "id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+                "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+                "matches": true,
+                "reference": "securellm-gateway:native-dba0d2236f6a",
+                "target": "native"
+              },
+              {
+                "available": true,
+                "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+                "id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+                "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+                "matches": true,
+                "reference": "securellm-gateway:hybrid-dba0d2236f6a",
+                "target": "hybrid"
+              },
+              {
+                "available": true,
+                "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+                "id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+                "input_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+                "matches": true,
+                "reference": "securellm-evaluation:dba0d2236f6a",
+                "target": "evaluation"
+              }
+            ],
+            "lock": true,
+            "machine": "arm64",
+            "make": "3.81",
+            "manual_record": false,
+            "nemo": "0.25.0",
+            "os": "27.2.1",
+            "pytest": "9.2.0",
+            "python": "3.12.15",
+            "ram_bytes": 25769803776,
+            "ruff": "0.17.7",
+            "system": "Darwin",
+            "uv": "0.13.1"
+          },
+          "duration_ms": 1025.137,
+          "name": "doctor",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 1068.23,
+      "name": "doctor",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "bash": "3.2.57",
+            "branch": "infra/docker-operations-automation",
+            "clean": true,
+            "commit": "4450bd969519c3c3c8c762dd743b31121421d903",
+            "context": "desktop-linux",
+            "cpus": 10,
+            "default": "3.12.15",
+            "deps": true,
+            "deps-nemo": true,
+            "directory": "repository root",
+            "docker": "PASS",
+            "engine": [
+              "CLI 29.10.1 API 1.57 darwin/arm64 / Engine 29.10.1 API 1.57 linux/arm64",
+              "CPUs 10 memory 8319430656 storage overlayfs cgroup 2",
+              "Docker Compose version v5.8.1",
+              "github.com/docker/buildx v0.39.0 360040a78d6113dc84e5d4dcdf0f438e1be7a41f",
+              "BuildKit version: v0.35.1"
+            ],
+            "enhanced": "3.12.15",
+            "files": {
+              "Dockerfile": true,
+              "compose.yaml": true,
+              "config/docker/runtime.yaml": true
+            },
+            "free_bytes": 705381056512,
+            "git": "2.54.0",
+            "images": [
+              {
+                "available": true,
+                "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+                "id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+                "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+                "matches": true,
+                "reference": "securellm-gateway:native-dba0d2236f6a",
+                "target": "native"
+              },
+              {
+                "available": true,
+                "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+                "id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+                "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+                "matches": true,
+                "reference": "securellm-gateway:hybrid-dba0d2236f6a",
+                "target": "hybrid"
+              },
+              {
+                "available": true,
+                "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+                "id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+                "input_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+                "matches": true,
+                "reference": "securellm-evaluation:dba0d2236f6a",
+                "target": "evaluation"
+              }
+            ],
+            "lock": true,
+            "machine": "arm64",
+            "make": "3.81",
+            "manual_record": false,
+            "nemo": "0.25.0",
+            "os": "27.2.1",
+            "pytest": "9.2.0",
+            "python": "3.12.15",
+            "ram_bytes": 25769803776,
+            "ruff": "0.17.7",
+            "system": "Darwin",
+            "uv": "0.13.1"
+          },
+          "duration_ms": 914.963,
+          "name": "doctor",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 959.996,
+      "name": "doctor",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "network": "securellm-p35-73360aafd4a447dba248ad0f497bf5a5_gateway-network",
+            "project": "securellm-p35-73360aafd4a447dba248ad0f497bf5a5",
+            "project_state": "HEALTHY",
+            "services": [
+              {
+                "container": "9ae6531bdb5650095906557ec729de3acb622c18c876f23a030a975f04a16a0a",
+                "health": "healthy",
+                "http_ms": 4.043,
+                "http_ok": true,
+                "image": "securellm-gateway:native-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "native",
+                "service": "gateway-native",
+                "started_at": "2026-12-12T19:16:10.138448508Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55386"
+              }
+            ]
+          },
+          "duration_ms": 6665.843,
+          "name": "up-native",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 6718.957,
+      "name": "up-native",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "network": "securellm-p35-73360aafd4a447dba248ad0f497bf5a5_gateway-network",
+            "project": "securellm-p35-73360aafd4a447dba248ad0f497bf5a5",
+            "project_state": "HEALTHY",
+            "services": [
+              {
+                "container": "9ae6531bdb5650095906557ec729de3acb622c18c876f23a030a975f04a16a0a",
+                "health": "healthy",
+                "image": "securellm-gateway:native-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "native",
+                "service": "gateway-native",
+                "started_at": "2026-12-12T19:16:10.138448508Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55386"
+              }
+            ]
+          },
+          "duration_ms": 840.578,
+          "name": "status",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 891.003,
+      "name": "status",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "network": "securellm-p35-73360aafd4a447dba248ad0f497bf5a5_gateway-network",
+            "project": "securellm-p35-73360aafd4a447dba248ad0f497bf5a5",
+            "project_state": "HEALTHY",
+            "services": [
+              {
+                "container": "9ae6531bdb5650095906557ec729de3acb622c18c876f23a030a975f04a16a0a",
+                "health": "healthy",
+                "image": "securellm-gateway:native-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "native",
+                "service": "gateway-native",
+                "started_at": "2026-12-12T19:16:10.138448508Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55386"
+              }
+            ]
+          },
+          "duration_ms": 822.201,
+          "name": "status",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 871.434,
+      "name": "status",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "network": "securellm-p35-73360aafd4a447dba248ad0f497bf5a5_gateway-network",
+            "project": "securellm-p35-73360aafd4a447dba248ad0f497bf5a5",
+            "project_state": "HEALTHY",
+            "services": [
+              {
+                "container": "9ae6531bdb5650095906557ec729de3acb622c18c876f23a030a975f04a16a0a",
+                "health": "healthy",
+                "http_ms": 13.072,
+                "http_ok": true,
+                "image": "securellm-gateway:native-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "native",
+                "service": "gateway-native",
+                "started_at": "2026-12-12T19:16:10.138448508Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55386"
+              }
+            ]
+          },
+          "duration_ms": 824.076,
+          "name": "health",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 876.243,
+      "name": "health",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "network": "securellm-p35-73360aafd4a447dba248ad0f497bf5a5_gateway-network",
+            "project": "securellm-p35-73360aafd4a447dba248ad0f497bf5a5",
+            "project_state": "HEALTHY",
+            "services": [
+              {
+                "container": "9ae6531bdb5650095906557ec729de3acb622c18c876f23a030a975f04a16a0a",
+                "health": "healthy",
+                "http_ms": 12.993,
+                "http_ok": true,
+                "image": "securellm-gateway:native-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "native",
+                "service": "gateway-native",
+                "started_at": "2026-12-12T19:16:10.138448508Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55386"
+              }
+            ]
+          },
+          "duration_ms": 867.993,
+          "name": "health",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 918.485,
+      "name": "health",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "project_state": "NOT_STARTED",
+            "released": 1
+          },
+          "duration_ms": 1478.279,
+          "name": "down",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 1532.339,
+      "name": "down",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "project_state": "NOT_STARTED",
+            "services": []
+          },
+          "duration_ms": 655.061,
+          "name": "down",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 702.07,
+      "name": "down",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "network": "securellm-p35-96956087c95d4f94bcd30a0c981c60ab_gateway-network",
+            "project": "securellm-p35-96956087c95d4f94bcd30a0c981c60ab",
+            "project_state": "HEALTHY",
+            "services": [
+              {
+                "container": "33a90e9412db165ba436fa9b65d0e9a104522e6b15fd4391ddb0a01f4268d30d",
+                "health": "healthy",
+                "http_ms": 3.888,
+                "http_ok": true,
+                "image": "securellm-gateway:native-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "native",
+                "service": "gateway-native",
+                "started_at": "2026-12-12T19:16:22.642654847Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55405"
+              },
+              {
+                "container": "dfd435d1eef34e4a88fd508aabedaab757887ec0cc395d1be12f1c6fb0171a76",
+                "health": "healthy",
+                "http_ms": 3.361,
+                "http_ok": true,
+                "image": "securellm-gateway:hybrid-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "hybrid",
+                "service": "gateway-hybrid",
+                "started_at": "2026-12-12T19:16:22.688576764Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55406"
+              }
+            ]
+          },
+          "duration_ms": 11887.765,
+          "name": "up-dual",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 11941.731,
+      "name": "up-dual",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "network": "securellm-p35-96956087c95d4f94bcd30a0c981c60ab_gateway-network",
+            "project": "securellm-p35-96956087c95d4f94bcd30a0c981c60ab",
+            "project_state": "HEALTHY",
+            "services": [
+              {
+                "container": "33a90e9412db165ba436fa9b65d0e9a104522e6b15fd4391ddb0a01f4268d30d",
+                "health": "healthy",
+                "http_ms": 11.922,
+                "http_ok": true,
+                "image": "securellm-gateway:native-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "native",
+                "service": "gateway-native",
+                "started_at": "2026-12-12T19:16:22.642654847Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55405"
+              },
+              {
+                "container": "dfd435d1eef34e4a88fd508aabedaab757887ec0cc395d1be12f1c6fb0171a76",
+                "health": "healthy",
+                "http_ms": 3.366,
+                "http_ok": true,
+                "image": "securellm-gateway:hybrid-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "hybrid",
+                "service": "gateway-hybrid",
+                "started_at": "2026-12-12T19:16:22.688576764Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55406"
+              }
+            ]
+          },
+          "duration_ms": 879.039,
+          "name": "up-dual",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 929.126,
+      "name": "up-dual",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "network": "securellm-p35-96956087c95d4f94bcd30a0c981c60ab_gateway-network",
+            "project": "securellm-p35-96956087c95d4f94bcd30a0c981c60ab",
+            "project_state": "HEALTHY",
+            "services": [
+              {
+                "container": "33a90e9412db165ba436fa9b65d0e9a104522e6b15fd4391ddb0a01f4268d30d",
+                "events": {
+                  "authentication_decision": 14,
+                  "rate_limit_decision": 13,
+                  "request_completed": 14,
+                  "security_decision": 9
+                },
+                "health": "healthy",
+                "image": "securellm-gateway:native-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "native",
+                "service": "gateway-native",
+                "started_at": "2026-12-12T19:16:22.642654847Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55405"
+              },
+              {
+                "container": "dfd435d1eef34e4a88fd508aabedaab757887ec0cc395d1be12f1c6fb0171a76",
+                "events": {
+                  "authentication_decision": 12,
+                  "rate_limit_decision": 11,
+                  "request_completed": 13,
+                  "security_decision": 14
+                },
+                "health": "healthy",
+                "image": "securellm-gateway:hybrid-dba0d2236f6a",
+                "internal_port": 8000,
+                "profile": "hybrid",
+                "service": "gateway-hybrid",
+                "started_at": "2026-12-12T19:16:22.688576764Z",
+                "state": "running",
+                "url": "http://127.0.0.1:55406"
+              }
+            ]
+          },
+          "duration_ms": 869.897,
+          "name": "logs",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 918.952,
+      "name": "logs",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {
+            "project_state": "NOT_STARTED",
+            "released": 2
+          },
+          "duration_ms": 1657.237,
+          "name": "down",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "twice",
+      "kind": "make",
+      "ms": 1717.559,
+      "name": "down",
+      "round": 1
+    }
+  ],
+  "parallel_down": [
+    {
+      "code": 0,
+      "details": {
+        "project_state": "NOT_STARTED",
+        "services": []
+      },
+      "duration_ms": 629.799,
+      "name": "down",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "details": {
+        "project_state": "NOT_STARTED",
+        "released": 1
+      },
+      "duration_ms": 1544.34,
+      "name": "down",
+      "status": "PASS"
+    }
+  ],
+  "verification": [
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 14.218,
+          "name": "lock",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 12.535,
+          "name": "deps",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 28.899,
+          "name": "lint",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 8.883,
+          "name": "format-check",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 23.639,
+          "name": "compile",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {
+            "scripts": 18
+          },
+          "duration_ms": 36.551,
+          "name": "shell",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 7.078,
+          "name": "makefile",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 18.206,
+          "name": "deps-nemo",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {
+            "passed": 625
+          },
+          "duration_ms": 15914.528,
+          "name": "test",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {
+            "passed": 643
+          },
+          "duration_ms": 16252.47,
+          "name": "test-enhanced",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 140.092,
+          "name": "dataset",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 142.132,
+          "name": "reproduce",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 101.544,
+          "name": "runtime-validate",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 13840.855,
+          "name": "smoke",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": [
+            {
+              "architecture": "arm64",
+              "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+              "image_size_bytes": 230238349,
+              "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+              "os": "linux",
+              "package_count": 15,
+              "python": "3.12.16",
+              "reference": "securellm-gateway:native-dba0d2236f6a",
+              "result": "INSPECTED",
+              "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+              "target": "native"
+            },
+            {
+              "architecture": "arm64",
+              "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+              "image_size_bytes": 507778814,
+              "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+              "os": "linux",
+              "package_count": 67,
+              "python": "3.12.16",
+              "reference": "securellm-gateway:hybrid-dba0d2236f6a",
+              "result": "INSPECTED",
+              "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+              "target": "hybrid"
+            },
+            {
+              "architecture": "arm64",
+              "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+              "image_size_bytes": 508148256,
+              "input_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+              "os": "linux",
+              "package_count": 67,
+              "python": "3.12.16",
+              "reference": "securellm-evaluation:dba0d2236f6a",
+              "result": "INSPECTED",
+              "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+              "target": "evaluation"
+            }
+          ],
+          "duration_ms": 4198.122,
+          "name": "inspect",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 72634.666,
+          "name": "runtime-test",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {
+            "cleaned": true,
+            "dns": 11,
+            "evidence": "9fd9f2691dff4860a727730e506d3839",
+            "http_matches": 184,
+            "projects": 10,
+            "reproduced": true
+          },
+          "duration_ms": 179843.478,
+          "name": "verify-compose",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "repeat",
+      "kind": "make",
+      "ms": 303276.812,
+      "name": "verify",
+      "round": 1
+    },
+    {
+      "checks": [
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 38.446,
+          "name": "lock",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 13.495,
+          "name": "deps",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 28.369,
+          "name": "lint",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 9.996,
+          "name": "format-check",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 26.594,
+          "name": "compile",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {
+            "scripts": 18
+          },
+          "duration_ms": 37.807,
+          "name": "shell",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 6.9,
+          "name": "makefile",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 20.814,
+          "name": "deps-nemo",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {
+            "passed": 625
+          },
+          "duration_ms": 16203.845,
+          "name": "test",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {
+            "passed": 643
+          },
+          "duration_ms": 16214.507,
+          "name": "test-enhanced",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 141.772,
+          "name": "dataset",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 137.678,
+          "name": "reproduce",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 98.955,
+          "name": "runtime-validate",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 13632.824,
+          "name": "smoke",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": [
+            {
+              "architecture": "arm64",
+              "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+              "image_size_bytes": 230238349,
+              "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+              "os": "linux",
+              "package_count": 15,
+              "python": "3.12.16",
+              "reference": "securellm-gateway:native-dba0d2236f6a",
+              "result": "INSPECTED",
+              "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+              "target": "native"
+            },
+            {
+              "architecture": "arm64",
+              "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+              "image_size_bytes": 507778814,
+              "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+              "os": "linux",
+              "package_count": 67,
+              "python": "3.12.16",
+              "reference": "securellm-gateway:hybrid-dba0d2236f6a",
+              "result": "INSPECTED",
+              "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+              "target": "hybrid"
+            },
+            {
+              "architecture": "arm64",
+              "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+              "image_size_bytes": 508148256,
+              "input_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+              "os": "linux",
+              "package_count": 67,
+              "python": "3.12.16",
+              "reference": "securellm-evaluation:dba0d2236f6a",
+              "result": "INSPECTED",
+              "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+              "target": "evaluation"
+            }
+          ],
+          "duration_ms": 4235.003,
+          "name": "inspect",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {},
+          "duration_ms": 73402.486,
+          "name": "runtime-test",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "details": {
+            "cleaned": true,
+            "dns": 11,
+            "evidence": "ca3301103d9c49b9b71ed50a68e7d0cd",
+            "http_matches": 184,
+            "projects": 10,
+            "reproduced": true
+          },
+          "duration_ms": 178238.58,
+          "name": "verify-compose",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "group": "repeat",
+      "kind": "make",
+      "ms": 302557.147,
+      "name": "verify",
+      "round": 1
+    }
+  ]
+}

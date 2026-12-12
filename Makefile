@@ -1,0 +1,105 @@
+# GNU Make 3.81+. Only literal targets reach the dispatcher.
+SHELL := /bin/sh
+.NOTPARALLEL:
+override TAIL := $(value TAIL)
+export TAIL
+
+help: ## List tasks (default)
+	@awk '/^#@ / { print "\n" substr($$0,4) } /^[a-z][a-z-]*: ## / { split($$0,a,": ## "); printf "  %-27s %s\n",a[1],a[2] }' Makefile
+
+override tasks := version doctor doctor-python doctor-docker diagnose \
+  setup setup-nemo setup-all lint format-check \
+  format compile check test test-enhanced \
+  test-nemo test-docker test-compose test-ops test-all \
+  build build-native build-hybrid build-evaluation dev-check \
+  images inspect inspect-native inspect-hybrid inspect-evaluation \
+  smoke runtime-validate runtime-inspect runtime-test runtime-test-native \
+  runtime-test-hybrid runtime-test-evaluation compose-validate up up-native \
+  up-hybrid up-dual status ports health \
+  logs stats restart recreate down \
+  evaluate reproduce integration benchmark verify-fast \
+  verify-python verify-docker verify-compose verify clean-dry-run \
+  clean
+.PHONY: help $(tasks)
+$(tasks):
+	@exec /bin/bash scripts/ops/run.sh "$@"
+
+
+#@ General
+version: ## Show project and tool versions
+doctor: ## Report Python and Docker prerequisites
+doctor-python: ## Check the two Python environments
+doctor-docker: ## Check local Desktop, tools and images
+diagnose: ## Check environment and managed state
+
+#@ Environment
+setup: ## Sync locked default environment
+setup-nemo: ## Sync locked NeMo environment
+setup-all: ## Prepare both virtual environments
+
+#@ Quality
+lint: ## Run Ruff checks
+format-check: ## Check formatting
+format: ## Apply formatting to project Python files
+compile: ## Compile project modules
+check: ## Check lock, dependencies, Ruff, Python and shell
+
+#@ Testing
+test: ## Run default tests
+test-enhanced: ## Run enhanced tests and integrations
+test-nemo: ## Run real SDK tests
+test-docker: ## Run historical offline Docker tests
+test-compose: ## Run offline Compose tests
+test-ops: ## Run offline operations tests
+test-all: ## Run default and enhanced suites
+
+#@ Images
+build: ## Validate and reuse the three historical images
+build-native: ## Validate and reuse historical Native
+build-hybrid: ## Validate and reuse historical Hybrid
+build-evaluation: ## Validate and reuse historical Evaluation
+dev-check: ## Build and test current HEAD under temporary tags
+images: ## List project image identities and availability
+inspect: ## Probe all pinned images
+inspect-native: ## Probe Native
+inspect-hybrid: ## Probe Hybrid
+inspect-evaluation: ## Probe Evaluation
+smoke: ## Run infrastructure smoke checks
+runtime-validate: ## Validate local runtime policy
+runtime-inspect: ## Inspect hardened runtimes
+runtime-test: ## Test all hardened profiles
+runtime-test-native: ## Test hardened Native
+runtime-test-hybrid: ## Test hardened Hybrid
+runtime-test-evaluation: ## Test hardened Evaluation
+
+#@ Services
+compose-validate: ## Check Compose configuration and profiles
+up: ## Start Native
+up-native: ## Start Native
+up-hybrid: ## Start Hybrid
+up-dual: ## Start both gateways
+status: ## Show managed service states and endpoints
+ports: ## Show current loopback API URLs
+health: ## Check HTTP and Docker health
+logs: ## Show only sanitized event summaries (TAIL=1..200)
+stats: ## Sample service CPU, memory, PIDs and IO
+restart: ## Restart managed gateways
+recreate: ## Replace managed gateways and rotate synthetic identities
+down: ## Remove the managed manual project
+
+#@ Evaluation
+evaluate: ## Run offline paired evaluation and export
+reproduce: ## Compare archived paired results
+integration: ## Run two rounds of dual gateway HTTP contracts
+benchmark: ## Measure three local topologies
+
+#@ Verification
+verify-fast: ## Run quality and operations tests without Docker
+verify-python: ## Check both environments and all Python tests
+verify-docker: ## Run real infrastructure and hardened checks
+verify-compose: ## Run the full ten-project Compose suite
+verify: ## Run full acceptance with a JSON report
+
+#@ Maintenance
+clean-dry-run: ## Preview disposable Python cache files
+clean: ## Remove only eligible local Python bytecode

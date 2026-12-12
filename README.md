@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 3.5
+**大模型安全网关与云原生工程实验室** · Phase 3.6
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -15,6 +15,43 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |已验证环境|Docker Desktop 4.102.0、Engine 29.10.1、Compose 5.8.1、Buildx 0.39.0、BuildKit 0.35.1|M5 上 Linux ARM64 两轮各 14 项，Compose 五服务按需编排|
 |已验证应用|Native 与 Hybrid 网关镜像、独立 Evaluation、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
 |计划中|运维入口、交付流水线、Kubernetes、监控、真实推理|见路线图|
+
+## 运维快速开始 · Phase 3.6
+
+在仓库根目录使用 GNU Make、Bash、Git、uv 和 Python 3.12。macOS ARM64 使用本机 Docker Desktop。先完成[工具准备](docs/environment-management.md)。
+
+```bash
+make help
+make setup-all
+make doctor-python
+make verify-fast
+```
+
+新克隆且没有历史镜像时，在干净提交上用 `make dev-check` 独立构建、验证并移除当前源码的三个临时目标。需要 Desktop、基础镜像和依赖来源或缓存。它不会留下历史服务所需的固定标签。`make images` 查看缺项。历史复现与下列常驻服务要求[原始镜像](experiments/phase-3.3/build-manifest.json)和匹配的构建输入，`make build` 在核验成功后返回 REUSED。
+
+```bash
+make doctor
+make up-dual
+make status
+make ports
+make health
+make logs TAIL=30
+make stats
+make down
+```
+
+|需要做什么|从哪里开始|
+|---|---|
+|查找命令与日常开发|make 或 make help。用 make check、make test 检查默认开发环境|
+|代码质量与测试|make lint、make format-check、make compile，主动改写格式才用 make format。make test-all 运行双环境|
+|镜像与编排|make inspect 核对实际运行包，make compose-validate 检查配置。默认 make up 为 Native，增强模式用 make up-hybrid，切换前 make down|
+|运行和诊断|make restart 或 make recreate 后重新 make ports。健康看 HTTP 和容器状态，日志仅显示事件计数，资源为单次采样|
+|评测与集成|make reproduce 对照历史，make evaluate 执行断网评测，make integration 验证内部 HTTP|
+|自动验收与清理|make verify 汇总 Python、Docker、Compose，输出本地 JSON。先 make clean-dry-run，再按需 make clean，仅处理匹配的字节码|
+
+[全部目标](Makefile) · [实机手册](docs/operations-runbook.md) · [排障](docs/troubleshooting.md) · [验收记录](docs/phase-3.6-report.md) · [100 问](docs/learning-phase-3.6.md)
+
+下方保留独立入口。同一手动项目只使用创建它的入口管理。当前限本机单实例，不提供生产凭据管理或真实模型推理。
 
 ## Docker Compose · 单机多服务
 
@@ -300,4 +337,4 @@ uv pip check --cache-dir .uv-cache
 
 ## 局限、安全与后续计划
 
-当前支持本机多容器，每个网关只用单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)开展 3.6 自动化运维与开发体验优化。
+当前支持本机多容器，每个网关只用单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)开展 3.7 容器化综合验收。

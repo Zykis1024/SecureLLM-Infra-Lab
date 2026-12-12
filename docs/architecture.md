@@ -935,3 +935,146 @@ flowchart TD
 |111|每组仅三次|给出容量承诺|中位数与范围|样本很小|保留原始值|无尾延迟|另设计负载实验|
 |112|将来跨节点|机械转换 YAML|分平台验证|探针和卷语义不同|避免误报|增加工作|后续验证调度与恢复|
 |113|镜像早于工具|只记最新版本|分开标注提交|绑定文件影响行为|可还原实验|记录更多版本|PR 关联后续提交|
+
+## Phase 3.6 · 自动化运维
+
+### 调用层次
+
+```mermaid
+flowchart LR
+  D[Developer] --> M[Makefile] --> O[Operations CLI]
+  O --> S[Existing scripts] --> E[Docker and Compose]
+  O --> P[Python and uv]
+  S --> P
+```
+
+### 目标执行
+
+```mermaid
+flowchart TD
+  A[解析目标] --> B{参数有效}
+  B -->|是| C[按任务检查依赖] --> D{归属可验证或无需资源}
+  D -->|是| E[执行并验证结果] --> F[汇总退出状态]
+  B -->|否| G[诊断]
+  D -->|否| G
+  G --> F
+```
+
+### 预检范围
+
+```mermaid
+flowchart LR
+  M[Make and Bash] --> A[doctor]
+  A --> P[Python and uv] --> L[锁与双环境依赖]
+  A --> D[Desktop context] --> C[Compose and Buildx] --> I[固定镜像身份]
+  L --> R[缺项汇总]
+  I --> R
+```
+
+### 手动启动
+
+```mermaid
+sequenceDiagram
+  participant D as Developer
+  participant M as Makefile
+  participant O as Operations CLI
+  participant S as Status Store
+  participant C as Compose Manager
+  participant E as Docker Engine
+  participant G as Gateway
+  participant H as Healthcheck
+  D->>M: up-dual
+  M->>O: up-dual
+  O->>S: 加锁后核验并写入选择
+  O->>C: 按 profiles 启动
+  C->>E: 创建项目网络和容器
+  E->>G: 启动
+  H->>G: 检查就绪
+  E-->>C: 状态和端口
+  C-->>O: 合成契约结果
+  O->>G: HTTP 探测
+  O-->>D: 摘要与退出状态
+```
+
+### 管理状态
+
+Creating 和 Removed 是过程节点。其余为项目聚合值。Docker 的 running、exited 等保留在单个服务的 state 中。
+
+```mermaid
+stateDiagram-v2
+  [*] --> NOT_STARTED
+  NOT_STARTED --> Creating
+  Creating --> STARTING
+  STARTING --> RUNNING
+  STARTING --> HEALTHY
+  RUNNING --> HEALTHY
+  HEALTHY --> UNHEALTHY
+  HEALTHY --> PARTIAL
+  PARTIAL --> STOPPED
+  STOPPED --> STALE
+  HEALTHY --> Removed
+  STALE --> Removed
+  Removed --> NOT_STARTED
+```
+
+### 清理边界
+
+```mermaid
+flowchart TD
+  A[选择候选] --> B{归属明确且不受保护}
+  B -->|否| C[保留现场]
+  B -->|是| D{字节码预览}
+  D -->|是| E[只统计]
+  D -->|否| F[限定范围清理] --> G[复核资源与路径]
+```
+
+### 进程互斥
+
+```mermaid
+flowchart LR
+  L{取目录锁} -->|占用| W{仍在等待期}
+  W -->|是| L
+  W -->|否| X[返回冲突]
+  L -->|成功| A[核对状态] --> B[按需原子写入] --> C[操作和异常清理] --> D[关闭描述符]
+```
+
+### 全量验收
+
+```mermaid
+flowchart TD
+  A[Preflight per task] --> B[Quality checks] --> C[Python tests]
+  C --> D[Docker validation] --> E[Compose validation]
+  E --> F[Integration] --> G[Evaluation] --> H[Cleanup checks] --> I[Evidence]
+```
+
+各层按需做预检，doctor 可独立提前执行。图示为逻辑分组，隔离项目在各自任务结束时立即清理。
+
+### ADR 114–138 运维决策
+
+|编号|背景|替代方案|决定|理由|收益|局限|后续责任|
+|---|---|---|---|---|---|---|---|
+|ADR 114|Mac 已有命令工具|另装任务管理器|GNU Make|已有运行环境|降低首次准备成本|不同实现有差异|测试 3.81|
+|ADR 115|独立命令分散|文档列长命令|统一目标|规则可发现|减少拼写错误|多一层入口|同步 help|
+|ADR 116|状态分支多|嵌套 Make 条件|Python 分派|结构化异常易测|可注入故障|需要解释器|保持引导轻量|
+|ADR 117|已有真实验收|重写 Docker 管理|复用历史模块|共享断言|保留历史口径|依赖模块接口|改接口时联测|
+|ADR 118|误触默认目标|默认启动|显示帮助|无引擎也能查询|减少意外状态|需主动启动|检查默认输出|
+|ADR 119|动作与文件同名|伪造时间戳|声明 .PHONY|始终执行操作|避免漏测|没有增量缓存|控制验收成本|
+|ADR 120|本机 Make 较旧|升级工具|采用基础语法|降低平台门槛|直接可运行|不用新语法糖|新规则实机检查|
+|ADR 121|诊断时环境未知|自动修复|只读预检|保留现场|避免隐性变更|缺项仍需准备|输出 missing|
+|ADR 122|SDK 依赖较重|单虚拟环境|双环境|隔离 extra|默认路可独立验证|占用更多空间|双路检查锁|
+|ADR 123|引擎未必在线|强制全量|离线和实机分层|反馈成本不同|开发可脱机|离线不证明集成|合并前跑实机|
+|ADR 124|默认模式需轻量|默认双网关|up 选择 Native|依赖更少|便于起步|无 SDK 证据|单测增强路径|
+|ADR 125|增强组合成本高|自动探测模式|显式 Hybrid 或 Dual|防止静默降级|范围可复现|需先关闭旧模式|验证冲突|
+|ADR 126|宿主端口变动|固定 8000|从容器查询|避免冲突|地址可追溯|过期地址不可复用|重启后再查|
+|ADR 127|进程先于应用就绪|只读 running|HTTP 加 Docker Health|观察两条路径|识别部分失败|无法证明推理质量|保留业务验证|
+|ADR 128|日志可能含私有数据|原文直出|事件名计数|减少输出字段|可分享摘要|失去细节|审核新增事件|
+|ADR 129|日志量无界|持续跟踪|最多 200 行|限制处理窗口|交互有界|看不到早期记录|注明窗口|
+|ADR 130|多个底层工具|按字符串猜测|统一 CLI code|自动判断结果|失败可聚合|不能表达全部异常|附检查项|
+|ADR 131|Make 会转换状态|只看最外层|记录 raw_exit|区分工具与调度器|便于定位|部分异常无原码|保留 JSON|
+|ADR 132|反复执行启动|每次新开项目|同模式复核复用|保持容器身份|避免重复实例|异常不自动修复|先诊断后关闭|
+|ADR 133|跨终端操作|仅禁止 make -j|目录 flock|进程间协调|避免双写|检出目录局部有效|限制等待|
+|ADR 134|写入途中退出|直接覆盖记录|同目录替换|避免部分 JSON|读者看到完整记录|不保证服务已启动|用引擎复核|
+|ADR 135|缓存选择易误判|直接删除|clean-dry-run|可先核对数量|减少误删|预览可能过期|删除前重新选取|
+|ADR 136|共享 Docker 主机|全局释放|限定项目资源|不能影响其他工作|保留历史和缓存|磁盘可能增长|报告占用|
+|ADR 137|提交与原始镜像不同|切换固定别名|临时构建独立验证|保留原始证据|可验证新源码|历史 Compose 需要原件|分别记录来源|
+|ADR 138|未来 CI 复用|复制本机命令|分层 verify|保留一致任务语义|便于选择运行器|现有 CI 范围较窄|后续评估平台与预算|

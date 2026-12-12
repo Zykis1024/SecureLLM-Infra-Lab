@@ -1,0 +1,78 @@
+{
+  "integration": {
+    "cleaned": true,
+    "dns": 4,
+    "evidence": "8293c9b643a044c3a2c9b6a2b85ce97f",
+    "http_matches": 92,
+    "projects": 2,
+    "reproduced": false
+  },
+  "manual_before_after": [
+    {
+      "network": "securellm-p35-d5e09ef3e60245ffaa04d0197077397a_gateway-network",
+      "project": "securellm-p35-d5e09ef3e60245ffaa04d0197077397a",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "908cdf58d8157c03fa8242650c321ad610fb09e6a5043510456b96f25565d30b",
+          "health": "healthy",
+          "image": "securellm-gateway:native-dba0d2236f6a",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T19:04:30.360874961Z",
+          "state": "running",
+          "url": "http://127.0.0.1:52323"
+        },
+        {
+          "container": "e6a15ed36c73aef0235b14d907d67480fa60fac032c73653d1073627c899198f",
+          "health": "healthy",
+          "image": "securellm-gateway:hybrid-dba0d2236f6a",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T19:04:30.407664961Z",
+          "state": "running",
+          "url": "http://127.0.0.1:52324"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-d5e09ef3e60245ffaa04d0197077397a_gateway-network",
+      "project": "securellm-p35-d5e09ef3e60245ffaa04d0197077397a",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "908cdf58d8157c03fa8242650c321ad610fb09e6a5043510456b96f25565d30b",
+          "health": "healthy",
+          "image": "securellm-gateway:native-dba0d2236f6a",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T19:04:30.360874961Z",
+          "state": "running",
+          "url": "http://127.0.0.1:52323"
+        },
+        {
+          "container": "e6a15ed36c73aef0235b14d907d67480fa60fac032c73653d1073627c899198f",
+          "health": "healthy",
+          "image": "securellm-gateway:hybrid-dba0d2236f6a",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T19:04:30.407664961Z",
+          "state": "running",
+          "url": "http://127.0.0.1:52324"
+        }
+      ]
+    }
+  ],
+  "real": {
+    "exits": [
+      2,
+      0
+    ],
+    "instances": 2,
+    "project": "securellm-p35-d5e09ef3e60245ffaa04d0197077397a"
+  }
+}

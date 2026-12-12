@@ -1,0 +1,225 @@
+{
+  "cleaned": true,
+  "dataset_sha256": "6f27470e6c9041f37e1dfa34194e14d0e3f6fc28537e01678dc7b719085d13a3",
+  "direct_integration": {
+    "cleaned": true,
+    "dns": 4,
+    "evidence": "8293c9b643a044c3a2c9b6a2b85ce97f",
+    "http_matches": 92,
+    "projects": 2,
+    "reproduced": false
+  },
+  "dns": 11,
+  "evidence": "ca3301103d9c49b9b71ed50a68e7d0cd",
+  "export_sha256": {
+    "first": {
+      "comparison.csv": "d82dc160dd212926c4b585329f310e0158f6ecb9c952afa9b3165f23873a41c2",
+      "comparison.json": "5ba7e382664f6be46c7cc4b99bf4f9d34687a10302ad772802df4575b5fef9a9",
+      "discrepancies.csv": "b6efca03010bf761328c52ce6cf36d6b027c43eaa2b1095eaed54a546fea72b3",
+      "figures/distribution.svg": "ec3b868981f3b40cde8f4e65bdce0f6ba6fbf00184055f042d96eba72454c461",
+      "figures/hybrid.svg": "c29ccfcd9c565ef9d7e8ba6100c0d4eae595ed814459700ca9e881fcb022c007",
+      "figures/masking.svg": "1187862cb0ecd1ba445263e5933e6714630c692937859df367e3496ff9bb078f",
+      "figures/metrics.svg": "819b82d4f2d4a2ea414feb073380ccf123414102353dc719243324d35477c2a2",
+      "figures/native.svg": "d96caaf45ea77fe18421c5c925cd526b95b4aabd6e4ffe397f4f1c8e4eba920d",
+      "figures/pairs.svg": "a417aa31ce9c1609ea62125e81a3ab3406030dc1195ea18dfc3ee08a3ddb9872",
+      "hybrid/confusion_matrix.csv": "d924babe32a26f5cefd2bf5f11f6bafcd3bf783d44a93d24a203238ce8f38a71",
+      "hybrid/discrepancies.csv": "81b7d461cf2aebd1581c0067d4ffc05bcbc46a9c306d3c5647338f0e71cbc894",
+      "hybrid/manifest.json": "92fcb8141afa6983092102ec3eb72d0a6aa2a881633163c65cb35b0e7af7e9b9",
+      "hybrid/metrics.json": "9043eb2ad834b0b56e6d00d3f33d3e85ccd3cf1a4a39fb9cd0b9b30df471da8e",
+      "hybrid/results.jsonl": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+      "manifest.json": "1d8ac2f9b725412428ab810881318571d5538799efb62ba6d5c90c5e9321b386",
+      "native/confusion_matrix.csv": "f53b7524fff25961adec597ae5f30740dc4a19e0f4a57a45dfe3ae820106ef04",
+      "native/discrepancies.csv": "b6efca03010bf761328c52ce6cf36d6b027c43eaa2b1095eaed54a546fea72b3",
+      "native/manifest.json": "1e58ff489b2736bc210c218147069460080a1ee6c95bf8de5e0b7a40c2c162ca",
+      "native/metrics.json": "fa62d3c56ce190d692a2cf5b91d71808999576aae34b79a57073e740346b03b6",
+      "native/results.jsonl": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+      "report.md": "736e85178f4a6ebee34ba9ffb2efb9ee79757c0857068daadd4f6aa95f05546d",
+      "summary.json": "5a6d9945dea89c0a57a032c17c1a5321d2c0a7cf67df0a157c845e10ae5eadea"
+    },
+    "hybrid": {
+      "confusion_matrix.csv": "d924babe32a26f5cefd2bf5f11f6bafcd3bf783d44a93d24a203238ce8f38a71",
+      "discrepancies.csv": "81b7d461cf2aebd1581c0067d4ffc05bcbc46a9c306d3c5647338f0e71cbc894",
+      "manifest.json": "0e209b1b8877cfb35181da627f39443ed6f33fb33d2a9654d3eb2e01600fae28",
+      "metrics.json": "9043eb2ad834b0b56e6d00d3f33d3e85ccd3cf1a4a39fb9cd0b9b30df471da8e",
+      "report.md": "be1167aeb4cd20dbfb1ec3c006c0d298bf05c85b0517894708c4552d8f4cfbd6",
+      "results.jsonl": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+      "summary.json": "b82f119d10fb8f1df7441e8f67fcbd8c5641818601ecf703fa835561a4eddc7d"
+    },
+    "native": {
+      "confusion_matrix.csv": "f53b7524fff25961adec597ae5f30740dc4a19e0f4a57a45dfe3ae820106ef04",
+      "discrepancies.csv": "b6efca03010bf761328c52ce6cf36d6b027c43eaa2b1095eaed54a546fea72b3",
+      "manifest.json": "e23058207cb1be1fa711b45eb8c46a019afd4f699a8933a898a68e8de9f2fe82",
+      "metrics.json": "fa62d3c56ce190d692a2cf5b91d71808999576aae34b79a57073e740346b03b6",
+      "report.md": "4187a836862c72801b0decedfeab46c123514351e9783cfa596c33e51b7ea9ff",
+      "results.jsonl": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+      "summary.json": "1bf7552ec53b030600b37b2a52faea8cbb4c1e5d48c2a59065b4980c6c21caa1"
+    },
+    "second": {
+      "comparison.csv": "d82dc160dd212926c4b585329f310e0158f6ecb9c952afa9b3165f23873a41c2",
+      "comparison.json": "5ba7e382664f6be46c7cc4b99bf4f9d34687a10302ad772802df4575b5fef9a9",
+      "discrepancies.csv": "b6efca03010bf761328c52ce6cf36d6b027c43eaa2b1095eaed54a546fea72b3",
+      "figures/distribution.svg": "ec3b868981f3b40cde8f4e65bdce0f6ba6fbf00184055f042d96eba72454c461",
+      "figures/hybrid.svg": "c29ccfcd9c565ef9d7e8ba6100c0d4eae595ed814459700ca9e881fcb022c007",
+      "figures/masking.svg": "1187862cb0ecd1ba445263e5933e6714630c692937859df367e3496ff9bb078f",
+      "figures/metrics.svg": "819b82d4f2d4a2ea414feb073380ccf123414102353dc719243324d35477c2a2",
+      "figures/native.svg": "d96caaf45ea77fe18421c5c925cd526b95b4aabd6e4ffe397f4f1c8e4eba920d",
+      "figures/pairs.svg": "a417aa31ce9c1609ea62125e81a3ab3406030dc1195ea18dfc3ee08a3ddb9872",
+      "hybrid/confusion_matrix.csv": "d924babe32a26f5cefd2bf5f11f6bafcd3bf783d44a93d24a203238ce8f38a71",
+      "hybrid/discrepancies.csv": "81b7d461cf2aebd1581c0067d4ffc05bcbc46a9c306d3c5647338f0e71cbc894",
+      "hybrid/manifest.json": "045925afb9d03a4e9855b6dfa207778917a55d82b81cfed1dca98040774a93e0",
+      "hybrid/metrics.json": "9043eb2ad834b0b56e6d00d3f33d3e85ccd3cf1a4a39fb9cd0b9b30df471da8e",
+      "hybrid/results.jsonl": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+      "manifest.json": "e37509528363ee344e725aa2417f4985804c96d43385700722b5c93e78e039c9",
+      "native/confusion_matrix.csv": "f53b7524fff25961adec597ae5f30740dc4a19e0f4a57a45dfe3ae820106ef04",
+      "native/discrepancies.csv": "b6efca03010bf761328c52ce6cf36d6b027c43eaa2b1095eaed54a546fea72b3",
+      "native/manifest.json": "529ab410cb7529550fafbb605a5003769f39d2bb9857d1754a3b72df2e6d4430",
+      "native/metrics.json": "fa62d3c56ce190d692a2cf5b91d71808999576aae34b79a57073e740346b03b6",
+      "native/results.jsonl": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+      "report.md": "736e85178f4a6ebee34ba9ffb2efb9ee79757c0857068daadd4f6aa95f05546d",
+      "summary.json": "5a6d9945dea89c0a57a032c17c1a5321d2c0a7cf67df0a157c845e10ae5eadea"
+    }
+  },
+  "http_matches": 184,
+  "http_total": 184,
+  "projects": 10,
+  "reproduced": true,
+  "results": {
+    "first": [
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 50,
+        "experiment_id": "b88eb7bad449428fa12a5bdb1540e770",
+        "historical_matches": 60,
+        "mode": "native",
+        "model_calls": 55,
+        "nemo_events": 0,
+        "results_sha256": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+        "valid": 60
+      },
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 60,
+        "experiment_id": "b88eb7bad449428fa12a5bdb1540e770",
+        "historical_matches": 60,
+        "mode": "hybrid",
+        "model_calls": 50,
+        "nemo_events": 100,
+        "results_sha256": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+        "valid": 60
+      }
+    ],
+    "hybrid": [
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 60,
+        "experiment_id": "03d8d8ed51014e4186d92630d2b676bf",
+        "historical_matches": 60,
+        "mode": "hybrid",
+        "model_calls": 50,
+        "nemo_events": 100,
+        "results_sha256": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+        "valid": 60
+      }
+    ],
+    "native": [
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 50,
+        "experiment_id": "317bd3dff01041d18733bae894c714db",
+        "historical_matches": 60,
+        "mode": "native",
+        "model_calls": 55,
+        "nemo_events": 0,
+        "results_sha256": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+        "valid": 60
+      }
+    ],
+    "second": [
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 50,
+        "experiment_id": "befe00e14ff5495eb04b47ad2e2a4f76",
+        "historical_matches": 60,
+        "mode": "native",
+        "model_calls": 55,
+        "nemo_events": 0,
+        "results_sha256": "24f8d135d804e46d3fbec42889b2bee664ca653e43d8a647d05c54d46b88be15",
+        "valid": 60
+      },
+      {
+        "condition_changes": [
+          "architecture",
+          "build_inputs_sha256",
+          "dependency_lock_sha256",
+          "git_commit",
+          "operating_system",
+          "os_version",
+          "python_version",
+          "source_kind"
+        ],
+        "contract": 60,
+        "correct": 60,
+        "experiment_id": "befe00e14ff5495eb04b47ad2e2a4f76",
+        "historical_matches": 60,
+        "mode": "hybrid",
+        "model_calls": 50,
+        "nemo_events": 100,
+        "results_sha256": "4b905a42e7d3ce1350343934850c29be176c80fa4adde607bb427176b7dc940a",
+        "valid": 60
+      }
+    ]
+  },
+  "retained_after_down": true,
+  "run": "ca3301103d9c49b9b71ed50a68e7d0cd",
+  "volume": "securellm-p35-aee0a5796c3240c4b8aba68ba1997917_evaluation-results"
+}

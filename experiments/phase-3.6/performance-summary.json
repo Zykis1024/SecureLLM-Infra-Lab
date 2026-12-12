@@ -1,0 +1,232 @@
+{
+  "comparisons": [
+    {
+      "legacy": "preflight",
+      "make": "doctor-docker",
+      "make_ms": [
+        5,
+        777.635,
+        828.983,
+        866.334
+      ],
+      "median_delta_ms": 270.343,
+      "relative_pct": 48.39,
+      "scope": "Make also checks files and pinned images",
+      "script_ms": [
+        5,
+        530.963,
+        558.64,
+        619.318
+      ]
+    },
+    {
+      "legacy": "validate",
+      "make": "compose-validate",
+      "make_ms": [
+        5,
+        1074.523,
+        1084.313,
+        1112.798
+      ],
+      "median_delta_ms": 37.6,
+      "relative_pct": 3.59,
+      "scope": "Same script through wrapper",
+      "script_ms": [
+        5,
+        1039.207,
+        1046.713,
+        1062.238
+      ]
+    },
+    {
+      "legacy": "up native",
+      "make": "up-native",
+      "make_ms": [
+        3,
+        6450.184,
+        6454.258,
+        6746.321
+      ],
+      "median_delta_ms": -2309.845,
+      "relative_pct": -26.36,
+      "scope": "Same service modes, different bootstrap, ownership, locking and HTTP checks",
+      "script_ms": [
+        3,
+        8756.466,
+        8764.103,
+        9277.726
+      ]
+    },
+    {
+      "legacy": "up hybrid",
+      "make": "up-hybrid",
+      "make_ms": [
+        3,
+        6448.724,
+        6452.352,
+        6599.148
+      ],
+      "median_delta_ms": -3174.436,
+      "relative_pct": -32.98,
+      "scope": "Same service modes, different bootstrap, ownership, locking and HTTP checks",
+      "script_ms": [
+        3,
+        9578.218,
+        9626.788,
+        9668.731
+      ]
+    },
+    {
+      "legacy": "up dual",
+      "make": "up-dual",
+      "make_ms": [
+        3,
+        10805.596,
+        10878.676,
+        12080.544
+      ],
+      "median_delta_ms": -3670.161,
+      "relative_pct": -25.23,
+      "scope": "Same service modes, different bootstrap, ownership, locking and HTTP checks",
+      "script_ms": [
+        3,
+        14440.597,
+        14548.837,
+        15746.423
+      ]
+    },
+    {
+      "legacy": "status",
+      "make": "status",
+      "make_ms": [
+        9,
+        840.276,
+        888.023,
+        980.787
+      ],
+      "median_delta_ms": 114.339,
+      "relative_pct": 14.78,
+      "scope": "Make checks labels, image and health metadata",
+      "script_ms": [
+        9,
+        761.582,
+        773.684,
+        1171.454
+      ]
+    },
+    {
+      "legacy": "down",
+      "make": "down",
+      "make_ms": [
+        9,
+        1496.868,
+        1597.665,
+        1712.853
+      ],
+      "median_delta_ms": 175.022,
+      "relative_pct": 12.3,
+      "scope": "Make additionally validates member identities and port release",
+      "script_ms": [
+        9,
+        1362.949,
+        1422.643,
+        1481.695
+      ]
+    },
+    {
+      "legacy": "evaluate",
+      "make": "evaluate",
+      "make_ms": [
+        1,
+        11839.712,
+        11839.712,
+        11839.712
+      ],
+      "median_delta_ms": 24.097,
+      "relative_pct": 0.2,
+      "scope": "Paired evaluation; overlapping independent jobs",
+      "script_ms": [
+        1,
+        11815.615,
+        11815.615,
+        11815.615
+      ]
+    },
+    {
+      "legacy": "verify",
+      "make": "verify-compose",
+      "make_ms": [
+        1,
+        191554.901,
+        191554.901,
+        191554.901
+      ],
+      "median_delta_ms": 5908.814,
+      "relative_pct": 3.18,
+      "scope": "Ten projects each; overlapping independent jobs",
+      "script_ms": [
+        1,
+        185646.087,
+        185646.087,
+        185646.087
+      ]
+    }
+  ],
+  "order": [
+    "n",
+    "minimum",
+    "median",
+    "maximum"
+  ],
+  "others": {
+    "benchmark": [
+      1,
+      116633.233,
+      116633.233,
+      116633.233
+    ],
+    "dev-check": [
+      1,
+      88588.094,
+      88588.094,
+      88588.094
+    ],
+    "doctor-python": [
+      6,
+      194.062,
+      199.904,
+      234.39
+    ],
+    "health": [
+      12,
+      876.243,
+      893.449,
+      993.165
+    ],
+    "help": [
+      5,
+      7.304,
+      8.652,
+      8.87
+    ],
+    "integration": [
+      1,
+      55302.414,
+      55302.414,
+      55302.414
+    ],
+    "verify": [
+      3,
+      302557.147,
+      303276.812,
+      311414.474
+    ],
+    "version": [
+      5,
+      74.694,
+      75.061,
+      88.253
+    ]
+  },
+  "unit": "wall ms"
+}

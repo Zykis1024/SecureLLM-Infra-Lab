@@ -1,0 +1,863 @@
+[
+  {
+    "name": "up-native",
+    "network": "securellm-p35-8449203145364181938e37b20d6dd744_gateway-network",
+    "project": "securellm-p35-8449203145364181938e37b20d6dd744",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "a21a42f44352b1080f990cb788b7a989d476d8a611d1491fa0d0e878023e62e8",
+        "health": "healthy",
+        "http_ms": 3.961,
+        "http_ok": true,
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:00:21.371708346Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51743"
+      }
+    ]
+  },
+  {
+    "name": "status",
+    "network": "securellm-p35-8449203145364181938e37b20d6dd744_gateway-network",
+    "project": "securellm-p35-8449203145364181938e37b20d6dd744",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "a21a42f44352b1080f990cb788b7a989d476d8a611d1491fa0d0e878023e62e8",
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:00:21.371708346Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51743"
+      }
+    ]
+  },
+  {
+    "name": "health",
+    "network": "securellm-p35-8449203145364181938e37b20d6dd744_gateway-network",
+    "project": "securellm-p35-8449203145364181938e37b20d6dd744",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "a21a42f44352b1080f990cb788b7a989d476d8a611d1491fa0d0e878023e62e8",
+        "health": "healthy",
+        "http_ms": 12.344,
+        "http_ok": true,
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:00:21.371708346Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51743"
+      }
+    ]
+  },
+  {
+    "name": "up",
+    "network": "securellm-p35-8449203145364181938e37b20d6dd744_gateway-network",
+    "project": "securellm-p35-8449203145364181938e37b20d6dd744",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "a21a42f44352b1080f990cb788b7a989d476d8a611d1491fa0d0e878023e62e8",
+        "health": "healthy",
+        "http_ms": 11.893,
+        "http_ok": true,
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:00:21.371708346Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51743"
+      }
+    ]
+  },
+  {
+    "name": "ports",
+    "network": "securellm-p35-8449203145364181938e37b20d6dd744_gateway-network",
+    "project": "securellm-p35-8449203145364181938e37b20d6dd744",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "a21a42f44352b1080f990cb788b7a989d476d8a611d1491fa0d0e878023e62e8",
+        "endpoints": [
+          "http://127.0.0.1:51743/health",
+          "http://127.0.0.1:51743/docs",
+          "http://127.0.0.1:51743/openapi.json",
+          "http://127.0.0.1:51743/v1/chat/completions"
+        ],
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:00:21.371708346Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51743"
+      }
+    ]
+  },
+  {
+    "name": "logs TAIL=60",
+    "network": "securellm-p35-8449203145364181938e37b20d6dd744_gateway-network",
+    "project": "securellm-p35-8449203145364181938e37b20d6dd744",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "a21a42f44352b1080f990cb788b7a989d476d8a611d1491fa0d0e878023e62e8",
+        "events": {
+          "authentication_decision": 16,
+          "rate_limit_decision": 15,
+          "request_completed": 16,
+          "security_decision": 13
+        },
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:00:21.371708346Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51743"
+      }
+    ]
+  },
+  {
+    "name": "stats",
+    "network": "securellm-p35-8449203145364181938e37b20d6dd744_gateway-network",
+    "project": "securellm-p35-8449203145364181938e37b20d6dd744",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "a21a42f44352b1080f990cb788b7a989d476d8a611d1491fa0d0e878023e62e8",
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:00:21.371708346Z",
+        "state": "running",
+        "stats": {
+          "block_read_bytes": 0,
+          "block_write_bytes": 0,
+          "cpu_percent": 11.23,
+          "memory_limit_bytes": 1073741824,
+          "memory_percent": 4.105,
+          "memory_usage_bytes": 44082135,
+          "network_rx_bytes": 21300,
+          "network_tx_bytes": 22900,
+          "observation_stage": "snapshot",
+          "pids": 2,
+          "run_id": "8449203145364181938e37b20d6dd744"
+        },
+        "url": "http://127.0.0.1:51743"
+      }
+    ]
+  },
+  {
+    "name": "down",
+    "project_state": "NOT_STARTED",
+    "released": 1,
+    "round": 1
+  },
+  {
+    "name": "up-hybrid",
+    "network": "securellm-p35-4e2be7b04f0643988890f7a7a28989be_gateway-network",
+    "project": "securellm-p35-4e2be7b04f0643988890f7a7a28989be",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "2357aae0eb83d067d501a8b63ab6df545f5e8f4cff195108897419f3a56a032f",
+        "health": "healthy",
+        "http_ms": 3.843,
+        "http_ok": true,
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:00:47.727669636Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51835"
+      }
+    ]
+  },
+  {
+    "name": "status",
+    "network": "securellm-p35-4e2be7b04f0643988890f7a7a28989be_gateway-network",
+    "project": "securellm-p35-4e2be7b04f0643988890f7a7a28989be",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "2357aae0eb83d067d501a8b63ab6df545f5e8f4cff195108897419f3a56a032f",
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:00:47.727669636Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51835"
+      }
+    ]
+  },
+  {
+    "name": "health",
+    "network": "securellm-p35-4e2be7b04f0643988890f7a7a28989be_gateway-network",
+    "project": "securellm-p35-4e2be7b04f0643988890f7a7a28989be",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "2357aae0eb83d067d501a8b63ab6df545f5e8f4cff195108897419f3a56a032f",
+        "health": "healthy",
+        "http_ms": 13.649,
+        "http_ok": true,
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:00:47.727669636Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51835"
+      }
+    ]
+  },
+  {
+    "name": "up-hybrid",
+    "network": "securellm-p35-4e2be7b04f0643988890f7a7a28989be_gateway-network",
+    "project": "securellm-p35-4e2be7b04f0643988890f7a7a28989be",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "2357aae0eb83d067d501a8b63ab6df545f5e8f4cff195108897419f3a56a032f",
+        "health": "healthy",
+        "http_ms": 12.317,
+        "http_ok": true,
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:00:47.727669636Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51835"
+      }
+    ]
+  },
+  {
+    "name": "ports",
+    "network": "securellm-p35-4e2be7b04f0643988890f7a7a28989be_gateway-network",
+    "project": "securellm-p35-4e2be7b04f0643988890f7a7a28989be",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "2357aae0eb83d067d501a8b63ab6df545f5e8f4cff195108897419f3a56a032f",
+        "endpoints": [
+          "http://127.0.0.1:51835/health",
+          "http://127.0.0.1:51835/docs",
+          "http://127.0.0.1:51835/openapi.json",
+          "http://127.0.0.1:51835/v1/chat/completions"
+        ],
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:00:47.727669636Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51835"
+      }
+    ]
+  },
+  {
+    "name": "logs TAIL=60",
+    "network": "securellm-p35-4e2be7b04f0643988890f7a7a28989be_gateway-network",
+    "project": "securellm-p35-4e2be7b04f0643988890f7a7a28989be",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "2357aae0eb83d067d501a8b63ab6df545f5e8f4cff195108897419f3a56a032f",
+        "events": {
+          "authentication_decision": 14,
+          "rate_limit_decision": 13,
+          "request_completed": 15,
+          "security_decision": 18
+        },
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:00:47.727669636Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51835"
+      }
+    ]
+  },
+  {
+    "name": "stats",
+    "network": "securellm-p35-4e2be7b04f0643988890f7a7a28989be_gateway-network",
+    "project": "securellm-p35-4e2be7b04f0643988890f7a7a28989be",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "2357aae0eb83d067d501a8b63ab6df545f5e8f4cff195108897419f3a56a032f",
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:00:47.727669636Z",
+        "state": "running",
+        "stats": {
+          "block_read_bytes": 0,
+          "block_write_bytes": 0,
+          "cpu_percent": 11.28,
+          "memory_limit_bytes": 1073741824,
+          "memory_percent": 6.937,
+          "memory_usage_bytes": 74480353,
+          "network_rx_bytes": 22800,
+          "network_tx_bytes": 24100,
+          "observation_stage": "snapshot",
+          "pids": 2,
+          "run_id": "4e2be7b04f0643988890f7a7a28989be"
+        },
+        "url": "http://127.0.0.1:51835"
+      }
+    ]
+  },
+  {
+    "name": "down",
+    "project_state": "NOT_STARTED",
+    "released": 1,
+    "round": 1
+  },
+  {
+    "name": "up-dual",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "3d6a6208518cbebb19428f120ba7042fbe2bfc1bed94b2930523cab58bf47d91",
+        "health": "healthy",
+        "http_ms": 3.725,
+        "http_ok": true,
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:19.192369679Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51916"
+      },
+      {
+        "container": "92df3fa571cd97183ab211a39f6472229bb118e5232c93d1aacb36eb09fd32eb",
+        "health": "healthy",
+        "http_ms": 3.157,
+        "http_ok": true,
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:19.144602554Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51915"
+      }
+    ]
+  },
+  {
+    "name": "status",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "3d6a6208518cbebb19428f120ba7042fbe2bfc1bed94b2930523cab58bf47d91",
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:19.192369679Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51916"
+      },
+      {
+        "container": "92df3fa571cd97183ab211a39f6472229bb118e5232c93d1aacb36eb09fd32eb",
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:19.144602554Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51915"
+      }
+    ]
+  },
+  {
+    "name": "health",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "3d6a6208518cbebb19428f120ba7042fbe2bfc1bed94b2930523cab58bf47d91",
+        "health": "healthy",
+        "http_ms": 12.333,
+        "http_ok": true,
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:19.192369679Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51916"
+      },
+      {
+        "container": "92df3fa571cd97183ab211a39f6472229bb118e5232c93d1aacb36eb09fd32eb",
+        "health": "healthy",
+        "http_ms": 3.22,
+        "http_ok": true,
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:19.144602554Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51915"
+      }
+    ]
+  },
+  {
+    "name": "up-dual",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "3d6a6208518cbebb19428f120ba7042fbe2bfc1bed94b2930523cab58bf47d91",
+        "health": "healthy",
+        "http_ms": 12.112,
+        "http_ok": true,
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:19.192369679Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51916"
+      },
+      {
+        "container": "92df3fa571cd97183ab211a39f6472229bb118e5232c93d1aacb36eb09fd32eb",
+        "health": "healthy",
+        "http_ms": 3.211,
+        "http_ok": true,
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:19.144602554Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51915"
+      }
+    ]
+  },
+  {
+    "name": "ports",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "3d6a6208518cbebb19428f120ba7042fbe2bfc1bed94b2930523cab58bf47d91",
+        "endpoints": [
+          "http://127.0.0.1:51916/health",
+          "http://127.0.0.1:51916/docs",
+          "http://127.0.0.1:51916/openapi.json",
+          "http://127.0.0.1:51916/v1/chat/completions"
+        ],
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:19.192369679Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51916"
+      },
+      {
+        "container": "92df3fa571cd97183ab211a39f6472229bb118e5232c93d1aacb36eb09fd32eb",
+        "endpoints": [
+          "http://127.0.0.1:51915/health",
+          "http://127.0.0.1:51915/docs",
+          "http://127.0.0.1:51915/openapi.json",
+          "http://127.0.0.1:51915/v1/chat/completions"
+        ],
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:19.144602554Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51915"
+      }
+    ]
+  },
+  {
+    "name": "logs TAIL=60",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "3d6a6208518cbebb19428f120ba7042fbe2bfc1bed94b2930523cab58bf47d91",
+        "events": {
+          "authentication_decision": 14,
+          "rate_limit_decision": 13,
+          "request_completed": 15,
+          "security_decision": 18
+        },
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:19.192369679Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51916"
+      },
+      {
+        "container": "92df3fa571cd97183ab211a39f6472229bb118e5232c93d1aacb36eb09fd32eb",
+        "events": {
+          "authentication_decision": 16,
+          "rate_limit_decision": 15,
+          "request_completed": 16,
+          "security_decision": 13
+        },
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:19.144602554Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51915"
+      }
+    ]
+  },
+  {
+    "name": "stats",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "3d6a6208518cbebb19428f120ba7042fbe2bfc1bed94b2930523cab58bf47d91",
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:19.192369679Z",
+        "state": "running",
+        "stats": {
+          "block_read_bytes": 0,
+          "block_write_bytes": 0,
+          "cpu_percent": 0.31,
+          "memory_limit_bytes": 1073741824,
+          "memory_percent": 6.867,
+          "memory_usage_bytes": 73735864,
+          "network_rx_bytes": 23000,
+          "network_tx_bytes": 24100,
+          "observation_stage": "snapshot",
+          "pids": 2,
+          "run_id": "5aa6d8685e944ace9c505b0113316b1e"
+        },
+        "url": "http://127.0.0.1:51916"
+      },
+      {
+        "container": "92df3fa571cd97183ab211a39f6472229bb118e5232c93d1aacb36eb09fd32eb",
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:19.144602554Z",
+        "state": "running",
+        "stats": {
+          "block_read_bytes": 0,
+          "block_write_bytes": 0,
+          "cpu_percent": 0.32,
+          "memory_limit_bytes": 1073741824,
+          "memory_percent": 4.086,
+          "memory_usage_bytes": 43872420,
+          "network_rx_bytes": 21400,
+          "network_tx_bytes": 22700,
+          "observation_stage": "snapshot",
+          "pids": 2,
+          "run_id": "5aa6d8685e944ace9c505b0113316b1e"
+        },
+        "url": "http://127.0.0.1:51915"
+      }
+    ]
+  },
+  {
+    "name": "restart",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "3d6a6208518cbebb19428f120ba7042fbe2bfc1bed94b2930523cab58bf47d91",
+        "health": "healthy",
+        "http_ms": 4.204,
+        "http_ok": true,
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:39.493089882Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51961"
+      },
+      {
+        "container": "92df3fa571cd97183ab211a39f6472229bb118e5232c93d1aacb36eb09fd32eb",
+        "health": "healthy",
+        "http_ms": 3.284,
+        "http_ok": true,
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:39.442956924Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51960"
+      }
+    ]
+  },
+  {
+    "name": "recreate",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "5ac7b92b9dffd42d127263bb642b2a9b366b48dc114a10758f5041b4c96955b5",
+        "health": "healthy",
+        "http_ms": 3.851,
+        "http_ok": true,
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:44.46462276Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51982"
+      },
+      {
+        "container": "fbffaaa183c50c958c0c8fb4fcabd1342a8dea7929668e7ccbf6ede26048fcd4",
+        "health": "healthy",
+        "http_ms": 3.065,
+        "http_ok": true,
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:44.418708843Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51981"
+      }
+    ]
+  },
+  {
+    "name": "health",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "5ac7b92b9dffd42d127263bb642b2a9b366b48dc114a10758f5041b4c96955b5",
+        "health": "healthy",
+        "http_ms": 21.054,
+        "http_ok": true,
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:44.46462276Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51982"
+      },
+      {
+        "container": "fbffaaa183c50c958c0c8fb4fcabd1342a8dea7929668e7ccbf6ede26048fcd4",
+        "health": "healthy",
+        "http_ms": 3.297,
+        "http_ok": true,
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:44.418708843Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51981"
+      }
+    ]
+  },
+  {
+    "name": "ports",
+    "network": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e_gateway-network",
+    "project": "securellm-p35-5aa6d8685e944ace9c505b0113316b1e",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "5ac7b92b9dffd42d127263bb642b2a9b366b48dc114a10758f5041b4c96955b5",
+        "endpoints": [
+          "http://127.0.0.1:51982/health",
+          "http://127.0.0.1:51982/docs",
+          "http://127.0.0.1:51982/openapi.json",
+          "http://127.0.0.1:51982/v1/chat/completions"
+        ],
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:01:44.46462276Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51982"
+      },
+      {
+        "container": "fbffaaa183c50c958c0c8fb4fcabd1342a8dea7929668e7ccbf6ede26048fcd4",
+        "endpoints": [
+          "http://127.0.0.1:51981/health",
+          "http://127.0.0.1:51981/docs",
+          "http://127.0.0.1:51981/openapi.json",
+          "http://127.0.0.1:51981/v1/chat/completions"
+        ],
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:01:44.418708843Z",
+        "state": "running",
+        "url": "http://127.0.0.1:51981"
+      }
+    ]
+  },
+  {
+    "name": "down",
+    "project_state": "NOT_STARTED",
+    "released": 2,
+    "round": 1
+  },
+  {
+    "name": "down",
+    "project_state": "NOT_STARTED",
+    "round": 1,
+    "services": []
+  },
+  {
+    "name": "status",
+    "network": "securellm-p35-d5e09ef3e60245ffaa04d0197077397a_gateway-network",
+    "project": "securellm-p35-d5e09ef3e60245ffaa04d0197077397a",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "908cdf58d8157c03fa8242650c321ad610fb09e6a5043510456b96f25565d30b",
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:04:30.360874961Z",
+        "state": "running",
+        "url": "http://127.0.0.1:52323"
+      },
+      {
+        "container": "e6a15ed36c73aef0235b14d907d67480fa60fac032c73653d1073627c899198f",
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:04:30.407664961Z",
+        "state": "running",
+        "url": "http://127.0.0.1:52324"
+      }
+    ]
+  },
+  {
+    "name": "status",
+    "network": "securellm-p35-d5e09ef3e60245ffaa04d0197077397a_gateway-network",
+    "project": "securellm-p35-d5e09ef3e60245ffaa04d0197077397a",
+    "project_state": "HEALTHY",
+    "round": 1,
+    "services": [
+      {
+        "container": "908cdf58d8157c03fa8242650c321ad610fb09e6a5043510456b96f25565d30b",
+        "health": "healthy",
+        "image": "securellm-gateway:native-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "native",
+        "service": "gateway-native",
+        "started_at": "2026-12-12T19:04:30.360874961Z",
+        "state": "running",
+        "url": "http://127.0.0.1:52323"
+      },
+      {
+        "container": "e6a15ed36c73aef0235b14d907d67480fa60fac032c73653d1073627c899198f",
+        "health": "healthy",
+        "image": "securellm-gateway:hybrid-dba0d2236f6a",
+        "internal_port": 8000,
+        "profile": "hybrid",
+        "service": "gateway-hybrid",
+        "started_at": "2026-12-12T19:04:30.407664961Z",
+        "state": "running",
+        "url": "http://127.0.0.1:52324"
+      }
+    ]
+  },
+  {
+    "name": "down",
+    "project_state": "NOT_STARTED",
+    "released": 2,
+    "round": 1
+  }
+]
