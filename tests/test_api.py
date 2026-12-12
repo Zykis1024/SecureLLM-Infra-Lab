@@ -199,7 +199,7 @@ async def test_blocked_history_skips_model_and_retry(caplog):
 
 
 async def test_guard_failure_never_forwards_or_echoes_input(monkeypatch, caplog):
-    def unavailable(messages):
+    def unavailable(messages, rules):
         raise RuntimeError(messages[0].content)
 
     monkeypatch.setattr("app.main.check_input", unavailable)

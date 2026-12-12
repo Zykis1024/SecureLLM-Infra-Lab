@@ -10,6 +10,7 @@ from app.adapters import RetryableModelError
 from app.main import create_app
 from app.schemas import Message
 from app.security.output_guard import check_output
+from app.security.policies import DEFAULT_OUTPUT
 
 pytestmark = pytest.mark.anyio
 CHAT = "/v1/chat/completions"
@@ -59,7 +60,7 @@ async def test_both_stages(
     model.complete.return_value = raw
     response = await chat(client, prompt)
     model.complete.assert_awaited_once_with((Message(role="user", content=forwarded),))
-    output_check.assert_called_once_with(raw)
+    output_check.assert_called_once_with(raw, DEFAULT_OUTPUT)
     if expected is None:
         assert response.status_code == 403
         assert response.json() == {
@@ -114,7 +115,7 @@ async def test_output_failure_does_not_regenerate_or_leak(client, model, output_
     assert response.json() == {
         "error": {"code": "output_check_failed", "message": "Output check unavailable."}
     }
-    output_check.assert_called_once_with(MASKED_REPLY)
+    output_check.assert_called_once_with(MASKED_REPLY, DEFAULT_OUTPUT)
     model.complete.assert_awaited_once()
     for original in ("SYNTHETIC_EXCEPTION", "demo@example.com", MASKED_REPLY):
         assert original not in response.text + caplog.text
@@ -128,7 +129,7 @@ async def test_retry_checks_only_final_success(client, model, output_check):
     assert model.complete.await_count == 2
     for call in model.complete.await_args_list:
         assert call.args[0] == (Message(role="user", content="[PRIVATE_ID]"),)
-    output_check.assert_called_once_with(MASKED_REPLY)
+    output_check.assert_called_once_with(MASKED_REPLY, DEFAULT_OUTPUT)
 
 
 async def test_concurrent_output_isolation(client, model, caplog):
