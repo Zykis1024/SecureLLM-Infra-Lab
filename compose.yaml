@@ -1,0 +1,82 @@
+# No implicit services. The launcher selects profiles and injects in-memory test identities.
+x-owner: &owner
+  lab.securellm.phase35: "${COMPOSE_PROJECT_NAME}"
+
+x-runtime: &runtime
+  labels: *owner
+  pull_policy: never
+  user: "65532:65532"
+  init: false
+  restart: "no"
+  stop_grace_period: 15s
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges=true"]
+  read_only: true
+  tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777"]
+  cpus: 1.0
+  mem_limit: 1024m
+  pids_limit: 128
+
+x-gateway: &gateway
+  <<: *runtime
+  networks: [gateway-network]
+  ports: ["127.0.0.1::8000"]
+  environment:
+    SECURELLM_API_KEY_DIGESTS:
+    SECURELLM_RATE_LIMIT_REQUESTS: "1"
+    SECURELLM_RATE_LIMIT_WINDOW_SECONDS: "3"
+
+services:
+  gateway-native:
+    <<: *gateway
+    image: securellm-gateway:native-dba0d2236f6a
+    profiles: [native]
+
+  gateway-hybrid:
+    <<: *gateway
+    image: securellm-gateway:hybrid-dba0d2236f6a
+    profiles: [hybrid]
+
+  evaluation:
+    <<: *runtime
+    image: securellm-evaluation:dba0d2236f6a
+    profiles: [evaluation]
+    network_mode: none
+    command: ["validate"]
+    volumes:
+      - evaluation-results:/var/tmp
+
+  evaluation-reader:
+    <<: *runtime
+    image: securellm-evaluation:dba0d2236f6a
+    profiles: [review]
+    network_mode: none
+    volumes:
+      - evaluation-results:/var/tmp:ro
+
+  integration-client:
+    <<: *runtime
+    image: securellm-evaluation:dba0d2236f6a
+    profiles: [integration]
+    networks: [gateway-network]
+    entrypoint: ["python", "-m", "compose_client"]
+    command: ["native"]
+    volumes:
+      - type: bind
+        source: ./integration/compose/client.py
+        target: /app/compose_client.py
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./scripts/docker/parity.py
+        target: /app/parity.py
+        read_only: true
+        bind: {create_host_path: false}
+
+networks:
+  gateway-network:
+    driver: bridge
+    labels: *owner
+volumes:
+  evaluation-results:
+    labels: *owner
