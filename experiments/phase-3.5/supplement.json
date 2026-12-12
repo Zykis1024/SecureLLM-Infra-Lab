@@ -1,0 +1,98 @@
+{
+  "evaluation_jobs": [
+    {
+      "run_id": "dcb93ab0bf0c475ea427d2596ab8ed6d",
+      "source_commit": "6e757f6233e1bebf88c6df2bc5c678c77970425b",
+      "project": "securellm-p35-24c8283a2bbf4b93a073d86114a53a48",
+      "commands_ms": [
+        743.164,
+        1224.97,
+        1247.681,
+        1261.401
+      ],
+      "readers_ms": [
+        188.713,
+        183.758,
+        182.46,
+        190.775,
+        192.623,
+        184.092
+      ],
+      "manifest_count": 58,
+      "reproduced": true,
+      "cleanup": true
+    },
+    {
+      "run_id": "eaf00de7da1e48ea8067cd96262ccca9",
+      "source_commit": "3edc79281fd8621987cf784dd4fd76440a01a75c",
+      "project": "securellm-p35-cf995cca5520426e892893937aa9a160",
+      "commands_ms": [
+        762.747,
+        1257.931,
+        1271.074,
+        1268.343
+      ],
+      "readers_ms": [
+        193.814,
+        186.143,
+        200.148,
+        184.159,
+        194.134,
+        190.086
+      ],
+      "manifest_count": 58,
+      "reproduced": true,
+      "cleanup": true
+    },
+    {
+      "run_id": "dd08dd96d0a54999bd40a5b73f696aca",
+      "source_commit": "3edc79281fd8621987cf784dd4fd76440a01a75c",
+      "project": "securellm-p35-68f04aafc3784448afa8d9eb8a2dbaed",
+      "commands_ms": [
+        757.304,
+        1235.889,
+        1346.086,
+        1303.624
+      ],
+      "readers_ms": [
+        189.929,
+        194.323,
+        218.303,
+        185.792,
+        181.911,
+        182.47
+      ],
+      "manifest_count": 58,
+      "reproduced": true,
+      "cleanup": true
+    }
+  ],
+  "run_order": [
+    "native",
+    "hybrid",
+    "first",
+    "second"
+  ],
+  "standalone_control": {
+    "hybrid": {
+      "recreate_ms": 1752.899,
+      "restart_ms": 1475.327,
+      "run_id": "24832318c22a4a258d8213ce1e36faaa",
+      "source_commit": "3edc79281fd8621987cf784dd4fd76440a01a75c"
+    },
+    "native": {
+      "recreate_ms": 1535.824,
+      "restart_ms": 1484.341,
+      "run_id": "b9eca1c02fd543d79c89f00c670c48a7",
+      "source_commit": "3edc79281fd8621987cf784dd4fd76440a01a75c"
+    }
+  },
+  "historical_native": {
+    "run_id": "e7ef89eaa3d34658a302d8298cff759d",
+    "image": "sha256:f246f54560b48d7c8876092c440e8977c9a02fb0a182c99660357f32bb9b9084",
+    "matched": [
+      22,
+      22
+    ]
+  }
+}
