@@ -1,6 +1,6 @@
 # 技术选型与实施计划
 
-2026-12-12 · Phase 2.2 · 当前架构与历次决策
+2026-12-12 · Phase 2.3 · 当前架构与历次决策
 
 ## 本次边界
 
@@ -10,7 +10,7 @@
 flowchart LR
   C[本机客户端] --> U[Uvicorn] --> F[FastAPI 路由]
   F --> H[健康检查]
-  F --> V[Pydantic 请求校验] --> G[检查所有消息]
+  F --> X[生成请求 ID] --> V[Pydantic 请求校验] --> G[检查所有消息]
   G -->|ALLOW 或 MASK| B[超时与有限重试] --> A[模型接口] --> M[Mock]
   G -->|BLOCK 403 或检查异常 503| E[结构化错误]
   M --> O[输出检查]
@@ -19,9 +19,12 @@ flowchart LR
   V -->|非法请求| E
   B -->|失败或超时| E
   E --> C
+  P[不可变策略快照] --> G & O
+  G & O -.决策.-> L[JSON 审计]
+  X -.关联响应及完成事件.-> L
 ```
 
-目标链路中，网关负责身份、权限、限流与超时，输入策略决定放行、拒绝或脱敏。模型层根据配置选择后端，输出策略复查模型结果。审计只采集必要元数据，如请求 ID、策略 ID、结果、延迟，监控使用低基数标签。策略、后端与部署独立演进。当前仅支持本机非流式合成输入和输出规则，尚无鉴权、限流和审计。
+目标链路中，网关负责身份、权限、限流与超时，输入策略决定放行、拒绝或脱敏。模型层根据配置选择后端，输出策略复查模型结果。审计只采集必要元数据，如请求 ID、策略 ID、结果、延迟，监控使用低基数标签。策略、后端与部署独立演进。当前仅支持本机非流式合成输入和输出规则，已有逐请求审计，尚无鉴权、限流和持久化。
 
 ## Phase 2.1 · 从校验到适配器
 
@@ -52,7 +55,7 @@ flowchart LR
 
 |阶段|任务|验收证据与备选方案|
 |---|---|---|
-|2 安全网关|已有静态输入与输出规则。后续实现外部配置、审计，再评估 NeMo。另做身份校验、限流。云端适配器默认关闭，密钥只从环境读取。|每条用例断言处理动作、策略 ID、返回内容与日志隐私。云接口先用本地替身，付费调用另行确认。|
+|2 安全网关|已实现外部配置、双向检查和结构化审计。后续评估 NeMo。另做身份校验、限流。云端适配器默认关闭，密钥只从环境读取。|每条用例断言处理动作、策略 ID、返回内容与日志隐私。云接口先用本地替身，付费调用另行确认。|
 |3 容器|经授权准备 [Docker Desktop Apple Silicon](https://docs.docker.com/desktop/setup/install/mac-install/)，核对许可、系统支持、Compose 和 ARM64 运行。构建最小镜像，设置健康检查和本机端口映射。|空环境 Compose 启动、检查日志、请求、停止。失败时记录镜像架构和容器状态，保留原生启动路径。|
 |4 CI/CD|PR 上执行格式、静态检查、单测、集成、依赖检查和镜像构建，验证 ARM64，归档产物。|保留成功与故意失败的运行证据，失败阻止交付。仅交付构建产物，不自动部署公网。|
 |5 本地集群|用 [kind](https://kind.sigs.k8s.io/docs/user/quick-start/) 部署单节点 Mock，配置 Deployment、Service、ConfigMap、Secret 示例、两类探针和资源限制。|记录访问、副本恢复、滚动更新和清理。官方所述 VM 至少 6 GB、建议 8 GB 针对构建 Kubernetes 等场景，实际按负载调整。|
@@ -65,3 +68,78 @@ flowchart LR
 - A 计划标注 60 条合成样本，正常、模拟敏感信息、无害指令冲突各 20 条。记录期望动作、命中规则与预期文本，按混淆矩阵统计 Precision、Recall、F1、误报率，另算脱敏正确率并逐条分析失败。
 - B 同一后端、负载、预热、并发与生成参数下，比较直连 G0、空策略网关 G1、规则 G2、NeMo G3。记录平均值、P50/P95、成功率、吞吐和资源。分开记录网络成本。
 - C 比较 Mock、云端、Ollama 与 vLLM-Metal。记录模型、量化、上下文、参数、硬件和不可控因素。Mock 仅作协议基线，非流式总耗时不能代替首 token 延迟。
+
+## Phase 2.3 · 从配置到一次决策
+
+[配置说明](policy-configuration.md)与[审计事件约定](audit-logging.md)给出字段细节。[验收记录](phase-2.3-report.md)给出观测结果。
+
+```mermaid
+flowchart TD
+    A[create_app] --> B[限长读取本地 UTF-8 YAML]
+    B --> C[受限 SafeLoader 检查键与结构]
+    C --> D[Pydantic 校验版本和各阶段规则]
+    D --> E[按注册顺序编译不可变快照]
+    E --> F[应用实例持有输入与输出规则]
+    B & C & D -->|失败| X[终止创建并报告固定类别]
+```
+
+### 正常完成或脱敏
+
+```mermaid
+sequenceDiagram
+    participant C as 客户端
+    participant G as 网关
+    participant A as 审计
+    participant M as 模型
+    C->>G: POST 聊天
+    G->>G: 创建请求 ID，校验并处理输入
+    G->>A: INPUT ALLOW 或 MASK
+    G->>M: 仅转发已处理消息
+    M-->>G: 完整回复
+    G->>G: 检查并构造安全回复
+    G->>A: OUTPUT ALLOW 或 MASK
+    G-->>C: 200 与 X-Request-ID
+    G->>A: request_completed
+```
+
+### 输入拒绝
+
+```mermaid
+sequenceDiagram
+    participant C as 客户端
+    participant G as 网关
+    participant A as 审计
+    C->>G: POST 聊天
+    G->>A: INPUT BLOCK
+    G-->>C: 403 input_policy_blocked 和请求 ID
+    G->>A: request_completed
+```
+
+### 输出拒绝
+
+```mermaid
+sequenceDiagram
+    participant C as 客户端
+    participant G as 网关
+    participant M as 模型
+    participant A as 审计
+    C->>G: POST 聊天
+    G->>A: INPUT ALLOW 或 MASK
+    G->>M: 已检查消息
+    M-->>G: 完整回复
+    G->>A: OUTPUT BLOCK
+    G-->>C: 403 output_policy_blocked 和请求 ID
+    G->>A: request_completed
+```
+
+### 决策记录
+
+|ADR|问题和候选方案|选择与理由|代价及后续|
+|---|---|---|---|
+|008 外部配置|动作写在应用里，每次修改需发版。比较 YAML、TOML 和代码常量|采用 YAML 和受限解析器，沿用 Pydantic 拒绝未知项，匹配器仍在代码注册|增加 PyYAML 依赖，启动前需验证配置|
+|009 快照|每次读盘或创建实例时加载|工厂把校验后的映射编译为冻结对象和元组，两个阶段读相同实例版本。进程内测试无需触发生命周期事件|更新需重启，未来需验证多实例一致性|
+|010 服务端 ID|客户端 ID 可能重复，ContextVar 需恢复|纯 ASGI 中间件在校验前生成 UUID，用复制后的请求 state 传递。响应开始时注入头，不读取正文|显式传递到需要审计的位置。未来跨服务需统一追踪协议|
+|011 结构化事件|通用日志格式化器或显式事件输出|受控方法构造固定字段，JSON 行直接写 stdout。可注入输出函数，避免多实例重复注册 handler|同步写入会占用事件循环。后续评估异步采集成本|
+|012 审计故障|写入失败时中止请求或保留安全决定|本机演示保留安全决定，固定告警写 stderr，检查器失败仍返回 503|审计可能丢失。若未来要求可靠交付，需要另行设计持久化和故障恢复|
+
+后续认证和限流可以在请求 ID 建立后、模型调用前加入独立检查。监控可以聚合动作和耗时。当前只实现本地聊天入口，未实施这些后续能力。

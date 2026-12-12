@@ -1,0 +1,61 @@
+# 请求追踪与安全审计
+
+## 从响应头找到决策
+
+聊天请求进入 [ChatContext](../app/observability/request_context.py) 时会得到服务端生成的 UUID v4。请求头中同名值不会参与生成。中间件在参数校验前创建请求专属状态，把 ID 写入 HTTP 响应头 `X-Request-ID`。成功响应中的 `chatcmpl-…` 仍标识一次聊天结果。拒绝和校验错误也有请求 ID。
+
+默认审计输出是 stdout 上的 JSON Lines，每条事件一行。Uvicorn 的启动等运行消息走 stderr。按 [README](../README.md) 使用 `--no-access-log`。不要把用户正文、查询参数或完整 HTTP 报文加入日志。调试时从响应头取出请求 ID，在审计流中按 `request_id` 等值分组，勿依赖相邻行。
+
+### 实测记录
+
+以下三行来自本机 Swagger UI 的一次输入脱敏请求，HTTP 200。实际响应头为 `X-Request-ID: 2ff9e590-4029-4caa-b89e-559fe24ffabb`。
+
+```jsonl
+{"event_schema_version":1,"timestamp":"2026-12-12T04:50:37.541+00:00","event_type":"security_decision","request_id":"2ff9e590-4029-4caa-b89e-559fe24ffabb","policy_version":"1.0.0","stage":"INPUT","action":"MASK","policy_ids":["EMAIL_MASK"],"reason_code":"input_masked"}
+{"event_schema_version":1,"timestamp":"2026-12-12T04:50:37.541+00:00","event_type":"security_decision","request_id":"2ff9e590-4029-4caa-b89e-559fe24ffabb","policy_version":"1.0.0","stage":"OUTPUT","action":"ALLOW","policy_ids":[],"reason_code":"output_allowed"}
+{"event_schema_version":1,"timestamp":"2026-12-12T04:50:37.542+00:00","event_type":"request_completed","request_id":"2ff9e590-4029-4caa-b89e-559fe24ffabb","policy_version":"1.0.0","stage":"REQUEST","status_code":200,"duration_ms":0.857,"outcome":"SUCCESS"}
+```
+
+## 事件结构 v1
+
+|字段|类型|用途|
+|---|---|---|
+|event_schema_version|整数|事件格式版本，当前 1|
+|timestamp|字符串|UTC ISO 8601 时间，含时区，毫秒精度|
+|request_id|字符串|服务端 UUID，各阶段共享|
+|policy_version|字符串|该实例加载的策略版本|
+|event_type|字符串|security_decision、security_check_failed、request_completed|
+|stage|字符串|INPUT、OUTPUT、REQUEST|
+|action|字符串|决策事件专用，ALLOW、MASK、BLOCK|
+|policy_ids|字符串数组|决策事件专用，按注册顺序去重，允许时为空|
+|reason_code|字符串|阶段前缀 input 或 output，接 _allowed、_masked、_policy_blocked、_check_failed|
+|status_code|整数|完成事件专用，实际发出的 HTTP 状态|
+|duration_ms|数字|完成事件专用，perf_counter 从进入中间件到应用返回的耗时，含检查与先前审计写入|
+|outcome|字符串|完成事件专用，见下表|
+
+失败事件没有伪造的动作和命中 ID。完成事件只包含公共字段和末三项。事件使用固定字段和受控值构造，格式化前不接收请求体、回复或异常对象。
+
+## 单次请求的顺序
+
+|情形|INPUT|OUTPUT|完成结果|
+|---|---|---|---|
+|正常|ALLOW|ALLOW|200 SUCCESS|
+|输入脱敏|MASK|ALLOW|200 SUCCESS|
+|输出脱敏|ALLOW 或 MASK|MASK|200 SUCCESS|
+|输入拒绝|BLOCK|未执行|403 POLICY_BLOCKED|
+|输出拒绝|ALLOW 或 MASK|BLOCK|403 POLICY_BLOCKED|
+|格式或字段错误|未执行|未执行|400 INVALID_JSON 或 422 INVALID_REQUEST|
+|模型失败或超时|ALLOW 或 MASK|未执行|502 MODEL_ERROR 或 504 MODEL_TIMEOUT|
+|输入检查异常|检查失败|未执行|503 CHECK_UNAVAILABLE|
+|输出检查异常|ALLOW 或 MASK|检查失败|503 CHECK_UNAVAILABLE|
+|响应开始前的其他受控异常|保留已发生事件|保留已发生事件|500 INTERNAL_ERROR|
+
+一次模型补试共用同一输入决策。只对最终成功生成的结果检查一次。不同请求的行可以交错，每个正常完成的请求尝试写入一次完成事件。取消或传输中断可能没有完成事件。已开始发送的响应不重发。
+
+## 隐私、故障与后续
+
+- 禁止记录用户和模型正文、处理后的正文、消息对象、配置值原文、异常详情、身份凭据、请求头、查询参数、IP、内容指纹及个人路径。版本和规则 ID 属于受控元数据。演示数据只使用合成样本。
+- 实例持有的是输出函数，每次请求单独创建审计对象。默认单行写出并刷新，无全局 handler 注册、请求缓存或正文缓冲。可注入 `audit_sink` 捕获序列化结果。
+- 编码或写入失败时仅尝试向 stderr 写固定 `audit_write_failed`。不会更改已决定的响应、补试模型或递归调用失败的输出函数。可能丢失事件，慢输出可能阻塞事件循环。没有持久化、不可抵赖、防篡改或合规保证。
+- 验收覆盖应用、测试进程与本地 Uvicorn。代理、客户端自身的调试日志和外部采集系统需独立评估。用 `.venv/bin/python -m tests.live_audit` 复验真实 stdout 和 stderr。
+- 未来可用 OpenTelemetry 关联跨服务调用。Prometheus 指标只使用阶段、动作等有限标签，逐请求 ID 留在日志或追踪数据中。Grafana 可展示聚合趋势。当前没有部署这些系统。

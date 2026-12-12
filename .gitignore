@@ -12,3 +12,6 @@ __pycache__/
 *.key
 *.log
 .DS_Store
+
+# Local audit captures
+audit*.jsonl

@@ -1,6 +1,7 @@
 """FastAPI entry point. Request bodies and backend errors stay out of logs."""
 
 from http import HTTPStatus
+from pathlib import Path
 from time import time
 from uuid import uuid4
 
@@ -10,10 +11,13 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.adapters import MockModel, ModelAdapter, complete_with_timeout
+from app.observability.audit import RequestAudit, Sink, stdout_line
+from app.observability.request_context import CHAT, ChatContext
 from app.schemas import ChatRequest, ChatResponse, Choice, ErrorDetail, ErrorResponse, Reply
 from app.security.input_guard import check_input
 from app.security.output_guard import check_output
 from app.security.policies import Action
+from app.security.policy_loader import DEFAULT_PATH, load_security_policy
 
 
 def error(status: int, code: str, message: str) -> JSONResponse:
@@ -39,9 +43,17 @@ def invalid_request(_: Request, exc: RequestValidationError) -> JSONResponse:
     return error(422, "invalid_request", hint)
 
 
-def create_app(adapter: ModelAdapter | None = None, *, timeout_seconds: float = 2) -> FastAPI:
+def create_app(
+    adapter: ModelAdapter | None = None,
+    *,
+    timeout_seconds: float = 2,
+    policy_path: Path = DEFAULT_PATH,
+    audit_sink: Sink = stdout_line,
+) -> FastAPI:
+    policy = load_security_policy(policy_path)
     backend = MockModel() if adapter is None else adapter
     api = FastAPI(title="SecureLLM-Infra-Lab", version="0.1.0")
+    api.add_middleware(ChatContext, version=policy.policy_version, sink=audit_sink)
     api.add_exception_handler(RequestValidationError, invalid_request)
 
     @api.exception_handler(HTTPException)
@@ -55,28 +67,42 @@ def create_app(adapter: ModelAdapter | None = None, *, timeout_seconds: float = 
     async def health() -> dict[str, str]:
         return {"status": "ok"}
 
+    headers = {
+        "X-Request-ID": {
+            "description": "Server-generated request correlation ID.",
+            "schema": {"type": "string", "format": "uuid"},
+        }
+    }
+    errors = {
+        400: "Malformed JSON: invalid_json.",
+        403: "Rejected: input_policy_blocked or output_policy_blocked.",
+        422: "Validation failed: invalid_request.",
+        500: "Internal error: internal_error.",
+        502: "Backend error: model_error.",
+        503: "Check unavailable: input_check_failed or output_check_failed.",
+        504: "Backend timeout: model_timeout.",
+    }
+
     @api.post(
-        "/v1/chat/completions",
+        CHAT,
         response_model=ChatResponse,
         responses={
-            **{status: {"model": ErrorResponse} for status in (400, 422, 502, 504)},
-            403: {
-                "model": ErrorResponse,
-                "description": "Rejected: input_policy_blocked or output_policy_blocked.",
-            },
-            503: {
-                "model": ErrorResponse,
-                "description": "Check unavailable: input_check_failed or output_check_failed.",
+            200: {"headers": headers},
+            **{
+                status: {"model": ErrorResponse, "description": detail, "headers": headers}
+                for status, detail in errors.items()
             },
         },
     )
-    async def chat(payload: ChatRequest) -> ChatResponse | JSONResponse:
+    async def chat(request: Request, payload: ChatRequest) -> ChatResponse | JSONResponse:
         """Check all input messages before generation and mask or block the final reply."""
+        audit: RequestAudit = request.state.audit
         try:
-            result = check_input(payload.messages)
+            result = check_input(payload.messages, policy.input)
         except Exception:
-            # Never forward unverified messages or expose the exception text.
+            audit.failed("INPUT")
             return error(503, "input_check_failed", "Input check unavailable.")
+        audit.decision("INPUT", result.action, result.policy_ids)
         if result.action is Action.BLOCK:
             return error(403, result.reason_code, "Request blocked by input policy.")
 
@@ -91,15 +117,20 @@ def create_app(adapter: ModelAdapter | None = None, *, timeout_seconds: float = 
 
         # A policy decision must never trigger another generation attempt.
         try:
-            output = check_output(text)
+            output = check_output(text, policy.output)
             if output.action is Action.BLOCK:
-                return error(403, output.reason_code, "Response blocked by output policy.")
-            if output.processed_text is None:
-                raise ValueError("Missing checked reply")
-            reply = Reply(content=output.processed_text)
+                reply = None
+            else:
+                if output.processed_text is None:
+                    raise ValueError("Missing checked reply")
+                reply = Reply(content=output.processed_text)
         except Exception:
+            audit.failed("OUTPUT")
             return error(503, "output_check_failed", "Output check unavailable.")
 
+        audit.decision("OUTPUT", output.action, output.policy_ids)
+        if reply is None:
+            return error(403, output.reason_code, "Response blocked by output policy.")
         return ChatResponse(
             id=f"chatcmpl-{uuid4().hex}",
             created=int(time()),

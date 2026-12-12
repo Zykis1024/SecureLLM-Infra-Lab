@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from app.schemas import Message
-from app.security.policies import BLOCK_MARKER, MASK_RULES, Action, mask_text
+from app.security.policies import DEFAULT_INPUT, Action, StageRules, mask_text
 
 
 @dataclass(frozen=True)
@@ -16,18 +16,18 @@ class GuardResult:
     stage: str = field(default="INPUT", init=False)
 
 
-def check_input(messages: Sequence[Message]) -> GuardResult:
-    if any(BLOCK_MARKER in message.content for message in messages):
-        return GuardResult(Action.BLOCK, ("DEMO_BLOCK",), "input_policy_blocked", ())
+def check_input(messages: Sequence[Message], rules: StageRules = DEFAULT_INPUT) -> GuardResult:
+    if blocked := rules.first_block([message.content for message in messages]):
+        return GuardResult(Action.BLOCK, (blocked,), "input_policy_blocked", ())
 
     hits: set[str] = set()
     processed = []
     for message in messages:
-        text, ids = mask_text(message.content)
+        text, ids = mask_text(message.content, rules.masks)
         hits.update(ids)
         processed.append(Message(role=message.role, content=text))
 
     if hits:
-        ids = tuple(rule.policy_id for rule in MASK_RULES if rule.policy_id in hits)
+        ids = tuple(rule.policy_id for rule in rules.masks if rule.policy_id in hits)
         return GuardResult(Action.MASK, ids, "input_masked", tuple(processed))
     return GuardResult(Action.ALLOW, (), "input_allowed", tuple(processed))

@@ -9,8 +9,9 @@
 |0–1|原生 Mock 通过|main · 67816bb|初始提交|是|否|
 |2.1|44 项通过|feat/input-security · c2836a4|[#1](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/1) 开放|否|否|
 |2.2|74 项通过|[feat/output-security](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/output-security) 已推送|[#2](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/2) 开放，目标 feat/input-security|否|否|
+|2.3|150 项通过，真实 HTTP 和 Swagger 已验证|[feat/policy-audit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/policy-audit) 已推送|[#3](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/3) 开放，目标 feat/output-security|否|否|
 
-PR #1 合并后，需要复核输出分支的 PR 目标与提交差异，必要时调整到 main 并重新验证。当前没有自动合并或发布步骤。
+上游 PR 合并后，需要依次复核输出和审计分支的 PR 目标与提交差异，必要时调整到 main 并重新验证。当前没有自动合并或发布步骤。
 
 ## 功能与验收依据
 
@@ -20,7 +21,7 @@ PR #1 合并后，需要复核输出分支的 PR 目标与提交差异，必要�
 |1|已实现且测试通过|[FastAPI、Mock 和测试基线](verification.md)|Python 3.12 与 uv|
 |2.1|已实现且测试通过|[输入检查](phase-2.1-report.md)|依赖网关，PR 待审查|
 |2.2|已实现且测试通过|[输出检查与双向验证](phase-2.2-report.md)|依赖输入分支|
-|2.3|规划中|策略配置和审计，验证动作与日志隐私|稳定的双向策略结果|
+|2.3|已实现且测试通过|[双向策略与审计，实测 HTTP 和 Swagger](phase-2.3-report.md)|依赖输出分支|
 |2.4|规划中|身份认证、限流，验证授权与配额|本地配置和测试身份|
 |2.5|规划中|NeMo 集成评估，记录兼容性与限制|独立环境验证|
 |2.6|规划中|安全效果实验与失败样本报告|合成样本标注和固定策略|

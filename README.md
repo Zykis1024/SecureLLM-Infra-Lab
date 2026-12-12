@@ -2,9 +2,9 @@
 
 大模型安全服务与云原生工程实践平台 · Secure LLM Serving & Cloud-Native Engineering
 
-当前里程碑为 **Phase 2.2 · 非流式输入与输出检查**。用 FastAPI 接收一组文本消息，校验结构、检查所有消息后，将允许的内容交给模型适配器。Mock 给最后一条用户消息加上 `Mock: ` 前缀。网关再检查完整回复，只有放行或脱敏后的文本才会进入成功响应。无需模型下载、API 密钥、GPU 或 Docker。
+当前里程碑为 **Phase 2.3 · 可配置安全策略与请求审计**。用 FastAPI 接收一组文本消息，校验结构、检查所有消息后，将允许的内容交给模型适配器。Mock 给最后一条用户消息加上 `Mock: ` 前缀。网关再检查完整回复，只有放行或脱敏后的文本才会进入成功响应。无需模型下载、API 密钥、GPU 或 Docker。
 
-**只用合成数据，本机运行。** 回复会回显文本。演示规则只覆盖少量合成格式。没有鉴权、限流、持久化或审计。不要对外开放，勿输入真实敏感信息。
+**只用合成数据，本机运行。** 回复会回显文本。演示规则只覆盖少量合成格式。已启用 JSON 审计，尚无鉴权、限流和审计持久化。不要对外开放，勿输入真实敏感信息。
 
 ## 本地启动与首次请求
 
@@ -22,12 +22,18 @@ uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 ```bash
 base=http://127.0.0.1:8000
 curl --noproxy '*' -sS -w '\n' "$base/health"
-curl --noproxy '*' -sS -w '\n' -H 'Content-Type: application/json' \
+curl --noproxy '*' -i -sS -w '\n' -H 'Content-Type: application/json' \
   -d '{"model":"mock","messages":[{"role":"user","content":"你好"}]}' \
   "$base/v1/chat/completions"
 ```
 
 健康检查应返回 `{"status":"ok"}`。聊天应返回 HTTP 200，`choices[0].message.content` 为 `Mock: 你好`。每次都有独立的 `id` 和以秒计的 Unix 时间戳 `created`。可查看 [Swagger UI](http://127.0.0.1:8000/docs) 或 [OpenAPI JSON](http://127.0.0.1:8000/openapi.json)。离线时用 curl，Swagger UI 的浏览器资源可能需要联网。
+
+## 策略与审计
+
+[默认 YAML](config/security.yaml) 的策略版本为 1.0.0。输入启用 DEMO_BLOCK，输出启用 DEMO_OUTPUT_BLOCK。两个阶段都对 EMAIL_MASK、CUSTOMER_ID_MASK、PRIVATE_ID_MASK 执行 MASK。上述三条规则可分阶段改为 BLOCK。拒绝优先，无命中时 ALLOW。修改配置后重新启动应用，非法配置会阻止新实例启动。详见[配置手册](docs/policy-configuration.md)。
+
+聊天响应头 `X-Request-ID` 包含服务端生成的 UUID，可与服务终端中的 JSON 行关联。查看 `stage`、`action`、`policy_ids`、`policy_version`、`reason_code` 和最终的 `status_code`、`duration_ms`。例如下方邮箱请求在 1.0.0 中产生 INPUT MASK → OUTPUT ALLOW → 200 SUCCESS。审计只记录必要元数据，写入失败可能丢事件，详见[审计手册与实测 JSON](docs/audit-logging.md)。
 
 ## 试一遍输入检查
 
@@ -96,6 +102,7 @@ curl --noproxy '*' -i -H 'Content-Type: application/json' \
 |403|output_policy_blocked|输出拒绝，不返回原文|
 |422|invalid_request|字段不满足约定|
 |404、405|http_error|路径或请求方法错误|
+|500|internal_error|响应开始前的其他内部异常|
 |502|model_error|模型调用失败|
 |503|input_check_failed|输入检查异常，未调用模型|
 |503|output_check_failed|输出检查异常，停止返回模型文本|
@@ -113,7 +120,13 @@ uv pip check --cache-dir .uv-cache
 .venv/bin/python -m pytest -q -W error
 ```
 
-本机已通过 74 项自动化测试，并以 HTTPX 和 Swagger UI 验证真实服务。范围、限制与记录见 [Phase 2.2 报告](docs/phase-2.2-report.md)。外部策略配置和审计尚在规划中，见[路线图](docs/roadmap.md)。
+本机通过 150 项自动化测试。macOS 上还可运行以下回环验收命令，自动创建临时配置和临时服务，校验 HTTP 响应及审计输出后清理。需要本机端口监听权限。
+
+```bash
+.venv/bin/python -m tests.live_audit
+```
+
+证据见 [Phase 2.3 报告](docs/phase-2.3-report.md)、[Phase 2.2 基线](docs/phase-2.2-report.md)和[路线图](docs/roadmap.md)。
 
 ## 阅读顺序
 
