@@ -1,1 +1,1 @@
-"""Deterministic input policies for synthetic gateway examples."""
+"""Deterministic input and output policies for synthetic gateway examples."""

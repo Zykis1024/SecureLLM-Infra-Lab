@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from app.schemas import Message
-from app.security.policies import BLOCK_MARKER, MASK_RULES, Action
+from app.security.policies import BLOCK_MARKER, MASK_RULES, Action, mask_text
 
 
 @dataclass(frozen=True)
@@ -13,6 +13,7 @@ class GuardResult:
     policy_ids: tuple[str, ...]
     reason_code: str
     processed_messages: tuple[Message, ...] = field(repr=False)
+    stage: str = field(default="INPUT", init=False)
 
 
 def check_input(messages: Sequence[Message]) -> GuardResult:
@@ -22,11 +23,8 @@ def check_input(messages: Sequence[Message]) -> GuardResult:
     hits: set[str] = set()
     processed = []
     for message in messages:
-        text = message.content
-        for rule in MASK_RULES:
-            text, count = rule.pattern.subn(rule.replacement, text)
-            if count:
-                hits.add(rule.policy_id)
+        text, ids = mask_text(message.content)
+        hits.update(ids)
         processed.append(Message(role=message.role, content=text))
 
     if hits:
