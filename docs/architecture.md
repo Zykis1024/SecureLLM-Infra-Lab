@@ -1,6 +1,6 @@
 # 技术选型与实施计划
 
-2026-12-12 · Phase 2.7 · 当前架构与历次决策
+2026-12-12 · Phase 3.1 · 当前架构与历次决策
 
 ## 本次边界
 
@@ -443,3 +443,61 @@ sequenceDiagram
 |039|历史主轮保持原样，新轮次记录稳定文件摘要与独立运行身份|减少重复归档，查看新轮次完整原始文件需要本机产物或重新运行|
 
 [集成图](git-integration-plan.md) · [后续开发流程](git-workflow.md) · [复验结果](phase-2.7-report.md)
+
+## Phase 3.1 · 本地容器运行环境
+
+```mermaid
+flowchart TD
+    A[Apple M5] --> B[macOS arm64]
+    B --> C[Docker Desktop] --> D[Linux VM] --> E[Engine linux/arm64]
+    E --> F[CPython 3.12.16 临时容器]
+    E --> N[自定义网络]
+    E --> V[独立卷]
+    B --> G[Docker CLI] --> E
+```
+
+```mermaid
+flowchart LR
+    C[CLI] --> A[Engine API] --> D[Daemon]
+    D --> R[容器运行时] --> P[进程]
+    D --> I[镜像存储]
+    D --> H[Registry]
+    D --> N[网络与卷]
+    C --> X[Buildx] --> K[内置 BuildKit] --> I
+```
+
+```mermaid
+stateDiagram-v2
+    [*] --> Created: create from image
+    Created --> Running: start
+    Running --> Stopped: stop
+    Stopped --> Running: restart
+    Stopped --> Removed: rm
+    Removed --> [*]
+```
+
+```mermaid
+flowchart LR
+    M[macOS 客户端] --> P[127.0.0.1 动态端口]
+    P --> F[Desktop 转发] --> H[临时 HTTP 容器 8000]
+    A[Alpine 容器] --> D[自定义网络及 probe 别名] --> H
+```
+
+```mermaid
+flowchart TD
+    I[只读镜像层] --> C[容器视图]
+    W[容器独立可写层] --> C
+    V[引擎管理的卷] -->|跨实例挂载| C
+    H[宿主临时目录] --> B[只读 Bind Mount] --> C
+```
+
+|ADR|问题与选择|依据、限制与后续|
+|---|---|---|
+|040|Mac 需要 Linux 内核。选择 Docker Desktop，对比独立管理 Linux VM|集成 Engine、Compose 和构建工具，已通过本机测试。需关注许可、磁盘和 VM 开销|
+|041|跨架构有模拟成本。优先 linux/arm64，暂缓 AMD64|与宿主指令集一致。另一架构仍需独立验证|
+|042|应用故障与平台故障易混淆。先验证临时 HTTP，再构建正式镜像|可独立定位端口与 Python 依赖问题。网关行为留到 3.2|
+|043|复用固定名称有碰撞风险。每轮分配 UUID 与资源标签|清理限定本轮。引擎异常时需要按标签复核|
+|044|默认服务不需要完整 SDK。计划分离 Native 和 Hybrid 构建目标|默认依赖已导入，增强依赖待 3.3 验证。后续需维护两个构建目标|
+|045|默认测试需能在没有 Desktop 时运行。使用 CLI 替身并单独执行真实冒烟|离线可复现故障，不能证明 Engine 行为。每次平台变更需复跑实机测试|
+
+[实际证据](../experiments/phase-3.1/) · [验证手册](docker-validation.md)

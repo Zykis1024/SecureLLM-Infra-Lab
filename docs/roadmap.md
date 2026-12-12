@@ -2,7 +2,7 @@
 
 |阶段|范围与验收|PR 与状态|原始头 → main 合并提交|
 |---|---|---|---|
-|0|[原生环境](verification.md)|原生已验证，容器待核验|—|
+|0|[原生环境](verification.md)|原生已验证，容器见 3.1|—|
 |1|[FastAPI 与 Mock](verification.md)|已进入 main|67816bb|
 |2.1|[输入检查](phase-2.1-report.md)|[#1](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/1) 已合入 main|c2836a4 → 5ee073c|
 |2.2|[输出检查](phase-2.2-report.md)|[#2](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/2) 已合入 main|4fc2eaf → 97d56e6|
@@ -10,7 +10,8 @@
 |2.4|[身份与限流](phase-2.4-report.md)|[#4](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/4) 已合入 main|afdb94e → 30aec6d|
 |2.5|[NeMo Guardrails](phase-2.5-report.md)|[#5](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/5) 已合入 main|24b7964 → 7ba2d71|
 |2.6|[安全效果评测](phase-2.6-report.md)|[#6](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/6) 已合入 main|b395a33 → c637d18|
-|2.7|[主线集成与验收](phase-2.7-report.md)|六项合并与复验完成，工程整理见下文|实验基线 c637d18|
+|2.7|[主线集成与验收](phase-2.7-report.md)|[#7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 已合入 main|51c6b0e → 56e8b39|
+|3.1|[Docker 环境](phase-3.1-report.md)|两轮实机验证通过|验证版本 364b12c|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
@@ -18,7 +19,6 @@
 
 |阶段|工作|验收方向|
 |---|---|---|
-|3.1|环境准备|ARM64、Engine、Compose、Buildx、Linux 运行|
 |3.2|FastAPI 基础容器化|构建、启动与回环 HTTP|
 |3.3|镜像优化与双模式构建|镜像体积、构建时间与缓存|
 |3.4|容器运行安全|最小权限、运行时配置与资源|

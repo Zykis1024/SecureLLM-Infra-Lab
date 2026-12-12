@@ -1,10 +1,10 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 2.7
+**大模型安全网关与云原生工程实验室** · Phase 3.1
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
-[快速开始](#quick-start) · [评测结果](#evaluation-results) · [阶段验收](docs/phase-2.7-report.md) · [架构决策](docs/architecture.md) · [路线图](docs/roadmap.md)
+[快速开始](#quick-start) · [评测结果](#evaluation-results) · [容器环境验收](docs/phase-3.1-report.md) · [架构决策](docs/architecture.md) · [路线图](docs/roadmap.md)
 
 ## 开发状态与核心功能
 
@@ -12,7 +12,21 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |---|---|---|
 |已实现，已合入 main|认证、单进程限流、请求校验、双向检查、YAML 策略、结构化审计|本机回环、单 Worker、非流式 Mock|
 |实验性，已合入 main|可选 NeMo IORails 与双模式评测|60 条预标注合成数据，仅验证确定性规则|
-|计划中|Docker、Compose、交付流水线、Kubernetes、监控、真实推理|当前仅有基础 CI，尚未验证容器|
+|已验证环境|Docker Desktop 4.102.0、Engine 29.10.1、Compose 5.8.1、Buildx 0.39.0、BuildKit 0.35.1|M5 上 Linux ARM64 两轮各 14 项，Compose 仅配置解析|
+|计划中|应用镜像、服务编排、交付流水线、Kubernetes、监控、真实推理|当前网关仍在宿主机运行|
+
+## Docker 环境验证
+
+Docker Environment Verified · Application Containerization Planned
+
+在 macOS ARM64 上启动 Docker Desktop 后，可分别执行只读检查和隔离验证。第二条会按需下载三个官方镜像，使用临时容器、卷、网络和回环端口。正式应用镜像将在 Phase 3.2 实施。
+
+```bash
+./scripts/docker/check-environment.sh
+./scripts/docker/smoke-test.sh
+```
+
+[环境准备](docs/docker-environment.md) · [Apple Silicon](docs/docker-apple-silicon.md) · [验证手册](docs/docker-validation.md) · [双轮证据](experiments/phase-3.1/) · [45 问](docs/learning-phase-3.1.md)
 
 ## 系统架构与安全处理顺序
 
@@ -168,7 +182,7 @@ curl --noproxy '*' -i -H 'Content-Type: application/json' \
 
 ![合成集上的配对分类指标](experiments/phase-2.6/figures/metrics.svg)
 
-十条差异全部来自 NeMo 专属教学标记。实际效果受出题配额影响，无法外推真实内容安全能力。下一步计划核验 ARM64 Docker 与 Compose。
+十条差异全部来自 NeMo 专属教学标记。实际效果受出题配额影响，无法外推真实内容安全能力。[Phase 2.7](docs/phase-2.7-report.md) 已在主线复核。
 
 ### 复现方法
 
@@ -191,7 +205,7 @@ uv pip check --cache-dir .uv-cache
 .venv/bin/python -m pytest -v -W error
 ```
 
-默认、增强、NeMo 专项测试分别通过 325、343、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
+默认、增强、NeMo 专项测试分别通过 339、357、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
 
 从最新 main 创建短期分支，先完成本地验证，再提交 PR。[基础 CI](.github/workflows/ci.yml) 运行默认环境检查，增强测试和回环验证需另行执行。详见[贡献流程](CONTRIBUTING.md)与[集成记录](docs/git-integration-plan.md)。
 
@@ -205,4 +219,4 @@ uv pip check --cache-dir .uv-cache
 
 ## 局限、安全与后续计划
 
-当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)核验 ARM64 环境。
+当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)构建 Native 应用镜像。
