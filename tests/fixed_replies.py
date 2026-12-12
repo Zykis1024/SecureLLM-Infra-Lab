@@ -3,7 +3,7 @@
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
-from app.main import create_app
+from app.factory import create_app
 from app.schemas import Message
 
 

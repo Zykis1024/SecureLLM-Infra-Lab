@@ -17,6 +17,7 @@ import yaml
 
 from app.observability.request_context import CHAT
 from app.security.policy_loader import DEFAULT_PATH
+from tests.identities import regression
 
 EMAIL = "demo@example.com"
 CUSTOMER = "DEMO-CUSTOMER-12345"
@@ -29,6 +30,7 @@ CLIENT_ID = "00000000-0000-4000-8000-000000000001"
 def verify_logs(directory, expected, version):
     raw = (directory / "stdout").read_text()
     both = raw + (directory / "stderr").read_text()
+    regression.check_private(both)
     for item in (
         EMAIL,
         CUSTOMER,
@@ -46,7 +48,12 @@ def verify_logs(directory, expected, version):
         groups[event["request_id"]].append(event)
     assert groups.keys() == expected.keys()
     for rid, (status, actions) in expected.items():
-        *decisions, end = groups[rid]
+        auth, rate, *decisions, end = groups[rid]
+        assert all(
+            e["event_schema_version"] == 2 and e["client_id"] == "client-a" for e in groups[rid]
+        )
+        assert auth["stage"] == "AUTHENTICATION" and auth["outcome"] == "SUCCESS"
+        assert rate["stage"] == "RATE_LIMIT" and rate["outcome"] == "ALLOWED"
         assert end["event_type"] == "request_completed" and end["status_code"] == status
         assert all(e["event_type"] == "security_decision" for e in decisions)
         assert [e["stage"] for e in decisions] == ["INPUT", "OUTPUT"][: len(actions)]
@@ -55,7 +62,7 @@ def verify_logs(directory, expected, version):
 
 
 @contextmanager
-def service(mode):
+def service(mode, *, env=None, verify=verify_logs):
     with TemporaryDirectory() as temp, socket() as listener:
         directory = Path(temp)
         config = yaml.safe_load(DEFAULT_PATH.read_text())
@@ -80,7 +87,11 @@ def service(mode):
         ]
         with (directory / "stdout").open("w") as out, (directory / "stderr").open("w") as err:
             process = subprocess.Popen(
-                cmd, stdout=out, stderr=err, pass_fds=(listener.fileno(),)
+                cmd,
+                env=regression.child_env() if env is None else env,
+                stdout=out,
+                stderr=err,
+                pass_fds=(listener.fileno(),),
             )
             listener.close()
             try:
@@ -119,7 +130,7 @@ def service(mode):
                     except subprocess.TimeoutExpired:
                         process.kill()
                         process.wait()
-        verify_logs(directory, expected, config["policy_version"])
+        verify(directory, expected, config["policy_version"])
 
 
 def check(client, case):
@@ -134,7 +145,9 @@ def check(client, case):
         )
         data = json.dumps(payload).encode()
     response = client.post(
-        CHAT + "?q=SYNTHETIC_QUERY", content=data, headers={"content-type": "application/json"}
+        CHAT + "?q=SYNTHETIC_QUERY",
+        content=data,
+        headers={**regression.headers(), "content-type": "application/json"},
     )
     assert response.status_code == status
     result = response.json()
@@ -199,7 +212,15 @@ def run():
 def serve(mode, path, fd):
     import uvicorn
 
-    from app.main import create_app
+    from app.factory import create_app
+
+    if mode == "access":
+        from app.main import app
+
+        with socket(fileno=int(fd)) as sock:
+            uvicorn.Server(uvicorn.Config(app, access_log=False)).run(sockets=[sock])
+        return
+
     from tests.fixed_replies import FixedResponseModel
 
     backend = None

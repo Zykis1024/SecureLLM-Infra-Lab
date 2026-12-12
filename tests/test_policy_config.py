@@ -7,7 +7,7 @@ from dataclasses import FrozenInstanceError
 import pytest
 import yaml
 
-from app.main import create_app
+from app.factory import create_app
 from app.security.policies import DEFAULT_INPUT, DEFAULT_OUTPUT
 from app.security.policy_loader import (
     DEFAULT_PATH,
@@ -134,7 +134,7 @@ def test_invalid_startup_process_does_not_print_document(tmp_path, bad):
     path = tmp_path / "policy.yaml"
     path.write_text(bad)
     code = (
-        "from pathlib import Path; import sys; from app.main import create_app; "
+        "from pathlib import Path; import sys; from app.factory import create_app; "
         "create_app(policy_path=Path(sys.argv[1]))"
     )
     proc = subprocess.run(
