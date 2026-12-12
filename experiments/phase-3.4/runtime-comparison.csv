@@ -1,0 +1,14 @@
+target,metric,baseline_median,hardened_median,delta_ms,change_percent
+native,container_running_ms,141.045,144.121,3.076,2.181
+native,create_ms,55.607,57.256,1.649,2.965
+native,docker_healthy_ms,1260.189,1256.186,-4.003,-0.318
+native,http_ready_ms,689.13,694.084,4.954,0.719
+native,stop_ms,315.521,367.417,51.896,16.448
+hybrid,container_running_ms,144.312,147.069,2.757,1.91
+hybrid,create_ms,59.975,62.412,2.437,4.063
+hybrid,docker_healthy_ms,1241.542,1237.595,-3.947,-0.318
+hybrid,http_ready_ms,1215.868,1213.116,-2.752,-0.226
+hybrid,stop_ms,425.094,398.714,-26.38,-6.206
+evaluation,export_ms,28.415999999999997,4.644,-23.772,-83.657
+evaluation,finish_ms,1229.618,1303.0185000000001,73.4005,5.969
+evaluation,start_ms,85.519,99.44,13.921,16.278

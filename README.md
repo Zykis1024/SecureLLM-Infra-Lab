@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 3.3
+**大模型安全网关与云原生工程实验室** · Phase 3.4
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -14,7 +14,19 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |实验性，已合入 main|可选 NeMo IORails 与双模式评测|60 条预标注合成数据，仅验证确定性规则|
 |已验证环境|Docker Desktop 4.102.0、Engine 29.10.1、Compose 5.8.1、Buildx 0.39.0、BuildKit 0.35.1|M5 上 Linux ARM64 两轮各 14 项，Compose 仅配置解析|
 |已验证应用|Native 与 Hybrid 网关镜像、独立 Evaluation、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
-|计划中|运行安全加固、服务编排、交付流水线、Kubernetes、监控、真实推理|见路线图|
+|计划中|服务编排、交付流水线、Kubernetes、监控、真实推理|见路线图|
+
+## Container Runtime Security · Linux ARM64
+
+|状态|能力与证据|
+|---|---|
+|Verified|[运行配置](docs/docker-runtime-configuration.md)分 baseline 与 hardened。两组非 root，加固组[丢弃全部能力](docs/docker-least-privilege.md)、禁止获得新权限、[只读根和独立临时写入](docs/docker-readonly-filesystem.md)，[预算](docs/docker-resource-management.md)为 1 CPU、1 GiB 和 128 个任务|
+|Verified|[运行核验](experiments/phase-3.4/runtime-validation.json)覆盖 28 次观测、916 个字段比较。每组 Native 44/44、Hybrid 48/48 与宿主一致。离线评测两轮 240 对模式输出一致，复用 60 条合成数据|
+|Partial|[组件与 SBOM](docs/docker-component-inventory.md)三份 CycloneDX 1.6 通过 Schema 校验，覆盖应用、解释器、Python 和 Debian 包。未做完整文件级清点|
+|Not Verified|AMD64、真实模型和并发容量。[运行对照](docs/docker-runtime-benchmarks.md)每组仅三次启动，批任务资源快照缺测|
+|Planned|Compose 编排以及跨容器 HTTP|
+
+[运行安全](docs/docker-runtime-security.md) · [验收报告](docs/phase-3.4-report.md) · [实验归档](experiments/phase-3.4/) · [60 问](docs/learning-phase-3.4.md)
 
 ## Multi-stage Docker Build · Linux ARM64 已验证
 
@@ -39,6 +51,15 @@ for target in native hybrid evaluation; do
     "./scripts/docker/inspect-$target.sh" || exit 1
     "./scripts/docker/test-$target.sh" || exit 1
 done
+```
+
+如本机保留了 [Phase 3.3 正式镜像](experiments/phase-3.3/build-manifest.json)，可跳过构建，直接执行下面的运行对照。第一条仅需默认 Python 环境。其余命令会检查固定镜像 ID，新克隆仓库后从其他提交构建的镜像无法直接替代这组历史样本。
+
+```bash
+./scripts/docker/runtime.sh validate
+./scripts/docker/runtime.sh test all
+./scripts/docker/runtime.sh compare all
+./scripts/docker/runtime.sh inventory all
 ```
 
 ### 验证与复现
@@ -239,7 +260,7 @@ uv pip check --cache-dir .uv-cache
 .venv/bin/python -m pytest -v -W error
 ```
 
-默认、增强、NeMo 专项测试分别通过 389、407、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
+默认、增强、NeMo 专项测试分别通过 465、483、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
 
 从最新 main 创建短期分支，先完成本地验证，再提交 PR。[基础 CI](.github/workflows/ci.yml) 运行默认环境检查，增强测试和回环验证需另行执行。详见[贡献流程](CONTRIBUTING.md)与[集成记录](docs/git-integration-plan.md)。
 
@@ -253,4 +274,4 @@ uv pip check --cache-dir .uv-cache
 
 ## 局限、安全与后续计划
 
-当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)开展 3.4 运行安全加固。
+当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)开展 3.5 Docker Compose 多服务编排。

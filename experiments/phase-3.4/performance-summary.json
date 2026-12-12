@@ -1,0 +1,216 @@
+{
+  "native": {
+    "container_running_ms": {
+      "baseline": {
+        "count": 3,
+        "maximum": 149.349,
+        "median": 141.045,
+        "minimum": 104.802
+      },
+      "change_percent": 2.181,
+      "delta_ms": 3.076,
+      "hardened": {
+        "count": 3,
+        "maximum": 149.296,
+        "median": 144.121,
+        "minimum": 109.664
+      }
+    },
+    "create_ms": {
+      "baseline": {
+        "count": 3,
+        "maximum": 68.717,
+        "median": 55.607,
+        "minimum": 34.188
+      },
+      "change_percent": 2.965,
+      "delta_ms": 1.649,
+      "hardened": {
+        "count": 3,
+        "maximum": 65.399,
+        "median": 57.256,
+        "minimum": 35.659
+      }
+    },
+    "docker_healthy_ms": {
+      "baseline": {
+        "count": 3,
+        "maximum": 1431.968,
+        "median": 1260.189,
+        "minimum": 1231.647
+      },
+      "change_percent": -0.318,
+      "delta_ms": -4.003,
+      "hardened": {
+        "count": 3,
+        "maximum": 1297.319,
+        "median": 1256.186,
+        "minimum": 1237.544
+      }
+    },
+    "http_ready_ms": {
+      "baseline": {
+        "count": 3,
+        "maximum": 692.216,
+        "median": 689.13,
+        "minimum": 651.279
+      },
+      "change_percent": 0.719,
+      "delta_ms": 4.954,
+      "hardened": {
+        "count": 3,
+        "maximum": 807.983,
+        "median": 694.084,
+        "minimum": 657.191
+      }
+    },
+    "stop_ms": {
+      "baseline": {
+        "count": 3,
+        "maximum": 323.97,
+        "median": 315.521,
+        "minimum": 286.974
+      },
+      "change_percent": 16.448,
+      "delta_ms": 51.896,
+      "hardened": {
+        "count": 3,
+        "maximum": 402.727,
+        "median": 367.417,
+        "minimum": 367.024
+      }
+    }
+  },
+  "hybrid": {
+    "container_running_ms": {
+      "baseline": {
+        "count": 3,
+        "maximum": 147.058,
+        "median": 144.312,
+        "minimum": 99.227
+      },
+      "change_percent": 1.91,
+      "delta_ms": 2.757,
+      "hardened": {
+        "count": 3,
+        "maximum": 159.953,
+        "median": 147.069,
+        "minimum": 106.274
+      }
+    },
+    "create_ms": {
+      "baseline": {
+        "count": 3,
+        "maximum": 64.313,
+        "median": 59.975,
+        "minimum": 30.652
+      },
+      "change_percent": 4.063,
+      "delta_ms": 2.437,
+      "hardened": {
+        "count": 3,
+        "maximum": 71.875,
+        "median": 62.412,
+        "minimum": 38.304
+      }
+    },
+    "docker_healthy_ms": {
+      "baseline": {
+        "count": 3,
+        "maximum": 1243.815,
+        "median": 1241.542,
+        "minimum": 1203.05
+      },
+      "change_percent": -0.318,
+      "delta_ms": -3.947,
+      "hardened": {
+        "count": 3,
+        "maximum": 2523.934,
+        "median": 1237.595,
+        "minimum": 1193.35
+      }
+    },
+    "http_ready_ms": {
+      "baseline": {
+        "count": 3,
+        "maximum": 1216.166,
+        "median": 1215.868,
+        "minimum": 1176.615
+      },
+      "change_percent": -0.226,
+      "delta_ms": -2.752,
+      "hardened": {
+        "count": 3,
+        "maximum": 1343.058,
+        "median": 1213.116,
+        "minimum": 1168.242
+      }
+    },
+    "stop_ms": {
+      "baseline": {
+        "count": 3,
+        "maximum": 441.938,
+        "median": 425.094,
+        "minimum": 346.314
+      },
+      "change_percent": -6.206,
+      "delta_ms": -26.38,
+      "hardened": {
+        "count": 3,
+        "maximum": 413.586,
+        "median": 398.714,
+        "minimum": 343.949
+      }
+    }
+  },
+  "evaluation": {
+    "export_ms": {
+      "baseline": {
+        "count": 2,
+        "maximum": 30.682,
+        "median": 28.415999999999997,
+        "minimum": 26.15
+      },
+      "change_percent": -83.657,
+      "delta_ms": -23.772,
+      "hardened": {
+        "count": 2,
+        "maximum": 4.743,
+        "median": 4.644,
+        "minimum": 4.545
+      }
+    },
+    "finish_ms": {
+      "baseline": {
+        "count": 2,
+        "maximum": 1242.362,
+        "median": 1229.618,
+        "minimum": 1216.874
+      },
+      "change_percent": 5.969,
+      "delta_ms": 73.4005,
+      "hardened": {
+        "count": 2,
+        "maximum": 1372.694,
+        "median": 1303.0185000000001,
+        "minimum": 1233.343
+      }
+    },
+    "start_ms": {
+      "baseline": {
+        "count": 2,
+        "maximum": 90.183,
+        "median": 85.519,
+        "minimum": 80.855
+      },
+      "change_percent": 16.278,
+      "delta_ms": 13.921,
+      "hardened": {
+        "count": 2,
+        "maximum": 99.617,
+        "median": 99.44,
+        "minimum": 99.263
+      }
+    }
+  }
+}

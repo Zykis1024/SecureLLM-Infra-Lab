@@ -328,3 +328,7 @@ Protocol 描述“实现应提供哪些方法”。Adapter 将第三方接口转
 ## Phase 3.2 · 容器化复盘
 
 [50 问](learning-phase-3.2.md)结合[构建定义](dockerfile.md)、[镜像](docker-native-image.md)、[启动与退出](docker-runtime.md)、[行为对照](docker-behavior-parity.md)。先看[三次启动记录](../experiments/phase-3.2/startup-measurements.csv)，再解释为何服务先响应、引擎稍后才报告 Healthy。
+
+## Phase 3.4 · 容器运行验证
+
+[运行时 60 问](learning-phase-3.4.md)配套[运行对照表](docker-runtime-benchmarks.md)。复盘时可分别解释用户身份、报告生命周期、资源样本和行为对照的证据。

@@ -62,3 +62,7 @@ docker --context desktop-linux run --rm --platform linux/arm64 --cpus 2 --memory
 ## Phase 3.3 三目标
 
 先执行环境与基础设施检查。用[三目标工具](../scripts/docker/README.md)构建，随后对每个目标执行 inspect 与 test。核对[清单](../experiments/phase-3.3/build-manifest.json)中的源码、镜像 ID 和输入摘要。服务需完成两轮回环请求、重建、重启和错误配置。批任务需同时通过断网复现和历史逐样本对照。独立构建及缓存实验见[测量方法](docker-image-benchmarks.md)。
+
+## Phase 3.4 · 容器运行验证
+
+先运行 `./scripts/docker/runtime.sh validate` 检查策略，再用 `./scripts/docker/runtime.sh inspect all` 核对实际实例，最后用 compare all 对照行为。前两项均不能单独替代[正式验收](phase-3.4-report.md)。

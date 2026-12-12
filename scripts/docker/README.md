@@ -38,3 +38,17 @@ PASS 表示断言通过，BLOCKED 表示前置条件未满足（退出 2），FA
 - [基准与复建](benchmark.py)分别测量缓存和独立构建。会产生网络下载和本地缓存。两次独立构建均观察完成后才移除试验标签。
 - 每次输出 artifacts/phase-3.3/ 下的独立目录，检查退出码和清理记录。CLI 失败保留非零状态，参数错误 2，子进程超时 124，INT 与 TERM 分别为 130、143。异常仅显示位置、操作或类型。
 - 中断时按准确的 lab.securellm.phase33 运行 ID 检查容器，按来源、目标、版本或父提交核实 trial 标签归属。保留正式版本和历史基线。不要全局清理。
+
+## Phase 3.4 · 运行约束
+
+从仓库根目录执行。validate 离线运行，其他动作要求本机保留[正式镜像](../../experiments/phase-3.3/build-manifest.json)并通过环境预检。镜像身份不符时停止，不自动拉取或重建。完整对照使用 .venv-nemo，Native 单目标可使用默认环境。
+
+```bash
+./scripts/docker/runtime.sh validate
+./scripts/docker/runtime.sh inspect all
+./scripts/docker/runtime.sh test all
+./scripts/docker/runtime.sh compare all
+./scripts/docker/runtime.sh inventory all
+```
+
+后四条的 all 可改为 native、hybrid 或 evaluation。inspect 使用短期加固实例，test 执行加固验收，compare 对照两组并汇总时间，inventory 生成本机组件清单和 CycloneDX。标准 Schema 校验是独立的归档步骤。参数错误退出 2，超时 124，校验失败非零。按 lab.securellm.phase34 标签区分运行。失败后保留本轮证据，检查 artifacts/phase-3.4 对应运行目录和错误位置。详见[配置说明](../../docs/docker-runtime-configuration.md)。

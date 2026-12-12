@@ -19,3 +19,7 @@
 5. 复核同一容器停止、重启、再次请求及删除重建。单进程额度随重启重置。两个模式均限制为一核与 1 GiB 做同条件观测。
 
 对照数据见[正式记录](../experiments/phase-3.3/behavior-parity.json)。仅覆盖本机 ARM64、合成文本和现有正则流程。无真实模型、GPU、远程推理、生产可用性或多副本状态保证。
+
+## Phase 3.4 · 容器运行验证
+
+`./scripts/docker/runtime.sh test hybrid` 在 1 GiB、只读根和 64 MiB 临时目录下验证 SDK 初始化。额外两项请求检查输入、输出规则和审计，见[验收结果](../experiments/phase-3.4/hybrid-validation.json)。

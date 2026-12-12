@@ -14,6 +14,7 @@
 |3.1|[Docker 环境](phase-3.1-report.md)|[PR #8](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/8) · 两轮实机验证通过|验证版本 364b12c|
 |3.2|[Native 镜像](phase-3.2-report.md)|[PR #9](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/9) · ARM64 双轮对照通过|构建源 1f7af83 · 实验归档 4211108 · 合并 3bac8be|
 |3.3|[三个目标与缓存](phase-3.3-report.md)|[PR #10](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/10) · [ARM64 三目标通过](../experiments/phase-3.3/)|正式镜像 dba0d22 · 缓存与独立复建 3684496|
+|3.4|[容器运行安全](phase-3.4-report.md)|[PR #11](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/11) · 三目标双配置验证通过|工具 2f53b76 · 归档 f4210d3|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
@@ -21,7 +22,6 @@
 
 |阶段|工作|验收方向|
 |---|---|---|
-|3.4|容器运行安全|最小权限、运行时配置与资源|
 |3.5|Docker Compose|服务发现、挂载与健康检查|
 |3.6|自动化运维|可重复启动、状态与清理|
 |3.7|容器综合验收|与本机逐项对照并复现实验|

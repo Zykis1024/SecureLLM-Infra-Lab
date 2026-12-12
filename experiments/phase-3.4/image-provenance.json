@@ -1,0 +1,131 @@
+{
+  "native": {
+    "inventory": {
+      "action": "inventory",
+      "clean": true,
+      "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+      "image_reference": "securellm-gateway:native-dba0d2236f6a",
+      "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "profile": "hardened",
+      "resources_cleaned": true,
+      "run_id": "bfd3dbf7ef874391b02831a1f5c44a85",
+      "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+      "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+      "target": "native"
+    },
+    "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+    "rebuilt": false,
+    "baseline": {
+      "action": "compare",
+      "clean": true,
+      "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+      "image_reference": "securellm-gateway:native-dba0d2236f6a",
+      "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "profile": "baseline",
+      "resources_cleaned": true,
+      "run_id": "ff5aea57861b4931816c06749208873a",
+      "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+      "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+      "target": "native"
+    },
+    "hardened": {
+      "action": "compare",
+      "clean": true,
+      "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+      "image_reference": "securellm-gateway:native-dba0d2236f6a",
+      "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "profile": "hardened",
+      "resources_cleaned": true,
+      "run_id": "fafd25664b7141e98ccfa69d8bdb370c",
+      "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+      "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+      "target": "native"
+    }
+  },
+  "hybrid": {
+    "inventory": {
+      "action": "inventory",
+      "clean": true,
+      "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+      "image_reference": "securellm-gateway:hybrid-dba0d2236f6a",
+      "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "profile": "hardened",
+      "resources_cleaned": true,
+      "run_id": "e202a970e40b435fbcb37932667d3a32",
+      "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+      "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+      "target": "hybrid"
+    },
+    "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+    "rebuilt": false,
+    "baseline": {
+      "action": "compare",
+      "clean": true,
+      "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+      "image_reference": "securellm-gateway:hybrid-dba0d2236f6a",
+      "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "profile": "baseline",
+      "resources_cleaned": true,
+      "run_id": "9c4107d3604c4c6fa10adceff2fe1b5a",
+      "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+      "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+      "target": "hybrid"
+    },
+    "hardened": {
+      "action": "compare",
+      "clean": true,
+      "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+      "image_reference": "securellm-gateway:hybrid-dba0d2236f6a",
+      "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "profile": "hardened",
+      "resources_cleaned": true,
+      "run_id": "34f181723b94481bb10697cf56560ddb",
+      "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+      "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+      "target": "hybrid"
+    }
+  },
+  "evaluation": {
+    "inventory": {
+      "action": "inventory",
+      "clean": true,
+      "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "image_reference": "securellm-evaluation:dba0d2236f6a",
+      "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "profile": "hardened",
+      "resources_cleaned": true,
+      "run_id": "b0baed547933491583c1f4e06ef2eef7",
+      "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+      "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+      "target": "evaluation"
+    },
+    "inputs_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+    "rebuilt": false,
+    "baseline": {
+      "action": "compare",
+      "clean": true,
+      "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "image_reference": "securellm-evaluation:dba0d2236f6a",
+      "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "profile": "baseline",
+      "resources_cleaned": true,
+      "run_id": "28b452962c364d6e895bcefca866b68d",
+      "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+      "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+      "target": "evaluation"
+    },
+    "hardened": {
+      "action": "compare",
+      "clean": true,
+      "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+      "image_reference": "securellm-evaluation:dba0d2236f6a",
+      "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+      "profile": "hardened",
+      "resources_cleaned": true,
+      "run_id": "8ed953869860492e80740a7e91bfb3f5",
+      "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+      "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+      "target": "evaluation"
+    }
+  }
+}

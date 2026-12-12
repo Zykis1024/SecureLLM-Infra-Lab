@@ -1,0 +1,14 @@
+{
+  "main": "fba6eff7dddb02918c8766ba35f87b59702de5db",
+  "pre_change_regression": {
+    "default": 389,
+    "enhanced": 407,
+    "nemo": 18,
+    "docker_offline": 64,
+    "smoke": 14,
+    "native": 44,
+    "hybrid": 48,
+    "evaluation_reproduced": true
+  },
+  "comparison": "Fresh baseline and hardened runs with unchanged images"
+}

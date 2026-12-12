@@ -1,0 +1,1243 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "gateway:securellm-hybrid",
+      "group": "gateway",
+      "name": "securellm-hybrid",
+      "type": "application",
+      "version": "dba0d2236f6aa15b5dc97460257f46eb4056517b"
+    },
+    {
+      "bom-ref": "interpreter:CPython",
+      "group": "interpreter",
+      "name": "CPython",
+      "type": "application",
+      "version": "3.12.16"
+    },
+    {
+      "bom-ref": "python:aiohappyeyeballs",
+      "group": "python",
+      "name": "aiohappyeyeballs",
+      "type": "library",
+      "version": "2.7.1"
+    },
+    {
+      "bom-ref": "python:aiohttp",
+      "group": "python",
+      "name": "aiohttp",
+      "type": "library",
+      "version": "3.14.5"
+    },
+    {
+      "bom-ref": "python:aiohttp-retry",
+      "group": "python",
+      "name": "aiohttp-retry",
+      "type": "library",
+      "version": "2.9.1"
+    },
+    {
+      "bom-ref": "python:aiosignal",
+      "group": "python",
+      "name": "aiosignal",
+      "type": "library",
+      "version": "1.4.0"
+    },
+    {
+      "bom-ref": "python:annotated-doc",
+      "group": "python",
+      "name": "annotated-doc",
+      "type": "library",
+      "version": "0.0.7"
+    },
+    {
+      "bom-ref": "python:annotated-types",
+      "group": "python",
+      "name": "annotated-types",
+      "type": "library",
+      "version": "0.8.0"
+    },
+    {
+      "bom-ref": "python:anyio",
+      "group": "python",
+      "name": "anyio",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "python:attrs",
+      "group": "python",
+      "name": "attrs",
+      "type": "library",
+      "version": "26.1.0"
+    },
+    {
+      "bom-ref": "python:certifi",
+      "group": "python",
+      "name": "certifi",
+      "type": "library",
+      "version": "2026.11.20"
+    },
+    {
+      "bom-ref": "python:charset-normalizer",
+      "group": "python",
+      "name": "charset-normalizer",
+      "type": "library",
+      "version": "3.5.3"
+    },
+    {
+      "bom-ref": "python:click",
+      "group": "python",
+      "name": "click",
+      "type": "library",
+      "version": "8.5.1"
+    },
+    {
+      "bom-ref": "python:dataclasses-json",
+      "group": "python",
+      "name": "dataclasses-json",
+      "type": "library",
+      "version": "0.6.7"
+    },
+    {
+      "bom-ref": "python:fastapi",
+      "group": "python",
+      "name": "fastapi",
+      "type": "library",
+      "version": "0.165.2"
+    },
+    {
+      "bom-ref": "python:fastembed",
+      "group": "python",
+      "name": "fastembed",
+      "type": "library",
+      "version": "0.9.1"
+    },
+    {
+      "bom-ref": "python:filelock",
+      "group": "python",
+      "name": "filelock",
+      "type": "library",
+      "version": "4.5.1"
+    },
+    {
+      "bom-ref": "python:flatbuffers",
+      "group": "python",
+      "name": "flatbuffers",
+      "type": "library",
+      "version": "26.12.11"
+    },
+    {
+      "bom-ref": "python:frozenlist",
+      "group": "python",
+      "name": "frozenlist",
+      "type": "library",
+      "version": "1.8.0"
+    },
+    {
+      "bom-ref": "python:fsspec",
+      "group": "python",
+      "name": "fsspec",
+      "type": "library",
+      "version": "2026.9.0"
+    },
+    {
+      "bom-ref": "python:h11",
+      "group": "python",
+      "name": "h11",
+      "type": "library",
+      "version": "0.16.0"
+    },
+    {
+      "bom-ref": "python:hf-xet",
+      "group": "python",
+      "name": "hf-xet",
+      "type": "library",
+      "version": "1.8.2"
+    },
+    {
+      "bom-ref": "python:httpcore",
+      "group": "python",
+      "name": "httpcore",
+      "type": "library",
+      "version": "1.0.9"
+    },
+    {
+      "bom-ref": "python:httpx",
+      "group": "python",
+      "name": "httpx",
+      "type": "library",
+      "version": "0.29.0"
+    },
+    {
+      "bom-ref": "python:huggingface_hub",
+      "group": "python",
+      "name": "huggingface_hub",
+      "type": "library",
+      "version": "1.33.0"
+    },
+    {
+      "bom-ref": "python:idna",
+      "group": "python",
+      "name": "idna",
+      "type": "library",
+      "version": "3.22"
+    },
+    {
+      "bom-ref": "python:jinja2",
+      "group": "python",
+      "name": "jinja2",
+      "type": "library",
+      "version": "3.1.6"
+    },
+    {
+      "bom-ref": "python:jsonschema",
+      "group": "python",
+      "name": "jsonschema",
+      "type": "library",
+      "version": "4.26.0"
+    },
+    {
+      "bom-ref": "python:jsonschema-specifications",
+      "group": "python",
+      "name": "jsonschema-specifications",
+      "type": "library",
+      "version": "2025.9.1"
+    },
+    {
+      "bom-ref": "python:lark",
+      "group": "python",
+      "name": "lark",
+      "type": "library",
+      "version": "1.3.1"
+    },
+    {
+      "bom-ref": "python:loguru",
+      "group": "python",
+      "name": "loguru",
+      "type": "library",
+      "version": "0.7.3"
+    },
+    {
+      "bom-ref": "python:markdown-it-py",
+      "group": "python",
+      "name": "markdown-it-py",
+      "type": "library",
+      "version": "4.3.0"
+    },
+    {
+      "bom-ref": "python:markupsafe",
+      "group": "python",
+      "name": "markupsafe",
+      "type": "library",
+      "version": "3.0.4"
+    },
+    {
+      "bom-ref": "python:marshmallow",
+      "group": "python",
+      "name": "marshmallow",
+      "type": "library",
+      "version": "3.26.2"
+    },
+    {
+      "bom-ref": "python:mdurl",
+      "group": "python",
+      "name": "mdurl",
+      "type": "library",
+      "version": "0.1.2"
+    },
+    {
+      "bom-ref": "python:mmh3",
+      "group": "python",
+      "name": "mmh3",
+      "type": "library",
+      "version": "5.3.2"
+    },
+    {
+      "bom-ref": "python:multidict",
+      "group": "python",
+      "name": "multidict",
+      "type": "library",
+      "version": "7.2.1"
+    },
+    {
+      "bom-ref": "python:mypy_extensions",
+      "group": "python",
+      "name": "mypy_extensions",
+      "type": "library",
+      "version": "1.2.0"
+    },
+    {
+      "bom-ref": "python:nemoguardrails",
+      "group": "python",
+      "name": "nemoguardrails",
+      "type": "library",
+      "version": "0.25.0"
+    },
+    {
+      "bom-ref": "python:numpy",
+      "group": "python",
+      "name": "numpy",
+      "type": "library",
+      "version": "2.5.5"
+    },
+    {
+      "bom-ref": "python:onnxruntime",
+      "group": "python",
+      "name": "onnxruntime",
+      "type": "library",
+      "version": "1.32.0"
+    },
+    {
+      "bom-ref": "python:opentelemetry-api",
+      "group": "python",
+      "name": "opentelemetry-api",
+      "type": "library",
+      "version": "1.46.1"
+    },
+    {
+      "bom-ref": "python:packaging",
+      "group": "python",
+      "name": "packaging",
+      "type": "library",
+      "version": "26.4"
+    },
+    {
+      "bom-ref": "python:pillow",
+      "group": "python",
+      "name": "pillow",
+      "type": "library",
+      "version": "13.0.0"
+    },
+    {
+      "bom-ref": "python:prompt_toolkit",
+      "group": "python",
+      "name": "prompt_toolkit",
+      "type": "library",
+      "version": "3.0.53"
+    },
+    {
+      "bom-ref": "python:propcache",
+      "group": "python",
+      "name": "propcache",
+      "type": "library",
+      "version": "0.5.4"
+    },
+    {
+      "bom-ref": "python:protobuf",
+      "group": "python",
+      "name": "protobuf",
+      "type": "library",
+      "version": "7.37.0"
+    },
+    {
+      "bom-ref": "python:py_rust_stemmers",
+      "group": "python",
+      "name": "py_rust_stemmers",
+      "type": "library",
+      "version": "0.1.8"
+    },
+    {
+      "bom-ref": "python:pydantic",
+      "group": "python",
+      "name": "pydantic",
+      "type": "library",
+      "version": "2.14.4"
+    },
+    {
+      "bom-ref": "python:pydantic_core",
+      "group": "python",
+      "name": "pydantic_core",
+      "type": "library",
+      "version": "2.50.5"
+    },
+    {
+      "bom-ref": "python:pygments",
+      "group": "python",
+      "name": "pygments",
+      "type": "library",
+      "version": "2.21.0"
+    },
+    {
+      "bom-ref": "python:pyyaml",
+      "group": "python",
+      "name": "pyyaml",
+      "type": "library",
+      "version": "6.0.4"
+    },
+    {
+      "bom-ref": "python:referencing",
+      "group": "python",
+      "name": "referencing",
+      "type": "library",
+      "version": "0.37.0"
+    },
+    {
+      "bom-ref": "python:requests",
+      "group": "python",
+      "name": "requests",
+      "type": "library",
+      "version": "2.34.2"
+    },
+    {
+      "bom-ref": "python:rich",
+      "group": "python",
+      "name": "rich",
+      "type": "library",
+      "version": "15.0.0"
+    },
+    {
+      "bom-ref": "python:rpds-py",
+      "group": "python",
+      "name": "rpds-py",
+      "type": "library",
+      "version": "2026.9.1"
+    },
+    {
+      "bom-ref": "python:shellingham",
+      "group": "python",
+      "name": "shellingham",
+      "type": "library",
+      "version": "1.5.4"
+    },
+    {
+      "bom-ref": "python:simpleeval",
+      "group": "python",
+      "name": "simpleeval",
+      "type": "library",
+      "version": "1.0.8"
+    },
+    {
+      "bom-ref": "python:starlette",
+      "group": "python",
+      "name": "starlette",
+      "type": "library",
+      "version": "1.10.0"
+    },
+    {
+      "bom-ref": "python:tokenizers",
+      "group": "python",
+      "name": "tokenizers",
+      "type": "library",
+      "version": "0.23.3"
+    },
+    {
+      "bom-ref": "python:tqdm",
+      "group": "python",
+      "name": "tqdm",
+      "type": "library",
+      "version": "4.70.1"
+    },
+    {
+      "bom-ref": "python:typer",
+      "group": "python",
+      "name": "typer",
+      "type": "library",
+      "version": "0.29.3"
+    },
+    {
+      "bom-ref": "python:typing-inspect",
+      "group": "python",
+      "name": "typing-inspect",
+      "type": "library",
+      "version": "0.9.0"
+    },
+    {
+      "bom-ref": "python:typing-inspection",
+      "group": "python",
+      "name": "typing-inspection",
+      "type": "library",
+      "version": "0.4.5"
+    },
+    {
+      "bom-ref": "python:typing_extensions",
+      "group": "python",
+      "name": "typing_extensions",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "python:urllib3",
+      "group": "python",
+      "name": "urllib3",
+      "type": "library",
+      "version": "2.8.0"
+    },
+    {
+      "bom-ref": "python:uvicorn",
+      "group": "python",
+      "name": "uvicorn",
+      "type": "library",
+      "version": "0.56.0"
+    },
+    {
+      "bom-ref": "python:wcwidth",
+      "group": "python",
+      "name": "wcwidth",
+      "type": "library",
+      "version": "0.9.6"
+    },
+    {
+      "bom-ref": "python:yarl",
+      "group": "python",
+      "name": "yarl",
+      "type": "library",
+      "version": "1.25.1"
+    },
+    {
+      "bom-ref": "dpkg-all:adduser",
+      "group": "dpkg-all",
+      "name": "adduser",
+      "type": "library",
+      "version": "3.134"
+    },
+    {
+      "bom-ref": "dpkg-arm64:apt",
+      "group": "dpkg-arm64",
+      "name": "apt",
+      "type": "library",
+      "version": "2.6.2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:base-files",
+      "group": "dpkg-arm64",
+      "name": "base-files",
+      "type": "library",
+      "version": "12.4+deb12u15"
+    },
+    {
+      "bom-ref": "dpkg-arm64:base-passwd",
+      "group": "dpkg-arm64",
+      "name": "base-passwd",
+      "type": "library",
+      "version": "3.6.1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:bash",
+      "group": "dpkg-arm64",
+      "name": "bash",
+      "type": "library",
+      "version": "5.2.15-2+b13"
+    },
+    {
+      "bom-ref": "dpkg-arm64:bsdutils",
+      "group": "dpkg-arm64",
+      "name": "bsdutils",
+      "type": "library",
+      "version": "1:2.38.1-5+deb12u3"
+    },
+    {
+      "bom-ref": "dpkg-all:ca-certificates",
+      "group": "dpkg-all",
+      "name": "ca-certificates",
+      "type": "library",
+      "version": "20250419~deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:coreutils",
+      "group": "dpkg-arm64",
+      "name": "coreutils",
+      "type": "library",
+      "version": "9.1-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:dash",
+      "group": "dpkg-arm64",
+      "name": "dash",
+      "type": "library",
+      "version": "0.5.12-2"
+    },
+    {
+      "bom-ref": "dpkg-all:debconf",
+      "group": "dpkg-all",
+      "name": "debconf",
+      "type": "library",
+      "version": "1.5.82"
+    },
+    {
+      "bom-ref": "dpkg-all:debian-archive-keyring",
+      "group": "dpkg-all",
+      "name": "debian-archive-keyring",
+      "type": "library",
+      "version": "2023.3+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:debianutils",
+      "group": "dpkg-arm64",
+      "name": "debianutils",
+      "type": "library",
+      "version": "5.7-0.5~deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:diffutils",
+      "group": "dpkg-arm64",
+      "name": "diffutils",
+      "type": "library",
+      "version": "1:3.8-4"
+    },
+    {
+      "bom-ref": "dpkg-arm64:dpkg",
+      "group": "dpkg-arm64",
+      "name": "dpkg",
+      "type": "library",
+      "version": "1.21.23"
+    },
+    {
+      "bom-ref": "dpkg-arm64:e2fsprogs",
+      "group": "dpkg-arm64",
+      "name": "e2fsprogs",
+      "type": "library",
+      "version": "1.47.0-2+b2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:findutils",
+      "group": "dpkg-arm64",
+      "name": "findutils",
+      "type": "library",
+      "version": "4.9.0-4"
+    },
+    {
+      "bom-ref": "dpkg-arm64:gcc-12-base",
+      "group": "dpkg-arm64",
+      "name": "gcc-12-base",
+      "type": "library",
+      "version": "12.2.0-14+deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:gpgv",
+      "group": "dpkg-arm64",
+      "name": "gpgv",
+      "type": "library",
+      "version": "2.2.40-1.1+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:grep",
+      "group": "dpkg-arm64",
+      "name": "grep",
+      "type": "library",
+      "version": "3.8-5"
+    },
+    {
+      "bom-ref": "dpkg-arm64:gzip",
+      "group": "dpkg-arm64",
+      "name": "gzip",
+      "type": "library",
+      "version": "1.12-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:hostname",
+      "group": "dpkg-arm64",
+      "name": "hostname",
+      "type": "library",
+      "version": "3.23+nmu1"
+    },
+    {
+      "bom-ref": "dpkg-all:init-system-helpers",
+      "group": "dpkg-all",
+      "name": "init-system-helpers",
+      "type": "library",
+      "version": "1.65.2+deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libacl1",
+      "group": "dpkg-arm64",
+      "name": "libacl1",
+      "type": "library",
+      "version": "2.3.1-3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libapt-pkg6.0",
+      "group": "dpkg-arm64",
+      "name": "libapt-pkg6.0",
+      "type": "library",
+      "version": "2.6.2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libattr1",
+      "group": "dpkg-arm64",
+      "name": "libattr1",
+      "type": "library",
+      "version": "1:2.5.1-4"
+    },
+    {
+      "bom-ref": "dpkg-all:libaudit-common",
+      "group": "dpkg-all",
+      "name": "libaudit-common",
+      "type": "library",
+      "version": "1:3.0.9-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libaudit1",
+      "group": "dpkg-arm64",
+      "name": "libaudit1",
+      "type": "library",
+      "version": "1:3.0.9-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libblkid1",
+      "group": "dpkg-arm64",
+      "name": "libblkid1",
+      "type": "library",
+      "version": "2.38.1-5+deb12u3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libbz2-1.0",
+      "group": "dpkg-arm64",
+      "name": "libbz2-1.0",
+      "type": "library",
+      "version": "1.0.8-5+b1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libc-bin",
+      "group": "dpkg-arm64",
+      "name": "libc-bin",
+      "type": "library",
+      "version": "2.36-9+deb12u14"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libc6",
+      "group": "dpkg-arm64",
+      "name": "libc6",
+      "type": "library",
+      "version": "2.36-9+deb12u14"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libcap-ng0",
+      "group": "dpkg-arm64",
+      "name": "libcap-ng0",
+      "type": "library",
+      "version": "0.8.3-1+b3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libcap2",
+      "group": "dpkg-arm64",
+      "name": "libcap2",
+      "type": "library",
+      "version": "1:2.66-4+deb12u3+b1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libcom-err2",
+      "group": "dpkg-arm64",
+      "name": "libcom-err2",
+      "type": "library",
+      "version": "1.47.0-2+b2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libcrypt1",
+      "group": "dpkg-arm64",
+      "name": "libcrypt1",
+      "type": "library",
+      "version": "1:4.4.33-2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libdb5.3",
+      "group": "dpkg-arm64",
+      "name": "libdb5.3",
+      "type": "library",
+      "version": "5.3.28+dfsg2-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libdebconfclient0",
+      "group": "dpkg-arm64",
+      "name": "libdebconfclient0",
+      "type": "library",
+      "version": "0.270"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libext2fs2",
+      "group": "dpkg-arm64",
+      "name": "libext2fs2",
+      "type": "library",
+      "version": "1.47.0-2+b2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libffi8",
+      "group": "dpkg-arm64",
+      "name": "libffi8",
+      "type": "library",
+      "version": "3.4.4-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libgcc-s1",
+      "group": "dpkg-arm64",
+      "name": "libgcc-s1",
+      "type": "library",
+      "version": "12.2.0-14+deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libgcrypt20",
+      "group": "dpkg-arm64",
+      "name": "libgcrypt20",
+      "type": "library",
+      "version": "1.10.1-3+deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libgdbm6",
+      "group": "dpkg-arm64",
+      "name": "libgdbm6",
+      "type": "library",
+      "version": "1.23-3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libgmp10",
+      "group": "dpkg-arm64",
+      "name": "libgmp10",
+      "type": "library",
+      "version": "2:6.2.1+dfsg1-1.1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libgnutls30",
+      "group": "dpkg-arm64",
+      "name": "libgnutls30",
+      "type": "library",
+      "version": "3.7.9-2+deb12u7"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libgpg-error0",
+      "group": "dpkg-arm64",
+      "name": "libgpg-error0",
+      "type": "library",
+      "version": "1.46-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libgssapi-krb5-2",
+      "group": "dpkg-arm64",
+      "name": "libgssapi-krb5-2",
+      "type": "library",
+      "version": "1.20.1-2+deb12u5"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libhogweed6",
+      "group": "dpkg-arm64",
+      "name": "libhogweed6",
+      "type": "library",
+      "version": "3.8.1-2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libidn2-0",
+      "group": "dpkg-arm64",
+      "name": "libidn2-0",
+      "type": "library",
+      "version": "2.3.3-1+b1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libk5crypto3",
+      "group": "dpkg-arm64",
+      "name": "libk5crypto3",
+      "type": "library",
+      "version": "1.20.1-2+deb12u5"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libkeyutils1",
+      "group": "dpkg-arm64",
+      "name": "libkeyutils1",
+      "type": "library",
+      "version": "1.6.3-2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libkrb5-3",
+      "group": "dpkg-arm64",
+      "name": "libkrb5-3",
+      "type": "library",
+      "version": "1.20.1-2+deb12u5"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libkrb5support0",
+      "group": "dpkg-arm64",
+      "name": "libkrb5support0",
+      "type": "library",
+      "version": "1.20.1-2+deb12u5"
+    },
+    {
+      "bom-ref": "dpkg-arm64:liblz4-1",
+      "group": "dpkg-arm64",
+      "name": "liblz4-1",
+      "type": "library",
+      "version": "1.9.4-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:liblzma5",
+      "group": "dpkg-arm64",
+      "name": "liblzma5",
+      "type": "library",
+      "version": "5.4.1-1+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libmd0",
+      "group": "dpkg-arm64",
+      "name": "libmd0",
+      "type": "library",
+      "version": "1.0.4-2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libmount1",
+      "group": "dpkg-arm64",
+      "name": "libmount1",
+      "type": "library",
+      "version": "2.38.1-5+deb12u3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libncursesw6",
+      "group": "dpkg-arm64",
+      "name": "libncursesw6",
+      "type": "library",
+      "version": "6.4-4"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libnettle8",
+      "group": "dpkg-arm64",
+      "name": "libnettle8",
+      "type": "library",
+      "version": "3.8.1-2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libnsl2",
+      "group": "dpkg-arm64",
+      "name": "libnsl2",
+      "type": "library",
+      "version": "1.3.0-2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libp11-kit0",
+      "group": "dpkg-arm64",
+      "name": "libp11-kit0",
+      "type": "library",
+      "version": "0.24.1-2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libpam-modules",
+      "group": "dpkg-arm64",
+      "name": "libpam-modules",
+      "type": "library",
+      "version": "1.5.2-6+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libpam-modules-bin",
+      "group": "dpkg-arm64",
+      "name": "libpam-modules-bin",
+      "type": "library",
+      "version": "1.5.2-6+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-all:libpam-runtime",
+      "group": "dpkg-all",
+      "name": "libpam-runtime",
+      "type": "library",
+      "version": "1.5.2-6+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libpam0g",
+      "group": "dpkg-arm64",
+      "name": "libpam0g",
+      "type": "library",
+      "version": "1.5.2-6+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libpcre2-8-0",
+      "group": "dpkg-arm64",
+      "name": "libpcre2-8-0",
+      "type": "library",
+      "version": "10.42-1+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libreadline8",
+      "group": "dpkg-arm64",
+      "name": "libreadline8",
+      "type": "library",
+      "version": "8.2-1.3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libseccomp2",
+      "group": "dpkg-arm64",
+      "name": "libseccomp2",
+      "type": "library",
+      "version": "2.5.4-1+deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libselinux1",
+      "group": "dpkg-arm64",
+      "name": "libselinux1",
+      "type": "library",
+      "version": "3.4-1+b6"
+    },
+    {
+      "bom-ref": "dpkg-all:libsemanage-common",
+      "group": "dpkg-all",
+      "name": "libsemanage-common",
+      "type": "library",
+      "version": "3.4-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libsemanage2",
+      "group": "dpkg-arm64",
+      "name": "libsemanage2",
+      "type": "library",
+      "version": "3.4-1+b5"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libsepol2",
+      "group": "dpkg-arm64",
+      "name": "libsepol2",
+      "type": "library",
+      "version": "3.4-2.1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libsmartcols1",
+      "group": "dpkg-arm64",
+      "name": "libsmartcols1",
+      "type": "library",
+      "version": "2.38.1-5+deb12u3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libsqlite3-0",
+      "group": "dpkg-arm64",
+      "name": "libsqlite3-0",
+      "type": "library",
+      "version": "3.40.1-2+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libss2",
+      "group": "dpkg-arm64",
+      "name": "libss2",
+      "type": "library",
+      "version": "1.47.0-2+b2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libssl3",
+      "group": "dpkg-arm64",
+      "name": "libssl3",
+      "type": "library",
+      "version": "3.0.22-1~deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libstdc++6",
+      "group": "dpkg-arm64",
+      "name": "libstdc++6",
+      "type": "library",
+      "version": "12.2.0-14+deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libsystemd0",
+      "group": "dpkg-arm64",
+      "name": "libsystemd0",
+      "type": "library",
+      "version": "252.39-1~deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libtasn1-6",
+      "group": "dpkg-arm64",
+      "name": "libtasn1-6",
+      "type": "library",
+      "version": "4.19.0-2+deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libtinfo6",
+      "group": "dpkg-arm64",
+      "name": "libtinfo6",
+      "type": "library",
+      "version": "6.4-4"
+    },
+    {
+      "bom-ref": "dpkg-all:libtirpc-common",
+      "group": "dpkg-all",
+      "name": "libtirpc-common",
+      "type": "library",
+      "version": "1.3.3+ds-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libtirpc3",
+      "group": "dpkg-arm64",
+      "name": "libtirpc3",
+      "type": "library",
+      "version": "1.3.3+ds-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libudev1",
+      "group": "dpkg-arm64",
+      "name": "libudev1",
+      "type": "library",
+      "version": "252.39-1~deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libunistring2",
+      "group": "dpkg-arm64",
+      "name": "libunistring2",
+      "type": "library",
+      "version": "1.0-2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libuuid1",
+      "group": "dpkg-arm64",
+      "name": "libuuid1",
+      "type": "library",
+      "version": "2.38.1-5+deb12u3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libxxhash0",
+      "group": "dpkg-arm64",
+      "name": "libxxhash0",
+      "type": "library",
+      "version": "0.8.1-1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:libzstd1",
+      "group": "dpkg-arm64",
+      "name": "libzstd1",
+      "type": "library",
+      "version": "1.5.4+dfsg2-5"
+    },
+    {
+      "bom-ref": "dpkg-arm64:login",
+      "group": "dpkg-arm64",
+      "name": "login",
+      "type": "library",
+      "version": "1:4.13+dfsg1-1+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:logsave",
+      "group": "dpkg-arm64",
+      "name": "logsave",
+      "type": "library",
+      "version": "1.47.0-2+b2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:mawk",
+      "group": "dpkg-arm64",
+      "name": "mawk",
+      "type": "library",
+      "version": "1.3.4.20200120-3.1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:mount",
+      "group": "dpkg-arm64",
+      "name": "mount",
+      "type": "library",
+      "version": "2.38.1-5+deb12u3"
+    },
+    {
+      "bom-ref": "dpkg-all:ncurses-base",
+      "group": "dpkg-all",
+      "name": "ncurses-base",
+      "type": "library",
+      "version": "6.4-4"
+    },
+    {
+      "bom-ref": "dpkg-arm64:ncurses-bin",
+      "group": "dpkg-arm64",
+      "name": "ncurses-bin",
+      "type": "library",
+      "version": "6.4-4"
+    },
+    {
+      "bom-ref": "dpkg-all:netbase",
+      "group": "dpkg-all",
+      "name": "netbase",
+      "type": "library",
+      "version": "6.4"
+    },
+    {
+      "bom-ref": "dpkg-arm64:openssl",
+      "group": "dpkg-arm64",
+      "name": "openssl",
+      "type": "library",
+      "version": "3.0.22-1~deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:passwd",
+      "group": "dpkg-arm64",
+      "name": "passwd",
+      "type": "library",
+      "version": "1:4.13+dfsg1-1+deb12u2"
+    },
+    {
+      "bom-ref": "dpkg-arm64:perl-base",
+      "group": "dpkg-arm64",
+      "name": "perl-base",
+      "type": "library",
+      "version": "5.36.0-7+deb12u4"
+    },
+    {
+      "bom-ref": "dpkg-all:readline-common",
+      "group": "dpkg-all",
+      "name": "readline-common",
+      "type": "library",
+      "version": "8.2-1.3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:sed",
+      "group": "dpkg-arm64",
+      "name": "sed",
+      "type": "library",
+      "version": "4.9-1+deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:sysvinit-utils",
+      "group": "dpkg-arm64",
+      "name": "sysvinit-utils",
+      "type": "library",
+      "version": "3.06-4"
+    },
+    {
+      "bom-ref": "dpkg-arm64:tar",
+      "group": "dpkg-arm64",
+      "name": "tar",
+      "type": "library",
+      "version": "1.34+dfsg-1.2+deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-all:tzdata",
+      "group": "dpkg-all",
+      "name": "tzdata",
+      "type": "library",
+      "version": "2026f-0+deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-all:usr-is-merged",
+      "group": "dpkg-all",
+      "name": "usr-is-merged",
+      "type": "library",
+      "version": "37~deb12u1"
+    },
+    {
+      "bom-ref": "dpkg-arm64:util-linux",
+      "group": "dpkg-arm64",
+      "name": "util-linux",
+      "type": "library",
+      "version": "2.38.1-5+deb12u3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:util-linux-extra",
+      "group": "dpkg-arm64",
+      "name": "util-linux-extra",
+      "type": "library",
+      "version": "2.38.1-5+deb12u3"
+    },
+    {
+      "bom-ref": "dpkg-arm64:zlib1g",
+      "group": "dpkg-arm64",
+      "name": "zlib1g",
+      "type": "library",
+      "version": "1:1.2.13.dfsg-1"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "name": "securellm-gateway:hybrid-dba0d2236f6a",
+      "type": "container",
+      "version": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720"
+    },
+    "timestamp": "2026-12-12T17:33:49+00:00",
+    "tools": {
+      "components": [
+        {
+          "name": "securellm-inventory",
+          "type": "application",
+          "version": "1.0.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:17333db4-2ec4-4782-b64e-db46da66d452",
+  "specVersion": "1.6",
+  "version": 1
+}

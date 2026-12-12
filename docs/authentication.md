@@ -57,3 +57,7 @@ unset SECURELLM_API_KEY_DIGESTS SECURELLM_RATE_LIMIT_REQUESTS SECURELLM_RATE_LIM
 API Key 是应用提交的秘密值，Bearer 表示持有该值即可使用相应身份。逻辑 ID 只是名称，任何人都能声明一个名称，因此网关自行验证并映射。401 的 WWW-Authenticate 提示客户端使用的认证方案，响应不透露具体失败原因。
 
 仓库包含历史和各个克隆，日志也可能被复制到归档与采集系统。写入后，删除当前文件无法收回已有副本。只在客户端短暂使用原文可减少长期暴露。服务端摘要仍能用来验证猜测，须限制访问。未来可以由 Secret Manager 提供具有版本管理的校验材料，由统一 IAM 处理身份生命周期与授权，另行设计双版本过渡和故障处理。
+
+## Phase 3.4 · 容器运行验证
+
+网关验收按轮生成合成身份，仅按环境变量名称传入容器。不要将一次性测试值写入运行策略、镜像或证据。Docker 管理者仍可读取容器环境，详见[配置生命周期](docker-runtime-configuration.md)。

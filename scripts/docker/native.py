@@ -67,6 +67,9 @@ print(json.dumps(dict(
 
 
 class Local:
+    profile = None
+    stop_seconds = 10
+
     def __init__(self, ctx, target="native"):
         self.target = target
         self.ctx = ctx

@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from shutil import copytree
 from time import monotonic
 
 from evaluation.dataset import DEFAULT, sha
@@ -67,39 +68,48 @@ def observe(lab, cid):
 def job(lab, image, kind, *args, export=False, restore=False):
     d = lab.docker
     t0 = monotonic()
-    cid = d(
-        "create",
-        "--label",
-        lab.label,
-        "--network=none",
-        "--pull=never",
-        "--cpus",
-        "1",
-        "--memory",
-        "1g",
-        image,
-        *args,
-    )
-    if restore:
+    options = ["--network=none", "--pull=never", "--cpus", "1", "--memory", "1g"]
+    sources = {}
+    mounted = lab.profile == "hardened"
+    if lab.profile:
+        options = lab.policy.options(lab.target, lab.profile)
+    if mounted:
+        sources, args = lab.storage(kind, args, export, restore)
+        for dst, src in sources.items():
+            mode = "" if dst == "/results" else ",readonly"
+            options.extend(["--mount", f"type=bind,src={src},dst={dst}{mode}"])
+    cid = d("create", "--label", lab.label, *options, image, *args)
+    if restore and not mounted:
         for name in ("first", "second"):
             d("cp", str(lab.out / name), cid + ":/tmp/" + name)
     d("start", cid)
     start_ms = elapsed(t0)
+    if lab.profile and kind == "hybrid":
+        lab.verify(cid, args, sources)
     with ThreadPoolExecutor(1) as pool:
         sample_future = pool.submit(observe, lab, cid) if export else None
         code = int(d("wait", cid, timeout=150))
         finish_ms = elapsed(t0)
         stats = sample_future.result() if sample_future else None
-    assert state(lab, cid, "{{.State.OOMKilled}} {{len .Mounts}}") == "false 0"
+    assert state(lab, cid, "{{.State.OOMKilled}} {{len .Mounts}}") == f"false {len(sources)}"
     if code:
         print("Batch failed", kind, code)
         raise SystemExit(code)
+    if lab.profile and kind != "hybrid":
+        lab.verify(cid, args, sources, process=False)
     if kind == "validate":
         assert sha(DEFAULT) in d("logs", cid)
     if restore:
         assert "Two independent runs agree" in d("logs", cid)
     tick = monotonic()
-    if export:
+    if export and mounted:
+        folder = Path(sources["/results"]) / "report"
+        assert folder.is_dir() and not folder.is_symlink()
+        assert all(
+            not x.is_symlink() and (x.is_dir() or x.is_file()) for x in folder.rglob("*")
+        )
+        copytree(folder, lab.out / kind)
+    elif export:
         d("cp", cid + ":/tmp/report", str(lab.out / kind))
     export_ms = elapsed(tick) if export else None
     d("rm", cid)
@@ -111,6 +121,7 @@ def job(lab, image, kind, *args, export=False, restore=False):
         export_ms=export_ms,
         exit_code=code,
         resource_snapshot=stats,
+        oom_killed=False,
     )
 
 

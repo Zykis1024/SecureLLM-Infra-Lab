@@ -1,0 +1,432 @@
+[
+  {
+    "target": "native",
+    "profile": "baseline",
+    "run_id": "ff5aea57861b4931816c06749208873a",
+    "observations": [
+      {
+        "operation": "round1",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": [],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 0,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "round2",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": [],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 0,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "lifecycle",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": [],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 0,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "restart",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": [],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 0,
+        "effective_caps_zero": true
+      }
+    ]
+  },
+  {
+    "target": "native",
+    "profile": "hardened",
+    "run_id": "fafd25664b7141e98ccfa69d8bdb370c",
+    "observations": [
+      {
+        "operation": "round1",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 1,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "round2",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 1,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "lifecycle",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 1,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "restart",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 1,
+        "effective_caps_zero": true
+      }
+    ]
+  },
+  {
+    "target": "hybrid",
+    "profile": "baseline",
+    "run_id": "9c4107d3604c4c6fa10adceff2fe1b5a",
+    "observations": [
+      {
+        "operation": "round1",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": [],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 0,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "round2",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": [],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 0,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "lifecycle",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": [],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 0,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "restart",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": [],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 0,
+        "effective_caps_zero": true
+      }
+    ]
+  },
+  {
+    "target": "hybrid",
+    "profile": "hardened",
+    "run_id": "34f181723b94481bb10697cf56560ddb",
+    "observations": [
+      {
+        "operation": "round1",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 1,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "round2",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 1,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "lifecycle",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 1,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "restart",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 1,
+        "effective_caps_zero": true
+      }
+    ]
+  },
+  {
+    "target": "evaluation",
+    "profile": "baseline",
+    "run_id": "28b452962c364d6e895bcefca866b68d",
+    "observations": [
+      {
+        "operation": "validate",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": []
+      },
+      {
+        "operation": "native",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": []
+      },
+      {
+        "operation": "hybrid",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": [],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 0,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "first",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": []
+      },
+      {
+        "operation": "second",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": []
+      },
+      {
+        "operation": "reproduce",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [],
+        "HostConfig.SecurityOpt": []
+      }
+    ]
+  },
+  {
+    "target": "evaluation",
+    "profile": "hardened",
+    "run_id": "8ed953869860492e80740a7e91bfb3f5",
+    "observations": [
+      {
+        "operation": "validate",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ]
+      },
+      {
+        "operation": "native",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ]
+      },
+      {
+        "operation": "hybrid",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ],
+        "uid": 65532,
+        "gid": 65532,
+        "python_uid": 65532,
+        "python_gid": 65532,
+        "no_new_privileges": 1,
+        "effective_caps_zero": true
+      },
+      {
+        "operation": "first",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ]
+      },
+      {
+        "operation": "second",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ]
+      },
+      {
+        "operation": "reproduce",
+        "Config.User": "65532:65532",
+        "HostConfig.Privileged": false,
+        "HostConfig.CapAdd": [],
+        "HostConfig.CapDrop": [
+          "ALL"
+        ],
+        "HostConfig.SecurityOpt": [
+          "no-new-privileges=true"
+        ]
+      }
+    ]
+  }
+]

@@ -1,4 +1,4 @@
-"""Live local acceptance. Only invoked via test-native.sh."""
+"""Live local acceptance. Shared by gateway targets and profiles."""
 
 import csv
 import re
@@ -68,19 +68,18 @@ def export(path, rows):
 
 def create(lab, image, settings, publish=True):
     options = ["-p", "127.0.0.1::8000"] if publish else ["--network=none"]
+    if lab.profile:
+        options = lab.policy.options(lab.target, lab.profile, publish)
+    else:
+        options.extend(["--pull=never", "--memory", "1g", "--cpus", "1"])
     for key in settings:
         options.extend(["-e", key])
     cid = lab.docker(
         "create",
-        "--pull=never",
         "--label",
         lab.label,
         "--name",
-        "native-" + uuid4().hex,
-        "--memory",
-        "1g",
-        "--cpus",
-        "1",
+        lab.target + "-" + uuid4().hex,
         *options,
         image,
         env=settings,
@@ -110,6 +109,8 @@ def start(lab, cid, t0):
         timing["http_ready_ms"] = elapsed(t0)
         until(lambda: state(lab, cid, "{{.State.Health.Status}}") == "healthy")
         timing["docker_healthy_ms"] = elapsed(t0)
+    if lab.profile:
+        lab.verify(cid)
     return url, port, timing
 
 
@@ -126,7 +127,7 @@ def logs(lab, cid):
 
 def stop(lab, cid, port, suite):
     stopping = monotonic()
-    lab.docker("stop", "-t", "10", cid)
+    lab.docker("stop", "-t", str(lab.stop_seconds), cid, timeout=lab.stop_seconds + 10)
     suite.stop_ms = elapsed(stopping)
     result = state(lab, cid, "{{.State.Status}} {{.State.OOMKilled}} {{.State.ExitCode}}")
     assert result in ("exited false 0", "exited false 143")
@@ -249,7 +250,7 @@ def validate(lab, image):
     extra, restart, stats, traffic = lifecycle(lab, image)
     rows.append(extra)
     for n, row in enumerate(rows, 1):
-        row.update(run_id=f"{lab.run_id}-{n}", image_id=image, status="PASS")
+        row.update(run_id=f"{lab.run_id}-{n}", image_id=image, status="PASS", oom_killed=False)
     export(lab.out / "startup-measurements.csv", rows)
     export(lab.out / "resource-observations.csv", stats)
     errors = bad_configs(lab, image)
