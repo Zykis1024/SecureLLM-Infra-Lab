@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-大模型安全服务与云原生工程实践平台 · Phase 2.5
+大模型安全服务与云原生工程实践平台 · Phase 2.6
 
 FastAPI 网关给一次聊天分配请求 ID，认证调用者，按身份检查滑动窗口额度，再校验消息、处理输入、调用 Mock 并检查完整输出。审计流仅记录必要元数据。
 
@@ -14,6 +14,29 @@ FastAPI 网关给一次聊天分配请求 ID，认证调用者，按身份检查
 |hybrid（显式启用）|额外安装 nemoguardrails 0.25.0|原生输入 → IORails 输入 → Mock → 原生输出 → IORails 输出，审计 v3|
 
 两种模式都先认证、限流、校验请求。原生规则检查全部角色，执行脱敏和拒绝。NeMo 使用本地确定性正则检查已处理的最后一条 user 消息和最终 assistant 回复。拒绝立即结束，检查故障返回 503。当前只验证合成标记，不推断真实内容的语义风险。
+
+## Phase 2.6 · 在同一组合成样本上比较决策
+
+60 条预标注样本包含 20 条普通消息、20 条虚构敏感字段、20 条教学标记。每类一半检查输入，一半独立检查输出。评测器通过 ASGI 调用现有应用，按审计与模型边界核对动作，按样本 ID 配对。两轮独立执行结果一致。
+
+|公共标签|原生|混合|
+|---|---:|---:|
+|三分类正确|50/60|60/60|
+|完整脱敏正确|20/20|20/20|
+|模式契约通过|60/60|60/60|
+
+![合成集上的配对分类指标](experiments/phase-2.6/figures/metrics.svg)
+
+十条差异全部来自 NeMo 专属教学标记。实际效果受出题配额影响，无法外推真实内容安全能力。下一步计划核验 ARM64 Docker 与 Compose。
+
+按下文准备开发环境后，在项目根目录运行。输出路径须为新目录。
+
+```bash
+.venv/bin/python -m evaluation validate
+.venv-nemo/bin/python -m evaluation run --mode both --output artifacts/demo
+```
+
+[实验验收](docs/phase-2.6-report.md) · [主轮与复验](experiments/phase-2.6/README.md) · [样本标注](datasets/security/v1/README.md) · [复现手册](docs/security-evaluation.md) · [指标定义](docs/evaluation-metrics.md) · [32 问](docs/learning-phase-2.6.md)
 
 ## 首次运行
 
@@ -125,8 +148,8 @@ curl --noproxy '*' -i -H 'Content-Type: application/json' \
 ```bash
 uv lock --cache-dir .uv-cache --check --offline
 uv pip check --cache-dir .uv-cache
-.venv/bin/ruff check app tests integration
-.venv/bin/ruff format --check app tests integration
+.venv/bin/ruff check app tests integration evaluation
+.venv/bin/ruff format --check app tests integration evaluation
 .venv/bin/python -m pytest -v -W error
 ```
 
