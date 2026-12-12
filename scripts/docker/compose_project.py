@@ -6,8 +6,8 @@ from contextlib import contextmanager
 from time import monotonic
 from uuid import uuid4
 
+from . import catalog, parity
 from . import compose_config as cfg
-from . import parity
 from .images import require
 from .native import Local
 from .runtime import elapsed
@@ -60,6 +60,7 @@ class Project(Local):
             str(cfg.FILE.absolute().parent),
             "-f",
             str(cfg.FILE.absolute()),
+            *catalog.extra_files(),
             "-p",
             self.name,
             *flags,

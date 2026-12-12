@@ -102,6 +102,7 @@ def manual(ctx, action, selection):
             return
         require(MANUAL.absolute() == MANUAL.resolve(), "manual state")
         info = json.loads(MANUAL.read_text())
+        require("manager" not in info, "Use make status or make down for managed operations")
         project = Project(ctx, cfg.modes(info["selection"]), info["run"])
         if action == "down":
             project.down()
@@ -119,7 +120,7 @@ def manual(ctx, action, selection):
 def reference(ctx, mode):
     lab = Run(ctx, mode, "hardened")
     lab.out.mkdir(mode=0o700)
-    lab.image = cfg.HISTORY[mode]["image_id"]
+    lab.image = cfg.selected()[mode]["image_id"]
     keys = parity.identities()
     with lab.resources():
         t = monotonic()
@@ -215,7 +216,7 @@ def main(ctx, args):
         lab = Run(ctx, mode, "hardened")
         lab.out = out / mode
         lab.out.mkdir()
-        info = cfg.HISTORY[mode]
+        info = cfg.selected()[mode]
         with lab.resources():
             require(
                 lab.inspect(info["versioned_reference"])["image_id"] == info["image_id"],
@@ -272,6 +273,7 @@ def main(ctx, args):
     )
     save()
     print("[PASS]", action, len(reports), "projects", flush=True)
+    return result
 
 
 if __name__ == "__main__":
