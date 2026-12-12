@@ -39,7 +39,7 @@
 |Docker 离线|64|140|
 |基础设施|14|14|
 
-测试集存在重叠。uv 锁、一致性、两套依赖、Ruff、Bash 语法、历史双轮复现、三镜像检查与旧脚本均通过。Ubuntu CI 负责默认环境，ARM64、增强 SDK 和容器实测来自本机。PR、Actions 和最终合并状态以远程记录为准。
+测试集存在重叠。uv 锁、一致性、两套依赖、Ruff、Bash 语法、历史双轮复现、三镜像检查与旧脚本均通过。Ubuntu CI 负责默认环境，ARM64、增强 SDK 和容器实测来自本机。[PR #11](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/11) 的[首次 CI](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49005242551)已通过，对应文档提交 1008956。最终版本和合并后检查可从 [PR 检查](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/11/checks)和 [main 工作流](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/workflows/ci.yml?query=branch%3Amain)追溯。
 
 ## 实际问题与边界
 
@@ -47,4 +47,4 @@
 2. 独立评测导出还包含两份运行级文件。根据真实报告结构区分单模式和双模式文件集，保留逐案、指标和文件集合检查。
 3. 短时作业可能在采样前结束。保留空值，启动、完成、导出和退出状态分别记录。
 
-正式运行逐次核验资源清理。保留本机正式镜像、历史标签、缓存和本地脱敏结果。未验证 AMD64、跨主机挂载、生产密钥托管、真实模型或高并发。下一阶段可迁移目标配置到 Compose，另测服务发现、跨容器 HTTP 和持久化。本轮没有实施编排。
+正式运行逐次核验资源清理。合并前实机复核结束时，容器、卷、自定义网络和运行中的构建均为零。镜像 563.2 MB，构建缓存 6.081 GB。Desktop 在复核期间运行，最终按初始状态和并发任务检查结果恢复。保留本机正式镜像、历史标签、缓存和本地脱敏结果。未验证 AMD64、跨主机挂载、生产密钥托管、真实模型或高并发。下一阶段可迁移目标配置到 Compose，另测服务发现、跨容器 HTTP 和持久化。本轮没有实施编排。
