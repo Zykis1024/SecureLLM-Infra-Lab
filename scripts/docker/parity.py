@@ -11,8 +11,11 @@ from app.observability.request_context import CHAT
 from app.schemas import ChatResponse, ErrorResponse
 from app.security.nemo import MARKERS, read_markers
 from app.security.pipeline import MODE
-from tests.identities import Identities
-from tests.live_audit import CLIENT_ID, CUSTOMER, EMAIL, PRIVATE, service
+
+EMAIL = "demo@example.com"
+CUSTOMER = "DEMO-CUSTOMER-12345"
+PRIVATE = "DEMO-PRIVATE-12345"
+CLIENT_ID = "00000000-0000-4000-8000-000000000001"
 
 WINDOW = 3
 ALLOW = ("ALLOW", "ALLOW")
@@ -24,6 +27,8 @@ def payload(text="SYNTHETIC_CHAT", role="user", **extra):
 
 
 def identities():
+    from tests.identities import Identities
+
     return Identities("quota", "isolated", "restart", *(f"case-{i}" for i in range(32)))
 
 
@@ -261,6 +266,8 @@ class Suite:
 
 
 def host(keys, mode="native"):
+    from tests.live_audit import service
+
     suite = Suite(keys, mode=mode)
 
     def verify(directory, expected, version):

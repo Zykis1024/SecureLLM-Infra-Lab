@@ -17,14 +17,11 @@ import yaml
 
 from app.observability.request_context import CHAT
 from app.security.policy_loader import DEFAULT_PATH
+from scripts.docker.parity import CLIENT_ID, CUSTOMER, EMAIL, PRIVATE
 from tests.identities import regression
 
-EMAIL = "demo@example.com"
-CUSTOMER = "DEMO-CUSTOMER-12345"
-PRIVATE = "DEMO-PRIVATE-12345"
 PROMPT = "请返回一条模拟客户信息"
 MASKED = "测试邮箱 [EMAIL]，\n客户编号 [CUSTOMER_ID]。"
-CLIENT_ID = "00000000-0000-4000-8000-000000000001"
 
 
 def verify_logs(directory, expected, version):
