@@ -79,3 +79,16 @@
 实际遇到离线锁解析缺元数据、SDK 默认配置弃用警告、原生策略 ID 误触隐私断言、子日志器告警传播问题。处理与复验证据见[兼容性报告](nemo-compatibility.md)。启动与检查的异步预算不强制中断同步代码。运行时网络检查仅覆盖选定 Python 审计事件。未验证真实模型、语义判断、流式回复、跨进程额度和生产部署。
 
 现有双模式、固定输出后端、显式检查结果和配置版本可供 Phase 2.6 在受控样本上比较误报、漏报和脱敏正确性。尚未建立正式数据集或计算上述指标。
+
+## GitHub 交付
+
+[私有仓库](https://github.com/Zykis1024/SecureLLM-Infra-Lab) · [功能分支](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/nemo-guardrails) · [PR #5](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/5) · [全部提交记录](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/5/commits)
+
+仓库所有者与 PR 作者均为 Zykis1024。来源 feat/nemo-guardrails，目标 feat/auth-rate-limit。PR 创建时已核实开放状态，涉及 30 个文件，未合并或发布。
+
+- [46dfea1](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/46dfea188f2adc6e226e08e54ff13b8a55528e8c) 可选依赖、受控配置和 SDK 适配器。
+- [2aaaee2](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/2aaaee24c7374f9b21b575ecdd8e8891964b239f) 双模式检查、审计与网关测试。
+- [245def7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/245def7e039dfb7e1b3c6c862fceadc36b79fe59) IORails 专项和真实 HTTP 对照。
+- [a2cba01](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commit/a2cba015f86b2de7418e4616ab04a0aef4725632) 技术文档、学习资料和验收结果。
+
+创建 PR 后另行提交本节与路线图中的实际链接，最终交付提交见上方完整列表。
