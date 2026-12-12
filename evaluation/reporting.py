@@ -51,6 +51,14 @@ def read(folder: Path) -> tuple[dict, list[dict]]:
         or any(r["schema_version"] != 1 or r["mode"] != meta["mode"] for r in rows)
     ):
         raise ValueError("invalid case inventory")
+    valid = sum(r["status"] == "SUCCESS" for r in rows)
+    if (
+        meta["mode"] not in MODES
+        or not rows
+        or meta["valid_cases"] != valid
+        or meta["invalid_cases"] != len(rows) - valid
+    ):
+        raise ValueError("invalid manifest totals")
     return meta, rows
 
 
@@ -91,8 +99,16 @@ def discrepancy(r: dict) -> list | None:
 
 def render(root: Path) -> int:
     folders = [root / m for m in MODES if (root / m / "manifest.json").is_file()]
-    if not folders:
+    parent = json.loads((root / "manifest.json").read_text())
+    if parent["mode"] == "both":
+        if len(folders) != 2 or any(
+            read(f)[0]["experiment_id"] != parent["experiment_id"] for f in folders
+        ):
+            raise ValueError("incomplete experiment")
+    elif not folders:
         folders = [root]
+    else:
+        raise ValueError("unexpected child runs")
     pair = paired(*folders) if len(folders) == 2 else None
     lines = [
         "# 实验 A · 合成样本决策",

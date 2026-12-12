@@ -116,12 +116,18 @@ def execute(args) -> int:
 def reproduce(first: Path, second: Path) -> int:
     if first.resolve() == second.resolve():
         raise ValueError
+    for root in (first, second):
+        paired(root / "native", root / "hybrid")
     for mode in MODES:
         a, x = read(first / mode)
         b, y = read(second / mode)
         if a["experiment_id"] == b["experiment_id"] or a["conditions"] != b["conditions"]:
             raise ValueError
-        if x != y or a["valid_cases"] != a["planned_cases"]:
+        if (
+            x != y
+            or a["valid_cases"] != a["planned_cases"]
+            or not all(r["contract_ok"] for r in x)
+        ):
             return 5
     for name in ("summary.json", "comparison.json", "discrepancies.csv"):
         if sha(first / name) != sha(second / name):

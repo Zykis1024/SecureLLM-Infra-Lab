@@ -70,14 +70,14 @@ def initial(c: Case, mode: str) -> dict:
         audit_valid=False,
         request_linked=False,
         reason_code="invalid_trace",
-        trace={s: {e: "NOT_RUN" for e in MODES_ENGINES} for s in STAGES},
+        trace={s: {e: "NOT_RUN" for e in ENGINES} for s in STAGES},
         engine=None,
         content_ok=None,
         mask_error=None,
     )
 
 
-MODES_ENGINES = ("native", "nemo")
+ENGINES = ("native", "nemo")
 
 
 def trace(events: list[dict], mode: str) -> list[tuple[str, str, str]]:
@@ -85,7 +85,7 @@ def trace(events: list[dict], mode: str) -> list[tuple[str, str, str]]:
     observed = [(e["stage"], e.get("engine", "native"), e["action"]) for e in events]
     required = []
     for s in STAGES:
-        for engine in MODES_ENGINES if mode == "hybrid" else ("native",):
+        for engine in ENGINES if mode == "hybrid" else ("native",):
             event = events[len(required)]
             a = event["action"]
             if event["event_type"] != "security_decision" or a not in (
@@ -135,6 +135,19 @@ def inspect_response(
         and rate["outcome"] == "ALLOWED"
         and end["event_type"] == "request_completed"
         and end["status_code"] == status
+        and end["outcome"] == ("SUCCESS" if status == 200 else "POLICY_BLOCKED")
+        and auth["stage"] == "AUTHENTICATION"
+        and rate["stage"] == "RATE_LIMIT"
+        and end["stage"] == "REQUEST"
+        and all(e["policy_version"] == auth["policy_version"] for e in events)
+        and (
+            mode == "native"
+            or all(
+                e["engine_mode"] == mode
+                and e["engine_config_version"] == auth["engine_config_version"]
+                for e in events
+            )
+        )
         and all(e["event_schema_version"] == (3 if mode == "hybrid" else 2) for e in events)
     ):
         return
@@ -238,6 +251,7 @@ async def run(cases: list[Case], mode: str) -> list[dict]:
     lines = []
     app = build(mode, model, lines.append, access)
     results = []
+    seen = set()
     transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)
     async with (
         app.router.lifespan_context(app),
@@ -256,6 +270,16 @@ async def run(cases: list[Case], mode: str) -> list[dict]:
                 async with asyncio.timeout(10):
                     r = await client.post(CHAT, json=c.request.model_dump())
                 inspect_response(row, c, model, r, [json.loads(line) for line in lines])
+                if row["request_linked"]:
+                    rid = r.headers["X-Request-ID"]
+                    if rid in seen:
+                        row.update(
+                            status="INVALID",
+                            request_linked=False,
+                            audit_valid=False,
+                            reason_code="duplicate_request_id",
+                        )
+                    seen.add(rid)
             except (TimeoutError, httpx.TimeoutException):
                 row.update(status="TIMEOUT", reason_code="request_timeout")
             except httpx.HTTPError:
