@@ -10,6 +10,9 @@ dependencies = [
     "uvicorn>=0.41,<1",
 ]
 
+[project.optional-dependencies]
+nemo = ["nemoguardrails==0.25.0"]
+
 [dependency-groups]
 dev = [
     "anyio>=4.12,<5",
@@ -20,6 +23,7 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["nemo: requires the real NeMo engine (integration/)"]
 
 [tool.ruff]
 line-length = 96

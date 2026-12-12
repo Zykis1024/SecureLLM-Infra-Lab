@@ -93,7 +93,7 @@ async def test_rejected_before_body_or_quota(case, monkeypatch, caplog):
     headers = [(b"authorization", v) for v in values[case]]
     headers.append((b"x-client-id", b"client-b"))
     guard = Mock()
-    monkeypatch.setattr("app.factory.check_input", guard)
+    monkeypatch.setattr("app.security.pipeline.check_input", guard)
     async with lab.client() as c:
         r = await c.post(CHAT, headers=headers, content=b"{")
     assert r.status_code == 401 and r.headers["www-authenticate"] == "Bearer"
@@ -187,7 +187,9 @@ async def test_exactly_one_quota_slot_even_on_failure_or_retry(
     if case == "failure":
         lab.model.complete.side_effect = RuntimeError()
     if case == "check":
-        monkeypatch.setattr("app.factory.check_input", Mock(side_effect=RuntimeError()))
+        monkeypatch.setattr(
+            "app.security.pipeline.check_input", Mock(side_effect=RuntimeError())
+        )
     async with lab.client() as c:
         c.headers.update(lab.keys.headers())
         first = await c.post(CHAT, **kwargs)

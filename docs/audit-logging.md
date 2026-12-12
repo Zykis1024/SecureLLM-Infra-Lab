@@ -60,7 +60,7 @@
 - 验收覆盖应用、测试进程与本地 Uvicorn。代理、客户端自身的调试日志和外部采集系统需独立评估。用 `.venv/bin/python -m tests.live_audit` 复验真实 stdout 和 stderr。
 - 未来可用 OpenTelemetry 关联跨服务调用。Prometheus 指标只使用阶段、动作等有限标签，逐请求 ID 留在日志或追踪数据中。Grafana 可展示聚合趋势。当前没有部署这些系统。
 
-## Phase 2.4 当前事件结构 v2
+## Phase 2.4 及当前 native 事件结构 v2
 
 event_schema_version 变为 2，内容规则的 policy_version 单独演进。消费者先区分版本。每条记录仍有 timestamp、request_id、event_type、stage、policy_version。认证成功的事件及其所有后续事件增加服务端 client_id。缺失认证、无效认证或认证异常时省略该字段。相同身份可以有多个独立请求。
 
@@ -97,3 +97,29 @@ event_schema_version 变为 2，内容规则的 policy_version 单独演进。�
 {"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.811+00:00","event_type":"rate_limit_decision","request_id":"b42f5687-df50-4147-9bc0-2ff0317c2e0d","policy_version":"1.0.0","stage":"RATE_LIMIT","outcome":"REJECTED","reason_code":"rate_limit_exceeded","limit":3,"remaining":0,"window_seconds":10,"retry_after_seconds":10,"client_id":"client-a"}
 {"event_schema_version":2,"timestamp":"2026-12-12T05:10:56.811+00:00","event_type":"request_completed","request_id":"b42f5687-df50-4147-9bc0-2ff0317c2e0d","policy_version":"1.0.0","stage":"REQUEST","status_code":429,"duration_ms":0.101,"outcome":"RATE_LIMITED","client_id":"client-a"}
 ```
+
+## Phase 2.5 · 以版本区分单引擎和混合引擎
+
+native 保持 v2 格式、字段和顺序。hybrid 使用 event_schema_version=3。所有 v3 事件带 engine_mode=hybrid 和额外配置的 engine_config_version，policy_version 仍指原生 YAML。认证通过才有 client_id。请求 ID 是事件分组依据。
+
+v3 的 INPUT 和 OUTPUT 分别可有两条记录，按 engine 区分 native、nemo。NeMo 的 duration_ms 为一次独立检查的耗时，完成事件的同名字段是请求总耗时。NeMo 拒绝编号为 NEMO_INPUT_REGEX 或 NEMO_OUTPUT_REGEX。组件异常写 security_check_failed，原因是 nemo_check_failed 或 nemo_check_timeout，完成结果 CHECK_UNAVAILABLE。保持故障与策略拒绝分开。401、429 和参数错误均无内容检查事件。
+
+### 2026-12-12 回环 HTTP 实测节选
+
+下表由 tests.live_nemo 提取。四次请求均为 client-a，首先认证成功并通过额度判断。最后一行单独注入检查异常。括号表示运行的引擎。
+
+|request_id|按顺序执行的检查|完成结果|
+|---|---|---|
+|06bad003-4ff7-4cfc-95f0-078217e82236|输入和输出均为 ALLOW(native) → ALLOW(nemo)|200 SUCCESS|
+|1c929d9d-d9b6-4f0f-8d03-da847f02d87f|输入 ALLOW(native) → BLOCK(nemo)|403 POLICY_BLOCKED|
+|6e014f39-d7e8-4757-80df-2959e54a85f2|输入均 ALLOW，输出 ALLOW(native) → BLOCK(nemo)|403 POLICY_BLOCKED|
+|9c30f0bd-a3aa-4afa-8655-f76e341e6758|输入 ALLOW(native) → nemo_check_failed|503 CHECK_UNAVAILABLE|
+
+下面是浏览器实际匿名请求的完整 v3 事件。
+
+```jsonl
+{"event_schema_version":3,"timestamp":"2026-12-12T05:42:19.986+00:00","event_type":"authentication_decision","request_id":"09345676-d700-4530-99bf-227ff0a078b9","policy_version":"1.0.0","stage":"AUTHENTICATION","outcome":"REJECTED","reason_code":"authentication_rejected","engine_mode":"hybrid","engine_config_version":"1.0.0"}
+{"event_schema_version":3,"timestamp":"2026-12-12T05:42:19.986+00:00","event_type":"request_completed","request_id":"09345676-d700-4530-99bf-227ff0a078b9","policy_version":"1.0.0","stage":"REQUEST","status_code":401,"duration_ms":0.285,"outcome":"UNAUTHENTICATED","engine_mode":"hybrid","engine_config_version":"1.0.0"}
+```
+
+禁止直接记录 SDK 对象、原始检查结果、配置内容、消息、身份材料及异常详情。以后可以按 engine、stage、action 和状态码等有限集合聚合。请求 ID、调用者 ID、密钥和摘要不作为指标标签。

@@ -27,7 +27,7 @@ def model():
 @pytest.fixture
 def output_check(monkeypatch):
     spy = Mock(wraps=check_output)
-    monkeypatch.setattr("app.factory.check_output", spy)
+    monkeypatch.setattr("app.security.pipeline.check_output", spy)
     return spy
 
 
@@ -87,7 +87,9 @@ async def test_input_stop_skips_both_model_and_output(
     client, model, output_check, monkeypatch, broken
 ):
     if broken:
-        monkeypatch.setattr("app.factory.check_input", Mock(side_effect=RuntimeError()))
+        monkeypatch.setattr(
+            "app.security.pipeline.check_input", Mock(side_effect=RuntimeError())
+        )
     response = await chat(client, "[DEMO_BLOCK]")
     assert response.status_code == (503 if broken else 403)
     model.complete.assert_not_called()

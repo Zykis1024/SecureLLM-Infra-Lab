@@ -1,0 +1,4 @@
+# Trusted literal markers. The gateway builds the two fixed IORails flows.
+version: "1.0.0"
+input_marker: "[DEMO_NEMO_INPUT_BLOCK]"
+output_marker: "[DEMO_NEMO_OUTPUT_BLOCK]"

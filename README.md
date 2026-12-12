@@ -1,10 +1,19 @@
 # SecureLLM-Infra-Lab
 
-大模型安全服务与云原生工程实践平台 · Phase 2.4
+大模型安全服务与云原生工程实践平台 · Phase 2.5
 
 FastAPI 网关给一次聊天分配请求 ID，认证调用者，按身份检查滑动窗口额度，再校验消息、处理输入、调用 Mock 并检查完整输出。审计流仅记录必要元数据。
 
 **接口变更**　`POST /v1/chat/completions` 现在要求 `Authorization: Bearer <API_KEY>`。JSON 请求与成功响应格式保持不变。旧客户端必须补充认证头。仅使用合成数据，在回环地址运行单个 Worker。Mock 会回显未命中规则的内容，切勿使用真实个人信息或第三方密钥。
+
+## 内容检查模式
+
+|模式|运行环境|检查顺序|
+|---|---|---|
+|native（默认）|Python 3.12，无需 NeMo|原生输入 → Mock → 原生输出，审计 v2|
+|hybrid（显式启用）|额外安装 nemoguardrails 0.25.0|原生输入 → IORails 输入 → Mock → 原生输出 → IORails 输出，审计 v3|
+
+两种模式都先认证、限流、校验请求。原生规则检查全部角色，执行脱敏和拒绝。NeMo 使用本地确定性正则检查已处理的最后一条 user 消息和最终 assistant 回复。拒绝立即结束，检查故障返回 503。当前只验证合成标记，不推断真实内容的语义风险。
 
 ## 首次运行
 
@@ -39,6 +48,19 @@ PY
 {"model":"mock","messages":[{"role":"user","content":"你好"}]}
 ```
 
+### 在独立环境启用 NeMo
+
+已在 macOS ARM64、Python 3.12.15 上验证。以下命令保留默认 .venv。首次安装需从 PyPI 获取 wheel，检查期间无需模型、GPU 或云端 API。
+
+```bash
+UV_PROJECT_ENVIRONMENT=.venv-nemo uv sync --locked --extra nemo --no-build --cache-dir .uv-cache --python .venv/bin/python
+.venv-nemo/bin/python -m pytest -q -W error tests integration
+.venv-nemo/bin/python -m pytest -q -W error integration -m nemo
+.venv-nemo/bin/python -W error -m tests.live_nemo
+```
+
+最后一条命令自动使用两套临时服务配置和一个故障注入实例，打印经过筛选的事件与计数。对照用例中，普通合成消息在两种模式下均返回 200。输入含 `[DEMO_NEMO_INPUT_BLOCK]` 或固定模型独立回复含 `[DEMO_NEMO_OUTPUT_BLOCK]` 时，默认规则返回 200，混合模式返回 403。仅使用合成数据。
+
 ### 启动独立服务
 
 按[认证手册](docs/authentication.md)在本机设置服务端摘要注册表。缺少有效配置时，默认应用会在启动前停止。`.env.example` 只展示变量名称，不会自动加载。
@@ -52,6 +74,14 @@ PY
 ```bash
 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
+
+启动混合模式时先完成同一套身份初始化，在上面的独立服务命令与以下命令中选择一个。模式和超时在创建应用时读取。混合模式要求有效 [markers.yaml](config/nemo/markers.yaml)，缺失 SDK 或配置将终止启动。
+
+```bash
+SECURELLM_GUARDRAILS_MODE=hybrid SECURELLM_GUARDRAILS_TIMEOUT_SECONDS=2 .venv-nemo/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+运行模式默认 native，超时默认 2 秒，范围为 (0, 60] 秒，分别用于异步启动及每次额外检查。使用默认启动命令并取消模式变量即可恢复原生模式。
 
 另开终端测试公开健康检查和缺失认证的聊天请求。前者返回 `{"status":"ok"}`，后者返回 401，包含 `WWW-Authenticate: Bearer` 与 `X-Request-ID`。
 
@@ -95,11 +125,12 @@ curl --noproxy '*' -i -H 'Content-Type: application/json' \
 ```bash
 uv lock --cache-dir .uv-cache --check --offline
 uv pip check --cache-dir .uv-cache
-.venv/bin/ruff check app tests
-.venv/bin/ruff format --check app tests
+.venv/bin/ruff check app tests integration
+.venv/bin/ruff format --check app tests integration
 .venv/bin/python -m pytest -v -W error
 ```
 
+- [Phase 2.5 验收报告](docs/phase-2.5-report.md) · [NeMo 手册](docs/nemo-guardrails.md) · [兼容性与依赖](docs/nemo-compatibility.md) · [安全引擎](docs/security-engine.md)
 - [Phase 2.4 验收报告](docs/phase-2.4-report.md) · [Phase 2.3 基线](docs/phase-2.3-report.md) · [环境](docs/verification.md)
 - [认证](docs/authentication.md) · [限流](docs/rate-limiting.md) · [内容策略](docs/policy-configuration.md) · [审计](docs/audit-logging.md)
 - [架构](docs/architecture.md) · [安全边界](docs/security.md) · [学习](docs/learning.md) · [AI 开发记录](docs/ai-development-log.md) · [路线图](docs/roadmap.md)

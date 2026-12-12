@@ -17,9 +17,8 @@ from app.adapters import MockModel, ModelAdapter, complete_with_timeout
 from app.observability.audit import RequestAudit, Sink, stdout_line
 from app.observability.request_context import CHAT, ChatContext
 from app.schemas import ChatRequest, ChatResponse, Choice, ErrorDetail, ErrorResponse, Reply
-from app.security.input_guard import check_input
-from app.security.output_guard import check_output
-from app.security.policies import Action
+from app.security.nemo import MARKERS, EngineError
+from app.security.pipeline import Pipeline, Rail
 from app.security.policy_loader import DEFAULT_PATH, load_security_policy
 
 
@@ -54,14 +53,18 @@ def create_app(
     audit_sink: Sink = stdout_line,
     access: AccessConfig | None = None,
     limiter: RateLimiter | None = None,
+    rail: Rail | None = None,
+    nemo_path: Path = MARKERS,
 ) -> FastAPI:
     policy = load_security_policy(policy_path)
     settings = load_access() if access is None else access
     backend = MockModel() if adapter is None else adapter
-    api = FastAPI(title="SecureLLM-Infra-Lab", version="0.1.0")
+    pipeline = Pipeline(policy, rail=rail, path=nemo_path)
+    api = FastAPI(title="SecureLLM-Infra-Lab", version="0.1.0", lifespan=pipeline.lifespan)
     api.add_middleware(
         ChatContext,
         version=policy.policy_version,
+        rail_version=pipeline.rail.version if pipeline.rail is not None else None,
         sink=audit_sink,
         authenticator=Authenticator(settings),
         limiter=SlidingWindow(settings) if limiter is None else limiter,
@@ -144,18 +147,16 @@ def create_app(
         """Check all input messages before generation and mask or block the final reply."""
         audit: RequestAudit = request.state.audit
         try:
-            result = check_input(payload.messages, policy.input)
-        except Exception:
-            audit.failed("INPUT")
+            clean = await pipeline.input(payload.messages, audit)
+        except Exception as exc:
+            if not isinstance(exc, EngineError):
+                audit.failed("INPUT")
             return error(503, "input_check_failed", "Input check unavailable.")
-        audit.decision("INPUT", result.action, result.policy_ids)
-        if result.action is Action.BLOCK:
-            return error(403, result.reason_code, "Request blocked by input policy.")
+        if clean is None:
+            return error(403, "input_policy_blocked", "Request blocked by input policy.")
 
         try:
-            text = await complete_with_timeout(
-                backend, result.processed_messages, timeout_seconds
-            )
+            text = await complete_with_timeout(backend, clean, timeout_seconds)
         except TimeoutError:
             return error(504, "model_timeout", "Model response timed out.")
         except Exception:
@@ -163,20 +164,14 @@ def create_app(
 
         # A policy decision must never trigger another generation attempt.
         try:
-            output = check_output(text, policy.output)
-            if output.action is Action.BLOCK:
-                reply = None
-            else:
-                if output.processed_text is None:
-                    raise ValueError("Missing checked reply")
-                reply = Reply(content=output.processed_text)
-        except Exception:
-            audit.failed("OUTPUT")
+            checked = await pipeline.output(text, audit)
+        except Exception as exc:
+            if not isinstance(exc, EngineError):
+                audit.failed("OUTPUT")
             return error(503, "output_check_failed", "Output check unavailable.")
-
-        audit.decision("OUTPUT", output.action, output.policy_ids)
-        if reply is None:
-            return error(403, output.reason_code, "Response blocked by output policy.")
+        if checked is None:
+            return error(403, "output_policy_blocked", "Response blocked by output policy.")
+        reply = Reply(content=checked)
         return ChatResponse(
             id=f"chatcmpl-{uuid4().hex}",
             created=int(time()),

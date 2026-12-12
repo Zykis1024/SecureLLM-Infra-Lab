@@ -27,8 +27,10 @@ class ChatContext:
         sink: Sink,
         authenticator: Authenticator,
         limiter: RateLimiter,
+        rail_version: str | None = None,
     ):
         self.app = app
+        self.rail_version = rail_version
         self.version = version
         self.sink = sink
         self.authenticator = authenticator
@@ -67,7 +69,7 @@ class ChatContext:
             return await self.app(scope, receive, send)
 
         start = perf_counter()
-        audit = RequestAudit(uuid4(), self.version, self.sink)
+        audit = RequestAudit(uuid4(), self.version, self.sink, rail_version=self.rail_version)
         status = None
         quota: RateLimitDecision | None = None
 

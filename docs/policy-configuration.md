@@ -97,3 +97,16 @@ PY
 |policy_schema_invalid|版本、必填项、类型、注册 ID 和合法动作|
 
 失败时不提供新实例，修正或恢复已审核版本再启动。诊断只携带固定类别。版本号由配置维护者管理，不自动保证全局唯一或文件完整性。未来多副本部署需要另行设计版本分发、回滚和一致性验证。
+
+## Phase 2.5 可选配置
+
+原生 security.yaml 继续管理全角色脱敏与拒绝。工厂先加载原生快照、认证与额度，再校验下列环境选项，最后只在 hybrid 中加载额外规则。
+
+|变量|约束|
+|---|---|
+|SECURELLM_GUARDRAILS_MODE|默认 native，另一个合法值为 hybrid|
+|SECURELLM_GUARDRAILS_TIMEOUT_SECONDS|默认 2，有限正数，最多 60 秒|
+
+[markers.yaml](../config/nemo/markers.yaml) 仅含 version、input_marker 和 output_marker。当前版本 1.0.0，分别为 `[DEMO_NEMO_INPUT_BLOCK]` 和 `[DEMO_NEMO_OUTPUT_BLOCK]`。限制大小 16 KiB，复用受限 YAML 加载器，拒绝重复键、未知字段和可执行扩展。标记格式限定相应方向的演示前缀，尾段为 1–40 个大写 ASCII 字母、数字或下划线。转义后交给 SDK 的固定内置流。
+
+修改时更新相应版本并重启，旧实例保持原快照。hybrid 缺包、版本不符、配置失效或启动失败时停止服务。恢复上一份有效配置与锁定依赖后重启验证。如果运维决定只保留原生规则，需显式切回 native 并重启。接口不接受运行时配置路径。
