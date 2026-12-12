@@ -6,3 +6,7 @@
 !app/**/*.py
 !config/security.yaml
 !config/nemo/markers.yaml
+!evaluation/*.py
+!datasets/security/v1/cases.jsonl
+!datasets/security/v1/manifest.json
+!build-source.json

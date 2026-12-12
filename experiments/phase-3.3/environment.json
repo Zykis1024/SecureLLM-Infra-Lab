@@ -1,0 +1,22 @@
+{
+  "base_image": "python:3.12-slim-bookworm",
+  "base_image_digest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+  "builder_driver": "docker",
+  "buildkit_version": "0.35.1",
+  "buildx_version": "0.39.0",
+  "chip": "M5",
+  "docker_cli_version": "29.10.1",
+  "docker_desktop_version": "4.102.0",
+  "docker_engine_version": "29.10.1",
+  "docker_memory_bytes": 8319430656,
+  "engine_cpus": 10,
+  "host_architecture": "arm64",
+  "host_memory_bytes": 25769803776,
+  "host_os": "macOS 27.2.1",
+  "host_python": "3.12.15",
+  "phase": "3.3",
+  "recorded_at": "2026-12-12T08:11:17.873077+00:00",
+  "schema_version": 1,
+  "target_platform": "linux/arm64",
+  "uv_version": "0.13.1"
+}

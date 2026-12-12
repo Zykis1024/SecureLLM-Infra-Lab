@@ -16,14 +16,25 @@ PASS 表示断言通过，BLOCKED 表示前置条件未满足（退出 2），FA
 
 退出时先处理本轮容器，再清理网络、卷和临时镜像标签。若 Engine 中断或遇到不可捕获信号，按日志中的准确运行 ID 检查残留，恢复引擎后逐个核对所有权。禁止全局清理。参阅[完整操作与排错](../../docs/docker-validation.md)。
 
-## Phase 3.2 · Native
+## Phase 3.3 · 三个目标
 
-本节测试端还需要已同步开发依赖的项目 .venv。可从其他目录以绝对路径执行。请通过 Shell 入口完成本机上下文校验。
+从项目根目录、干净 Git 工作树执行。按[快速开始](../../README.md)准备两个环境。Native 可单独运行，Hybrid 对照用 .venv-nemo。Shell 入口先校验本机上下文和平台。
 
 ```bash
-./scripts/docker/build-native.sh
+./scripts/docker/build-images.sh all
 ./scripts/docker/inspect-native.sh
 ./scripts/docker/test-native.sh
+./scripts/docker/inspect-hybrid.sh
+./scripts/docker/test-hybrid.sh
+./scripts/docker/inspect-evaluation.sh
+./scripts/docker/test-evaluation.sh
+./scripts/docker/benchmark-images.sh all
+./scripts/docker/verify-reproducibility.sh all
 ```
 
-构建需要干净的 Git 工作树，按输入清单临时组装上下文，连续执行两次 Buildx 构建。检查命令按 ID 使用无网络短时容器，测试命令运行两轮真实 HTTP、三次新建、一次重启和五种错误配置。每个入口打印独立的 `artifacts/phase-3.2/<run_id>` 目录。仅回收标签 lab.securellm.phase32 匹配本次运行的容器，保留正式镜像。以退出码 0 和清理确认判断成功，命令超时 124，INT 与 TERM 分别为 130、143。失败定位只显示文件、行号、异常类型或操作码。详见[运行手册](../../docs/docker-runtime.md)。
+- build-images、benchmark-images、verify-reproducibility 接受一个可选目标 native、hybrid、evaluation 或 all，默认 all。build-native、build-hybrid、build-evaluation 是单目标快捷入口。单目标脚本不接受额外参数。
+- [构建器](images.py)按清单提取已提交字节，将候选加载本地。通过 inspect 和应用验收才能切换别名。[检查器](native.py)按镜像 ID 断网核验平台、依赖、用户、入口及文件。固定标签冲突时先复查归属。
+- [服务测试](runtime.py)配合[行为对照](parity.py)执行两轮 HTTP、三次新建、重启和五种配置错误。[批任务](batch.py)导出容器结果并复核历史归档。
+- [基准与复建](benchmark.py)分别测量缓存和独立构建。会产生网络下载和本地缓存。两次独立构建均观察完成后才移除试验标签。
+- 每次输出 artifacts/phase-3.3/ 下的独立目录，检查退出码和清理记录。CLI 失败保留非零状态，参数错误 2，子进程超时 124，INT 与 TERM 分别为 130、143。异常仅显示位置、操作或类型。
+- 中断时按准确的 lab.securellm.phase33 运行 ID 检查容器，按来源、目标、版本或父提交核实 trial 标签归属。保留正式版本和历史基线。不要全局清理。

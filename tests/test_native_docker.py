@@ -10,7 +10,7 @@ from uuid import uuid4
 import httpx
 import pytest
 
-from scripts.docker import native, parity, runtime
+from scripts.docker import images, native, parity, runtime
 
 
 @pytest.fixture
@@ -24,7 +24,7 @@ def lab(tmp_path, monkeypatch):
 @pytest.mark.parametrize("name", ["Dockerfile", "uv.lock", ".dockerignore"])
 def test_missing_input(tmp_path, monkeypatch, name):
     monkeypatch.chdir(tmp_path)
-    for path in set(native.INPUTS + native.CONFIG + ("app/main.py",)) - {name}:
+    for path in set(native.INPUTS + images.CONFIG + ("app/main.py",)) - {name}:
         target = tmp_path / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.touch()
@@ -40,14 +40,15 @@ def test_collision(lab):
 
 
 def test_build_failure(lab, monkeypatch):
-    files = native.inputs()
-    monkeypatch.setattr(native, "git", Mock(side_effect=["", "1" * 40, "\n".join(files)]))
-    lab.docker.side_effect = ["", "", "BuildKit version: v0.35.1", SystemExit(42)]
+    monkeypatch.setattr(images, "git", Mock(side_effect=["", "1" * 40, "1"]))
+    monkeypatch.setattr(images.Build, "stage", lambda self, root: None)
+    lab.docker.side_effect = ["", "", "", SystemExit(42), ""]
     with pytest.raises(SystemExit) as problem:
         lab.build()
     assert problem.value.code == 42
-    assert lab.docker.call_args.args[:2] == ("buildx", "build")
-    assert not native.Path(lab.docker.call_args.args[-1]).exists()
+    cmd = lab.docker.call_args_list[-2].args
+    assert cmd[:2] == ("buildx", "build")
+    assert not native.Path(cmd[-1]).exists()
 
 
 @pytest.mark.parametrize("code", [37, 130, 143])

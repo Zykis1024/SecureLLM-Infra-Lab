@@ -1,5 +1,7 @@
 # 本地运行与排错
 
+本页以 Native 为例。Hybrid 使用[增强手册](docker-hybrid-image.md)，需另备 .venv-nemo 做宿主对照。批处理使用[离线评测手册](docker-evaluation-image.md)。本轮原始测量保存在 artifacts/phase-3.3 下。
+
 ## 自动验收
 
 启动 Docker Desktop，在项目根执行。主机 .venv 用来跑对照客户端和本机端点，服务镜像能独立运行。
@@ -51,4 +53,4 @@ run 合并 create 和 start。名称便于人读，ID 精确标识容器，镜�
 
 - 前置检查失败时检查 Desktop、Context 和 Buildx。只接受已确认的本机 Unix socket。不要改成远端环境尝试。
 - 进程退出时只在本机查看 `docker logs --tail 20 "$cid"`，定位上述固定错误，避免发布原始日志。遇到 401 先确认客户端身份，429 按 Retry-After 等待。若 Running 但还未 Healthy，先看端口和 HTTP，再查健康状态。
-- 自动脚本按唯一标签回收。引擎异常或强制中断后，以运行目录名代入 `docker container ls -a --filter label=lab.securellm.phase32=RUN_ID`，核实归属再移除。不要批量清空环境。
+- 自动脚本按唯一标签回收。引擎异常或强制中断后，以运行目录名代入 `docker container ls -a --filter label=lab.securellm.phase33=RUN_ID`，核实归属再移除。不要批量清空环境。

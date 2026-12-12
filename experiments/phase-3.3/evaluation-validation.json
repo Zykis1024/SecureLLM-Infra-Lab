@@ -1,0 +1,64 @@
+{
+  "dataset_sha256": "6f27470e6c9041f37e1dfa34194e14d0e3f6fc28537e01678dc7b719085d13a3",
+  "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+  "jobs": [
+    {
+      "exit_code": 0,
+      "export_ms": null,
+      "finish_ms": 676.981,
+      "job": "validate",
+      "resource_snapshot": null,
+      "start_ms": 79.73
+    },
+    {
+      "exit_code": 0,
+      "export_ms": 31.066,
+      "finish_ms": 755.522,
+      "job": "native",
+      "resource_snapshot": null,
+      "start_ms": 83.239
+    },
+    {
+      "exit_code": 0,
+      "export_ms": 25.548,
+      "finish_ms": 1313.632,
+      "job": "hybrid",
+      "resource_snapshot": null,
+      "start_ms": 104.125
+    },
+    {
+      "exit_code": 0,
+      "export_ms": 37.727,
+      "finish_ms": 1388.784,
+      "job": "first",
+      "resource_snapshot": null,
+      "start_ms": 115.151
+    },
+    {
+      "exit_code": 0,
+      "export_ms": 41.554,
+      "finish_ms": 1268.188,
+      "job": "second",
+      "resource_snapshot": null,
+      "start_ms": 93.24
+    },
+    {
+      "exit_code": 0,
+      "export_ms": null,
+      "finish_ms": 708.633,
+      "job": "reproduce",
+      "resource_snapshot": null,
+      "start_ms": 136.456
+    }
+  ],
+  "reproduced": true,
+  "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+  "supplemental": {
+    "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+    "linux_process_maxrss_kib": {
+      "both": 86056,
+      "hybrid": 85832,
+      "native": 54388
+    }
+  }
+}

@@ -16,6 +16,7 @@ from app.security.policy_loader import DEFAULT_PATH, load_security_policy
 from evaluation.dataset import ANNOTATION, DEFAULT, MODES, ROOT, load, sha
 from evaluation.reporting import observations, paired, read, render, write
 from evaluation.runner import run
+from evaluation.source import image_source
 
 
 def now() -> str:
@@ -40,8 +41,14 @@ def conditions(dataset: Path) -> dict:
         policy_sha256=sha(DEFAULT_PATH),
         nemo_config_version=read_markers(MARKERS).version,
         nemo_config_sha256=sha(MARKERS),
-        git_commit=git("rev-parse", "HEAD"),
-        git_worktree_dirty=bool(git("status", "--porcelain")),
+        **(
+            image_source()
+            if ROOT == Path("/app") and not (ROOT / ".git").exists()
+            else dict(
+                git_commit=git("rev-parse", "HEAD"),
+                git_worktree_dirty=bool(git("status", "--porcelain")),
+            )
+        ),
         python_version=platform.python_version(),
         operating_system=platform.system(),
         os_version=platform.mac_ver()[0] or platform.release(),

@@ -607,3 +607,102 @@ flowchart TD
 |054|镜像可增装 curl 或复用解释器|标准库探测 JSON|无新增包，探针本身有调度和启动成本|
 |055|仅检查进程无法验证语义|两端回环 HTTP 与审计比对|能发现运行差异，覆盖范围受样本限制，后续补评测|
 |056|发布范围尚未确定，可立即上传镜像或只留本机|本机 load，私有 Git 只存构建定义和证据|不公开制品，跨机需重建，远端分发留待授权|
+
+## Phase 3.3 · 构建与运行
+
+### 多阶段构建
+
+```mermaid
+flowchart LR
+  P[Python Base] --> B[Builder]
+  U[uv tool] --> B
+  P --> R[Runtime]
+  R --> G[Gateway]
+  B --> BN[native-builder] --> N[Native]
+  B --> BH[hybrid-builder] --> H[Hybrid]
+  B --> BE[evaluation-builder] --> E[Evaluation]
+  G --> N
+  G --> H
+  R --> E
+```
+
+### 两类缓存
+
+```mermaid
+flowchart LR
+  C[白名单上下文] --> M[依赖元数据] --> L{BuildKit 安装层}
+  L -->|命中| V[Python 环境]
+  L -->|重跑| U[uv Cache Mount] --> V
+  V --> R[Runtime Image]
+  C -->|应用与配置| R
+```
+
+### 服务请求
+
+```mermaid
+flowchart TD
+  HTTP --> A[认证与限流] --> B[请求校验与原生输入]
+  B -->|Native| M[Mock]
+  B -->|Hybrid| NI[NeMo 输入] --> M
+  M --> O[原生输出]
+  O -->|Hybrid| NO[NeMo 输出] --> R[响应]
+  O -->|Native| R
+  B -.-> D[结构化审计]
+  NI -.-> D
+  O -.-> D
+  NO -.-> D
+```
+
+图中实线表示通过路径。前置拒绝会结束当前请求，后续检查和生成按现有契约跳过。
+
+### 批任务
+
+```mermaid
+flowchart LR
+  V[Dataset v1] --> T[Evaluation Runner]
+  T -->|ASGI| N[Native] --> O[Observations]
+  T -->|ASGI| H[Hybrid] --> O
+  O --> M[Metrics] --> R[Reports] --> C[导出与复核]
+```
+
+### 来源链
+
+```mermaid
+flowchart LR
+  G[Git Commit] --> I[Input Manifest] --> B[Docker Build]
+  B --> D[Image ID] --> V[Validation] --> E[Experiment Evidence]
+  E --> P[GitHub PR] --> F[main 输入复核]
+```
+
+### 缓存实验
+
+```mermaid
+flowchart TD
+  C[每目标一个新缓存 ID] --> F[禁层缓存一次] --> W[相同输入三次]
+  W -->|Native| I[临时注释变化三次及服务复验]
+  I --> R[还原临时输入并预热挂载]
+  R --> U[两次断网执行 uv sync]
+  W --> S[收集耗时与步骤命中]
+  I --> S
+  U --> S
+```
+
+### 决策记录
+
+|ADR|背景及备选|选择与依据|收益、局限与后续|
+|---|---|---|---|
+|057|单阶段挂载工具或多阶段隔离安装|多阶段只复制环境，工具生命周期清晰|便于审计，需维持复制路径与运行库|
+|058|三个目标可分三个文件|共用一个文件，解释器与服务入口相同|减少漂移，修改共享阶段需三目标回归|
+|059|所有网关可安装完整 SDK|单独 Native 与 Hybrid，依赖差 52 包|保留轻量基线，需双模式验收|
+|060|评测可嵌入网关常驻服务|独立 CLI，评测需要数据集及 HTTPX|服务无需携带样本，进程内评测另配 HTTP 对照|
+|061|构建和运行可选不同发行版|复用相同 Python 摘要以保持 ABI|减少库差异，基础体积占比高，升级需重测|
+|062|安装重跑时可每次重下载|locked 共享缓存支持断网重装|减少下载，缓存可回收，须辨别层命中|
+|063|各目标可独立解析版本|共用 uv.lock 并强制锁检查|依赖有共同基线，升级牵涉全部目标|
+|064|开发工具可一并打包|禁用 dev，测试放在宿主或 CI|简化环境，现场调试需外部工具|
+|065|HTTPX 可依赖间接安装|独立 evaluation 组直接声明|SDK 调整不影响声明，需检查锁一致性|
+|066|仅用便捷标签无法固定版本|短 SHA 标签配完整 revision 与镜像 ID|可回溯构建，同源重建仍须比对 ID|
+|067|旧版本可直接覆盖|固定保留旧 Native 以同机复查|便于归因，占用存储，后续按权限管理|
+|068|批处理可带 Git 目录|生成最小来源记录，避免携带历史|上下文小，记录需另行校验|
+|069|可在业务处理时读取构建信息|独立来源模块适配 CLI，网关契约保持|兼容历史数据，后续维护两种来源验证|
+|070|可只比较镜像标识|分别比较输入、应用文件、依赖、行为和层|能定位差异，完整供应链证明仍需单独设计|
+|071|可用三次启动估算服务指标|报告原值和中位数，仅解释本机观测|可重复操作，尾延迟与并发需专门负载试验|

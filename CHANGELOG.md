@@ -4,7 +4,13 @@
 
 ## Unreleased
 
-双模式镜像、部署加固和编排按[路线图](docs/docker-roadmap.md)推进。
+部署加固和编排按[路线图](docs/docker-roadmap.md)推进。
+
+## Phase 3.3 · 多阶段镜像
+
+- 新增 Native、Hybrid 和 Evaluation 三个构建目标，拆分运行依赖、评测组和构建工具，保留原 Native 脚本入口。
+- 新增来源核验、离线 SDK 探测、双模式对照及缓存与独立复建工具。评测 CLI 支持无 Git 镜像内的构建记录，历史数据保留。
+- [实验归档](experiments/phase-3.3/)覆盖 ARM64 环境、15/67/67 个分发包、启动资源、双轮评测和独立构建。[报告](docs/phase-3.3-report.md)区分行为复现与制品标识。
 
 ## Phase 3.2 · Native 应用容器化
 

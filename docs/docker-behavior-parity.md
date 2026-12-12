@@ -1,5 +1,7 @@
 # 本机与容器的 HTTP 对照
 
+3.3 的[双模式归档](../experiments/phase-3.3/behavior-parity.json)分别记录 Native 两轮 22 项和 Hybrid 两轮 24 项。后者增加输入、输出教学标记以及 v3 审计校验，分别与同模式宿主服务对照。下表说明公共 Native 基线。
+
 同一源码在 macOS Python 3.12.15 和 Linux ARM64 Python 3.12.16 下可能因路径、编码、依赖或启动方式产生差异。用 [parity.py](../scripts/docker/parity.py) 向两个真实 Uvicorn 服务发送同一组合成输入。每轮新建进程、身份与容器，关闭代理继承。使用正式 app.main、Native、策略 1.0.0、Mock 和单 Worker。未挂载源代码。
 
 |场景|每轮数量|检查重点|

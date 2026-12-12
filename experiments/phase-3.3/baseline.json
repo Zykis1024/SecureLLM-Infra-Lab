@@ -1,0 +1,27 @@
+{
+  "image_id": "sha256:f246f54560b48d7c8876092c440e8977c9a02fb0a182c99660357f32bb9b9084",
+  "image_size_bytes": 230455670,
+  "layers": 9,
+  "main": "3bac8be59432f0acee06bcc7f649211363355771",
+  "observed": {
+    "bytes": {
+      ".venv": 13485885,
+      "app": 44764,
+      "config": 646
+    },
+    "pip_in_venv": false,
+    "pyc": 0,
+    "root": [
+      ".venv",
+      "app",
+      "config",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "uv": false
+  },
+  "python_base_bytes": 210791854,
+  "python_base_layers": 4,
+  "reference": "securellm-gateway:native-1f7af8325a65",
+  "source": "1f7af8325a65db3fdf5939388036b70c86629eb1"
+}
