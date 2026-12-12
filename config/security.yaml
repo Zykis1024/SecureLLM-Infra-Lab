@@ -1,0 +1,15 @@
+schema_version: 1
+policy_version: "1.0.0"
+
+policies:
+  input:
+    DEMO_BLOCK: {enabled: true, action: BLOCK}
+    EMAIL_MASK: {enabled: true, action: MASK}
+    CUSTOMER_ID_MASK: {enabled: true, action: MASK}
+    PRIVATE_ID_MASK: {enabled: true, action: MASK}
+
+  output:
+    DEMO_OUTPUT_BLOCK: {enabled: true, action: BLOCK}
+    EMAIL_MASK: {enabled: true, action: MASK}
+    CUSTOMER_ID_MASK: {enabled: true, action: MASK}
+    PRIVATE_ID_MASK: {enabled: true, action: MASK}

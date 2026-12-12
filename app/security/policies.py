@@ -1,6 +1,7 @@
 """Local demo policy definitions, ordered by masking precedence."""
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -42,10 +43,30 @@ MASK_RULES = (
 )
 
 
-def mask_text(text: str) -> tuple[str, tuple[str, ...]]:
+@dataclass(frozen=True, slots=True)
+class StageRules:
+    blocks: tuple[tuple[str, re.Pattern[str]], ...]
+    masks: tuple[MaskRule, ...]
+
+    def first_block(self, texts: Sequence[str]) -> str | None:
+        for policy_id, pattern in self.blocks:
+            if any(pattern.search(text) for text in texts):
+                return policy_id
+        return None
+
+
+DEFAULT_INPUT = StageRules((("DEMO_BLOCK", re.compile(re.escape(BLOCK_MARKER))),), MASK_RULES)
+DEFAULT_OUTPUT = StageRules(
+    (("DEMO_OUTPUT_BLOCK", re.compile(re.escape(OUTPUT_BLOCK_MARKER))),), MASK_RULES
+)
+
+
+def mask_text(
+    text: str, rules: tuple[MaskRule, ...] = MASK_RULES
+) -> tuple[str, tuple[str, ...]]:
     """Replace all matching fields and report each matching rule once in policy order."""
     hits = []
-    for rule in MASK_RULES:
+    for rule in rules:
         text, count = rule.pattern.subn(rule.replacement, text)
         if count:
             hits.append(rule.policy_id)
