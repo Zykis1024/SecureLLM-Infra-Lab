@@ -2,7 +2,7 @@
 
 2026-12-12 · 分支 `infra/native-gateway-image` · 本机 ARM64 实测通过
 
-Phase 3.1 基线 `0e344af`。正式构建源 `1f7af8325a65db3fdf5939388036b70c86629eb1`，生成清单时工作树干净。实验归档 `4211108`。后续提交只更新证据和说明，主线以 26 个输入的 SHA-256 核对。PR 和合并结果以 [GitHub 分支关联记录](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pulls?q=is%3Apr+head%3Ainfra%2Fnative-gateway-image) 为准。
+Phase 3.1 基线 `0e344af`。正式构建源 `1f7af8325a65db3fdf5939388036b70c86629eb1`，生成清单时工作树干净。实验归档 `4211108`。后续提交只更新证据和说明，主线以 26 个输入的 SHA-256 核对。[PR #9](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/9) 记录最终 Head、检查和合并状态。首版 03e7df8 的 [默认环境 CI](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/48947126039) 通过，容器和增强环境由本机独立验证。
 
 ## 交付与构建
 
