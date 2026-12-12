@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 3.4
+**大模型安全网关与云原生工程实验室** · Phase 3.5
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -12,9 +12,35 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |---|---|---|
 |已实现，已合入 main|认证、单进程限流、请求校验、双向检查、YAML 策略、结构化审计|本机回环、单 Worker、非流式 Mock|
 |实验性，已合入 main|可选 NeMo IORails 与双模式评测|60 条预标注合成数据，仅验证确定性规则|
-|已验证环境|Docker Desktop 4.102.0、Engine 29.10.1、Compose 5.8.1、Buildx 0.39.0、BuildKit 0.35.1|M5 上 Linux ARM64 两轮各 14 项，Compose 仅配置解析|
+|已验证环境|Docker Desktop 4.102.0、Engine 29.10.1、Compose 5.8.1、Buildx 0.39.0、BuildKit 0.35.1|M5 上 Linux ARM64 两轮各 14 项，Compose 五服务按需编排|
 |已验证应用|Native 与 Hybrid 网关镜像、独立 Evaluation、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
-|计划中|服务编排、交付流水线、Kubernetes、监控、真实推理|见路线图|
+|计划中|运维入口、交付流水线、Kubernetes、监控、真实推理|见路线图|
+
+## Docker Compose · 单机多服务
+
+[compose.yaml](compose.yaml) 在默认模式下不启动任何服务。macOS ARM64 需运行 Docker Desktop，并准备下文的两套 Python 环境及[三份本地正式镜像](experiments/phase-3.5/image-provenance.json)。入口使用版本化标签并检查历史镜像 ID 与构建输入。首次使用若缺少对应产物，需从原构建提交 `dba0d22` 按 [Docker 构建流程](docs/docker-native-image.md)准备并核验，其他提交的新构建不会自动替代。不会从镜像仓库拉取本项目应用。
+
+```bash
+./scripts/docker/compose.sh validate
+./scripts/docker/compose.sh up dual
+./scripts/docker/compose.sh status
+# 在打印的回环地址后加 /health 或 /docs，观察后关闭
+./scripts/docker/compose.sh down
+```
+
+|服务|profile|用途|
+|---|---|---|
+|gateway-native|native|本地规则，单独使用 `up native`|
+|gateway-hybrid|hybrid|NeMo 0.25.0，单独使用 `up hybrid`|
+|integration-client|integration|通过项目桥解析服务名，访问内部 8000，检查后退出|
+|evaluation|evaluation|断网批任务，将报告写入独立卷|
+|evaluation-reader|review|只读重验，导出后临时卷回收|
+
+启动器生成一次性合成身份，只向网关注入摘要配置，自动发起聊天测试。手动模式不提供可复用的聊天凭据。通过运行状态、回环 HTTP 与镜像健康检查后才运行客户端。双服务使用两个动态回环端口，计数各自独立。每项以 65532 身份运行，根只读，限 1 CPU、1 GiB、128 PID。
+
+`./scripts/docker/compose.sh evaluate` 验证卷跨 down 保留，`./scripts/docker/compose.sh verify` 自动完成对照与清理。单网关与双网关内部通道合计 184/184 契约一致，含预期拒绝。三次双服务启动的健康中位数 1.510 秒，仅代表本机短样本。详细见[验收报告](docs/phase-3.5-report.md)、[证据](experiments/phase-3.5/)与[80 问](docs/learning-phase-3.5.md)。
+
+[基础](docs/docker-compose-fundamentals.md) · [架构](docs/docker-compose-architecture.md) · [模式](docs/docker-compose-profiles.md) · [网络](docs/docker-compose-networking.md) · [存储](docs/docker-compose-storage.md) · [生命周期](docs/docker-compose-lifecycle.md) · [运行配置](docs/docker-compose-runtime.md) · [测量](docs/docker-compose-benchmarks.md)
 
 ## Container Runtime Security · Linux ARM64
 
@@ -24,7 +50,7 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |Verified|[运行核验](experiments/phase-3.4/runtime-validation.json)覆盖 28 次观测、916 个字段比较。每组 Native 44/44、Hybrid 48/48 与宿主一致。离线评测两轮 240 对模式输出一致，复用 60 条合成数据|
 |Partial|[组件与 SBOM](docs/docker-component-inventory.md)三份 CycloneDX 1.6 通过 Schema 校验，覆盖应用、解释器、Python 和 Debian 包。未做完整文件级清点|
 |Not Verified|AMD64、真实模型和并发容量。[运行对照](docs/docker-runtime-benchmarks.md)每组仅三次启动，批任务资源快照缺测|
-|Planned|Compose 编排以及跨容器 HTTP|
+|Verified|[Compose 编排以及跨容器 HTTP](docs/docker-compose-networking.md)|
 
 [运行安全](docs/docker-runtime-security.md) · [验收报告](docs/phase-3.4-report.md) · [实验归档](experiments/phase-3.4/) · [60 问](docs/learning-phase-3.4.md)
 
@@ -260,7 +286,7 @@ uv pip check --cache-dir .uv-cache
 .venv/bin/python -m pytest -v -W error
 ```
 
-默认、增强、NeMo 专项测试分别通过 465、483、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
+默认、增强、NeMo 专项测试分别通过 558、576、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
 
 从最新 main 创建短期分支，先完成本地验证，再提交 PR。[基础 CI](.github/workflows/ci.yml) 运行默认环境检查，增强测试和回环验证需另行执行。详见[贡献流程](CONTRIBUTING.md)与[集成记录](docs/git-integration-plan.md)。
 
@@ -274,4 +300,4 @@ uv pip check --cache-dir .uv-cache
 
 ## 局限、安全与后续计划
 
-当前只有本机单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)开展 3.5 Docker Compose 多服务编排。
+当前支持本机多容器，每个网关只用单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)开展 3.6 自动化运维与开发体验优化。

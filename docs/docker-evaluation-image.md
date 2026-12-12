@@ -27,3 +27,7 @@ docker run --rm --network=none securellm-evaluation:latest validate
 ## Phase 3.4 · 容器运行验证
 
 `./scripts/docker/runtime.sh test evaluation` 禁用网络，四次独立导出绑定到各自目录，再以只读方式输入两轮报告。详见[写入生命周期](docker-readonly-filesystem.md)。
+
+## Phase 3.5 · Compose
+
+[存储流程](docker-compose-storage.md)区分离线写入、离线只读和联网客户端。只有最后一项使用两个只读源文件。

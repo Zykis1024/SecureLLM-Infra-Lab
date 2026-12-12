@@ -52,3 +52,22 @@ PASS 表示断言通过，BLOCKED 表示前置条件未满足（退出 2），FA
 ```
 
 后四条的 all 可改为 native、hybrid 或 evaluation。inspect 使用短期加固实例，test 执行加固验收，compare 对照两组并汇总时间，inventory 生成本机组件清单和 CycloneDX。标准 Schema 校验是独立的归档步骤。参数错误退出 2，超时 124，校验失败非零。按 lab.securellm.phase34 标签区分运行。失败后保留本轮证据，检查 artifacts/phase-3.4 对应运行目录和错误位置。详见[配置说明](../../docs/docker-runtime-configuration.md)。
+
+## Phase 3.5
+
+从仓库根目录执行 `./scripts/docker/compose.sh` 加下列参数。启动前查看[前置条件](../../README.md)与[模式](../../docs/docker-compose-profiles.md)。
+
+|参数|作用|
+|---|---|
+|validate|检查文件、镜像输入摘要、解析结果与 profile 矩阵|
+|up native / up hybrid / up dual|手动项目，自动验证客户端，网关留在后台|
+|status / down|查手动地址或回收这个项目。若无记录则提示，无全局清理|
+|test 或 integration 加 native、hybrid、dual|同一套两轮三通道检查|
+|inspect 加 native、hybrid、dual、all|一次运行，all 指两种网关。还会采样并清理|
+|compare|两轮三拓扑对照|
+|benchmark|三轮计时、独立 Docker 参照和第三轮生命周期|
+|lifecycle|双服务定向替换和采样|
+|evaluate / storage-test|完整离线卷复核与导出|
+|verify|组合正式实验|
+
+退出码 2 表示参数错误，超时或检查失败返回非零。自动运行以独立项目清理，失败时先保留诊断并核对标签，避免按前缀删除资源。手动项目状态在忽略目录的 manual.json，仅含运行编号和选择。更改工作树前先 down。观察文件在 artifacts/phase-3.5 下，默认不入库。

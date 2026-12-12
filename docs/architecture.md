@@ -59,7 +59,7 @@ flowchart LR
 |阶段|任务|验收证据与备选方案|
 |---|---|---|
 |2 安全网关|已实现外部配置、双向检查和结构化审计。已验证可选 NeMo 正则检查。已验证身份校验与单进程限流。云端适配器默认关闭，密钥只从环境读取。|每条用例断言处理动作、策略 ID、返回内容与日志隐私。云接口先用本地替身，付费调用另行确认。|
-|3 容器|经授权准备 [Docker Desktop Apple Silicon](https://docs.docker.com/desktop/setup/install/mac-install/)，核对许可、系统支持、Compose 和 ARM64 运行。Native 镜像、健康检查和回环映射已验证，Compose 服务编排待实施。|空环境 Compose 启动、检查日志、请求、停止。失败时记录镜像架构和容器状态，保留原生启动路径。|
+|3 容器|经授权准备 [Docker Desktop Apple Silicon](https://docs.docker.com/desktop/setup/install/mac-install/)，核对许可、系统支持、Compose 和 ARM64 运行。Native 镜像、健康检查和回环映射已验证，Compose 双服务与离线任务已验证。|空环境 Compose 启动、检查日志、请求、停止。失败时记录镜像架构和容器状态，保留原生启动路径。|
 |4 CI/CD|PR 上执行格式、静态检查、单测、集成、依赖检查和镜像构建，验证 ARM64，归档产物。|保留成功与故意失败的运行证据，失败阻止交付。仅交付构建产物，不自动部署公网。|
 |5 本地集群|用 [kind](https://kind.sigs.k8s.io/docs/user/quick-start/) 部署单节点 Mock，配置 Deployment、Service、ConfigMap、Secret 示例、两类探针和资源限制。|记录访问、副本恢复、滚动更新和清理。官方所述 VM 至少 6 GB、建议 8 GB 针对构建 Kubernetes 等场景，实际按负载调整。|
 |6 监控与评估|Prometheus 采集计数、延迟直方图、错误、策略命中与资源指标，Grafana 查看真实流量。|保存脚本、原始样本、版本、图表和失败记录，完成实验 A、B 可执行组。|
@@ -793,3 +793,145 @@ flowchart LR
 |087|构建输入无变化|全部重建|按历史 ID 复用|固定实验自变量|保留缓存与原镜像|依赖本机已有镜像|失配时终止|
 |088|宿主工具独立演进|只记当前 HEAD|分别记录镜像源与工具提交|解释同一镜像不同行为|可回溯|须保留多个版本|附独立策略摘要|
 |089|启动和资源样本很少|推断容量或尾延迟|保留观测与中位数|样本不足以外推|结论易复查|无法建立 SLO|后续单独评测负载|
+
+## Phase 3.5 · Compose
+
+### 宿主和引擎
+```mermaid
+flowchart TD
+ Host --> Desktop[Docker Desktop] --> Engine[Docker Engine] --> P[Compose Project]
+ P --> G[Gateway Services]
+ P --> E[Evaluation Job + Reader]
+ P --> C[Integration Client]
+```
+
+### 依赖由启动器选择
+```mermaid
+flowchart LR
+ N[Native Gateway] --> H[Healthcheck + HTTP]
+ Y[Hybrid Gateway] --> H
+ H -->|仅已选目标| C[Integration Client]
+ subgraph Offline
+ E[Evaluation Job] --> R[Reader]
+ end
+```
+
+### 网络拓扑
+```mermaid
+flowchart LR
+ L[Host loopback] --> P[两个动态端口]
+ subgraph Bridge
+ D[Docker DNS] --> N[gateway-native 8000]
+ D --> Y[gateway-hybrid 8000]
+ C[Client] --> D
+ end
+ P --> N
+ P --> Y
+ E[Evaluation and Reader] --> X[network_mode none]
+```
+
+### 内部 HTTP 允许路径
+```mermaid
+sequenceDiagram
+ participant C as Integration Client
+ participant D as DNS
+ participant G as Gateway
+ participant A as Authentication
+ participant L as Rate Limit
+ participant S as Security Pipeline
+ participant M as Mock Model
+ participant T as Audit
+ C->>D: 查询服务名
+ D-->>C: 当前网络地址
+ C->>G: HTTP 8000
+ G->>A: 身份
+ G->>L: 配额
+ G->>S: 输入
+ G->>M: 生成
+ M-->>G: 文本
+ G->>S: 输出
+ G->>T: 记录决策
+ G-->>C: Response
+```
+
+### 报告生命周期
+```mermaid
+flowchart LR
+ E[Evaluation Job] --> V[(Named Volume)] --> R[Run ID]
+ R --> A[第一轮]
+ R --> B[第二轮]
+ A --> C[只读复核]
+ B --> C
+ C --> D[宿主导出] --> F[归档摘要]
+ D -->|复核后| G[清理临时卷]
+```
+
+### 配置流
+```mermaid
+flowchart TD
+ P[Runtime Policy] -->|对照| C[Compose Configuration]
+ C --> R[Resolved Configuration] --> D[Docker Engine]
+ D --> I[Runtime Inspection] --> V[Validation Evidence]
+ P --> I
+```
+
+### 状态与动作
+```mermaid
+stateDiagram-v2
+ [*] --> Created: create
+ Created --> Running: start
+ state Running {
+   [*] --> Starting
+   Starting --> Healthy
+   Starting --> Unhealthy
+   Healthy --> Unhealthy
+   Unhealthy --> Healthy
+ }
+ Running --> Exited: stop
+ Exited --> Running: start
+ Running --> Running: restart 同 ID
+ Running --> Created: recreate 新 ID
+ Exited --> [*]: down 移除
+```
+
+Exited 表示已停止。重启、替换与移除是动作，Unhealthy 是可能状态，未注入故障。
+
+### 自动验收
+```mermaid
+flowchart TD
+ A[Environment Preflight] --> B[Compose Validation] --> C[Image Verification] --> D[Project Creation]
+ D --> E[Healthcheck] --> F[Runtime Validation] --> G[HTTP Integration]
+ G --> H[第三轮生命周期与资源观测] --> I[网关项目清理]
+ I --> J[Offline Evaluation] --> K[Persistence Verification] --> L[Cleanup] --> M[Evidence Archive]
+```
+
+每个项目单独清理。图按验收类型归组，单容器对照在各轮交替进行。
+
+## ADR 090–113
+
+|ADR|背景|备选|决定|理由|收益|限制|后续影响|
+|---|---|---|---|---|---|---|---|
+|090|跨容器联调|逐条 run|Compose 描述拓扑|需要共同生命周期|可整体核查|限一台引擎|保留独立对照|
+|091|工具需找到入口|生成临时 YAML|根目录 compose.yaml|标准命名|可静态审查|受环境影响|显式传文件|
+|092|控制实验变量|重新构建|复用三镜像|输入摘要一致|可比较|本地须存在|校验 ID|
+|093|两套包集|单服务切换|两个服务|同时运行|身份明确|重复实例|分别采样|
+|094|并非总需双服务|多个覆盖文件|按 profile 选择|共享一份定义|组合清晰|默认空集|检查七种展开|
+|095|评测自带样本|连接网关|一次性断网|减少外部变量|便于复现|不测传输|另测 HTTP|
+|096|宿主请求不经过服务发现|容器内自测|独立客户端|引入第三方调用路径|可单独退出|依赖只读文件|跟踪文件摘要|
+|097|进程内调用缺失网络层|仅 ASGI|真实 HTTP|覆盖序列化与路由|发现通道差异|耗时增加|归一化审计|
+|098|网关地址可变|宿主转发|服务名|由网络注册|调用与端口发布解耦|需共享网络|比较解析与端点|
+|099|重建引起端点更换|固定 IP|重新解析|地址可能复用|不依赖子网|要重连|以容器 ID 判断替换|
+|100|仅供本机|发布所有接口|回环动态端口|缩小访问范围|并行可用|地址不稳定|status 提供入口|
+|101|多次实验并存|固定项目|随机名称|资源可归属|隔离清理|名字较长|保存运行编号|
+|102|启动耗时可变|固定等待|健康加 HTTP|确认实际响应|降低竞态|探针覆盖有限|再做业务检查|
+|103|声明可能未生效|只读配置|核查实际实例|引擎应用默认值|定位偏差|短任务难取进程|区分检查类型|
+|104|编排迁移|另设权限|沿用加固策略|同等运行条件|减少漂移|挂载有差异|标注读写边界|
+|105|任务结束即删除|容器可写层|具名卷|保存两轮文件|可重读|占本机空间|导出再清理|
+|106|空卷初始属主不定|管理员写入|实测普通用户|验证部署身份|减少特例|驱动差异|检查目标目录属主|
+|107|测试与成果寿命不同|永久留卷|临时卷与正式摘要分离|降低误删风险|可追溯|摘要不能恢复文件|保留本地导出|
+|108|手工观察需要常驻|运行后全部关闭|区分 up 和 verify|使用意图不同|手动状态独立|仅一个手动项目|提供 down|
+|109|当前无共享数据需求|Redis 或数据库|不增加服务|缺少业务契约|依赖少|状态易失|共享另行设计|
+|110|两个 Python 进程|假定总额度|独立计数|内存隔离|模型清晰|总量可放大|记录同身份结果|
+|111|每组仅三次|给出容量承诺|中位数与范围|样本很小|保留原始值|无尾延迟|另设计负载实验|
+|112|将来跨节点|机械转换 YAML|分平台验证|探针和卷语义不同|避免误报|增加工作|后续验证调度与恢复|
+|113|镜像早于工具|只记最新版本|分开标注提交|绑定文件影响行为|可还原实验|记录更多版本|PR 关联后续提交|

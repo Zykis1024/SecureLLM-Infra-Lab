@@ -13,4 +13,8 @@
 
 每轮生成独立身份，子进程按变量名传值。不要保存原始环境、完整 inspect 或含身份的日志。Docker 管理者仍可能从容器元数据读取环境，删除容器也不能替代生产轮换。认证配置缺失、空表、格式错误、限流值无效和模式不兼容分别验证启动失败。不要靠补入默认身份使检查通过。
 
-后续 Compose 应逐字段迁移 user、read_only、cap_drop、security_opt、tmpfs、资源与端口，检查渲染结果和实际容器。Kubernetes 需单独设计 securityContext、临时卷、资源和托管凭据。当前没有这些部署文件。
+Compose 已逐字段迁移 user、read_only、cap_drop、security_opt、tmpfs、资源与端口，检查渲染结果和实际容器。Kubernetes 需单独设计 securityContext、临时卷、资源和托管凭据。尚未交付 Kubernetes 部署文件。
+
+## Phase 3.5 · Compose
+
+[配置摘要](../experiments/phase-3.5/compose-configuration.json)区分 YAML 字节、脱敏服务投影和只读客户端输入。哈希不涵盖动态身份。

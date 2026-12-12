@@ -332,3 +332,7 @@ Protocol 描述“实现应提供哪些方法”。Adapter 将第三方接口转
 ## Phase 3.4 · 容器运行验证
 
 [运行时 60 问](learning-phase-3.4.md)配套[运行对照表](docker-runtime-benchmarks.md)。复盘时可分别解释用户身份、报告生命周期、资源样本和行为对照的证据。
+
+## Phase 3.5 · Compose
+
+[80 问](learning-phase-3.5.md)从服务名、容器 ID 和端口区别开始，最后结合真实替换实验理解状态边界。
