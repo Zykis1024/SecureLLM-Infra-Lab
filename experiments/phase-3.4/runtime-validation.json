@@ -1,0 +1,1735 @@
+[
+  {
+    "action": "compare",
+    "clean": true,
+    "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+    "image_reference": "securellm-gateway:native-dba0d2236f6a",
+    "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+    "profile": "baseline",
+    "resources_cleaned": true,
+    "run_id": "ff5aea57861b4931816c06749208873a",
+    "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+    "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+    "target": "native",
+    "checks": {
+      "passed": 148,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "not_applicable": 0
+    },
+    "oom_killed": false,
+    "expected_equals_observed": [
+      {
+        "operation": "round1",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": false,
+          "no_new_privileges": 0,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "round2",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": false,
+          "no_new_privileges": 0,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "lifecycle",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": false,
+          "no_new_privileges": 0,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "restart",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": false,
+          "no_new_privileges": 0,
+          "effective_caps_zero": true
+        }
+      }
+    ]
+  },
+  {
+    "action": "compare",
+    "clean": true,
+    "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+    "image_reference": "securellm-gateway:native-dba0d2236f6a",
+    "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+    "profile": "hardened",
+    "resources_cleaned": true,
+    "run_id": "fafd25664b7141e98ccfa69d8bdb370c",
+    "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+    "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+    "target": "native",
+    "checks": {
+      "passed": 148,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "not_applicable": 0
+    },
+    "oom_killed": false,
+    "expected_equals_observed": [
+      {
+        "operation": "round1",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": true,
+          "no_new_privileges": 1,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "round2",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": true,
+          "no_new_privileges": 1,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "lifecycle",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": true,
+          "no_new_privileges": 1,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "restart",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": true,
+          "no_new_privileges": 1,
+          "effective_caps_zero": true
+        }
+      }
+    ]
+  },
+  {
+    "action": "compare",
+    "clean": true,
+    "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+    "image_reference": "securellm-gateway:hybrid-dba0d2236f6a",
+    "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+    "profile": "baseline",
+    "resources_cleaned": true,
+    "run_id": "9c4107d3604c4c6fa10adceff2fe1b5a",
+    "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+    "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+    "target": "hybrid",
+    "checks": {
+      "passed": 148,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "not_applicable": 0
+    },
+    "oom_killed": false,
+    "expected_equals_observed": [
+      {
+        "operation": "round1",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": false,
+          "no_new_privileges": 0,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "round2",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": false,
+          "no_new_privileges": 0,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "lifecycle",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": false,
+          "no_new_privileges": 0,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "restart",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": false,
+          "no_new_privileges": 0,
+          "effective_caps_zero": true
+        }
+      }
+    ]
+  },
+  {
+    "action": "compare",
+    "clean": true,
+    "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+    "image_reference": "securellm-gateway:hybrid-dba0d2236f6a",
+    "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+    "profile": "hardened",
+    "resources_cleaned": true,
+    "run_id": "34f181723b94481bb10697cf56560ddb",
+    "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+    "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+    "target": "hybrid",
+    "checks": {
+      "passed": 148,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "not_applicable": 0
+    },
+    "oom_killed": false,
+    "expected_equals_observed": [
+      {
+        "operation": "round1",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": true,
+          "no_new_privileges": 1,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "round2",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": true,
+          "no_new_privileges": 1,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "lifecycle",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": true,
+          "no_new_privileges": 1,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "restart",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": null,
+          "Config.Cmd": [
+            "python",
+            "-m",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--no-access-log",
+            "--workers",
+            "1"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": true,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "bridge",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [
+            "127.0.0.1::8000"
+          ],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": true,
+          "no_new_privileges": 1,
+          "effective_caps_zero": true
+        }
+      }
+    ]
+  },
+  {
+    "action": "compare",
+    "clean": true,
+    "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+    "image_reference": "securellm-evaluation:dba0d2236f6a",
+    "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+    "profile": "baseline",
+    "resources_cleaned": true,
+    "run_id": "28b452962c364d6e895bcefca866b68d",
+    "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+    "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+    "target": "evaluation",
+    "checks": {
+      "passed": 162,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "not_applicable": 0
+    },
+    "oom_killed": false,
+    "expected_equals_observed": [
+      {
+        "operation": "validate",
+        "exit_code": 0,
+        "process_observed": false,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "validate"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [],
+          "sources_match": true
+        }
+      },
+      {
+        "operation": "native",
+        "exit_code": 0,
+        "process_observed": false,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "run",
+            "--mode",
+            "native",
+            "--output",
+            "/tmp/report"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [],
+          "sources_match": true
+        }
+      },
+      {
+        "operation": "hybrid",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "run",
+            "--mode",
+            "hybrid",
+            "--output",
+            "/tmp/report"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": false,
+          "no_new_privileges": 0,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "first",
+        "exit_code": 0,
+        "process_observed": false,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "run",
+            "--mode",
+            "both",
+            "--output",
+            "/tmp/report"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [],
+          "sources_match": true
+        }
+      },
+      {
+        "operation": "second",
+        "exit_code": 0,
+        "process_observed": false,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "run",
+            "--mode",
+            "both",
+            "--output",
+            "/tmp/report"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [],
+          "sources_match": true
+        }
+      },
+      {
+        "operation": "reproduce",
+        "exit_code": 0,
+        "process_observed": false,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "reproduce",
+            "--first",
+            "/tmp/first",
+            "--second",
+            "/tmp/second"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 10,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [],
+          "HostConfig.SecurityOpt": [],
+          "HostConfig.ReadonlyRootfs": false,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": null,
+          "HostConfig.Tmpfs": {},
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [],
+          "sources_match": true
+        }
+      }
+    ]
+  },
+  {
+    "action": "compare",
+    "clean": true,
+    "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+    "image_reference": "securellm-evaluation:dba0d2236f6a",
+    "image_source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+    "profile": "hardened",
+    "resources_cleaned": true,
+    "run_id": "8ed953869860492e80740a7e91bfb3f5",
+    "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+    "runtime_tools_commit": "2f53b76046fc12a1a3e64b9afa09764aa91e0b46",
+    "target": "evaluation",
+    "checks": {
+      "passed": 162,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "not_applicable": 0
+    },
+    "oom_killed": false,
+    "expected_equals_observed": [
+      {
+        "operation": "validate",
+        "exit_code": 0,
+        "process_observed": false,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "validate"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [],
+          "sources_match": true
+        }
+      },
+      {
+        "operation": "native",
+        "exit_code": 0,
+        "process_observed": false,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "run",
+            "--mode",
+            "native",
+            "--output",
+            "/results/report"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [
+            [
+              "/results",
+              "bind",
+              true
+            ]
+          ],
+          "sources_match": true
+        }
+      },
+      {
+        "operation": "hybrid",
+        "exit_code": 0,
+        "process_observed": true,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "run",
+            "--mode",
+            "hybrid",
+            "--output",
+            "/results/report"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [
+            [
+              "/results",
+              "bind",
+              true
+            ]
+          ],
+          "sources_match": true,
+          "uid": 65532,
+          "gid": 65532,
+          "python_uid": 65532,
+          "python_gid": 65532,
+          "home": "/tmp",
+          "cwd": "/app",
+          "temp": "/tmp",
+          "interpreter": "/app/.venv",
+          "policy": true,
+          "root_ro": true,
+          "no_new_privileges": 1,
+          "effective_caps_zero": true
+        }
+      },
+      {
+        "operation": "first",
+        "exit_code": 0,
+        "process_observed": false,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "run",
+            "--mode",
+            "both",
+            "--output",
+            "/results/report"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [
+            [
+              "/results",
+              "bind",
+              true
+            ]
+          ],
+          "sources_match": true
+        }
+      },
+      {
+        "operation": "second",
+        "exit_code": 0,
+        "process_observed": false,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "run",
+            "--mode",
+            "both",
+            "--output",
+            "/results/report"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [
+            [
+              "/results",
+              "bind",
+              true
+            ]
+          ],
+          "sources_match": true
+        }
+      },
+      {
+        "operation": "reproduce",
+        "exit_code": 0,
+        "process_observed": false,
+        "memory_swap_bytes": 2147483648,
+        "values": {
+          "Image": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+          "Config.User": "65532:65532",
+          "Config.Entrypoint": [
+            "python",
+            "-m",
+            "evaluation"
+          ],
+          "Config.Cmd": [
+            "reproduce",
+            "--first",
+            "/first",
+            "--second",
+            "/second"
+          ],
+          "Config.WorkingDir": "/app",
+          "Config.StopTimeout": 15,
+          "healthcheck": false,
+          "HostConfig.Privileged": false,
+          "HostConfig.CapAdd": [],
+          "HostConfig.CapDrop": [
+            "ALL"
+          ],
+          "HostConfig.SecurityOpt": [
+            "no-new-privileges=true"
+          ],
+          "HostConfig.ReadonlyRootfs": true,
+          "HostConfig.PidMode": "",
+          "HostConfig.IpcMode": "private",
+          "HostConfig.NetworkMode": "none",
+          "HostConfig.Devices": [],
+          "HostConfig.DeviceRequests": [],
+          "HostConfig.NanoCpus": 1000000000,
+          "HostConfig.Memory": 1073741824,
+          "HostConfig.PidsLimit": 128,
+          "HostConfig.Tmpfs": {
+            "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+          },
+          "HostConfig.Init": false,
+          "ports": [],
+          "mounts": [
+            [
+              "/first",
+              "bind",
+              false
+            ],
+            [
+              "/second",
+              "bind",
+              false
+            ]
+          ],
+          "sources_match": true
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,411 @@
+[
+  {
+    "target": "native",
+    "profile": "baseline",
+    "run_id": "ff5aea57861b4931816c06749208873a",
+    "observations": [
+      {
+        "operation": "round1",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": false
+      },
+      {
+        "operation": "round2",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": false
+      },
+      {
+        "operation": "lifecycle",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": false
+      },
+      {
+        "operation": "restart",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": false
+      }
+    ]
+  },
+  {
+    "target": "native",
+    "profile": "hardened",
+    "run_id": "fafd25664b7141e98ccfa69d8bdb370c",
+    "observations": [
+      {
+        "operation": "round1",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": true
+      },
+      {
+        "operation": "round2",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": true
+      },
+      {
+        "operation": "lifecycle",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": true
+      },
+      {
+        "operation": "restart",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": true
+      }
+    ]
+  },
+  {
+    "target": "hybrid",
+    "profile": "baseline",
+    "run_id": "9c4107d3604c4c6fa10adceff2fe1b5a",
+    "observations": [
+      {
+        "operation": "round1",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": false
+      },
+      {
+        "operation": "round2",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": false
+      },
+      {
+        "operation": "lifecycle",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": false
+      },
+      {
+        "operation": "restart",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": false
+      }
+    ]
+  },
+  {
+    "target": "hybrid",
+    "profile": "hardened",
+    "run_id": "34f181723b94481bb10697cf56560ddb",
+    "observations": [
+      {
+        "operation": "round1",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": true
+      },
+      {
+        "operation": "round2",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": true
+      },
+      {
+        "operation": "lifecycle",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": true
+      },
+      {
+        "operation": "restart",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": true
+      }
+    ]
+  },
+  {
+    "target": "evaluation",
+    "profile": "baseline",
+    "run_id": "28b452962c364d6e895bcefca866b68d",
+    "observations": [
+      {
+        "operation": "validate",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true
+      },
+      {
+        "operation": "native",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true
+      },
+      {
+        "operation": "hybrid",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": false
+      },
+      {
+        "operation": "first",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true
+      },
+      {
+        "operation": "second",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true
+      },
+      {
+        "operation": "reproduce",
+        "HostConfig.ReadonlyRootfs": false,
+        "HostConfig.Tmpfs": {},
+        "mounts": [],
+        "sources_match": true
+      }
+    ]
+  },
+  {
+    "target": "evaluation",
+    "profile": "hardened",
+    "run_id": "8ed953869860492e80740a7e91bfb3f5",
+    "observations": [
+      {
+        "operation": "validate",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [],
+        "sources_match": true
+      },
+      {
+        "operation": "native",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [
+          [
+            "/results",
+            "bind",
+            true
+          ]
+        ],
+        "sources_match": true
+      },
+      {
+        "operation": "hybrid",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [
+          [
+            "/results",
+            "bind",
+            true
+          ]
+        ],
+        "sources_match": true,
+        "home": "/tmp",
+        "cwd": "/app",
+        "temp": "/tmp",
+        "interpreter": "/app/.venv",
+        "policy": true,
+        "root_ro": true
+      },
+      {
+        "operation": "first",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [
+          [
+            "/results",
+            "bind",
+            true
+          ]
+        ],
+        "sources_match": true
+      },
+      {
+        "operation": "second",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [
+          [
+            "/results",
+            "bind",
+            true
+          ]
+        ],
+        "sources_match": true
+      },
+      {
+        "operation": "reproduce",
+        "HostConfig.ReadonlyRootfs": true,
+        "HostConfig.Tmpfs": {
+          "/tmp": "rw,nosuid,nodev,noexec,size=64m,mode=1777"
+        },
+        "mounts": [
+          [
+            "/first",
+            "bind",
+            false
+          ],
+          [
+            "/second",
+            "bind",
+            false
+          ]
+        ],
+        "sources_match": true
+      }
+    ]
+  }
+]

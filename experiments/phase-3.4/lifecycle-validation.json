@@ -1,0 +1,62 @@
+{
+  "native": {
+    "baseline": {
+      "containers_remaining": 0,
+      "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+      "mounts": 0,
+      "ports_released": true,
+      "quota_reset_within_180s": true,
+      "restart": {
+        "container_running_ms": 79.263,
+        "docker_healthy_ms": 1218.844,
+        "exit_code": 0,
+        "http_ready_ms": 625.969,
+        "stop_ms": 248.438
+      }
+    },
+    "hardened": {
+      "containers_remaining": 0,
+      "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+      "mounts": 0,
+      "ports_released": true,
+      "quota_reset_within_180s": true,
+      "restart": {
+        "container_running_ms": 83.45,
+        "docker_healthy_ms": 1210.449,
+        "exit_code": 0,
+        "http_ready_ms": 632.83,
+        "stop_ms": 294.935
+      }
+    }
+  },
+  "hybrid": {
+    "baseline": {
+      "containers_remaining": 0,
+      "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+      "mounts": 0,
+      "ports_released": true,
+      "quota_reset_within_180s": true,
+      "restart": {
+        "container_running_ms": 79.796,
+        "docker_healthy_ms": 1183.485,
+        "exit_code": 0,
+        "http_ready_ms": 1158.202,
+        "stop_ms": 328.565
+      }
+    },
+    "hardened": {
+      "containers_remaining": 0,
+      "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+      "mounts": 0,
+      "ports_released": true,
+      "quota_reset_within_180s": true,
+      "restart": {
+        "container_running_ms": 72.547,
+        "docker_healthy_ms": 1170.168,
+        "exit_code": 0,
+        "http_ready_ms": 1143.315,
+        "stop_ms": 328.914
+      }
+    }
+  }
+}

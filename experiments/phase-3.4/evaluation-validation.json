@@ -1,0 +1,126 @@
+{
+  "baseline": {
+    "dataset_sha256": "6f27470e6c9041f37e1dfa34194e14d0e3f6fc28537e01678dc7b719085d13a3",
+    "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+    "jobs": [
+      {
+        "exit_code": 0,
+        "export_ms": null,
+        "finish_ms": 632.57,
+        "job": "validate",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 77.177
+      },
+      {
+        "exit_code": 0,
+        "export_ms": 24.756,
+        "finish_ms": 693.599,
+        "job": "native",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 75.634
+      },
+      {
+        "exit_code": 0,
+        "export_ms": 35.456,
+        "finish_ms": 1255.641,
+        "job": "hybrid",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 93.164
+      },
+      {
+        "exit_code": 0,
+        "export_ms": 26.15,
+        "finish_ms": 1242.362,
+        "job": "first",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 90.183
+      },
+      {
+        "exit_code": 0,
+        "export_ms": 30.682,
+        "finish_ms": 1216.874,
+        "job": "second",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 80.855
+      },
+      {
+        "exit_code": 0,
+        "export_ms": null,
+        "finish_ms": 696.064,
+        "job": "reproduce",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 140.141
+      }
+    ],
+    "reproduced": true,
+    "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b"
+  },
+  "hardened": {
+    "dataset_sha256": "6f27470e6c9041f37e1dfa34194e14d0e3f6fc28537e01678dc7b719085d13a3",
+    "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+    "jobs": [
+      {
+        "exit_code": 0,
+        "export_ms": null,
+        "finish_ms": 635.27,
+        "job": "validate",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 80.871
+      },
+      {
+        "exit_code": 0,
+        "export_ms": 1.691,
+        "finish_ms": 710.787,
+        "job": "native",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 91.222
+      },
+      {
+        "exit_code": 0,
+        "export_ms": 3.167,
+        "finish_ms": 1273.295,
+        "job": "hybrid",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 100.175
+      },
+      {
+        "exit_code": 0,
+        "export_ms": 4.545,
+        "finish_ms": 1233.343,
+        "job": "first",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 99.263
+      },
+      {
+        "exit_code": 0,
+        "export_ms": 4.743,
+        "finish_ms": 1372.694,
+        "job": "second",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 99.617
+      },
+      {
+        "exit_code": 0,
+        "export_ms": null,
+        "finish_ms": 671.959,
+        "job": "reproduce",
+        "oom_killed": false,
+        "resource_snapshot": null,
+        "start_ms": 107.874
+      }
+    ],
+    "reproduced": true,
+    "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "user": "65532:65532",
+  "cpu_millis": 1000,
+  "memory_mib": 1024,
+  "init": false,
+  "baseline": {
+    "read_only": false,
+    "cap_drop": [],
+    "no_new_privileges": false,
+    "tmpfs": null,
+    "pids_limit": null,
+    "stop_seconds": 10
+  },
+  "hardened": {
+    "read_only": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "no_new_privileges": true,
+    "tmpfs": "/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777",
+    "pids_limit": 128,
+    "stop_seconds": 15
+  },
+  "native": {
+    "network": "bridge",
+    "port": "127.0.0.1::8000",
+    "configuration": "synthetic-env",
+    "hardened_output": null
+  },
+  "hybrid": {
+    "network": "bridge",
+    "port": "127.0.0.1::8000",
+    "configuration": "synthetic-env",
+    "hardened_output": null
+  },
+  "evaluation": {
+    "network": "none",
+    "port": null,
+    "configuration": "offline",
+    "hardened_output": "/results"
+  }
+}

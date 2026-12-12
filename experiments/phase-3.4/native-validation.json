@@ -1,0 +1,928 @@
+{
+  "baseline": {
+    "containers_remaining": 0,
+    "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+    "invalid_config": [
+      {
+        "case": "absent",
+        "duration_ms": 618.836,
+        "exit_code": 1,
+        "expected": "auth_config_missing",
+        "observed": "auth_config_missing",
+        "status": "PASS"
+      },
+      {
+        "case": "empty",
+        "duration_ms": 613.0,
+        "exit_code": 1,
+        "expected": "auth_registry_empty",
+        "observed": "auth_registry_empty",
+        "status": "PASS"
+      },
+      {
+        "case": "malformed",
+        "duration_ms": 622.557,
+        "exit_code": 1,
+        "expected": "auth_config_invalid",
+        "observed": "auth_config_invalid",
+        "status": "PASS"
+      },
+      {
+        "case": "invalid-limit",
+        "duration_ms": 630.006,
+        "exit_code": 1,
+        "expected": "rate_limit_config_invalid",
+        "observed": "rate_limit_config_invalid",
+        "status": "PASS"
+      },
+      {
+        "case": "hybrid",
+        "duration_ms": 645.08,
+        "exit_code": 1,
+        "expected": "nemo_dependency_missing",
+        "observed": "nemo_dependency_missing",
+        "status": "PASS"
+      }
+    ],
+    "lifecycle": [
+      {
+        "case": "ordinary-0",
+        "duration_ms": 9.533,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-1",
+        "duration_ms": 6.479,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-2",
+        "duration_ms": 5.382,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-3",
+        "duration_ms": 4.563,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-4",
+        "duration_ms": 5.349,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-5",
+        "duration_ms": 4.884,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-6",
+        "duration_ms": 5.674,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-7",
+        "duration_ms": 4.662,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-8",
+        "duration_ms": 4.173,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-9",
+        "duration_ms": 4.835,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "first",
+        "duration_ms": 3.991,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "exhausted",
+        "duration_ms": 2.187,
+        "expected": 429,
+        "observed": 429,
+        "status": "PASS"
+      },
+      {
+        "case": "after-restart",
+        "duration_ms": 1.931,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      }
+    ],
+    "mounts": 0,
+    "ports_released": true,
+    "quota_reset_within_180s": true,
+    "restart": {
+      "container_running_ms": 79.263,
+      "docker_healthy_ms": 1218.844,
+      "exit_code": 0,
+      "http_ready_ms": 625.969,
+      "stop_ms": 248.438
+    },
+    "rounds": [
+      [
+        {
+          "case": "/health",
+          "duration_ms": 1.946,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "/openapi.json",
+          "duration_ms": 1.239,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "/docs",
+          "duration_ms": 0.74,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "english",
+          "duration_ms": 1.381,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "chinese",
+          "duration_ms": 0.883,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "multi",
+          "duration_ms": 0.852,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "email",
+          "duration_ms": 0.957,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "identifiers",
+          "duration_ms": 13.01,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "input",
+          "duration_ms": 19.145,
+          "expected": 403,
+          "observed": 403,
+          "status": "PASS"
+        },
+        {
+          "case": "output",
+          "duration_ms": 3.1,
+          "expected": 403,
+          "observed": 403,
+          "status": "PASS"
+        },
+        {
+          "case": "missing-auth",
+          "duration_ms": 3.819,
+          "expected": 401,
+          "observed": 401,
+          "status": "PASS"
+        },
+        {
+          "case": "malformed",
+          "duration_ms": 47.802,
+          "expected": 400,
+          "observed": 400,
+          "status": "PASS"
+        },
+        {
+          "case": "empty",
+          "duration_ms": 1.379,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "missing",
+          "duration_ms": 1.302,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "model",
+          "duration_ms": 1.407,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "stream",
+          "duration_ms": 0.979,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "role",
+          "duration_ms": 2.069,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "length",
+          "duration_ms": 1.047,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "quota",
+          "duration_ms": 0.803,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "limited",
+          "duration_ms": 0.746,
+          "expected": 429,
+          "observed": 429,
+          "status": "PASS"
+        },
+        {
+          "case": "isolated",
+          "duration_ms": 0.933,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "recovered",
+          "duration_ms": 3.086,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        }
+      ],
+      [
+        {
+          "case": "/health",
+          "duration_ms": 1.374,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "/openapi.json",
+          "duration_ms": 0.745,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "/docs",
+          "duration_ms": 0.531,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "english",
+          "duration_ms": 1.117,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "chinese",
+          "duration_ms": 0.953,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "multi",
+          "duration_ms": 0.706,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "email",
+          "duration_ms": 0.627,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "identifiers",
+          "duration_ms": 0.772,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "input",
+          "duration_ms": 0.653,
+          "expected": 403,
+          "observed": 403,
+          "status": "PASS"
+        },
+        {
+          "case": "output",
+          "duration_ms": 0.765,
+          "expected": 403,
+          "observed": 403,
+          "status": "PASS"
+        },
+        {
+          "case": "missing-auth",
+          "duration_ms": 0.615,
+          "expected": 401,
+          "observed": 401,
+          "status": "PASS"
+        },
+        {
+          "case": "malformed",
+          "duration_ms": 19.333,
+          "expected": 400,
+          "observed": 400,
+          "status": "PASS"
+        },
+        {
+          "case": "empty",
+          "duration_ms": 1.149,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "missing",
+          "duration_ms": 0.778,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "model",
+          "duration_ms": 0.867,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "stream",
+          "duration_ms": 0.658,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "role",
+          "duration_ms": 0.7,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "length",
+          "duration_ms": 0.769,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "quota",
+          "duration_ms": 0.671,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "limited",
+          "duration_ms": 0.552,
+          "expected": 429,
+          "observed": 429,
+          "status": "PASS"
+        },
+        {
+          "case": "isolated",
+          "duration_ms": 0.751,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "recovered",
+          "duration_ms": 6.181,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        }
+      ]
+    ]
+  },
+  "hardened": {
+    "containers_remaining": 0,
+    "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+    "invalid_config": [
+      {
+        "case": "absent",
+        "duration_ms": 666.635,
+        "exit_code": 1,
+        "expected": "auth_config_missing",
+        "observed": "auth_config_missing",
+        "status": "PASS"
+      },
+      {
+        "case": "empty",
+        "duration_ms": 631.275,
+        "exit_code": 1,
+        "expected": "auth_registry_empty",
+        "observed": "auth_registry_empty",
+        "status": "PASS"
+      },
+      {
+        "case": "malformed",
+        "duration_ms": 634.039,
+        "exit_code": 1,
+        "expected": "auth_config_invalid",
+        "observed": "auth_config_invalid",
+        "status": "PASS"
+      },
+      {
+        "case": "invalid-limit",
+        "duration_ms": 633.717,
+        "exit_code": 1,
+        "expected": "rate_limit_config_invalid",
+        "observed": "rate_limit_config_invalid",
+        "status": "PASS"
+      },
+      {
+        "case": "hybrid",
+        "duration_ms": 628.274,
+        "exit_code": 1,
+        "expected": "nemo_dependency_missing",
+        "observed": "nemo_dependency_missing",
+        "status": "PASS"
+      }
+    ],
+    "lifecycle": [
+      {
+        "case": "ordinary-0",
+        "duration_ms": 10.297,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-1",
+        "duration_ms": 4.401,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-2",
+        "duration_ms": 2.754,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-3",
+        "duration_ms": 5.593,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-4",
+        "duration_ms": 5.256,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-5",
+        "duration_ms": 3.718,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-6",
+        "duration_ms": 5.866,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-7",
+        "duration_ms": 5.05,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-8",
+        "duration_ms": 4.306,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "ordinary-9",
+        "duration_ms": 5.494,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "first",
+        "duration_ms": 4.234,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      },
+      {
+        "case": "exhausted",
+        "duration_ms": 2.144,
+        "expected": 429,
+        "observed": 429,
+        "status": "PASS"
+      },
+      {
+        "case": "after-restart",
+        "duration_ms": 1.942,
+        "expected": 200,
+        "observed": 200,
+        "status": "PASS"
+      }
+    ],
+    "mounts": 0,
+    "ports_released": true,
+    "quota_reset_within_180s": true,
+    "restart": {
+      "container_running_ms": 83.45,
+      "docker_healthy_ms": 1210.449,
+      "exit_code": 0,
+      "http_ready_ms": 632.83,
+      "stop_ms": 294.935
+    },
+    "rounds": [
+      [
+        {
+          "case": "/health",
+          "duration_ms": 1.568,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "/openapi.json",
+          "duration_ms": 0.735,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "/docs",
+          "duration_ms": 0.555,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "english",
+          "duration_ms": 1.209,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "chinese",
+          "duration_ms": 0.72,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "multi",
+          "duration_ms": 0.765,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "email",
+          "duration_ms": 0.776,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "identifiers",
+          "duration_ms": 0.751,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "input",
+          "duration_ms": 0.661,
+          "expected": 403,
+          "observed": 403,
+          "status": "PASS"
+        },
+        {
+          "case": "output",
+          "duration_ms": 0.678,
+          "expected": 403,
+          "observed": 403,
+          "status": "PASS"
+        },
+        {
+          "case": "missing-auth",
+          "duration_ms": 0.488,
+          "expected": 401,
+          "observed": 401,
+          "status": "PASS"
+        },
+        {
+          "case": "malformed",
+          "duration_ms": 17.689,
+          "expected": 400,
+          "observed": 400,
+          "status": "PASS"
+        },
+        {
+          "case": "empty",
+          "duration_ms": 0.784,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "missing",
+          "duration_ms": 0.699,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "model",
+          "duration_ms": 0.709,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "stream",
+          "duration_ms": 0.747,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "role",
+          "duration_ms": 0.664,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "length",
+          "duration_ms": 0.676,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "quota",
+          "duration_ms": 0.655,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "limited",
+          "duration_ms": 0.533,
+          "expected": 429,
+          "observed": 429,
+          "status": "PASS"
+        },
+        {
+          "case": "isolated",
+          "duration_ms": 0.616,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "recovered",
+          "duration_ms": 5.649,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        }
+      ],
+      [
+        {
+          "case": "/health",
+          "duration_ms": 1.287,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "/openapi.json",
+          "duration_ms": 0.751,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "/docs",
+          "duration_ms": 0.576,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "english",
+          "duration_ms": 1.131,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "chinese",
+          "duration_ms": 0.739,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "multi",
+          "duration_ms": 0.648,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "email",
+          "duration_ms": 0.78,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "identifiers",
+          "duration_ms": 0.689,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "input",
+          "duration_ms": 0.599,
+          "expected": 403,
+          "observed": 403,
+          "status": "PASS"
+        },
+        {
+          "case": "output",
+          "duration_ms": 0.65,
+          "expected": 403,
+          "observed": 403,
+          "status": "PASS"
+        },
+        {
+          "case": "missing-auth",
+          "duration_ms": 0.558,
+          "expected": 401,
+          "observed": 401,
+          "status": "PASS"
+        },
+        {
+          "case": "malformed",
+          "duration_ms": 17.734,
+          "expected": 400,
+          "observed": 400,
+          "status": "PASS"
+        },
+        {
+          "case": "empty",
+          "duration_ms": 0.797,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "missing",
+          "duration_ms": 0.707,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "model",
+          "duration_ms": 2.28,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "stream",
+          "duration_ms": 0.699,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "role",
+          "duration_ms": 0.682,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "length",
+          "duration_ms": 0.698,
+          "expected": 422,
+          "observed": 422,
+          "status": "PASS"
+        },
+        {
+          "case": "quota",
+          "duration_ms": 0.632,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "limited",
+          "duration_ms": 0.541,
+          "expected": 429,
+          "observed": 429,
+          "status": "PASS"
+        },
+        {
+          "case": "isolated",
+          "duration_ms": 0.521,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        },
+        {
+          "case": "recovered",
+          "duration_ms": 5.354,
+          "expected": 200,
+          "observed": 200,
+          "status": "PASS"
+        }
+      ]
+    ]
+  }
+}
