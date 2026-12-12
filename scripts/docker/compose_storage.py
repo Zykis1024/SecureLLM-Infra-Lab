@@ -41,7 +41,7 @@ def export(project, folder, dest=None):
 
 
 def evaluate(project, out):
-    revision = cfg.HISTORY["evaluation"]["source_commit"]
+    revision = cfg.selected()["evaluation"]["source_commit"]
     history = json.loads(Path("experiments/phase-3.4/evaluation-comparison.json").read_text())[
         "hardened"
     ]["results"]

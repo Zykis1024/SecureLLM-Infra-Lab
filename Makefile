@@ -20,6 +20,7 @@ override tasks := version doctor doctor-python doctor-docker diagnose \
   evaluate reproduce integration benchmark verify-fast \
   verify-python verify-docker verify-compose verify clean-dry-run \
   clean
+override tasks += doctor-current doctor-historical build-current up-current-native up-current-hybrid up-current-dual integration-current evaluate-current verify-current verify-historical verify-reproducibility verify-final clean-current
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
@@ -103,3 +104,18 @@ verify: ## Run full acceptance with a JSON report
 #@ Maintenance
 clean-dry-run: ## Preview disposable Python cache files
 clean: ## Remove only eligible local Python bytecode
+
+#@ Current and historical workflows
+doctor-current: ## Validate current release against HEAD and the Engine
+doctor-historical: ## Check pinned historical prerequisites
+build-current: ## Build or reuse a verified three-image set for this checkout
+up-current-native: ## Start local current Native and show the mapped port
+up-current-hybrid: ## Start local current Hybrid and show the mapped port
+up-current-dual: ## Start both current gateways
+integration-current: ## Run paired current Dual HTTP contracts
+evaluate-current: ## Reproduce current offline reports in a temporary volume
+verify-current: ## Verify Python and current images, runtimes and Compose
+verify-historical: ## Explicit alias for pinned acceptance with preflight
+verify-reproducibility: ## Independently rebuild and compare current images
+verify-final: ## Verify current acceptance and independent rebuilds
+clean-current: ## Release only this checkout's current image tags

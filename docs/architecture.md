@@ -1078,3 +1078,183 @@ flowchart TD
 |ADR 136|共享 Docker 主机|全局释放|限定项目资源|不能影响其他工作|保留历史和缓存|磁盘可能增长|报告占用|
 |ADR 137|提交与原始镜像不同|切换固定别名|临时构建独立验证|保留原始证据|可验证新源码|历史 Compose 需要原件|分别记录来源|
 |ADR 138|未来 CI 复用|复制本机命令|分层 verify|保留一致任务语义|便于选择运行器|现有 CI 范围较窄|后续评估平台与预算|
+
+## Phase 3.7 · 容器工程全景
+
+### 35.1 Docker 大阶段总体架构图
+
+```mermaid
+flowchart LR
+ D[Developer] --> M[Makefile] --> O[Operations] --> B[Docker Build]
+ B --> I[Images] --> C[Docker Compose]
+ C --> G[Gateway] --> E[Evidence]
+ C --> V[Evaluation] --> E
+```
+
+### 35.2 Docker 镜像构建流程图
+
+```mermaid
+flowchart TD
+ G[Git Source] --> C[Controlled context]
+ D[Dockerfile] --> C
+ U[uv.lock] --> C
+ C --> B[BuildKit] --> M[Multi-stage]
+ M --> N[Native]
+ M --> H[Hybrid]
+ M --> E[Evaluation]
+```
+
+### 35.3 镜像来源追溯图
+
+```mermaid
+flowchart LR
+ C[Commit] --> T[Git Tree] --> F[Selected files]
+ L[Dependency lock] --> F --> I[Input digest]
+ C --> R[Versioned reference]
+ I --> Q[Check labels]
+ R --> ID[Image ID] --> Q --> V[Runtime verification] --> E[Evidence]
+```
+
+### 35.4 Current 与 Historical 工作流图
+
+```mermaid
+flowchart TD
+ H[Clean HEAD] --> B[build-current] --> R[Local release] --> D[doctor-current]
+ D --> V[verify-current] --> A[Current evidence]
+ P[Phase 3.3 manifest] --> F[Fixed local images] --> K[doctor-historical]
+ K --> W[verify-historical] --> Z[Historical comparison]
+```
+
+### 35.5 Fresh Clone 时序图
+
+```mermaid
+sequenceDiagram
+ participant D as Developer
+ participant G as Git
+ participant M as Makefile
+ participant U as uv
+ participant P as Python Environment
+ participant B as BuildKit
+ participant E as Docker Engine
+ participant C as Docker Compose
+ participant S as Gateway
+ participant A as Acceptance
+ D->>G: Clone
+ D->>M: setup-all
+ M->>U: Sync locked
+ U->>P: Prepare two environments
+ D->>M: build-current
+ M->>B: Stage verified inputs
+ B->>E: Load three images
+ D->>M: up-current-dual
+ M->>C: Apply release
+ C->>S: Start gateways via Engine
+ S-->>M: Health response
+ D->>M: down
+ M->>C: Release manual project
+ D->>M: verify-final
+ M->>A: Run checks and independent builds
+ A-->>D: Summary and exit status
+```
+
+### 35.6 五服务 Compose 拓扑图
+
+```mermaid
+flowchart LR
+ H[Host loopback] --> N[Native Gateway]
+ H --> Y[Hybrid Gateway]
+ subgraph B[Gateway Network]
+ I[Integration Client] --> N
+ I --> Y
+ end
+ E[Evaluation] -->|write| V[(Named Volume)]
+ V -->|read only| R[Evaluation Reader]
+```
+
+### 35.7 Host 与 Container 对照图
+
+```mermaid
+flowchart TD
+ T[Synthetic contract] --> H[Host]
+ T --> D[Container]
+ H --> X[Stable fields]
+ D --> X
+ X --> V[Compare decisions and counters]
+ V --> R[Parity record]
+```
+
+### 35.8 Evaluation 数据流图
+
+```mermaid
+flowchart LR
+ S[Versioned dataset] --> I[Input checks] -->|allowed| M[Mock model] --> O[Output checks]
+ I -->|blocked| A[Evaluation reports]
+ O --> A --> V[(Results volume)] --> R[Reader] --> C[Comparison]
+ H[Historical outcomes] --> C
+```
+
+### 35.9 Resource Lifecycle 状态机
+
+```mermaid
+stateDiagram-v2
+ [*] --> Created
+ Created --> Starting
+ Starting --> Running
+ Running --> Healthy
+ Starting --> Partial
+ Healthy --> Partial
+ Partial --> Recovery
+ Recovery --> Recreate
+ Healthy --> Restart
+ Healthy --> Recreate
+ Restart --> Starting
+ Recreate --> Created
+ Healthy --> Stopping
+ Partial --> Stopping
+ Stopping --> Cleanup
+ Cleanup --> CleanupFailed
+ CleanupFailed --> Recovery
+ Recovery --> Cleanup
+ Cleanup --> [*]
+```
+
+### 35.10 Docker Final Acceptance Flow
+
+```mermaid
+flowchart TD
+ P[Python preflight and quality] --> T[Tests and dataset] --> H[Host reproduction]
+ H --> R[Runtime policy] --> I[Current identity] --> G[Hardened containers]
+ G --> C[Compose and integration] --> V[Evaluation and volume cleanup]
+ V --> B[Independent rebuild and comparison] --> E[Evidence and exit]
+ F[Step or cleanup failure] --> X[Fail and record]
+```
+
+## Phase 3.7 · 决策与取舍
+
+|编号|背景|备选|决策|理由|收益|局限|后果|
+|---|---|---|---|---|---|---|---|
+|ADR 139|分层验收各自成功|沿用单测结论|执行完整串联|组合才体现依赖|暴露跨层错误|耗时较长|保留轻量入口|
+|ADR 140|开发目录已有状态|仅在原目录运行|独立 Git 克隆|验证初次初始化|发现隐式依赖|共享引擎|列明缓存边界|
+|ADR 141|两代镜像并存|统一默认引用|显式选择流程|减少误用|新检出可用|命令增加|文档分别列出|
+|ADR 142|历史固定身份|重建后回填|保留原清单|避免污染对照|结论可追踪|缺件无法复现|单列历史预检|
+|ADR 143|需要定位产物|只记构建时间|保存发布记录|建立输入到输出关系|便于复核|记录可丢失|先查来源|
+|ADR 144|引用可能漂移|按标签运行|核对 ID 和标签|验证实际对象|拒绝错配|依赖本机引擎|手动操作也检查|
+|ADR 145|提交包含非构建文件|只看提交号|同时记输入摘要|区分变化范围|可解释复建|需维护文件选择|逐目标计算|
+|ADR 146|文档不进镜像|跨提交沿用身份|新提交重打来源并复用缓存|准确记录作者版本|减少重复安装|仍需调用构建器|先 down 再更新|
+|ADR 147|多个检出并存|共享 latest|加入提交前缀和批次|隔离引用|回收有边界|标签变长|保存全称|
+|ADR 148|重复依赖下载|总是冷构建|保留缓存挂载|控制本机成本|加快复测|不同于空机器|标记缓存状态|
+|ADR 149|引擎由多人共用|全局清空|对试验指定 no-cache|限制影响|保留他人状态|仍有挂载缓存|限定结论|
+|ADR 150|镜像身份会变化|以 ID 判业务成败|分层报告|元数据也影响摘要|解释差异|不能证明逐字节相同|保留层对照|
+|ADR 151|同锁多平台|仅比锁文件|对比实际包集合|平台选择有差别|看见安装结果|只覆盖清单|区分发行版和 Python|
+|ADR 152|源码可能漏装|只比包|校验目标文件摘要|覆盖应用与配置|发现漏复制|未遍历整盘|说明文件范围|
+|ADR 153|文件相同仍可表现不同|只看镜像|比对请求与评测|覆盖运行条件|验证契约|仅合成输入|保留失败样本编号|
+|ADR 154|环境间存在差异|只验证容器|保留 Host 参照|分离环境因素|有对照组|主机也可能出错|结合固定期望|
+|ADR 155|动态字段变化|逐字比响应|规范化约定字段|过滤时间等噪声|稳定判断|需维护字段表|仍比较决策|
+|ADR 156|评测需要独立依赖|并入网关|单列 evaluation|隔离批处理|可独立验证|多一个目标|单独记录体积|
+|ADR 157|同名产物组成变化|清单只写版本|清单绑定 ID|区分真实对象|可追溯|本地证明|关联批次|
+|ADR 158|验收条目较多|仅文字结论|保存 JSON 矩阵|可逐项读取|便于下游使用|需维护路径|校验引用|
+|ADR 159|构建上下文可能混杂|直接发送目录|独立暂存|限制输入|减少干扰|额外复制|退出清理|
+|ADR 160|验证可能有残留|返回业务结果|清理纳入退出状态|避免污染后续|及时暴露问题|可能需要人工检查|失败留证|
+|ADR 161|手动任务需连续运行|自动接管|锁和归属核对|避免误停|保护使用者|可能拒绝更新|提示先 down|
+|ADR 162|仅有 ARM64 实测|推断多架构|注明实测平台|防止误用|明确适配范围|缺少 AMD64|后续单测平台|
+|ADR 163|准备引入 CI|复制所有本机任务|列出运行器差距|明确依赖和成本|便于分层|尚未远端运行容器|后续独立立项|

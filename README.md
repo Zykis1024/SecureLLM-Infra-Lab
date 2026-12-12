@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 3.6
+**大模型安全网关与云原生工程实验室** · Phase 3.7
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -14,9 +14,42 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |实验性，已合入 main|可选 NeMo IORails 与双模式评测|60 条预标注合成数据，仅验证确定性规则|
 |已验证环境|Docker Desktop 4.102.0、Engine 29.10.1、Compose 5.8.1、Buildx 0.39.0、BuildKit 0.35.1|M5 上 Linux ARM64 两轮各 14 项，Compose 五服务按需编排|
 |已验证应用|Native 与 Hybrid 网关镜像、独立 Evaluation、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
-|计划中|运维入口、交付流水线、Kubernetes、监控、真实推理|见路线图|
+|已验证运维|双环境、当前与历史镜像分离、双轮复建、五服务验收|本机共享引擎和缓存|
+|计划中|交付流水线、Kubernetes、监控、真实推理|见路线图|
 
-## 运维快速开始 · Phase 3.6
+## 新检出快速开始 · Phase 3.7
+
+本机 Apple Silicon、Docker Desktop、Git、GNU Make、Bash、uv 和 Python 3.12。获得仓库读取权限后，使用干净的已提交代码。首次下载需联网。参见[新克隆指南](docs/docker-fresh-clone.md)。
+
+```bash
+git clone https://github.com/Zykis1024/SecureLLM-Infra-Lab.git
+cd SecureLLM-Infra-Lab
+make setup-all
+make doctor-python
+make build-current
+make doctor-current
+make up-current-dual
+make ports
+make health
+make logs TAIL=30
+make down
+```
+
+单网关将启动行替换为 `make up-current-native` 或 `make up-current-hybrid`。浏览器使用 ports 返回的回环地址访问 /docs。当前标签只在本地，切换提交后重新构建。仅运行合成数据。
+
+|下一步|入口|
+|---|---|
+|快速检查或完整 Python 测试|`make verify-fast` 或 `make verify-python`|
+|独立双网关联调与离线评测|`make integration-current` 和 `make evaluate-current`|
+|当前容器验收|`make verify-current`|
+|当前验收加独立复建|`make verify-final`，需要构建来源或缓存|
+|原始镜像复现|`make verify-historical`，需要保留历史镜像|
+|清理当前引用|先 `make down` 再 `make clean-current`|
+|所有 75 个入口|`make help`|
+
+[工程地图](docs/docker-engineering-overview.md) · [工作流选择](docs/docker-workflows.md) · [镜像来源](docs/docker-image-provenance.md) · [供应链](docs/container-supply-chain.md) · [验收矩阵](docs/docker-acceptance-matrix.md) · [故障恢复](docs/docker-recovery.md) · [阶段报告](docs/phase-3-final-report.md)
+
+## 历史镜像与运维入口 · Phase 3.6
 
 在仓库根目录使用 GNU Make、Bash、Git、uv 和 Python 3.12。macOS ARM64 使用本机 Docker Desktop。先完成[工具准备](docs/environment-management.md)。
 
@@ -27,7 +60,7 @@ make doctor-python
 make verify-fast
 ```
 
-新克隆且没有历史镜像时，在干净提交上用 `make dev-check` 独立构建、验证并移除当前源码的三个临时目标。需要 Desktop、基础镜像和依赖来源或缓存。它不会留下历史服务所需的固定标签。`make images` 查看缺项。历史复现与下列常驻服务要求[原始镜像](experiments/phase-3.3/build-manifest.json)和匹配的构建输入，`make build` 在核验成功后返回 REUSED。
+需要一次性试建时，在干净提交上用 `make dev-check` 独立构建、验证并移除当前源码的三个临时目标。需要 Desktop、基础镜像和依赖来源或缓存。它不会留下历史服务所需的固定标签。`make images` 查看缺项。历史复现与下列常驻服务要求[原始镜像](experiments/phase-3.3/build-manifest.json)和匹配的构建输入，`make build` 在核验成功后返回 REUSED。
 
 ```bash
 make doctor
@@ -337,4 +370,4 @@ uv pip check --cache-dir .uv-cache
 
 ## 局限、安全与后续计划
 
-当前支持本机多容器，每个网关只用单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按[容器计划](docs/docker-roadmap.md)开展 3.7 容器化综合验收。
+当前支持本机多容器，每个网关只用单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按 [CI/CD 准备评估](docs/ci-cd-readiness.md)设计自动化检查。

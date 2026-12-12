@@ -91,6 +91,25 @@ TOOLS = {
     "clean-dry-run",
     "shell",
 }
+SERVICES.update({"up-current-native", "up-current-hybrid", "up-current-dual"})
+CURRENT = set(
+    "doctor-current build-current clean-current integration-current "
+    "evaluate-current runtime-current compose-current rebuild-current".split()
+)
+IMAGES.update(CURRENT)
+TOOLS.add("doctor-historical")
+PLANS["verify-historical"] = ["doctor", *PLANS["verify"]]
+PLANS["verify-current"] = [
+    *PYTHON,
+    "runtime-validate",
+    "doctor-current",
+    "runtime-current",
+    "compose-current",
+]
+PLANS["verify-reproducibility"] = ["doctor-current", "rebuild-current"]
+PLANS["verify-final"] = [*PLANS["verify-current"], "rebuild-current"]
+
 PUBLIC = (set(COMMANDS) | set(PLANS) | SERVICES | IMAGES | TOOLS) - set(
-    "sync sync-nemo deps deps-nemo lock makefile shell dataset".split()
+    "sync sync-nemo deps deps-nemo lock makefile shell dataset "
+    "runtime-current compose-current rebuild-current".split()
 )

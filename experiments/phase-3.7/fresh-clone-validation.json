@@ -1,0 +1,599 @@
+{
+  "clean": true,
+  "commands": [
+    {
+      "duration_ms": 7.902,
+      "exit": 0,
+      "make": "help",
+      "steps": []
+    },
+    {
+      "duration_ms": 119.51,
+      "exit": 0,
+      "make": "version",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 51.498,
+          "name": "version",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 17741.878,
+      "exit": 0,
+      "make": "setup-all",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 14589.767,
+          "name": "sync",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 47.293,
+          "name": "deps",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 3021.105,
+          "name": "sync-nemo",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 40.773,
+          "name": "deps-nemo",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 78.196,
+      "exit": 0,
+      "make": "setup-all",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 11.798,
+          "name": "sync",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 7.51,
+          "name": "deps",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 10.484,
+          "name": "sync-nemo",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 8.8,
+          "name": "deps-nemo",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 807.273,
+      "exit": 0,
+      "make": "doctor-python",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 767.315,
+          "name": "doctor-python",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1675.896,
+      "exit": 0,
+      "make": "verify-fast",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 10.077,
+          "name": "lock",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 7.731,
+          "name": "deps",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 15.841,
+          "name": "lint",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 12.458,
+          "name": "format-check",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 75.459,
+          "name": "compile",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 41.355,
+          "name": "shell",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 7.014,
+          "name": "makefile",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 1440.573,
+          "name": "test-ops",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1209.765,
+      "exit": 2,
+      "make": "doctor-current",
+      "steps": [
+        {
+          "code": 3,
+          "duration_ms": 1165.373,
+          "name": "doctor-current",
+          "status": "UNAVAILABLE"
+        }
+      ]
+    },
+    {
+      "duration_ms": 7835.454,
+      "exit": 0,
+      "make": "build-current",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 7790.034,
+          "name": "build-current",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1054.953,
+      "exit": 0,
+      "make": "build-current",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1003.799,
+          "name": "build-current",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1012.331,
+      "exit": 0,
+      "make": "doctor-current",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 963.249,
+          "name": "doctor-current",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 7016.246,
+      "exit": 0,
+      "make": "up-current-native",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 6961.807,
+          "name": "up-current-native",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1262.614,
+      "exit": 0,
+      "make": "status",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1209.92,
+          "name": "status",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1292.749,
+      "exit": 0,
+      "make": "ports",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1239.711,
+          "name": "ports",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1466.503,
+      "exit": 0,
+      "make": "health",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1410.445,
+          "name": "health",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1805.422,
+      "exit": 0,
+      "make": "down",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1747.003,
+          "name": "down",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 8066.609,
+      "exit": 0,
+      "make": "up-current-hybrid",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 8010.478,
+          "name": "up-current-hybrid",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1238.854,
+      "exit": 0,
+      "make": "status",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1185.711,
+          "name": "status",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1282.732,
+      "exit": 0,
+      "make": "ports",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1220.729,
+          "name": "ports",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1277.902,
+      "exit": 0,
+      "make": "health",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1225.542,
+          "name": "health",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1809.338,
+      "exit": 0,
+      "make": "down",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1756.209,
+          "name": "down",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 11148.792,
+      "exit": 0,
+      "make": "up-current-dual",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 11095.261,
+          "name": "up-current-dual",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1389.637,
+      "exit": 0,
+      "make": "status",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1333.27,
+          "name": "status",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1284.616,
+      "exit": 0,
+      "make": "ports",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1228.612,
+          "name": "ports",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1358.117,
+      "exit": 0,
+      "make": "health",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1296.092,
+          "name": "health",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1309.063,
+      "exit": 0,
+      "make": "logs",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1253.697,
+          "name": "logs",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 4335.406,
+      "exit": 0,
+      "make": "stats",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 4255.415,
+          "name": "stats",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 5513.293,
+      "exit": 0,
+      "make": "restart",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 5456.876,
+          "name": "restart",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1446.542,
+      "exit": 0,
+      "make": "health",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1393.462,
+          "name": "health",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 12730.428,
+      "exit": 0,
+      "make": "recreate",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 12677.615,
+          "name": "recreate",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1394.037,
+      "exit": 0,
+      "make": "health",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1336.579,
+          "name": "health",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 837.251,
+      "exit": 2,
+      "make": "clean-current",
+      "steps": [
+        {
+          "code": 4,
+          "duration_ms": 791.799,
+          "name": "clean-current",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "duration_ms": 1857.227,
+      "exit": 0,
+      "make": "down",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 1804.588,
+          "name": "down",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "duration_ms": 295296.243,
+      "exit": 0,
+      "make": "verify-current",
+      "steps": [
+        {
+          "code": 0,
+          "duration_ms": 42.083,
+          "name": "lock",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 13.487,
+          "name": "deps",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 29.207,
+          "name": "lint",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 8.257,
+          "name": "format-check",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 24.237,
+          "name": "compile",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 40.323,
+          "name": "shell",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 6.998,
+          "name": "makefile",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 21.579,
+          "name": "deps-nemo",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 16649.155,
+          "name": "test",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 19679.369,
+          "name": "test-enhanced",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 201.147,
+          "name": "dataset",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 163.884,
+          "name": "reproduce",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 518.278,
+          "name": "runtime-validate",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 1223.967,
+          "name": "doctor-current",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 72830.4,
+          "name": "runtime-current",
+          "status": "PASS"
+        },
+        {
+          "code": 0,
+          "duration_ms": 183754.474,
+          "name": "compose-current",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-12T20:10:44.990025+00:00",
+  "local_clone": true,
+  "revision": "97c30715346a28a52b65349f8405f404ebde2b15",
+  "tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f"
+}

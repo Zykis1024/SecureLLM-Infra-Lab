@@ -7,9 +7,9 @@ from time import monotonic
 
 import httpx
 
+from scripts.docker import catalog, runtime
 from scripts.docker import compose_config as cfg
 from scripts.docker import compose_gateway as gateway
-from scripts.docker import runtime
 from scripts.docker.compose import MANUAL
 from scripts.docker.compose_project import Project
 
@@ -27,6 +27,32 @@ LABELS = {
 }
 
 
+def manager():
+    if catalog.active():
+        return "current-" + cfg.selected()["native"]["versioned_reference"].rsplit("-", 1)[1]
+    return "ops-v1"
+
+
+def dispatch(ctx, op, tail):
+    """New launches select explicitly. Read/stop operations follow the manual record."""
+    from . import release
+
+    selected = op.startswith("up-current-")
+    if not op.startswith("up") and safe(MANUAL).is_file():
+        try:
+            saved = json.loads(MANUAL.read_text())
+            selected = isinstance(saved, dict) and str(saved.get("manager")).startswith(
+                "current-"
+            )
+        except (ValueError, OSError):
+            raise Failure(4, "Unreadable manual state") from None
+    if not selected:
+        return manage(ctx, op, tail)
+    data = release.read(ctx, False) if op == "down" else release.resolve(ctx)
+    with catalog.select(data["images"], cfg.PROFILES, cfg.target):
+        return manage(ctx, op.replace("up-current-", "up-"), tail)
+
+
 def current(ctx):
     safe(MANUAL)
     if not MANUAL.exists():
@@ -35,7 +61,7 @@ def current(ctx):
         data = json.loads(MANUAL.read_text())
         if (
             set(data) != {"run", "selection", "manager", "context"}
-            or data["manager"] != "ops-v1"
+            or data["manager"] != manager()
         ):
             raise ValueError
         if (
@@ -100,7 +126,7 @@ def inventory(p):
             and labels.get(cfg.LABEL) == p.name,
             "Unexpected project member",
         )
-        ref = cfg.HISTORY[cfg.target(name)]
+        ref = cfg.selected()[cfg.target(name)]
         require(image == ref["image_id"], "Unexpected gateway image")
         require(
             state
@@ -197,7 +223,7 @@ def activate(ctx, selection):
     p = Project(ctx, cfg.modes(selection))
     p.assert_fresh()
     require(not MANUAL.exists(), "Manual state changed")
-    atomic(MANUAL, dict(run=p.run_id, selection=selection, manager="ops-v1", context=ctx))
+    atomic(MANUAL, dict(run=p.run_id, selection=selection, manager=manager(), context=ctx))
     try:
         services = gateway.start_services(p, selection)
         for name, row in services.items():
@@ -240,7 +266,7 @@ def change(p, rows, op):
 
 
 def manage(ctx, op, tail):
-    cfg.source()
+    cfg.source(check_inputs=False) if op == "down" and catalog.active() else cfg.source()
     p = current(ctx)
     if op.startswith("up"):
         selection = op.partition("-")[2] or "native"

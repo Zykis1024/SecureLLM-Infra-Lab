@@ -75,3 +75,7 @@ PASS 表示断言通过，BLOCKED 表示前置条件未满足（退出 2），FA
 ## 统一运维入口
 
 根目录 make help 列出目标。[操作手册](../../docs/operations-runbook.md)区分独立构建与历史复现。旧手动项目请继续用原始 compose.sh status 与 down 管理。不要用两个启动器同时操作同一项目。
+
+## 当前镜像选择
+
+catalog.py 临时传入已核验的镜像集合，退出后恢复。独立脚本仍走历史选择，日常请从[当前工作流](../../docs/docker-workflows.md)开始。

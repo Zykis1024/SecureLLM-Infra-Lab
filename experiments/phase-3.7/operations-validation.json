@@ -1,0 +1,1185 @@
+{
+  "evaluation": {
+    "cleaned": true,
+    "dns": 0,
+    "evidence": "2dc49a4064344e1c8040878891607d5c",
+    "http_matches": 0,
+    "projects": 1,
+    "release": "34aacac761d04c7783018b49b6ff1901",
+    "reproduced": true
+  },
+  "integration": {
+    "cleaned": true,
+    "dns": 4,
+    "evidence": "810bc465a7a042ab9b12bce2c228e738",
+    "http_matches": 92,
+    "projects": 2,
+    "release": "34aacac761d04c7783018b49b6ff1901",
+    "reproduced": false
+  },
+  "make": {
+    "default": "help",
+    "dry_run": 75,
+    "phony": 75,
+    "tasks": {
+      "benchmark": "Measure three local topologies",
+      "build": "Validate and reuse the three historical images",
+      "build-current": "Build or reuse a verified three-image set for this checkout",
+      "build-evaluation": "Validate and reuse historical Evaluation",
+      "build-hybrid": "Validate and reuse historical Hybrid",
+      "build-native": "Validate and reuse historical Native",
+      "check": "Check lock, dependencies, Ruff, Python and shell",
+      "clean": "Remove only eligible local Python bytecode",
+      "clean-current": "Release only this checkout's current image tags",
+      "clean-dry-run": "Preview disposable Python cache files",
+      "compile": "Compile project modules",
+      "compose-validate": "Check Compose configuration and profiles",
+      "dev-check": "Build and test current HEAD under temporary tags",
+      "diagnose": "Check environment and managed state",
+      "doctor": "Report Python and Docker prerequisites",
+      "doctor-current": "Validate current release against HEAD and the Engine",
+      "doctor-docker": "Check local Desktop, tools and images",
+      "doctor-historical": "Check pinned historical prerequisites",
+      "doctor-python": "Check the two Python environments",
+      "down": "Remove the managed manual project",
+      "evaluate": "Run offline paired evaluation and export",
+      "evaluate-current": "Reproduce current offline reports in a temporary volume",
+      "format": "Apply formatting to project Python files",
+      "format-check": "Check formatting",
+      "health": "Check HTTP and Docker health",
+      "help": "List tasks (default)",
+      "images": "List project image identities and availability",
+      "inspect": "Probe all pinned images",
+      "inspect-evaluation": "Probe Evaluation",
+      "inspect-hybrid": "Probe Hybrid",
+      "inspect-native": "Probe Native",
+      "integration": "Run two rounds of dual gateway HTTP contracts",
+      "integration-current": "Run paired current Dual HTTP contracts",
+      "lint": "Run Ruff checks",
+      "logs": "Show only sanitized event summaries (TAIL=1..200)",
+      "ports": "Show current loopback API URLs",
+      "recreate": "Replace managed gateways and rotate synthetic identities",
+      "reproduce": "Compare archived paired results",
+      "restart": "Restart managed gateways",
+      "runtime-inspect": "Inspect hardened runtimes",
+      "runtime-test": "Test all hardened profiles",
+      "runtime-test-evaluation": "Test hardened Evaluation",
+      "runtime-test-hybrid": "Test hardened Hybrid",
+      "runtime-test-native": "Test hardened Native",
+      "runtime-validate": "Validate local runtime policy",
+      "setup": "Sync locked default environment",
+      "setup-all": "Prepare both virtual environments",
+      "setup-nemo": "Sync locked NeMo environment",
+      "smoke": "Run infrastructure smoke checks",
+      "stats": "Sample service CPU, memory, PIDs and IO",
+      "status": "Show managed service states and endpoints",
+      "test": "Run default tests",
+      "test-all": "Run default and enhanced suites",
+      "test-compose": "Run offline Compose tests",
+      "test-docker": "Run historical offline Docker tests",
+      "test-enhanced": "Run enhanced tests and integrations",
+      "test-nemo": "Run real SDK tests",
+      "test-ops": "Run offline operations tests",
+      "up": "Start Native",
+      "up-current-dual": "Start both current gateways",
+      "up-current-hybrid": "Start local current Hybrid and show the mapped port",
+      "up-current-native": "Start local current Native and show the mapped port",
+      "up-dual": "Start both gateways",
+      "up-hybrid": "Start Hybrid",
+      "up-native": "Start Native",
+      "verify": "Run full acceptance with a JSON report",
+      "verify-compose": "Run the full ten-project Compose suite",
+      "verify-current": "Verify Python and current images, runtimes and Compose",
+      "verify-docker": "Run real infrastructure and hardened checks",
+      "verify-fast": "Run quality and operations tests without Docker",
+      "verify-final": "Verify current acceptance and independent rebuilds",
+      "verify-historical": "Explicit alias for pinned acceptance with preflight",
+      "verify-python": "Check both environments and all Python tests",
+      "verify-reproducibility": "Independently rebuild and compare current images",
+      "version": "Show project and tool versions"
+    }
+  },
+  "manual": [
+    {
+      "network": "securellm-p35-5d5e68aa7e4548bd8206eab044388b3a_gateway-network",
+      "operation": "status",
+      "project": "securellm-p35-5d5e68aa7e4548bd8206eab044388b3a",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "ad9f257b4d1f655467efb6f67180fefc0e6a7ea179140466d41eb872f871b2e6",
+          "health": "healthy",
+          "image": "securellm-gateway:current-native-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T20:11:18.198718383Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49182"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-5d5e68aa7e4548bd8206eab044388b3a_gateway-network",
+      "operation": "health",
+      "project": "securellm-p35-5d5e68aa7e4548bd8206eab044388b3a",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "ad9f257b4d1f655467efb6f67180fefc0e6a7ea179140466d41eb872f871b2e6",
+          "health": "healthy",
+          "http_ms": 30.84,
+          "http_ok": true,
+          "image": "securellm-gateway:current-native-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T20:11:18.198718383Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49182"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-3c556b2c8d574883b00d71e3b2ca0e4e_gateway-network",
+      "operation": "status",
+      "project": "securellm-p35-3c556b2c8d574883b00d71e3b2ca0e4e",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "04652d107fe51fc88aef74b98c5fb3029be8fafa82c991aaa9ac4dd0901540ad",
+          "health": "healthy",
+          "image": "securellm-gateway:current-hybrid-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T20:11:31.109292292Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49274"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-3c556b2c8d574883b00d71e3b2ca0e4e_gateway-network",
+      "operation": "health",
+      "project": "securellm-p35-3c556b2c8d574883b00d71e3b2ca0e4e",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "04652d107fe51fc88aef74b98c5fb3029be8fafa82c991aaa9ac4dd0901540ad",
+          "health": "healthy",
+          "http_ms": 31.597,
+          "http_ok": true,
+          "image": "securellm-gateway:current-hybrid-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T20:11:31.109292292Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49274"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c_gateway-network",
+      "operation": "status",
+      "project": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "c1f0aea0759d20ae03eeaba063b93881eb90a028759f3d8870923902bf9ef249",
+          "health": "healthy",
+          "image": "securellm-gateway:current-hybrid-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T20:11:44.851879548Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49355"
+        },
+        {
+          "container": "e2affc45c8411dd49b35ee4f2e93328244cde9edea8d95d033999ebeef02f915",
+          "health": "healthy",
+          "image": "securellm-gateway:current-native-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T20:11:44.804361173Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49354"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c_gateway-network",
+      "operation": "health",
+      "project": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "c1f0aea0759d20ae03eeaba063b93881eb90a028759f3d8870923902bf9ef249",
+          "health": "healthy",
+          "http_ms": 37.916,
+          "http_ok": true,
+          "image": "securellm-gateway:current-hybrid-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T20:11:44.851879548Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49355"
+        },
+        {
+          "container": "e2affc45c8411dd49b35ee4f2e93328244cde9edea8d95d033999ebeef02f915",
+          "health": "healthy",
+          "http_ms": 4.38,
+          "http_ok": true,
+          "image": "securellm-gateway:current-native-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T20:11:44.804361173Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49354"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c_gateway-network",
+      "operation": "stats",
+      "project": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "c1f0aea0759d20ae03eeaba063b93881eb90a028759f3d8870923902bf9ef249",
+          "health": "healthy",
+          "image": "securellm-gateway:current-hybrid-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T20:11:44.851879548Z",
+          "state": "running",
+          "stats": {
+            "block_read_bytes": 0,
+            "block_write_bytes": 0,
+            "cpu_percent": 0.24,
+            "memory_limit_bytes": 1073741824,
+            "memory_percent": 6.893,
+            "memory_usage_bytes": 74008494,
+            "network_rx_bytes": 22300,
+            "network_tx_bytes": 23600,
+            "observation_stage": "snapshot",
+            "pids": 2,
+            "run_id": "c0c49ced8fe240d5a00560bb59cc149c"
+          },
+          "url": "http://127.0.0.1:49355"
+        },
+        {
+          "container": "e2affc45c8411dd49b35ee4f2e93328244cde9edea8d95d033999ebeef02f915",
+          "health": "healthy",
+          "image": "securellm-gateway:current-native-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T20:11:44.804361173Z",
+          "state": "running",
+          "stats": {
+            "block_read_bytes": 0,
+            "block_write_bytes": 0,
+            "cpu_percent": 0.29,
+            "memory_limit_bytes": 1073741824,
+            "memory_percent": 4.087,
+            "memory_usage_bytes": 43882906,
+            "network_rx_bytes": 20800,
+            "network_tx_bytes": 22200,
+            "observation_stage": "snapshot",
+            "pids": 2,
+            "run_id": "c0c49ced8fe240d5a00560bb59cc149c"
+          },
+          "url": "http://127.0.0.1:49354"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c_gateway-network",
+      "operation": "restart",
+      "project": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "c1f0aea0759d20ae03eeaba063b93881eb90a028759f3d8870923902bf9ef249",
+          "health": "healthy",
+          "http_ms": 4.795,
+          "http_ok": true,
+          "image": "securellm-gateway:current-hybrid-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T20:12:06.057148419Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49456"
+        },
+        {
+          "container": "e2affc45c8411dd49b35ee4f2e93328244cde9edea8d95d033999ebeef02f915",
+          "health": "healthy",
+          "http_ms": 3.088,
+          "http_ok": true,
+          "image": "securellm-gateway:current-native-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T20:12:05.980348419Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49455"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c_gateway-network",
+      "operation": "health",
+      "project": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "c1f0aea0759d20ae03eeaba063b93881eb90a028759f3d8870923902bf9ef249",
+          "health": "healthy",
+          "http_ms": 30.957,
+          "http_ok": true,
+          "image": "securellm-gateway:current-hybrid-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T20:12:06.057148419Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49456"
+        },
+        {
+          "container": "e2affc45c8411dd49b35ee4f2e93328244cde9edea8d95d033999ebeef02f915",
+          "health": "healthy",
+          "http_ms": 3.441,
+          "http_ok": true,
+          "image": "securellm-gateway:current-native-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T20:12:05.980348419Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49455"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c_gateway-network",
+      "operation": "recreate",
+      "project": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "45d1afabbb0632c8ffd4c20f432791d387cee0fbdbbf22834daf9dbd5a07f488",
+          "health": "healthy",
+          "http_ms": 3.88,
+          "http_ok": true,
+          "image": "securellm-gateway:current-hybrid-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T20:12:13.146171381Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49504"
+        },
+        {
+          "container": "d15d5d48c8894193b3b3d508914005f1c0dc55a7d9822ba4c0965781f35dbdf5",
+          "health": "healthy",
+          "http_ms": 3.199,
+          "http_ok": true,
+          "image": "securellm-gateway:current-native-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T20:12:13.100736506Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49503"
+        }
+      ]
+    },
+    {
+      "network": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c_gateway-network",
+      "operation": "health",
+      "project": "securellm-p35-c0c49ced8fe240d5a00560bb59cc149c",
+      "project_state": "HEALTHY",
+      "services": [
+        {
+          "container": "45d1afabbb0632c8ffd4c20f432791d387cee0fbdbbf22834daf9dbd5a07f488",
+          "health": "healthy",
+          "http_ms": 36.262,
+          "http_ok": true,
+          "image": "securellm-gateway:current-hybrid-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "hybrid",
+          "service": "gateway-hybrid",
+          "started_at": "2026-12-12T20:12:13.146171381Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49504"
+        },
+        {
+          "container": "d15d5d48c8894193b3b3d508914005f1c0dc55a7d9822ba4c0965781f35dbdf5",
+          "health": "healthy",
+          "http_ms": 3.156,
+          "http_ok": true,
+          "image": "securellm-gateway:current-native-97c30715346a-007adfc449154e6b9b0b334fcbf4829b",
+          "internal_port": 8000,
+          "profile": "native",
+          "service": "gateway-native",
+          "started_at": "2026-12-12T20:12:13.100736506Z",
+          "state": "running",
+          "url": "http://127.0.0.1:49503"
+        }
+      ]
+    }
+  ],
+  "no_project": {
+    "clean": true,
+    "commands": [
+      {
+        "duration_ms": 889.535,
+        "exit": 0,
+        "make": "doctor-current",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 844.502,
+            "name": "doctor-current",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 728.076,
+        "exit": 0,
+        "make": "status",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 677.317,
+            "name": "status",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 721.075,
+        "exit": 2,
+        "make": "ports",
+        "steps": [
+          {
+            "code": 5,
+            "duration_ms": 670.003,
+            "name": "ports",
+            "status": "FAIL"
+          }
+        ]
+      }
+    ],
+    "created_at": "2026-12-12T20:38:25.733480+00:00",
+    "local_clone": false,
+    "revision": "97c30715346a28a52b65349f8405f404ebde2b15",
+    "tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f"
+  },
+  "suites": {
+    "clean": true,
+    "commands": [
+      {
+        "duration_ms": 948.569,
+        "exit": 0,
+        "make": "doctor-current",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 899.964,
+            "name": "doctor-current",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 12618.292,
+        "exit": 0,
+        "make": "up-current-dual",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 12562.293,
+            "name": "up-current-dual",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1052.321,
+        "exit": 0,
+        "make": "status",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1002.14,
+            "name": "status",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1061.107,
+        "exit": 0,
+        "make": "ports",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1009.63,
+            "name": "ports",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1071.864,
+        "exit": 0,
+        "make": "health",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1022.049,
+            "name": "health",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 4964.013,
+        "exit": 0,
+        "make": "restart",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 4913.186,
+            "name": "restart",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1113.613,
+        "exit": 0,
+        "make": "health",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1060.826,
+            "name": "health",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 11389.934,
+        "exit": 0,
+        "make": "recreate",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 11337.732,
+            "name": "recreate",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1095.436,
+        "exit": 0,
+        "make": "health",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1043.176,
+            "name": "health",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1595.329,
+        "exit": 0,
+        "make": "down",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1542.112,
+            "name": "down",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 32273.13,
+        "exit": 0,
+        "make": "verify-python",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 42.925,
+            "name": "lock",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 15.002,
+            "name": "deps",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 30.328,
+            "name": "lint",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 10.336,
+            "name": "format-check",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 25.06,
+            "name": "compile",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 42.288,
+            "name": "shell",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 7.234,
+            "name": "makefile",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 30.935,
+            "name": "deps-nemo",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 15243.943,
+            "name": "test",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 16487.041,
+            "name": "test-enhanced",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 134.678,
+            "name": "dataset",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 145.409,
+            "name": "reproduce",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 95124.368,
+        "exit": 0,
+        "make": "verify-docker",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 102.154,
+            "name": "runtime-validate",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 13409.543,
+            "name": "smoke",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 4497.759,
+            "name": "inspect",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 77041.319,
+            "name": "runtime-test",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 175942.542,
+        "exit": 0,
+        "make": "verify-compose",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 175880.809,
+            "name": "verify-compose",
+            "status": "PASS"
+          }
+        ]
+      }
+    ],
+    "created_at": "2026-12-12T20:38:34.700033+00:00",
+    "local_clone": false,
+    "revision": "97c30715346a28a52b65349f8405f404ebde2b15",
+    "tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f"
+  },
+  "supplement": {
+    "clean": true,
+    "commands": [
+      {
+        "duration_ms": 213.868,
+        "exit": 0,
+        "make": "check",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 41.799,
+            "name": "lock",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 18.146,
+            "name": "deps",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 30.223,
+            "name": "lint",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 8.648,
+            "name": "format-check",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 28.699,
+            "name": "compile",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 41.23,
+            "name": "shell",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 7.435,
+            "name": "makefile",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1590.21,
+        "exit": 0,
+        "make": "test-nemo",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1557.41,
+            "name": "test-nemo",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1193.158,
+        "exit": 0,
+        "make": "test-ops",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1158.845,
+            "name": "test-ops",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 12714.545,
+        "exit": 0,
+        "make": "test-docker",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 12677.623,
+            "name": "test-docker",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1070.313,
+        "exit": 0,
+        "make": "test-compose",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1003.826,
+            "name": "test-compose",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 58232.08,
+        "exit": 0,
+        "make": "integration-current",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 58142.964,
+            "name": "integration-current",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 13151.861,
+        "exit": 0,
+        "make": "evaluate-current",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 13092.039,
+            "name": "evaluate-current",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 7331.844,
+        "exit": 0,
+        "make": "up-current-native",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 7265.608,
+            "name": "up-current-native",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1090.644,
+        "exit": 0,
+        "make": "health",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1038.113,
+            "name": "health",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1611.725,
+        "exit": 0,
+        "make": "down",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1558.51,
+            "name": "down",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 7945.347,
+        "exit": 0,
+        "make": "up-current-hybrid",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 7890.323,
+            "name": "up-current-hybrid",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1084.994,
+        "exit": 0,
+        "make": "health",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1028.898,
+            "name": "health",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1672.786,
+        "exit": 0,
+        "make": "down",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1616.366,
+            "name": "down",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 6818.917,
+        "exit": 0,
+        "make": "up-current-native",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 6759.788,
+            "name": "up-current-native",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1374.67,
+        "exit": 0,
+        "make": "health",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1310.877,
+            "name": "health",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1590.611,
+        "exit": 0,
+        "make": "down",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1530.539,
+            "name": "down",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 8074.511,
+        "exit": 0,
+        "make": "up-current-hybrid",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 8012.15,
+            "name": "up-current-hybrid",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1182.68,
+        "exit": 0,
+        "make": "health",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1119.945,
+            "name": "health",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1674.784,
+        "exit": 0,
+        "make": "down",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1616.966,
+            "name": "down",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 12213.218,
+        "exit": 0,
+        "make": "up-current-dual",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 12157.733,
+            "name": "up-current-dual",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1054.378,
+        "exit": 0,
+        "make": "status",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1004.779,
+            "name": "status",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1069.206,
+        "exit": 0,
+        "make": "ports",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1019.698,
+            "name": "ports",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1088.192,
+        "exit": 0,
+        "make": "health",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1037.029,
+            "name": "health",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1104.422,
+        "exit": 0,
+        "make": "logs TAIL=30",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1053.964,
+            "name": "logs",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 4122.377,
+        "exit": 0,
+        "make": "stats",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 4071.63,
+            "name": "stats",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 5312.507,
+        "exit": 0,
+        "make": "restart",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 5257.523,
+            "name": "restart",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1124.907,
+        "exit": 0,
+        "make": "health",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1071.882,
+            "name": "health",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 11707.902,
+        "exit": 0,
+        "make": "recreate",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 11650.548,
+            "name": "recreate",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1213.686,
+        "exit": 0,
+        "make": "health",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1157.306,
+            "name": "health",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 1718.291,
+        "exit": 0,
+        "make": "down",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1658.518,
+            "name": "down",
+            "status": "PASS"
+          }
+        ]
+      }
+    ],
+    "created_at": "2026-12-12T20:35:27.695042+00:00",
+    "local_clone": false,
+    "revision": "97c30715346a28a52b65349f8405f404ebde2b15",
+    "tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f"
+  }
+}

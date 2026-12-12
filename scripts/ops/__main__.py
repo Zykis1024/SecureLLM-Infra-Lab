@@ -7,6 +7,7 @@ import re
 import signal
 import subprocess
 import sys
+import traceback
 from contextlib import nullcontext, redirect_stderr, redirect_stdout
 from datetime import UTC, datetime
 from pathlib import Path
@@ -87,12 +88,16 @@ def dispatch(name, tail):
         return cleanup(name == "clean")
     if name in tasks.SERVICES | tasks.IMAGES:
         ctx, _ = env.docker()
+        if name in tasks.CURRENT:
+            from .release import operate
+
+            return operate(ctx, name)
         if name in tasks.IMAGES:
             return env.images(ctx, name)
-        from .services import manage
+        from .services import dispatch as manage
 
         return manage(ctx, name, tail)
-    return env.doctor(name)
+    return env.doctor("doctor" if name == "doctor-historical" else name)
 
 
 def check(name, tail):
@@ -111,6 +116,10 @@ def check(name, tail):
         record.update(
             code=6,
             error=type(exc).__name__,
+            location=[
+                f"{Path(f.filename).name}:{f.lineno}"
+                for f in traceback.extract_tb(exc.__traceback__)[-4:]
+            ],
             hint="Check setup-all, doctor and managed resource ownership.",
         )
     record["duration_ms"] = elapsed(start)
@@ -129,7 +138,7 @@ def run(op, as_json=False):
     checks = []
     data = dict(
         schema_version=1,
-        phase="3.6",
+        phase="3.7",
         operation=op,
         run_id=uuid4().hex,
         started_at=now(),
@@ -137,10 +146,15 @@ def run(op, as_json=False):
     )
     if op.startswith("verify"):
         data.update(
+            source_tree=execute(["git", "rev-parse", "HEAD^{tree}"]),
             source_commit=execute(["git", "rev-parse", "HEAD"]),
             working_tree_clean=not execute(["git", "status", "--porcelain"]),
         )
-    exclusive = op in tasks.SERVICES or op in (
+    exclusive = op in tasks.SERVICES | tasks.CURRENT | {
+        "verify-current",
+        "verify-final",
+        "verify-reproducibility",
+    } or op in (
         "clean",
         "setup",
         "setup-nemo",
@@ -151,7 +165,11 @@ def run(op, as_json=False):
         for name in tasks.PLANS.get(op, [op]):
             if not as_json:
                 print("[RUN]", name, flush=True)
-            if name in ("deps", "deps-nemo") and any(
+            if name in {"runtime-current", "compose-current", "rebuild-current"} and any(
+                c["name"] == "doctor-current" and c["code"] for c in checks
+            ):
+                row = dict(name=name, status="SKIP", code=0, hint="Current release unavailable")
+            elif name in ("deps", "deps-nemo") and any(
                 c["name"] == ("sync" if name == "deps" else "sync-nemo") and c["code"]
                 for c in checks
             ):
@@ -173,7 +191,13 @@ def run(op, as_json=False):
         },
     )
     if op.startswith("verify"):
-        dest = OUT / data["run_id"] / "summary.json"
+        folder = (
+            Path("artifacts/phase-3.7")
+            if op
+            in {"verify-current", "verify-reproducibility", "verify-final", "verify-historical"}
+            else OUT
+        )
+        dest = folder / data["run_id"] / "summary.json"
         atomic(dest, data)
         if not as_json:
             print("Evidence", dest)

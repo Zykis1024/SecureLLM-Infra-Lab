@@ -18,3 +18,7 @@ Native 仅执行本地规则，Hybrid 额外运行 NeMo IORails。两者都是�
 客户端可能只测一个目标。静态依赖两个网关会改变单服务实验。启动器先按选择创建实例，核对身份和实际就绪，再定向执行一次性任务，使用 `run -T --no-deps`。容器没有 Docker 控制接口。宿主读取网关审计，核对请求分组和预期判定。评测与两个服务均无启动依赖。
 
 [运行策略](../config/docker/runtime.yaml)提供预算和权限基准。YAML 复用公共字段，宿主比较解析结果、Engine 记录和可观测进程字段。详见[运行配置](docker-compose-runtime.md)与[设计记录](architecture.md)。
+
+## Phase 3.7
+
+Current 将临时镜像声明作为第二份 Compose 文件传入。三种辅助角色使用 Evaluation 镜像。直接容器对照写入当前 Compose 运行目录。 参见[工作流选择](docker-workflows.md)。

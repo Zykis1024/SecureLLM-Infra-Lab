@@ -1,0 +1,22 @@
+{
+  "clean": {
+    "cleaned": 10,
+    "evidence": "d288f18ec73b4d5a901f28e3604ad0bc",
+    "projects": 10
+  },
+  "first": {
+    "cleaned": 10,
+    "evidence": "44f419d87e7a4145b263b311185d3ee9",
+    "projects": 10
+  },
+  "pinned": {
+    "cleaned": 10,
+    "evidence": "8487138743fb46dc9c3fb35fc9355237",
+    "projects": 10
+  },
+  "repeat": {
+    "cleaned": 10,
+    "evidence": "f8cb792003aa4a07a3e161c49b32ea1d",
+    "projects": 10
+  }
+}

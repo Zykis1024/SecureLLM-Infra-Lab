@@ -1,0 +1,12 @@
+{
+  "existing": "Ubuntu 24.04 + Python 3.12 default tests, lint, format and compile",
+  "ready": "Plan phased CI",
+  "reference": "docs/ci-cd-readiness.md",
+  "unverified": [
+    "Linux Docker context",
+    "amd64",
+    "cold runner",
+    "registry publication",
+    "deployment"
+  ]
+}

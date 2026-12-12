@@ -1,0 +1,152 @@
+{
+  "compose": {
+    "cleaned": true,
+    "dns": 11,
+    "evidence": "8487138743fb46dc9c3fb35fc9355237",
+    "http_matches": 184,
+    "projects": 10,
+    "reproduced": true
+  },
+  "images": {
+    "evaluation": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+    "hybrid": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+    "native": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e"
+  },
+  "workflow": {
+    "clean": true,
+    "commands": [
+      {
+        "duration_ms": 1665.267,
+        "exit": 0,
+        "make": "doctor-historical",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 1612.381,
+            "name": "doctor-historical",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "duration_ms": 310418.326,
+        "exit": 0,
+        "make": "verify-historical",
+        "steps": [
+          {
+            "code": 0,
+            "duration_ms": 952.177,
+            "name": "doctor",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 12.201,
+            "name": "lock",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 8.61,
+            "name": "deps",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 24.661,
+            "name": "lint",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 9.224,
+            "name": "format-check",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 26.365,
+            "name": "compile",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 43.428,
+            "name": "shell",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 7.429,
+            "name": "makefile",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 10.164,
+            "name": "deps-nemo",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 16469.563,
+            "name": "test",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 16521.4,
+            "name": "test-enhanced",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 169.605,
+            "name": "dataset",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 141.276,
+            "name": "reproduce",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 112.811,
+            "name": "runtime-validate",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 14007.84,
+            "name": "smoke",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 4404.048,
+            "name": "inspect",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 74137.194,
+            "name": "runtime-test",
+            "status": "PASS"
+          },
+          {
+            "code": 0,
+            "duration_ms": 183283.377,
+            "name": "verify-compose",
+            "status": "PASS"
+          }
+        ]
+      }
+    ],
+    "created_at": "2026-12-12T20:30:15.520727+00:00",
+    "local_clone": false,
+    "revision": "97c30715346a28a52b65349f8405f404ebde2b15",
+    "tree": "90694a2c20014ac5ee95bfe890b94e5ddea57d7f"
+  }
+}

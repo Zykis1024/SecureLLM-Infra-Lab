@@ -14,3 +14,7 @@
 `make verify-fast` 无需启动 Docker。改动 NeMo 时应补 `make test-enhanced`。环境异常先看 `make doctor-python` 的 missing 字段，服务异常先看 `make status`。重复启动同一模式会重新核验，切换模式需显式关闭。
 
 代价也很具体。任务表、帮助、运行状态协议和回归用例要共同维护。在 [入口测试](../tests/test_operations.py) 里核对帮助与分派器的目标集合。评估操作耗时请读[测量边界](operations-benchmarks.md)，命令减少不等于程序变快。
+
+## Phase 3.7
+
+从[新克隆](docker-fresh-clone.md)开始。已有 62 个目标保留，新增 13 个当前与复现入口。 参见[工作流选择](docker-workflows.md)。

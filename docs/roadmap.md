@@ -17,6 +17,7 @@
 |3.4|[容器运行安全](phase-3.4-report.md)|[PR #11](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/11) · 三目标双配置验证通过|工具 2f53b76 · 归档 f4210d3 · 合并 c70f727|
 |3.5|[Docker Compose](phase-3.5-report.md)|[PR #12](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/12) · ARM64 多服务与离线持久化通过|工具 6e757f6 · 归档 d4ec116|
 |3.6|[运维自动化](phase-3.6-report.md)|[PR #14](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/14) · [验收数据](../experiments/phase-3.6/) · ARM64 本地通过|工具 53bbe56 · 引导修复 4450bd9|
+|3.7|[容器综合验收](phase-3.7-report.md)|当前检出、历史复现与双轮综合验收通过|[PR #15](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/15) · 工具 97c3071|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
@@ -24,7 +25,6 @@
 
 |阶段|工作|验收方向|
 |---|---|---|
-|3.7|容器综合验收|与本机逐项对照并复现实验|
 |4|扩展现有基础 CI 至构建交付|检查失败处理、镜像和构建证据|
 |5|Kubernetes|kind、探针、恢复与滚动更新|
 |6|可观测性与性能评测|基于实测负载的指标与报告|

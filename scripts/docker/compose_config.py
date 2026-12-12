@@ -8,6 +8,7 @@ import yaml
 
 from app.access.config import LIMIT, REGISTRY, WINDOW
 
+from . import catalog
 from . import runtime_inspection as ri
 from .images import encoded, inputs, require, sha
 from .runtime_policy import StrictLoader, load
@@ -36,6 +37,11 @@ MOUNTS = {
 }
 HISTORY = json.loads(Path("experiments/phase-3.3/build-manifest.json").read_text())
 POLICY, POLICY_SHA = load()
+
+
+def selected():
+    active = catalog.active()
+    return active[0] if active else HISTORY
 
 
 def modes(selection):
@@ -67,7 +73,7 @@ class ComposeLoader(StrictLoader):
         return yaml.SafeLoader.construct_mapping(self, node, deep)
 
 
-def source():
+def source(*, check_inputs=True):
     require(FILE.resolve() == FILE.absolute(), "compose file")
     for filename in MOUNTS:
         path = Path(filename)
@@ -87,8 +93,9 @@ def source():
     for name, service in doc["services"].items():
         require(service["labels"] == owner, "service label")
         check_service(name, service, False)
-    for t, h in HISTORY.items():
-        require(sha(encoded(inputs(t))) == h["inputs_digest"], "build inputs")
+    if check_inputs:
+        for t, h in selected().items():
+            require(sha(encoded(inputs(t))) == h["inputs_digest"], "build inputs")
     return doc
 
 
@@ -106,7 +113,7 @@ def check_service(name, s, rendered):
         profiles=[PROFILES[name]],
         restart="no",
         pull_policy="never",
-        image=HISTORY[target(name)]["versioned_reference"],
+        image=(selected() if rendered else HISTORY)[target(name)]["versioned_reference"],
     )
     for key, v in required.items():
         require(encoded(s.get(key)) == encoded(v), f"{name} {key}")
@@ -226,7 +233,7 @@ def effective(doc, project):
 def inspect_service(project, service, cid, command=None, process=False, entry=None):
     require(cid in project.ids("container"), "unknown container")
     d = project.docker
-    ref = HISTORY[target(service)]["image_id"]
+    ref = selected()[target(service)]["image_id"]
     fmt = (
         ri.FORMAT[:-1] + ",{{json .HostConfig.RestartPolicy.Name}},{{json .Config.Labels}},"
         "{{json .NetworkSettings.Networks}}]"

@@ -1,0 +1,274 @@
+{
+  "clean": [
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-native"
+    }
+  ],
+  "first": [
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-native"
+    }
+  ],
+  "pinned": [
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-native"
+    }
+  ],
+  "repeat": [
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "d8afe52497aac575af636eb787f081654265398d8c7c6833340ef694e10db6a0",
+      "health_only": false,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-native"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-hybrid"
+    },
+    {
+      "address_sha256": "5c2a3f8f4c6f5559f3df13f4c2497729623d823fafba70ba7aa909a82c99e843",
+      "health_only": true,
+      "match": true,
+      "service": "gateway-native"
+    }
+  ]
+}
