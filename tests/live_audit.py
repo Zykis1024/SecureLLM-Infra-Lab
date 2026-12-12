@@ -62,7 +62,7 @@ def verify_logs(directory, expected, version):
 
 
 @contextmanager
-def service(mode, *, env=None, verify=verify_logs):
+def service(mode, *, env=None, verify=verify_logs, module="tests.live_audit"):
     with TemporaryDirectory() as temp, socket() as listener:
         directory = Path(temp)
         config = yaml.safe_load(DEFAULT_PATH.read_text())
@@ -80,7 +80,7 @@ def service(mode, *, env=None, verify=verify_logs):
         cmd = [
             sys.executable,
             "-m",
-            "tests.live_audit",
+            module,
             mode,
             str(path),
             str(listener.fileno()),
