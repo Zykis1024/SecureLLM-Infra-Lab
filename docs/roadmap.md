@@ -12,6 +12,7 @@
 |2.3|150 项通过，真实 HTTP 和 Swagger 已验证|[feat/policy-audit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/policy-audit) 已推送|[#3](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/3) 开放，目标 feat/output-security|否|否|
 |2.4|238 项通过，真实 HTTP 并发和 Swagger 401 已验证|[feat/auth-rate-limit](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/auth-rate-limit) 已推送|[#4](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/4) 开放，目标 feat/policy-audit|否|否|
 |2.5|默认 284、增强 301 项通过，IORails 双向规则与真实 HTTP 已验证|[feat/nemo-guardrails](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/nemo-guardrails) 已推送|[#5](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/5) 开放，目标 feat/auth-rate-limit|否|否|
+|2.6|[实验 A](phase-2.6-report.md) 325 / 343 项通过，双轮复验一致|[feat/security-evaluation](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/security-evaluation) 已推送|[#6](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/6) 开放，目标 feat/nemo-guardrails|否|否|
 
 上游 PR 合并后，需要依次复核输出、审计、访问控制和 NeMo 分支的 PR 目标与提交差异，必要时调整到 main 并重新验证。当前没有自动合并或发布步骤。
 

@@ -65,3 +65,9 @@ Apple Silicon arm64，macOS 27.2.1，Python 3.12.15，uv 0.13.1，FastAPI 0.165.
 ## 局限和后续
 
 样本量小且由已有规则定向选择。未覆盖真实业务分布、语义模型、流式响应、分布式部署、生产环境或正式性能实验。不能从本结果推算真实安全防御率或普遍的引擎优劣。下一阶段核验 ARM64 容器环境与 Compose，随后规划 CI/CD、Kubernetes、监控、性能和真实推理，均未在本阶段实施。
+
+## 远程交付
+
+[Zykis1024 私有仓库](https://github.com/Zykis1024/SecureLLM-Infra-Lab) · [功能分支](https://github.com/Zykis1024/SecureLLM-Infra-Lab/tree/feat/security-evaluation) · [PR #6](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/6) · [提交记录](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/6/commits)
+
+已核实 PR 由 Zykis1024 创建，目标 feat/nemo-guardrails。创建时 7 次提交，远程头 4ff92f6。随后单独提交交付链接，以分支提交记录为准。未合并、未发布。上游合并后需复核目标分支与差异。
