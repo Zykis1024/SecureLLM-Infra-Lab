@@ -1,6 +1,6 @@
 # 技术选型与实施计划
 
-2026-12-12 · Phase 2.3 · 当前架构与历次决策
+2026-12-12 · Phase 2.4 · 当前架构与历次决策
 
 ## 本次边界
 
@@ -8,14 +8,17 @@
 
 ```mermaid
 flowchart LR
-  C[本机客户端] --> U[Uvicorn] --> F[FastAPI 路由]
+  C[本机客户端] --> U[Uvicorn] --> F[ASGI 入口]
   F --> H[健康检查]
-  F --> X[生成请求 ID] --> V[Pydantic 请求校验] --> G[检查所有消息]
+  F --> X[生成请求 ID] --> I[认证] --> Q[按身份限流] --> V[Pydantic 请求校验] --> G[检查所有消息]
   G -->|ALLOW 或 MASK| B[超时与有限重试] --> A[模型接口] --> M[Mock]
   G -->|BLOCK 403 或检查异常 503| E[结构化错误]
   M --> O[输出检查]
   O -->|ALLOW 或 MASK| R[ChatResponse 序列化] --> C
   O -->|BLOCK 403 或检查异常 503| E
+  I -->|401 或 503| E
+  Q -->|429 或 503| E
+  I & Q -.决策.-> L
   V -->|非法请求| E
   B -->|失败或超时| E
   E --> C
@@ -24,7 +27,7 @@ flowchart LR
   X -.关联响应及完成事件.-> L
 ```
 
-目标链路中，网关负责身份、权限、限流与超时，输入策略决定放行、拒绝或脱敏。模型层根据配置选择后端，输出策略复查模型结果。审计只采集必要元数据，如请求 ID、策略 ID、结果、延迟，监控使用低基数标签。策略、后端与部署独立演进。当前仅支持本机非流式合成输入和输出规则，已有逐请求审计，尚无鉴权、限流和持久化。
+目标链路中，网关负责身份、权限、限流与超时，输入策略决定放行、拒绝或脱敏。模型层根据配置选择后端，输出策略复查模型结果。审计只采集必要元数据，如请求 ID、策略 ID、结果、延迟，监控使用低基数标签。策略、后端与部署独立演进。当前仅支持本机非流式合成输入和输出规则，已有身份认证、限流和逐请求审计，尚无持久化。
 
 ## Phase 2.1 · 从校验到适配器
 
@@ -55,7 +58,7 @@ flowchart LR
 
 |阶段|任务|验收证据与备选方案|
 |---|---|---|
-|2 安全网关|已实现外部配置、双向检查和结构化审计。后续评估 NeMo。另做身份校验、限流。云端适配器默认关闭，密钥只从环境读取。|每条用例断言处理动作、策略 ID、返回内容与日志隐私。云接口先用本地替身，付费调用另行确认。|
+|2 安全网关|已实现外部配置、双向检查和结构化审计。后续评估 NeMo。已验证身份校验与单进程限流。云端适配器默认关闭，密钥只从环境读取。|每条用例断言处理动作、策略 ID、返回内容与日志隐私。云接口先用本地替身，付费调用另行确认。|
 |3 容器|经授权准备 [Docker Desktop Apple Silicon](https://docs.docker.com/desktop/setup/install/mac-install/)，核对许可、系统支持、Compose 和 ARM64 运行。构建最小镜像，设置健康检查和本机端口映射。|空环境 Compose 启动、检查日志、请求、停止。失败时记录镜像架构和容器状态，保留原生启动路径。|
 |4 CI/CD|PR 上执行格式、静态检查、单测、集成、依赖检查和镜像构建，验证 ARM64，归档产物。|保留成功与故意失败的运行证据，失败阻止交付。仅交付构建产物，不自动部署公网。|
 |5 本地集群|用 [kind](https://kind.sigs.k8s.io/docs/user/quick-start/) 部署单节点 Mock，配置 Deployment、Service、ConfigMap、Secret 示例、两类探针和资源限制。|记录访问、副本恢复、滚动更新和清理。官方所述 VM 至少 6 GB、建议 8 GB 针对构建 Kubernetes 等场景，实际按负载调整。|
@@ -142,4 +145,110 @@ sequenceDiagram
 |011 结构化事件|通用日志格式化器或显式事件输出|受控方法构造固定字段，JSON 行直接写 stdout。可注入输出函数，避免多实例重复注册 handler|同步写入会占用事件循环。后续评估异步采集成本|
 |012 审计故障|写入失败时中止请求或保留安全决定|本机演示保留安全决定，固定告警写 stderr，检查器失败仍返回 503|审计可能丢失。若未来要求可靠交付，需要另行设计持久化和故障恢复|
 
-后续认证和限流可以在请求 ID 建立后、模型调用前加入独立检查。监控可以聚合动作和耗时。当前只实现本地聊天入口，未实施这些后续能力。
+以上时序图保留 Phase 2.3 基线。当前入口见下文。
+
+## Phase 2.4 · 聊天入口和访问控制
+
+[默认入口](../app/main.py)导入时装配实例。测试从[工厂](../app/factory.py)导入 create_app，按需传入独立 AccessConfig、模型、限流器和审计输出函数。访问配置与内容规则各自校验，任何一项无效都不能启动。
+
+```mermaid
+flowchart TD
+  F[create_app] --> P[加载内容策略 YAML] --> E[读取三个环境变量]
+  E --> V[校验注册表和窗口参数]
+  V --> I[冻结 AccessConfig]
+  P & V -->|失败| S[终止启动]
+  I --> A[Authenticator]
+  I --> L[SlidingWindow]
+  A & L --> G[ChatContext]
+  G --> R[FastAPI chat]
+```
+
+### 成功路径
+
+```mermaid
+sequenceDiagram
+  participant C as 客户端
+  participant G as ChatContext
+  participant A as Authenticator
+  participant L as SlidingWindow
+  participant H as chat
+  participant M as Mock
+  C->>G: POST
+  G->>G: UUID 和 RequestAudit
+  G->>A: 解析单个 Bearer 头
+  A-->>G: ClientIdentity
+  G->>L: admit(client_id)
+  L-->>G: 允许和余额
+  G->>H: 移除认证头，传递身份和审计，校验请求
+  H->>H: 输入检查
+  H->>M: 已处理消息，最多一次暂时故障补试
+  M-->>H: 完整回复
+  H->>H: 输出检查
+  H-->>G: ChatResponse
+  G-->>C: 200、请求 ID 和余额
+  G->>G: request_completed
+```
+
+### 认证拒绝
+
+```mermaid
+sequenceDiagram
+  participant C as 客户端
+  participant G as ChatContext
+  participant A as Authenticator
+  C->>G: POST
+  G->>G: 请求 ID
+  G->>A: 认证
+  A-->>G: 无可信身份
+  G->>G: authentication_decision REJECTED
+  G-->>C: 401、Bearer 提示和请求 ID
+  G->>G: request_completed
+```
+
+### 额度耗尽
+
+```mermaid
+sequenceDiagram
+  participant C as 客户端
+  participant G as ChatContext
+  participant L as SlidingWindow
+  C->>G: POST
+  G->>G: 请求 ID 和认证成功事件
+  G->>L: admit(client_id)
+  L-->>G: 拒绝、余额 0 和等待秒数
+  G->>G: rate_limit_decision REJECTED
+  G-->>C: 429、Retry-After 和请求 ID
+  G->>G: request_completed
+```
+
+### 多调用者并发
+
+```mermaid
+flowchart LR
+  A[请求 A1 和 A2] --> X[认证为 client-a]
+  B[请求 B1] --> Y[认证为 client-b]
+  X & Y --> L[同一短锁内按 ID 选择队列]
+  L --> QA[client-a deque]
+  L --> QB[client-b deque]
+  QA & QB --> D[返回各自判定，释放锁]
+  D -->|允许| H[锁外处理内容与模型]
+  D -->|拒绝| R[429]
+```
+
+每个请求的 RequestAudit 保存本次 ID、策略版本及已验证身份。中间件复制 ASGI state，传入 identity 与 audit。认证、准入和内容检查分别报告自己的决定，响应头与完成事件共用同一请求 ID。模型只接收处理后的消息。后续可替换 RateLimiter.admit 的实现，跨进程的原子性和时间基准需要在共享服务重新保证。
+
+### 决策记录
+
+|ADR|背景、问题与候选|选择及理由|代价、限制与演进|
+|---|---|---|---|
+|013 Bearer|模型客户端需要一致入口，可用自定义头或 Bearer|选 Bearer，复用标准认证头和文档入口|持有即可调用，只做本机实验，后续评估传输保护和短期身份|
+|014 校验材料|本机需匹配随机值，可保存原文或摘要|仅配置高熵机器密钥的 SHA-256 摘要，减少原文副本|摘要仍敏感，小表线性匹配，后续评估托管与轮换|
+|015 分离配置|策略入库与凭据隔离有不同要求，可共用 YAML 或环境注入|校验材料与额度从环境加载，规则沿用 YAML|变更需重启，后续评估版本化分发|
+|016 请求 ID|拒绝请求也要关联，可在路由或最外层聊天入口创建|解析前分配 UUID，覆盖 401 和 429|限聊天请求，跨服务另行传播|
+|017 身份额度|按地址、客户端自报或服务端身份计数|服务端认证 ID 可信且稳定，可独立分配|共享身份共享额度，以后评估租户层级|
+|018 滑动日志|固定窗口有边界突发，计数近似或精确记录|使用有上限的 deque 精确计算最近 W 秒|空间随额度增长，大规模需评估精度与成本|
+|019 时间|系统校时影响时长，实睡难复现|注入单调时钟，精确测试等号边界|仅比较本地时差，共享方案需统一时源|
+|020 异步更新|并发抢最后一席，可全程加锁或仅锁判定|清理、判断、写入在同一短锁，模型可并发|同进程短暂竞争，以后按实测考虑分片|
+|021 扣费点|按成功结果、模型调用或外部请求记账|准入即记一次，覆盖错误请求，补试不多扣|与实际计算成本不同，后续可增加 Token 预算|
+|022 事件演进|v1 无调用者，隐式扩展会影响消费者|显式 v2 记录可选身份和独立决定，保留请求关联|读端要识别版本，后续评估兼容迁移|
+|023 部署边界|本地实验可以用进程状态或共享服务|单 Worker 配合协议接口，避免额外部署依赖|重启清空，多副本需共享原子操作和独立故障验证|

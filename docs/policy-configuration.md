@@ -2,7 +2,7 @@
 
 ## 应用怎样加载策略
 
-默认入口为 [config/security.yaml](../config/security.yaml)。路径从加载器所在位置解析。启动 `app.main:app` 时会创建默认实例。每次调用 `create_app(policy_path=Path(...))` 也会在工厂返回前完成校验。已有实例不监听磁盘变化。请在项目根目录执行文中的命令。
+默认入口为 [config/security.yaml](../config/security.yaml)。路径从加载器所在位置解析。启动 `app.main:app` 时会创建默认实例。请先按[认证手册](authentication.md)配置环境变量，内容策略 YAML 不存放任何校验材料。测试从 `app.factory` 导入工厂，可通过 access 参数注入独立测试配置。每次调用 `create_app(policy_path=Path(...))` 也会在工厂返回前完成校验。已有实例不监听磁盘变化。请在项目根目录执行文中的命令。
 
 ```yaml
 schema_version: 1
