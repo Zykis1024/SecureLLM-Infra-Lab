@@ -1,6 +1,6 @@
 # Phase 3.1 · Docker 环境验收
 
-**2026-12-12 · 核心检查通过。** 基线 `56e8b3989edd714812cae89375509174271a14b3`，分支 `infra/docker-environment`，双轮验证提交 `364b12cb9ae91bdb671b411dfe6937c8a2006fe6`。范围为本地运行环境和默认依赖。正式 FastAPI 镜像待 3.2。
+**2026-12-12 · 核心检查通过。** 基线 `56e8b3989edd714812cae89375509174271a14b3`，分支 `infra/docker-environment`（[PR #8](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/8)，以 GitHub 合并记录为准），双轮验证提交 `364b12cb9ae91bdb671b411dfe6937c8a2006fe6`。范围为本地运行环境和默认依赖。正式 FastAPI 镜像待 3.2。
 
 ## 安装与平台
 

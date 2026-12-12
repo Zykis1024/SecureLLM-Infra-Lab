@@ -11,7 +11,7 @@
 |2.5|[NeMo Guardrails](phase-2.5-report.md)|[#5](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/5) 已合入 main|24b7964 → 7ba2d71|
 |2.6|[安全效果评测](phase-2.6-report.md)|[#6](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/6) 已合入 main|b395a33 → c637d18|
 |2.7|[主线集成与验收](phase-2.7-report.md)|[#7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 已合入 main|51c6b0e → 56e8b39|
-|3.1|[Docker 环境](phase-3.1-report.md)|两轮实机验证通过|验证版本 364b12c|
+|3.1|[Docker 环境](phase-3.1-report.md)|[PR #8](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/8) · 两轮实机验证通过|验证版本 364b12c|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
