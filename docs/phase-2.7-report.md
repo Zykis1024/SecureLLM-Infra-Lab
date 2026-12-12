@@ -45,7 +45,7 @@
 
 ## 工程整理与剩余工作
 
-整理分支 `chore/phase-2-integration` 基于 c637d18。最终合并 SHA 以 [main 历史](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commits/main/)及交付记录为准，避免报告自引用。
+[工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，基于 c637d18。最终合并 SHA 以 [main 历史](https://github.com/Zykis1024/SecureLLM-Infra-Lab/commits/main/)及交付记录为准，避免报告自引用。
 
 更新[首页](../README.md)、[架构](architecture.md)、[路线图](roadmap.md)、[学习索引](learning.md)和[开发记录](ai-development-log.md)。新增[变更记录](../CHANGELOG.md)、[贡献指南](../CONTRIBUTING.md)、[安全说明](../SECURITY.md)、[工作流](git-workflow.md)、[总结](phase-2-summary.md)、[学习问答](learning-phase-2.7.md)与[复验证据](../experiments/phase-2.7/)。
 

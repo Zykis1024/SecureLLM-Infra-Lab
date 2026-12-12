@@ -12,7 +12,7 @@
 |2.6|[安全效果评测](phase-2.6-report.md)|[#6](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/6) 已合入 main|b395a33 → c637d18|
 |2.7|[主线集成与验收](phase-2.7-report.md)|六项合并与复验完成，工程整理见下文|实验基线 c637d18|
 
-工程整理分支 `chore/phase-2-integration`。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
+[工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
 ## 后续阶段（均为计划）
 
