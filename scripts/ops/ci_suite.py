@@ -11,12 +11,17 @@ from pathlib import Path
 import pytest
 
 INVENTORY = Path(__file__).with_name("ci_inventory.json")
-FAST = ("tests/test_platform.py", "tests/test_operations.py", "tests/test_ci.py")
+FAST = (
+    "tests/test_platform.py",
+    "tests/test_operations.py",
+    "tests/test_ci.py",
+    "tests/test_image_ci.py",
+)
 TARGETS = {
     "fast": FAST,
     "default": ("tests",),
     "enhanced": ("tests", "integration"),
-    "ci": ("tests/test_ci.py",),
+    "ci": ("tests/test_ci.py", "tests/test_image_ci.py"),
 }
 
 

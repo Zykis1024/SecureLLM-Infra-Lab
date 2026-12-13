@@ -2,6 +2,10 @@ name: Platform compatibility
 
 on:
   workflow_call:
+    outputs:
+      receipt:
+        description: Verified Python collection and checkout
+        value: ${{ jobs.gate.outputs.receipt }}
   workflow_dispatch:
 
 permissions:
@@ -120,12 +124,15 @@ jobs:
 
   gate:
     name: Python Quality Gate
+    outputs:
+      receipt: ${{ steps.validate.outputs.receipt }}
     needs: [fast, default, enhanced]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Require every result and matching checkout evidence
+      - id: validate
+        name: Require every result and matching checkout evidence
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
@@ -163,5 +170,11 @@ jobs:
           print(verdict)
           with open(env["GITHUB_STEP_SUMMARY"], "a") as summary:
               print("### Python Quality Gate", env["GITHUB_SHA"], verdict, file=summary)
+          if not issues:
+              record = dict(schema=1, role="python", checkout=env["GITHUB_SHA"],
+                            tree=trees.pop(), digest=digests.pop(), run=env["GITHUB_RUN_ID"],
+                            attempt=env["GITHUB_RUN_ATTEMPT"])
+              with open(env["GITHUB_OUTPUT"], "a") as output:
+                  print("receipt=" + json.dumps(record), file=output)
           sys.exit(int(bool(issues)))
           PY

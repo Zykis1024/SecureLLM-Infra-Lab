@@ -16,3 +16,88 @@ concurrency:
 jobs:
   check:
     uses: ./.github/workflows/platform-compatibility.yml
+
+  docker-build:
+    name: Docker Build CI
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      receipt: ${{ steps.build.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Prepare locked verification tools
+        run: |
+          python -m pip install --only-binary=:all: uv==0.13.1
+          make setup
+      - name: Verify and repeat all three local builds
+        id: build
+        env:
+          PYTHON_RECEIPT: ${{ needs.check.outputs.receipt }}
+        run: make ci-docker-repro
+      - name: Record failure
+        if: ${{ failure() }}
+        run: echo 'Inspect the first failing step and reproduce using make ci-docker-repro.' >> "$GITHUB_STEP_SUMMARY"
+
+  quality:
+    name: CI Quality Gate
+    needs: [check, docker-build]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Require same-attempt Python and image receipts
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+          env = os.environ
+          def require(ok):
+              if not ok:
+                  raise ValueError
+          def digest(value):
+              return bool(re.fullmatch("[a-f0-9]{64}", value))
+          def receipt(name, role):
+              job = needs[name]
+              require(job["result"] == "success")
+              record = json.loads(job["outputs"]["receipt"])
+              require(type(record["schema"]) is int and record["schema"] == 1)
+              require(record["role"] == role and record["checkout"] == env["GITHUB_SHA"])
+              require(record["run"] == env["GITHUB_RUN_ID"])
+              require(record["attempt"] == env["GITHUB_RUN_ATTEMPT"])
+              require(re.fullmatch("[a-f0-9]{40}", record["tree"]))
+              return record
+          stage = "job set"
+          try:
+              needs = json.loads(env["RESULTS"])
+              require(set(needs) == {"check", "docker-build"})
+              stage = "Python gate"
+              py = receipt("check", "python")
+              require(digest(py["digest"]))
+              stage = "Docker gate"
+              docker = receipt("docker-build", "docker")
+              require(docker["tree"] == py["tree"] and digest(docker["lock"]))
+              require(docker["platform"] == "linux/amd64")
+              stage = "image coverage"
+              rows = docker["targets"]
+              require(sorted(r["target"] for r in rows) == ["evaluation", "hybrid", "native"])
+              for row in rows:
+                  require(row["status"] == "PASS" and row["cleaned"] is True)
+                  require(re.fullmatch("sha256:[a-f0-9]{64}", row["image_id"]))
+                  require(digest(row["inputs"]))
+              require(len({r["image_id"] for r in rows}) == 3)
+              verdict = "PASS: " + py["tree"]
+          except (KeyError, TypeError, ValueError):
+              verdict = "FAIL: " + stage + " missing or inconsistent. Re-run all jobs."
+          print(verdict)
+          with open(env["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("### CI Quality Gate", env["GITHUB_SHA"], verdict, file=out)
+          sys.exit(int(verdict.startswith("FAIL")))
+          PY

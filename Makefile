@@ -23,10 +23,17 @@ override tasks := version doctor doctor-python doctor-docker diagnose \
 override tasks += doctor-current doctor-historical build-current up-current-native up-current-hybrid up-current-dual integration-current evaluate-current verify-current verify-historical verify-reproducibility verify-final clean-current
 override tasks += platform capabilities doctor-platform doctor-ci verify-platform test-platform
 override tasks += ci-fast ci-default ci-enhanced ci-evaluation ci-full test-ci
+override tasks += test-docker-ci ci-docker-preflight ci-docker-build ci-docker-repro
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ Image CI
+test-docker-ci: ## Run offline image CI contracts
+ci-docker-preflight: ## Check local engine, builder and source
+ci-docker-build: ## Build, inspect and clean three local images
+ci-docker-repro: ## Repeat all builds and compare verified snapshots
 
 #@ General
 version: ## Show project and tool versions

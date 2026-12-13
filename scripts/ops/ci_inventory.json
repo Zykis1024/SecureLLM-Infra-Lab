@@ -13,6 +13,7 @@
   "tests/test_evaluation.py": 38,
   "tests/test_evaluation_metrics.py": 3,
   "tests/test_guardrails.py": 46,
+  "tests/test_image_ci.py": 68,
   "tests/test_image_targets.py": 30,
   "tests/test_input_guard.py": 11,
   "tests/test_native_docker.py": 17,
