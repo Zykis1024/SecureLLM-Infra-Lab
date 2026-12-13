@@ -36,7 +36,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 2. 用类型注解表达接口，明确错误、超时、关闭和日志边界。变更行为时增加对应测试，保持 native 可单独运行。按需更新文档与锁文件。
 3. 只暂存已审查的路径，检查 `git diff --cached --check` 和内容差异。推荐 Conventional Commits，例如 `feat: add output checks`、`fix: preserve message order`、`docs: explain quotas`、`test: cover masked replies`。还可用 refactor、build、ci、chore、perf 标明意图。
 4. 推送功能分支，默认向 main 提 PR，说明动机、范围、复现命令、实际结果、兼容性和限制。按[工作流](docs/git-workflow.md)检查远端规则与审查状态。合并、删除分支、发布和可见性变更分别遵循当次授权。
-5. 区分本地检查和 GitHub Actions。当前 [CI](.github/workflows/ci.yml)在 Ubuntu 运行默认依赖、app/tests 质量与编译检查及默认 pytest。增强环境与回环实验另行验证。
+5. 区分本地检查和 GitHub Actions。当前 [CI](.github/workflows/ci.yml)在 Ubuntu 执行分层检查。实机容器与回环实验另行验证。
 
 ## 数据与证据
 
@@ -54,6 +54,6 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 
 请先在干净提交运行 make setup-all、make build-current 和 make verify-current。涉及构建或来源变化时运行 make verify-final。新结论按新目录归档，保留原始来源和失败证据。[指南](docs/docker-fresh-clone.md)
 
-## Linux 兼容性复核
+## Python CI 复核
 
-先运行 `make setup`、`make verify-platform` 与 `make verify-fast`。完整回归在 `make setup-all` 后执行 `make verify-python`。若新增目标，同步注册、帮助与测试。PR 需核对当前提交的 CI 和 Platform compatibility 两份结果。[范围说明](docs/platform-compatibility-matrix.md)
+默认环境执行 make setup、make ci-fast。完整验收执行 make setup-all、make ci-full。检查新增目标的注册、帮助、返回码与 tests/test_operations.py。测试范围改变时审查 scripts/ops/ci_inventory.json。核验最新 PR 的 fast、default、enhanced、Python Quality Gate 和整体结论。不要使用先前提交、部分重跑或手动成功代替。[验收条件](docs/python-quality-gates.md)

@@ -1,0 +1,24 @@
+{
+  "tool": "819e2ccee5e5383d51edd746d9937ad0b85f8c6e",
+  "counts": {
+    "suite-fast": 152,
+    "suite-default": 734,
+    "suite-enhanced": 752,
+    "test-ci": 48,
+    "test-nemo": 18,
+    "test-compose": 93,
+    "test-docker": 140,
+    "test-platform": 37,
+    "test-ops": 67,
+    "test": 734,
+    "test-enhanced": 752
+  },
+  "docker": "Offline contracts only. No image inputs or managed runtime changed. Refresh current images at next Docker use.",
+  "clone": {
+    "removed": true,
+    "revision": "819e2ccee5e5383d51edd746d9937ad0b85f8c6e",
+    "steps": 9,
+    "origin": "local",
+    "checks": "owned path, clean, ignored paths scoped"
+  }
+}

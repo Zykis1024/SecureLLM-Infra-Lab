@@ -1,5 +1,7 @@
 # Phase 4.2 设计建议 · Python Continuous Integration & Automated Quality Gates
 
+本页记录 4.1 时的设计建议。实际实现见[分层 CI](python-ci-architecture.md)与[验收](phase-4.2-report.md)。
+
 具备启动条件。先保留已有 CI 作为对照，确认新版不会缩减测试范围，再消除两个工作流重复执行的检查。正式修改另立 PR。
 
 |拟议 Job|对象和命令|通过条件与反馈|

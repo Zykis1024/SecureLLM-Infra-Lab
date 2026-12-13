@@ -1,0 +1,40 @@
+{
+  "tool": "819e2ccee5e5383d51edd746d9937ad0b85f8c6e",
+  "baseline": {
+    "modes": {
+      "hybrid": {
+        "calls": 50,
+        "samples": 60,
+        "sdk_events": 100
+      },
+      "native": {
+        "calls": 55,
+        "samples": 60,
+        "sdk_events": 0
+      }
+    },
+    "sdk": "0.25.0"
+  },
+  "current": {
+    "historical_match": true,
+    "modes": {
+      "hybrid": {
+        "calls": 50,
+        "samples": 60,
+        "sdk_events": 100
+      },
+      "native": {
+        "calls": 55,
+        "samples": 60,
+        "sdk_events": 0
+      }
+    },
+    "sdk": "0.25.0"
+  },
+  "checks": [
+    "validate",
+    "reproduce historical reports",
+    "run both and compare ordered v1 observations"
+  ],
+  "same_on_runner": true
+}

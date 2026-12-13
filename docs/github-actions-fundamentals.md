@@ -1,5 +1,11 @@
 # 从一次 PR 读懂 GitHub Actions
 
+## 当前运行方式
+
+[PR #17 工具运行](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053487743) 由 CI 调用同提交的平台工作流。先看最早失败的作业和步骤，再查看 Job Summary 的复验命令。汇总只通过同一次尝试的三份回执。见[当前架构](python-ci-architecture.md)。
+
+## 4.1 历史示例
+
 打开 [PR #16 的兼容性作业](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49047720133/job/150869074048)，再对照[工作流](../.github/workflows/platform-compatibility.yml)。先读事件，再读检出，最后核对各步骤结论。
 
 1. **Workflow 与 Event**。目标为 main 的 pull_request 验证候选合并结果，push 到 main 后重验实际主线。workflow_dispatch 留给按需重验。原 CI 对 PR 的目标分支没有额外限制。

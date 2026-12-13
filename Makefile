@@ -22,6 +22,7 @@ override tasks := version doctor doctor-python doctor-docker diagnose \
   clean
 override tasks += doctor-current doctor-historical build-current up-current-native up-current-hybrid up-current-dual integration-current evaluate-current verify-current verify-historical verify-reproducibility verify-final clean-current
 override tasks += platform capabilities doctor-platform doctor-ci verify-platform test-platform
+override tasks += ci-fast ci-default ci-enhanced ci-evaluation ci-full test-ci
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
@@ -128,3 +129,11 @@ doctor-platform: ## Require a recognized platform and bootstrap tools
 doctor-ci: ## Require the default locked Python environment without Docker
 test-platform: ## Run offline platform and workflow contracts
 verify-platform: ## Check CI prerequisites and platform contracts
+
+#@ Python CI
+ci-fast: ## Check platform, quality and focused engineering tests
+ci-default: ## Verify default-only dependencies and run the default collection
+ci-enhanced: ## Run the enhanced collection and paired evaluation
+ci-evaluation: ## Validate dataset, replay reports and compare fresh SDK observations
+ci-full: ## Run all Python CI layers locally after setup-all
+test-ci: ## Run offline CI contract tests

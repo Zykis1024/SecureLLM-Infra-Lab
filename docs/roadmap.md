@@ -19,6 +19,7 @@
 |3.6|[运维自动化](phase-3.6-report.md)|[PR #14](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/14) · [验收数据](../experiments/phase-3.6/) · ARM64 本地通过|工具 53bbe56 · 引导修复 4450bd9|
 |3.7|[容器综合验收](phase-3.7-report.md)|当前检出、历史复现与双轮综合验收通过|[PR #15](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/15) · 工具 97c3071|
 |4.1|[跨平台 CI 验收](phase-4.1-report.md)|Mac 与 Ubuntu Python 实测、ARM 容器采样|[PR #16](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/16) · 工具 550609d|
+|4.2|[Python 质量门](phase-4.2-report.md)|[PR #17](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/17) · 实测结论见 Checks|819e2cc · 归档 ecd4c8b|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
@@ -26,7 +27,7 @@
 
 |阶段|工作|验收方向|
 |---|---|---|
-|4.2–4.7|[从质量门到构建交付](ci-cd-roadmap.md)|检查失败处理、镜像和构建证据|
+|4.3–4.7|[从质量门到构建交付](ci-cd-roadmap.md)|检查失败处理、镜像和构建证据|
 |5|Kubernetes|kind、探针、恢复与滚动更新|
 |6|可观测性与性能评测|基于实测负载的指标与报告|
 |7|本地真实模型推理|许可、资源、后端比较|

@@ -82,6 +82,12 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name in tasks.CI_CHECKS:
+        from . import ci_checks
+
+        if name == "paired":
+            return ci_checks.paired()
+        return ci_checks.suite(name.split("-")[1])
     if name in tasks.PLATFORM:
         from . import platform_info
 
@@ -140,15 +146,20 @@ def run(op, as_json=False):
     tail = tail_value(os.environ.get("TAIL") or "50") if op == "logs" else 50
     started = monotonic()
     checks = []
+    phase = "3.7"
+    if op in tasks.PLATFORM | {"verify-platform", "test-platform"}:
+        phase = "4.1"
+    if op in tasks.CI_PLANS or op == "test-ci":
+        phase = "4.2"
     data = dict(
         schema_version=1,
-        phase="4.1" if op in tasks.PLATFORM | {"verify-platform", "test-platform"} else "3.7",
+        phase=phase,
         operation=op,
         run_id=uuid4().hex,
         started_at=now(),
         checks=checks,
     )
-    if op.startswith("verify"):
+    if op.startswith("verify") or op in tasks.CI_PLANS:
         data.update(
             source_tree=execute(["git", "rev-parse", "HEAD^{tree}"]),
             source_commit=execute(["git", "rev-parse", "HEAD"]),
@@ -180,9 +191,18 @@ def run(op, as_json=False):
                 row = dict(name=name, status="SKIP", code=0, hint="Sync failed")
             else:
                 row = check(name, tail)
+            if op in tasks.CI_PLANS and (row["status"] != "PASS" or row["code"]):
+                row["code"] = row["code"] or 6
             checks.append(row)
             if not as_json:
                 print(json.dumps(row, ensure_ascii=False), flush=True)
+    if op == "ci-full" and all(not row["code"] for row in checks):
+        suites = {row["name"]: row["details"] for row in checks}
+        if (
+            suites["suite-default"]["default_digest"]
+            != suites["suite-enhanced"]["default_digest"]
+        ):
+            checks.append(dict(name="collection-parity", status="FAIL", code=6))
     code = next((r["code"] for r in checks if r["code"]), 0)
     data.update(
         status="FAIL" if code else "PASS",
@@ -194,7 +214,7 @@ def run(op, as_json=False):
             for s in ("PASS", "FAIL", "SKIP", "UNAVAILABLE")
         },
     )
-    if op.startswith("verify"):
+    if op.startswith("verify") or op in tasks.CI_PLANS:
         folder = (
             Path("artifacts/phase-3.7")
             if op
@@ -204,8 +224,16 @@ def run(op, as_json=False):
         if op == "verify-platform":
             folder = Path("artifacts/phase-4.1")
             data["platform"] = checks[0].get("details", {}).get("host")
+        if op in tasks.CI_PLANS:
+            folder = Path("artifacts/phase-4.2")
         dest = folder / data["run_id"] / "summary.json"
-        atomic(dest, data)
+        try:
+            atomic(dest, data)
+        except (OSError, Failure):
+            if op not in tasks.CI_PLANS:
+                raise
+            print(json.dumps(dict(status="FAIL", code=code or 7, evidence="unwritable")))
+            return code or 7
         if not as_json:
             print("Evidence", dest)
     if as_json:

@@ -224,29 +224,43 @@ def test_platform_summary_on_failure(tmp_path, monkeypatch, capsys):
 
 
 def test_workflow():
-    path = Path(".github/workflows/platform-compatibility.yml")
-    doc = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
-    assert set(doc["on"]) == {"pull_request", "push", "workflow_dispatch"}
-    assert doc["on"]["push"]["branches"] == ["main"]
-    assert doc["permissions"] == {"contents": "read"}
-    job = doc["jobs"]["linux"]
-    assert job["runs-on"] == "ubuntu-24.04" and int(job["timeout-minutes"]) <= 20
+    root = Path(".github/workflows")
+    ci = yaml.load((root / "ci.yml").read_text(), Loader=yaml.BaseLoader)
+    doc = yaml.load((root / "platform-compatibility.yml").read_text(), Loader=yaml.BaseLoader)
+    assert set(ci["on"]) == {"pull_request", "push", "workflow_dispatch"}
+    assert ci["on"]["push"]["branches"] == ["main"]
+    assert not ci["on"]["pull_request"]
+    assert ci["jobs"]["check"]["uses"] == "./.github/workflows/platform-compatibility.yml"
+    assert set(doc["on"]) == {"workflow_call", "workflow_dispatch"}
+    assert ci["permissions"] == doc["permissions"] == {"contents": "read"}
     assert doc["defaults"]["run"]["shell"] == "bash"
-    assert job["steps"][0]["with"]["persist-credentials"] == "false"
-    assert job["steps"][1]["with"]["python-version"] == "3.12"
-    steps = job["steps"]
-    actions = [s["uses"] for s in steps if "uses" in s]
-    assert len(actions) == 2 and all(len(a.rsplit("@", 1)[1]) == 40 for a in actions)
-    assert all("continue-on-error" not in s for s in steps)
-    commands = "\n".join(s.get("run", "") for s in steps)
-    for expected in (
-        "make doctor-ci",
-        "make verify-platform",
-        "make verify-python",
-        "make test-nemo",
-        "scripts.ops.sdk_evidence",
-    ):
-        assert expected in commands
+    assert set(doc["jobs"]) == {"fast", "default", "enhanced", "gate"}
+    for name, job in doc["jobs"].items():
+        assert job["runs-on"] == "ubuntu-24.04" and 0 < int(job["timeout-minutes"]) <= 20
+        steps = job["steps"]
+        assert "continue-on-error" not in job
+        assert all("continue-on-error" not in s for s in steps)
+        if name == "gate":
+            continue
+        assert job.get("needs") == (None if name == "fast" else "fast")
+        assert steps[0]["with"]["persist-credentials"] == "false"
+        assert steps[1]["with"]["python-version"] == "3.12"
+        actions = [s["uses"] for s in steps if "uses" in s]
+        assert [a.split("@")[0] for a in actions] == [
+            "actions/checkout",
+            "actions/setup-python",
+        ]
+        assert all(len(a.split("@")[1]) == 40 and int(a.split("@")[1], 16) for a in actions)
+        commands = "\n".join(s.get("run", "") for s in steps)
+        for expected in (
+            "git rev-parse HEAD",
+            "GITHUB_SHA",
+            "uv==0.13.1",
+            "make setup-all" if name == "enhanced" else "make setup",
+            "scripts.ops.ci_report " + name,
+        ):
+            assert expected in commands
+        assert "receipt" in job["outputs"]
 
 
 def test_optional_components_not_needed_for_default(monkeypatch, tools):

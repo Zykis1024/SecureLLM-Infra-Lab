@@ -22,7 +22,7 @@ COMMANDS = {
     "lint": [RUFF, "check", *SOURCE],
     "format-check": [RUFF, "format", "--check", *SOURCE],
     "format": [RUFF, "format", *SOURCE],
-    "compile": [PY, "-m", "compileall", "-q", *SOURCE],
+    "compile": [PY, "-m", "compileall", "-q", "-f", *SOURCE],
     "makefile": ["make", "-n", "help"],
     "test": [PY, *TEST, "tests"],
     "test-enhanced": [NEMO, *TEST, "tests", "integration"],
@@ -114,7 +114,19 @@ TOOLS.update(PLATFORM)
 COMMANDS["test-platform"] = [PY, *TEST, "tests/test_platform.py"]
 PLANS["verify-platform"] = ["doctor-platform", "doctor-ci", "test-platform"]
 
-PUBLIC = (set(COMMANDS) | set(PLANS) | SERVICES | IMAGES | TOOLS) - set(
+CI_CHECKS = {"suite-fast", "suite-default", "suite-enhanced", "paired", "test-ci"}
+FAST = ["doctor-platform", "doctor-ci", *QUALITY, "suite-fast"]
+EVALUATION = ["dataset", "reproduce", "paired"]
+CI_PLANS = {
+    "ci-fast": FAST,
+    "ci-default": ["doctor-ci", "suite-default"],
+    "ci-enhanced": ["doctor-python", "suite-enhanced", *EVALUATION],
+    "ci-evaluation": ["doctor-python", *EVALUATION],
+    "ci-full": [*FAST, "suite-default", "doctor-python", "suite-enhanced", *EVALUATION],
+}
+PLANS.update(CI_PLANS)
+
+PUBLIC = {"test-ci"} | (set(COMMANDS) | set(PLANS) | SERVICES | IMAGES | TOOLS) - set(
     "sync sync-nemo deps deps-nemo lock makefile shell dataset "
     "runtime-current compose-current rebuild-current".split()
 )

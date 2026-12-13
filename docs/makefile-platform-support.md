@@ -85,3 +85,16 @@ A 平台，B Python，C 增强，D 引擎，E 当前镜像，F 服务，G 历史
 |doctor-ci|Require the default locked Python environment without Docker|U|否|实跑|实跑|4.1|
 |test-platform|Run offline platform and workflow contracts|—|是|实跑|子项|4.1|
 |verify-platform|Check CI prerequisites and platform contracts|U|是|实跑|实跑|4.1|
+
+## 4.2 新增目标
+
+上表固定于 4.1 的 81 个目标。当前共 87 个。以下均需 Python 3.12，均无需 Docker 或历史镜像，可能写入本机缓存。ci- 系列另生成本地报告。远端调用见[作业图](python-ci-architecture.md)。
+
+|目标|用途|环境|验证范围|
+|---|---|---|---|
+|ci-fast|快速预检、质量与工程测试|默认、uv|Mac、Ubuntu|
+|ci-default|独立默认测试|默认、uv|Ubuntu，Mac Full 覆盖内部步骤|
+|ci-enhanced|增强测试和评测|双环境、uv|Ubuntu，Mac Full 覆盖内部步骤|
+|ci-evaluation|历史及新评测|双环境、uv|Mac，Ubuntu 增强子项|
+|ci-full|顺序完整计划|双环境、uv|Mac，Ubuntu 分作业执行|
+|test-ci|工作流契约|默认|Mac，Ubuntu 快速子项|

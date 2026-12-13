@@ -1,0 +1,11 @@
+{
+  "old CI install and uv pip check": "default: make setup + doctor-ci",
+  "old CI Ruff / compile": "fast: check plan expanded to five roots, forced compile",
+  "old CI pytest": "default: suite-default -W error",
+  "platform setup, OS, capabilities": "fast: doctor-platform, doctor-ci; enhanced: capabilities and doctor-python",
+  "verify-fast / verify-platform": "fast: QUALITY and suite-fast (platform + ops + CI)",
+  "verify-python": "fast + default + enhanced",
+  "test-nemo": "enhanced marked integration, file inventory and collection parity",
+  "sdk_evidence": "enhanced paired with --compare-v1",
+  "working tree": "ci_report before and after each role"
+}

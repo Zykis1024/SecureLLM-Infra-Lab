@@ -1,0 +1,134 @@
+{
+  "tool": "819e2ccee5e5383d51edd746d9937ad0b85f8c6e",
+  "tree": "47deb8085f70098456d31d2a09d339ab3420bc4d",
+  "date": "2026-12-13T01:54:32.132990+00:00",
+  "platform": "macOS arm64 isolated clone",
+  "scenarios": [
+    {
+      "scenario": "ruff lint",
+      "command": "make check",
+      "exit": 2,
+      "ms": 194.466,
+      "failures": [
+        {
+          "name": "lint",
+          "code": 6,
+          "raw_exit": 1
+        },
+        {
+          "name": "format-check",
+          "code": 6,
+          "raw_exit": 1
+        }
+      ]
+    },
+    {
+      "scenario": "format",
+      "command": "make check",
+      "exit": 2,
+      "ms": 192.12,
+      "failures": [
+        {
+          "name": "format-check",
+          "code": 6,
+          "raw_exit": 1
+        }
+      ]
+    },
+    {
+      "scenario": "syntax",
+      "command": "make check",
+      "exit": 2,
+      "ms": 194.373,
+      "failures": [
+        {
+          "name": "lint",
+          "code": 6,
+          "raw_exit": 1
+        },
+        {
+          "name": "format-check",
+          "code": 6,
+          "raw_exit": 2
+        },
+        {
+          "name": "compile",
+          "code": 6,
+          "raw_exit": 1
+        }
+      ]
+    },
+    {
+      "scenario": "assertion",
+      "command": "make ci-fast",
+      "exit": 2,
+      "ms": 3246.005,
+      "failures": [
+        {
+          "name": "lint",
+          "code": 6,
+          "raw_exit": 1
+        },
+        {
+          "name": "suite-fast",
+          "code": 6,
+          "raw_exit": 1
+        }
+      ]
+    },
+    {
+      "scenario": "warning",
+      "command": "make test-ci",
+      "exit": 2,
+      "ms": 2140.683,
+      "failures": [
+        {
+          "name": "test-ci",
+          "code": 6,
+          "raw_exit": 1
+        }
+      ]
+    },
+    {
+      "scenario": "empty",
+      "command": "make test-ci",
+      "exit": 2,
+      "ms": 276.23,
+      "failures": [
+        {
+          "name": "test-ci",
+          "code": 6,
+          "raw_exit": 5
+        }
+      ]
+    },
+    {
+      "scenario": "lock drift",
+      "command": "make check",
+      "exit": 2,
+      "ms": 200.877,
+      "failures": [
+        {
+          "name": "lock",
+          "code": 6,
+          "raw_exit": 1
+        }
+      ]
+    },
+    {
+      "scenario": "restored",
+      "command": "make ci-fast",
+      "exit": 0,
+      "ms": 3177.067,
+      "failures": []
+    }
+  ],
+  "compiled_fixture": {
+    "method": "Same mtime and size, valid followed by invalid Python, local compileall",
+    "valid": 0,
+    "without_force": 0,
+    "with_force": 1
+  },
+  "gate_cases": "Local test_ci.py exercises actual YAML gate with fabricated needs. No deliberate remote failure.",
+  "development": "First local run failed test_plans_resolve: doctor-python not in allowed planned steps. Fixed before first PR push."
+}

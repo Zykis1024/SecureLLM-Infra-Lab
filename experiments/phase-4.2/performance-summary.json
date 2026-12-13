@@ -1,0 +1,325 @@
+{
+  "stats": [
+    {
+      "batch": "baseline",
+      "op": "help",
+      "n": 1,
+      "min_ms": 9.603,
+      "median_ms": 9.603,
+      "max_ms": 9.603,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "platform",
+      "n": 1,
+      "min_ms": 313.11,
+      "median_ms": 313.11,
+      "max_ms": 313.11,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "doctor-platform",
+      "n": 1,
+      "min_ms": 83.15,
+      "median_ms": 83.15,
+      "max_ms": 83.15,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "setup",
+      "n": 1,
+      "min_ms": 67.268,
+      "median_ms": 67.268,
+      "max_ms": 67.268,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "doctor-ci",
+      "n": 1,
+      "min_ms": 181.842,
+      "median_ms": 181.842,
+      "max_ms": 181.842,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "verify-fast",
+      "n": 1,
+      "min_ms": 1018.418,
+      "median_ms": 1018.418,
+      "max_ms": 1018.418,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "setup-all",
+      "n": 1,
+      "min_ms": 84.735,
+      "median_ms": 84.735,
+      "max_ms": 84.735,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "doctor-python",
+      "n": 1,
+      "min_ms": 222.565,
+      "median_ms": 222.565,
+      "max_ms": 222.565,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "verify-platform",
+      "n": 1,
+      "min_ms": 486.488,
+      "median_ms": 486.488,
+      "max_ms": 486.488,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "verify-python",
+      "n": 1,
+      "min_ms": 32819.801,
+      "median_ms": 32819.801,
+      "max_ms": 32819.801,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "test-nemo",
+      "n": 1,
+      "min_ms": 1284.774,
+      "median_ms": 1284.774,
+      "max_ms": 1284.774,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "test-docker",
+      "n": 1,
+      "min_ms": 11775.509,
+      "median_ms": 11775.509,
+      "max_ms": 11775.509,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "baseline",
+      "op": "test-compose",
+      "n": 1,
+      "min_ms": 668.781,
+      "median_ms": 668.781,
+      "max_ms": 668.781,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "platform",
+      "n": 1,
+      "min_ms": 293.81,
+      "median_ms": 293.81,
+      "max_ms": 293.81,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "doctor-ci",
+      "n": 1,
+      "min_ms": 158.563,
+      "median_ms": 158.563,
+      "max_ms": 158.563,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "ci-fast",
+      "n": 5,
+      "min_ms": 2842.007,
+      "median_ms": 2878.242,
+      "max_ms": 3256.582,
+      "success": 5,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "ci-full",
+      "n": 1,
+      "min_ms": 37324.011,
+      "median_ms": 37324.011,
+      "max_ms": 37324.011,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "test-ci",
+      "n": 1,
+      "min_ms": 1979.611,
+      "median_ms": 1979.611,
+      "max_ms": 1979.611,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "test-nemo",
+      "n": 1,
+      "min_ms": 1265.73,
+      "median_ms": 1265.73,
+      "max_ms": 1265.73,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "test-compose",
+      "n": 1,
+      "min_ms": 530.43,
+      "median_ms": 530.43,
+      "max_ms": 530.43,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "test-docker",
+      "n": 1,
+      "min_ms": 12898.656,
+      "median_ms": 12898.656,
+      "max_ms": 12898.656,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "test-platform",
+      "n": 1,
+      "min_ms": 287.521,
+      "median_ms": 287.521,
+      "max_ms": 287.521,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "test-ops",
+      "n": 1,
+      "min_ms": 735.078,
+      "median_ms": 735.078,
+      "max_ms": 735.078,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "local",
+      "op": "verify-python",
+      "n": 1,
+      "min_ms": 36237.812,
+      "median_ms": 36237.812,
+      "max_ms": 36237.812,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "clone",
+      "op": "help",
+      "n": 1,
+      "min_ms": 7.558,
+      "median_ms": 7.558,
+      "max_ms": 7.558,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "clone",
+      "op": "platform",
+      "n": 1,
+      "min_ms": 303.465,
+      "median_ms": 303.465,
+      "max_ms": 303.465,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "clone",
+      "op": "setup",
+      "n": 1,
+      "min_ms": 1824.21,
+      "median_ms": 1824.21,
+      "max_ms": 1824.21,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "clone",
+      "op": "ci-fast",
+      "n": 1,
+      "min_ms": 4377.929,
+      "median_ms": 4377.929,
+      "max_ms": 4377.929,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "clone",
+      "op": "setup-all",
+      "n": 2,
+      "min_ms": 68.992,
+      "median_ms": 1923.8765,
+      "max_ms": 3778.761,
+      "success": 2,
+      "failure": 0
+    },
+    {
+      "batch": "clone",
+      "op": "doctor-python",
+      "n": 1,
+      "min_ms": 288.376,
+      "median_ms": 288.376,
+      "max_ms": 288.376,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "clone",
+      "op": "ci-full",
+      "n": 1,
+      "min_ms": 42240.272,
+      "median_ms": 42240.272,
+      "max_ms": 42240.272,
+      "success": 1,
+      "failure": 0
+    },
+    {
+      "batch": "clone",
+      "op": "ci-evaluation",
+      "n": 1,
+      "min_ms": 1086.07,
+      "median_ms": 1086.07,
+      "max_ms": 1086.07,
+      "success": 1,
+      "failure": 0
+    }
+  ],
+  "limits": "Whole make invocations; separate new checkout and existing environment. Clone setup-all includes first and repeated sync. No production latency claims."
+}
