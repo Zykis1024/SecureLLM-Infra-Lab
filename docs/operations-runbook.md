@@ -62,3 +62,7 @@ reproduce 对照已有双轮结果，evaluate 在断网任务容器中执行评�
 ## Phase 3.7
 
 新检出先 make build-current 和 make doctor-current。如需常驻网关使用 make up-current-dual，结束后 make down。使用历史命令前核对原件。 参见[工作流选择](docker-workflows.md)。
+
+## 新工作区的最短诊断路径
+
+先 `make platform` 识别系统，再 `make doctor-platform` 确认引导工具。执行 `make setup` 后用 `make doctor-ci` 排查默认环境。`make capabilities` 查看可选能力，`make verify-platform` 复验平台入口。Linux 上不要用 Desktop 镜像管理代替这些预检。[命令清单](makefile-platform-support.md)

@@ -7,3 +7,7 @@ Add a public name to the Makefile, task registry and tests together. Keep the he
 ## 3.7 发布记录
 
 release.py 对照 HEAD、文件、引擎 ID 和标签。先 make build-current，随后 make verify-current 或 make verify-final。失败时检查步骤 code 和 cleanup，勿仅依赖外层 make 的退出值。[运行说明](../../docs/docker-recovery.md)
+
+## 4.1 Portable entry points
+
+Use `make platform` for host facts and `make capabilities` for optional components. Run `make doctor-platform` before setup and `make doctor-ci` after default setup. `make test-platform` covers platform behavior. `make verify-platform` runs both preflights and the platform suite. See [command coverage](../../docs/makefile-platform-support.md).

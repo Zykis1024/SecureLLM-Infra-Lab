@@ -1,5 +1,9 @@
 # Phase 4 准入评估
 
+## 4.1 复核
+
+以下早期分层已在 [兼容性验证](phase-4.1-report.md) 中部分落地。最新工作流覆盖范围以[基线表](ci-engineering-baseline.md)为准。下一阶段见 [Python 质量门](python-ci-readiness.md)。
+
 目前可以开始设计自动化检查。发布、签名、凭据与部署仍需独立评审。现有 [CI](../.github/workflows/ci.yml) 在 Ubuntu 24.04 上准备 Python 3.12 与 uv 0.13.1，检查默认依赖、部分目录的 Ruff 与编译、默认 pytest。它未覆盖本阶段本机 Docker 流程。下表为建议分层。
 
 |检查|可复用入口|前置条件与缺口|失败处置|

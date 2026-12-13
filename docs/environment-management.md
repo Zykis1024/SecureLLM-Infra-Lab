@@ -18,3 +18,7 @@
 ## Phase 3.7
 
 Python 双环境不含镜像。新克隆在同步后独立构建，勿复制其他检出的 artifacts。旧镜像只用于历史模式。 参见[工作流选择](docker-workflows.md)。
+
+## 4.1 平台边界
+
+默认路径在 Ubuntu 和 Mac 上都能独立运行。先用 `make doctor-ci` 检查默认环境，再用 `make setup-all` 和 `make doctor-python` 验证增强环境。依赖与系统范围见 [Python 兼容性](python-ci-compatibility.md)。

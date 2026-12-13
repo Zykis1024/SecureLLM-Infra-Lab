@@ -38,3 +38,7 @@
 ## Phase 3.7
 
 当前镜像缺失先执行 make doctor-current。历史缺件时保留缺项，切勿改写历史标签。见[恢复指南](docker-recovery.md)。 参见[工作流选择](docker-workflows.md)。
+
+## Linux 与 CI
+
+若本机通过、远程失败，先对照事件与实际检出，再查[分步排障表](ci-troubleshooting.md)。

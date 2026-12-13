@@ -344,3 +344,7 @@ Protocol 描述“实现应提供哪些方法”。Adapter 将第三方接口转
 ## Phase 3.7
 
 按[工程地图](docker-engineering-overview.md)阅读源码，再用[120 问](learning-phase-3.7.md)复盘，结合[面试案例](interview-docker-engineering.md)解释历史匹配和标签正确率。
+
+## Phase 4.1
+
+从 [Linux 基础](linux-engineering-fundamentals.md) 读到 [Actions 实例](github-actions-fundamentals.md)，再按 [120 问](learning-phase-4.1.md) 回溯命令与证据。[面试复盘](interview-ci-platform-engineering.md)

@@ -53,3 +53,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 ## 当前容器测试
 
 请先在干净提交运行 make setup-all、make build-current 和 make verify-current。涉及构建或来源变化时运行 make verify-final。新结论按新目录归档，保留原始来源和失败证据。[指南](docs/docker-fresh-clone.md)
+
+## Linux 兼容性复核
+
+先运行 `make setup`、`make verify-platform` 与 `make verify-fast`。完整回归在 `make setup-all` 后执行 `make verify-python`。若新增目标，同步注册、帮助与测试。PR 需核对当前提交的 CI 和 Platform compatibility 两份结果。[范围说明](docs/platform-compatibility-matrix.md)
