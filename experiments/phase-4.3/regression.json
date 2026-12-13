@@ -1,0 +1,396 @@
+{
+  "current": [
+    {
+      "code": 0,
+      "duration_ms": 8869.591,
+      "name": "build-current",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 810.278,
+      "name": "doctor-current",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 39.679,
+      "name": "lock",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 13.668,
+      "name": "deps",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 28.242,
+      "name": "lint",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 9.044,
+      "name": "format-check",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 90.642,
+      "name": "compile",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 38.692,
+      "name": "shell",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 7.377,
+      "name": "makefile",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 23.656,
+      "name": "deps-nemo",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 20102.82,
+      "name": "test",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 20172.102,
+      "name": "test-enhanced",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 135.447,
+      "name": "dataset",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 140.228,
+      "name": "reproduce",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 100.33,
+      "name": "runtime-validate",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 917.898,
+      "name": "doctor-current",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 72405.519,
+      "name": "runtime-current",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 174484.056,
+      "name": "compose-current",
+      "status": "PASS"
+    }
+  ],
+  "first_history_failure": [
+    {
+      "code": 6,
+      "details": {},
+      "duration_ms": 183245.033,
+      "hint": "Command failed. Check prerequisites and run the indicated step.",
+      "name": "verify-compose",
+      "raw_exit": 1,
+      "status": "FAIL"
+    }
+  ],
+  "fixed_history": [
+    {
+      "code": 0,
+      "duration_ms": 1251.497,
+      "name": "doctor",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 10.331,
+      "name": "lock",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 8.36,
+      "name": "deps",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 22.422,
+      "name": "lint",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 8.842,
+      "name": "format-check",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 94.398,
+      "name": "compile",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 42.924,
+      "name": "shell",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 7.508,
+      "name": "makefile",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 10.456,
+      "name": "deps-nemo",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 19243.322,
+      "name": "test",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 20563.594,
+      "name": "test-enhanced",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 166.114,
+      "name": "dataset",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 138.442,
+      "name": "reproduce",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 99.898,
+      "name": "runtime-validate",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 13956.344,
+      "name": "smoke",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 4264.595,
+      "name": "inspect",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 72239.83,
+      "name": "runtime-test",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "duration_ms": 179696.639,
+      "name": "verify-compose",
+      "status": "PASS"
+    }
+  ],
+  "fresh": [
+    {
+      "code": 0,
+      "details": {
+        "collected": 220,
+        "complete": true,
+        "default_digest": "f6f7d8ae58bc2d8d1a25caad84265505f27d90407268adff0577989f343a43dc",
+        "deficient_files": [],
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "files": 4,
+        "first_failure": null,
+        "nemo_passed": 0,
+        "passed": 220,
+        "skipped": 0,
+        "suite_digest": "f6f7d8ae58bc2d8d1a25caad84265505f27d90407268adff0577989f343a43dc",
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "duration_ms": 5112.906,
+      "name": "suite-fast",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "details": {
+        "collected": 802,
+        "complete": true,
+        "default_digest": "b890926e0a98934e0fb681bd17885a3f864b96e7ba1606fa1655847312e0b6b4",
+        "deficient_files": [],
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "files": 24,
+        "first_failure": null,
+        "nemo_passed": 0,
+        "passed": 802,
+        "skipped": 0,
+        "suite_digest": "b890926e0a98934e0fb681bd17885a3f864b96e7ba1606fa1655847312e0b6b4",
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "duration_ms": 20279.996,
+      "name": "suite-default",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "details": {
+        "collected": 820,
+        "complete": true,
+        "default_digest": "b890926e0a98934e0fb681bd17885a3f864b96e7ba1606fa1655847312e0b6b4",
+        "deficient_files": [],
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "files": 26,
+        "first_failure": null,
+        "nemo_passed": 18,
+        "passed": 820,
+        "skipped": 0,
+        "suite_digest": "7890d376d8f90ccbe2189be17a1ec3f3335b4588e61736f1fd0f8e0a54e2011b",
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "duration_ms": 25671.517,
+      "name": "suite-enhanced",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "details": {
+        "historical_match": true,
+        "modes": {
+          "hybrid": {
+            "calls": 50,
+            "samples": 60,
+            "sdk_events": 100
+          },
+          "native": {
+            "calls": 55,
+            "samples": 60,
+            "sdk_events": 0
+          }
+        },
+        "sdk": "0.25.0"
+      },
+      "duration_ms": 509.564,
+      "name": "paired",
+      "status": "PASS"
+    }
+  ],
+  "previous": [
+    {
+      "code": 0,
+      "details": {
+        "collected": 734,
+        "complete": true,
+        "default_digest": "f475fa5ce5badaf3bb676fd999824f6449f25b19b79459a318c69d0f7f418102",
+        "deficient_files": [],
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "files": 23,
+        "first_failure": null,
+        "nemo_passed": 0,
+        "passed": 734,
+        "skipped": 0,
+        "suite_digest": "f475fa5ce5badaf3bb676fd999824f6449f25b19b79459a318c69d0f7f418102",
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "duration_ms": 18318.174,
+      "name": "suite-default",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "details": {
+        "collected": 752,
+        "complete": true,
+        "default_digest": "f475fa5ce5badaf3bb676fd999824f6449f25b19b79459a318c69d0f7f418102",
+        "deficient_files": [],
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "files": 25,
+        "first_failure": null,
+        "nemo_passed": 18,
+        "passed": 752,
+        "skipped": 0,
+        "suite_digest": "f3a21320f6ba4c447e0e490fb9f20ae66b9944204fd68dfce31a1db79e77afd9",
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "duration_ms": 18714.625,
+      "name": "suite-enhanced",
+      "status": "PASS"
+    },
+    {
+      "code": 0,
+      "details": {
+        "historical_match": true,
+        "modes": {
+          "hybrid": {
+            "calls": 50,
+            "samples": 60,
+            "sdk_events": 100
+          },
+          "native": {
+            "calls": 55,
+            "samples": 60,
+            "sdk_events": 0
+          }
+        },
+        "sdk": "0.25.0"
+      },
+      "duration_ms": 426.287,
+      "name": "paired",
+      "status": "PASS"
+    }
+  ]
+}
