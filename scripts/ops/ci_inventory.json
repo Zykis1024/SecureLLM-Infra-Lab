@@ -6,7 +6,7 @@
   "tests/test_api.py": 27,
   "tests/test_audit.py": 27,
   "tests/test_auth_config.py": 43,
-  "tests/test_ci.py": 47,
+  "tests/test_ci.py": 48,
   "tests/test_compose.py": 93,
   "tests/test_current_images.py": 24,
   "tests/test_docker_tools.py": 17,

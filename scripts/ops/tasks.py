@@ -22,7 +22,7 @@ COMMANDS = {
     "lint": [RUFF, "check", *SOURCE],
     "format-check": [RUFF, "format", "--check", *SOURCE],
     "format": [RUFF, "format", *SOURCE],
-    "compile": [PY, "-m", "compileall", "-q", *SOURCE],
+    "compile": [PY, "-m", "compileall", "-q", "-f", *SOURCE],
     "makefile": ["make", "-n", "help"],
     "test": [PY, *TEST, "tests"],
     "test-enhanced": [NEMO, *TEST, "tests", "integration"],

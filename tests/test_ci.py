@@ -232,3 +232,14 @@ def test_skipped_required_step(monkeypatch):
     monkeypatch.setattr(cli, "atomic", Mock())
     monkeypatch.setattr(cli, "check", Mock(return_value=dict(status="SKIP", code=0)))
     assert cli.run("ci-default", True) != 0
+
+
+def test_compile_rechecks_same_timestamp_and_size(tmp_path):
+    # A timestamp-based pyc can otherwise hide a syntax error in a rapid rewrite.
+    source = tmp_path / "example.py"
+    command = tasks.COMMANDS["compile"][: -len(tasks.SOURCE)]
+    for content, expected in [("x = 1", 0), ("x = )", 1)]:
+        source.write_text(content)
+        os.utime(source, (1600000000, 1600000000))
+        result = subprocess.run([*command, source], capture_output=True, timeout=10)
+        assert result.returncode == expected
