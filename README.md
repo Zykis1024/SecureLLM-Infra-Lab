@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 4.2
+**大模型安全网关与云原生工程实验室** · Phase 4.3
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -17,6 +17,14 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |已验证运维|双环境、当前与历史镜像分离、双轮复建、五服务验收|本机共享引擎和缓存|
 |计划中|交付流水线、Kubernetes、监控、真实推理|见路线图|
 
+## Docker 镜像自动化构建 · Phase 4.3
+
+PR、push main 和手动 CI 在 Python 质量门成功后，在 Ubuntu AMD64 上执行 native、hybrid、evaluation 两轮构建。最终质量门检查同一提交和运行的结果。仅本地加载，未发布镜像。Mac 支持 Desktop ARM64。
+
+从干净提交运行 `make setup`、`make test-docker-ci`，准备 Docker 后运行 `make ci-docker-preflight` 和 `make ci-docker-repro`。构建期间避免切换提交。
+
+[构建手册](docs/docker-image-build-ci.md) · [镜像检查](docs/docker-image-verification.md) · [工具版报告](docs/phase-4.3-report.md) · [120 问](docs/learning-phase-4.3.md) · [面试材料](docs/interview-docker-ci.md)
+
 ## Linux 与持续集成 · Phase 4.2
 
 macOS ARM64 与 GitHub 托管 Ubuntu AMD64 已通过同一套 Python 检查。使用 Python 3.12、uv 0.13.1、Git、Bash、GNU Make，在仓库根目录运行下列命令。Python 路径无需启动 Docker。
@@ -28,7 +36,7 @@ make setup-all
 make ci-full
 ```
 
-[CI](.github/workflows/ci.yml) 接收 PR、push main 和手动运行，调用同一提交的 [Platform compatibility](.github/workflows/platform-compatibility.yml)。快速检查通过后独立验证默认和增强环境。Python Quality Gate 核对三个必要结果、来源及测试集合。工具版在 Mac 和 Ubuntu 通过默认 734、增强 752 项，含 18 项真实 SDK 测试。是否强制阻止人工合并取决于仓库规则。镜像管理仍要求本机 Desktop。
+[CI](.github/workflows/ci.yml) 接收 PR、push main 和手动运行，调用同一提交的 [Platform compatibility](.github/workflows/platform-compatibility.yml)。快速检查通过后独立验证默认和增强环境。Python Quality Gate 核对三个必要结果、来源及测试集合。工具版在 Mac 和 Ubuntu 通过默认 734、增强 752 项，含 18 项真实 SDK 测试。是否强制阻止人工合并取决于仓库规则。历史镜像与 current 管理仍要求本机 Desktop。
 
 [门禁契约](docs/python-quality-gates.md) · [验收报告](docs/phase-4.2-report.md) · [120 问](docs/learning-phase-4.2.md) · [兼容矩阵](docs/platform-compatibility-matrix.md) · [命令清单](docs/makefile-platform-support.md) · [CI 路线](docs/ci-cd-roadmap.md) · [贡献规范](CONTRIBUTING.md) · [安全说明](SECURITY.md)
 

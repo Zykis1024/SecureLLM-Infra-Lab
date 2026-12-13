@@ -57,3 +57,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 ## Python CI 复核
 
 默认环境执行 make setup、make ci-fast。完整验收执行 make setup-all、make ci-full。检查新增目标的注册、帮助、返回码与 tests/test_operations.py。测试范围改变时审查 scripts/ops/ci_inventory.json。核验最新 PR 的 fast、default、enhanced、Python Quality Gate 和整体结论。不要使用先前提交、部分重跑或手动成功代替。[验收条件](docs/python-quality-gates.md)
+
+## Phase 4.3 镜像变更
+
+执行 make setup 和 make test-docker-ci。干净提交上运行 make ci-docker-repro，核实三种目标的来源、依赖、模式与回收。PR 和 main 还须 Docker Build CI 与 CI Quality Gate 成功。测试期间保持 HEAD 稳定。只提交脱敏摘要，禁止提交镜像包、缓存和本机原始记录。详见[运行手册](docs/docker-image-build-ci.md)。

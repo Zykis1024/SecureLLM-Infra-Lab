@@ -45,3 +45,7 @@ flowchart LR
 ```
 
 [本地受控故障](../experiments/phase-4.2/failure-propagation.json)验证非零返回和恢复。模拟取消或跳过使用真实 YAML 中的脚本和人工构造的 needs，不是一次远程事故。若需重跑，优先整次重跑，避免混合不同 attempt。
+
+## Phase 4.3 下游条件
+
+原 Python gate 的回执通过 workflow_call 导出，只有上游成功且身份一致时才能开始镜像构建。完整 CI 额外要求 Docker Build CI 和 CI Quality Gate 成功。单独的 Python Full 不能替代完整事件。见[镜像检查](docker-image-verification.md)。

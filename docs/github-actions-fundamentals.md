@@ -15,3 +15,7 @@
 5. **结果**。打开 Checks 查看日志与结论，按作业号读取经过筛选的检查。平台自带作业页面和项目自定义 Job Summary 是两个层次。本阶段没有自定义摘要写入、Artifact 上传或依赖 Cache 共享。将来可用短摘要链接到可追溯制品，缓存按平台和锁隔离。
 
 [原有检查对照与资料](ci-engineering-baseline.md) · [失败排查](ci-troubleshooting.md)
+
+## 镜像 CI 的两个结果出口
+
+Platform compatibility 手动入口只运行 Python。完整 CI 还用 workflow_call 输出把已核对的身份交给 Docker，再由无检出的 CI Quality Gate 对照两项直接依赖。失败时从最新正式事件的首个错误读起，详情见[调用与执行图](docker-image-build-ci.md)。
