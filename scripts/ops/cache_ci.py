@@ -248,10 +248,24 @@ def imported_native(log):
     )
 
 
+def publish_layers(source, dest):
+    """Move only portable OCI data out of the private exporter scratch directory."""
+    require(not source.is_symlink() and source.is_dir(), "Export root")
+    dest.mkdir(mode=0o700)
+    for name in ("oci-layout", "index.json", "blobs"):
+        entry = source / name
+        require(not entry.is_symlink(), "Indirect export")
+        entry.rename(dest / name)
+    return layer_size(dest)
+
+
 def export(docker, name, epoch):
     out = root() / "layer"
     require(not out.exists(), "Unexpected layer output")
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(dir=out.parent) as scratch:
+        tmp = Path(scratch) / "context"
+        tmp.mkdir()
+        raw = Path(scratch) / "export"
         for file in ("Dockerfile", ".dockerignore", "pyproject.toml", "uv.lock"):
             shutil.copyfile(file, Path(tmp) / file)
         docker(
@@ -269,11 +283,11 @@ def export(docker, name, epoch):
             "SOURCE_DATE_EPOCH=" + epoch,
             "--output=type=cacheonly",
             "--cache-to",
-            f"type=local,dest={out},mode=min",
+            f"type=local,dest={raw},mode=min",
             tmp,
             timeout=240,
         )
-    return layer_size(out)
+        return publish_layers(raw, out)
 
 
 @contextmanager

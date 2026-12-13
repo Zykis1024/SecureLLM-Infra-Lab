@@ -62,6 +62,23 @@ def test_observation(tmp_path):
         c.layer_size(tmp_path)
 
 
+def test_export_boundary(tmp_path):
+    src, dst = tmp_path / "raw", tmp_path / "published"
+    blobs = src / "blobs/sha256"
+    blobs.mkdir(parents=True)
+    for name in ("index.json", "oci-layout"):
+        (src / name).write_bytes(b"{}")
+    (src / "cache.lock").touch()
+    (src / "ingest-locks").mkdir()
+    (src / "ingest-locks" / HASH).touch()
+    (blobs / c.sha(b"layer")).write_bytes(b"layer")
+    assert c.publish_layers(src, dst) == 9
+    assert {path.name for path in dst.iterdir()} == {"index.json", "oci-layout", "blobs"}
+    (dst / "blobs/sha256" / c.sha(b"layer")).write_bytes(b"changed")
+    with pytest.raises(Failure):
+        c.layer_size(dst)
+
+
 def test_workflow_contract():
     jobs = workflow()["jobs"]
     assert jobs["verify"]["needs"] == "docker-build"
