@@ -126,7 +126,14 @@ CI_PLANS = {
 }
 PLANS.update(CI_PLANS)
 
-PUBLIC = {"test-ci"} | (set(COMMANDS) | set(PLANS) | SERVICES | IMAGES | TOOLS) - set(
-    "sync sync-nemo deps deps-nemo lock makefile shell dataset "
-    "runtime-current compose-current rebuild-current".split()
+IMAGE_CI = {"ci-docker-preflight", "ci-docker-build", "ci-docker-repro"}
+COMMANDS["test-docker-ci"] = [PY, *TEST, "tests/test_image_ci.py"]
+PUBLIC = (
+    IMAGE_CI
+    | {"test-ci"}
+    | (set(COMMANDS) | set(PLANS) | SERVICES | IMAGES | TOOLS)
+    - set(
+        "sync sync-nemo deps deps-nemo lock makefile shell dataset "
+        "runtime-current compose-current rebuild-current".split()
+    )
 )

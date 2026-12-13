@@ -65,6 +65,7 @@ def decide(needs, folder):
             GITHUB_RUN_ID="101",
             GITHUB_RUN_ATTEMPT="2",
             GITHUB_STEP_SUMMARY=str(summary),
+            GITHUB_OUTPUT=str(folder / "out"),
         ),
     )
     assert summary.is_file()
@@ -74,6 +75,16 @@ def decide(needs, folder):
 
 def test_success(tmp_path):
     assert decide(jobs(), tmp_path) == 0
+    record = json.loads((tmp_path / "out").read_text().removeprefix("receipt="))
+    assert record == dict(
+        schema=1,
+        role="python",
+        run="101",
+        attempt="2",
+        checkout=SHA,
+        tree=json.loads(jobs()["fast"]["outputs"]["receipt"])["tree"],
+        digest=DIGEST,
+    )
 
 
 @pytest.mark.parametrize("role", ci_report.ROLES)

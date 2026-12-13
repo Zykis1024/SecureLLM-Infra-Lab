@@ -1,0 +1,443 @@
+{
+  "docker": {
+    "code": 0,
+    "details": {
+      "bases": [
+        {
+          "child": "sha256:9a853e40f2eb00f980d265a84fba919dc38ff17750197e7f13c055e4e2f12edd",
+          "index": "ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336"
+        },
+        {
+          "child": "sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d",
+          "index": "python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+        }
+      ],
+      "free_after": 11648835584,
+      "host": {
+        "builder": "default",
+        "buildx": "v0.39.1",
+        "client": "28.0.4",
+        "cores": 2,
+        "driver": "docker",
+        "host": "Linux",
+        "memory": 8317902848,
+        "platform": "linux/amd64",
+        "server": "28.0.4",
+        "workspace_free": 12886650880
+      },
+      "identity": {
+        "attempt": "1",
+        "checkout": "895d1bd507f031adcacaaab2bf951f3cbf9480ac",
+        "run": "49056683301",
+        "schema": 1,
+        "tree": "6625b62f3954702f2f3d4fce56fa06b4e7f2bcf7"
+      },
+      "rows": [
+        {
+          "build_ms": 9937.32,
+          "check_ms": 1066.72,
+          "cleaned": true,
+          "config": "9cf0374959ff26d1e29176506de2b207ee709ba0f3aafcc672acb3a70d613c01",
+          "dependencies_sha256": "3fea4f5483fc062a5a79ed7327d3d6ef57331b96d16ca879378f2108f5dda91e",
+          "files_sha256": "2a4b7940f4db717294987f51eb26b9a191641cd22842ac056a9215ab996260af",
+          "image_id": "sha256:c5707cb815f03e1bdcc780fa57249d5605b08089e24edeee8dda5e47f42d0ee9",
+          "inputs": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+          "layers": [
+            "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+            "sha256:72848163ac6321aa287995de02fb1e92c4e0ebe0e614914a12032aee5cd7788c",
+            "sha256:1883e6af60b2a609c53a242bb4a3f8e9ebe1712093e5f204824b6b7b2c506fba",
+            "sha256:084d83421e337facb6bb8c3089fbf43b92b89646a7ce31a2ee98f3193c89b739",
+            "sha256:52a1073d6bdcb51fec0b40324ff0a063231e2823c47ecd9f9b4b4895bb81d0f8",
+            "sha256:3dc83deefa0a97b3bef0fc3f1002cfb179b923e2d8fd32430aef0d8ae17a6e3e",
+            "sha256:d96a2b5cf563baf8a2289afef1044923150972827adf2cd9220303399a72bba7",
+            "sha256:4a0a69c8758db3fc3a664b472e242aadf20e07251cc70c56f8196cfb02da308c"
+          ],
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "package_count": 15,
+          "platform": "linux/amd64",
+          "python": "3.12.16",
+          "size_bytes": 137648408,
+          "source_commit": "895d1bd507f031adcacaaab2bf951f3cbf9480ac",
+          "status": "PASS",
+          "step": "done",
+          "target": "native"
+        },
+        {
+          "build_ms": 11165.61,
+          "check_ms": 1993.16,
+          "cleaned": true,
+          "config": "49b3b16cf0562bc0fee2908ce61f239bedc1fc537d1ab757fc29612c97c29208",
+          "dependencies_sha256": "d42c48466855928d69c741fea9bad633bf8b05cd9cf2dbc81ce3aed92402000e",
+          "files_sha256": "2a4b7940f4db717294987f51eb26b9a191641cd22842ac056a9215ab996260af",
+          "image_id": "sha256:4eb6de3f532defcead9fb906982ac7d3c73735143dcbf6e057234879a3cd2971",
+          "inputs": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+          "layers": [
+            "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+            "sha256:72848163ac6321aa287995de02fb1e92c4e0ebe0e614914a12032aee5cd7788c",
+            "sha256:1883e6af60b2a609c53a242bb4a3f8e9ebe1712093e5f204824b6b7b2c506fba",
+            "sha256:084d83421e337facb6bb8c3089fbf43b92b89646a7ce31a2ee98f3193c89b739",
+            "sha256:52a1073d6bdcb51fec0b40324ff0a063231e2823c47ecd9f9b4b4895bb81d0f8",
+            "sha256:3dc83deefa0a97b3bef0fc3f1002cfb179b923e2d8fd32430aef0d8ae17a6e3e",
+            "sha256:d96a2b5cf563baf8a2289afef1044923150972827adf2cd9220303399a72bba7",
+            "sha256:c0c4b5d7c821fa59a21698fe2aa8637fb6180517fed23df4b4e6944539947b5f"
+          ],
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "package_count": 67,
+          "platform": "linux/amd64",
+          "python": "3.12.16",
+          "size_bytes": 352723104,
+          "source_commit": "895d1bd507f031adcacaaab2bf951f3cbf9480ac",
+          "status": "PASS",
+          "step": "done",
+          "target": "hybrid"
+        },
+        {
+          "build_ms": 5407.82,
+          "check_ms": 2152.37,
+          "cleaned": true,
+          "config": "450f0070e693d03970300a86b4f8541447c8180a11a5493119a1b9b46d123a56",
+          "dependencies_sha256": "d42c48466855928d69c741fea9bad633bf8b05cd9cf2dbc81ce3aed92402000e",
+          "files_sha256": "6e927235aec37e2cea08b556900073e279072941b81bd05f6c34ec2fe22b3306",
+          "image_id": "sha256:78af9ca85f7a57887582bd829c4edb8061d934b8634d238203101808bb83d050",
+          "inputs": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+          "layers": [
+            "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+            "sha256:72848163ac6321aa287995de02fb1e92c4e0ebe0e614914a12032aee5cd7788c",
+            "sha256:1883e6af60b2a609c53a242bb4a3f8e9ebe1712093e5f204824b6b7b2c506fba",
+            "sha256:084d83421e337facb6bb8c3089fbf43b92b89646a7ce31a2ee98f3193c89b739",
+            "sha256:52a1073d6bdcb51fec0b40324ff0a063231e2823c47ecd9f9b4b4895bb81d0f8",
+            "sha256:3dc83deefa0a97b3bef0fc3f1002cfb179b923e2d8fd32430aef0d8ae17a6e3e",
+            "sha256:d96a2b5cf563baf8a2289afef1044923150972827adf2cd9220303399a72bba7",
+            "sha256:c0c4b5d7c821fa59a21698fe2aa8637fb6180517fed23df4b4e6944539947b5f",
+            "sha256:8003341bcc1d22fb66428d9dc12cd5c20cb6aef073dc687cee97dfa19b64d9d7",
+            "sha256:a72420df7ec45e9aa592d6193f03dfd45ccaf6e61c0d77b932fd845b09bac6fc",
+            "sha256:7294fecc2b2e835994ec4eec6e1a0df6f9796086763d5df518edc1c796c86973",
+            "sha256:5352900701603cce8e82b132464c5fc5f34c46136739096020ee15477977bb8b"
+          ],
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "package_count": 67,
+          "platform": "linux/amd64",
+          "python": "3.12.16",
+          "size_bytes": 352948525,
+          "source_commit": "895d1bd507f031adcacaaab2bf951f3cbf9480ac",
+          "status": "PASS",
+          "step": "done",
+          "target": "evaluation"
+        },
+        {
+          "build_ms": 140.72,
+          "check_ms": 1087.33,
+          "cleaned": true,
+          "comparison": {
+            "dependencies_sha256": true,
+            "files_sha256": true,
+            "image_id": true,
+            "layers": true,
+            "platform": true,
+            "source_commit": true
+          },
+          "config": "9cf0374959ff26d1e29176506de2b207ee709ba0f3aafcc672acb3a70d613c01",
+          "dependencies_sha256": "3fea4f5483fc062a5a79ed7327d3d6ef57331b96d16ca879378f2108f5dda91e",
+          "files_sha256": "2a4b7940f4db717294987f51eb26b9a191641cd22842ac056a9215ab996260af",
+          "image_id": "sha256:c5707cb815f03e1bdcc780fa57249d5605b08089e24edeee8dda5e47f42d0ee9",
+          "inputs": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+          "layers": [
+            "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+            "sha256:72848163ac6321aa287995de02fb1e92c4e0ebe0e614914a12032aee5cd7788c",
+            "sha256:1883e6af60b2a609c53a242bb4a3f8e9ebe1712093e5f204824b6b7b2c506fba",
+            "sha256:084d83421e337facb6bb8c3089fbf43b92b89646a7ce31a2ee98f3193c89b739",
+            "sha256:52a1073d6bdcb51fec0b40324ff0a063231e2823c47ecd9f9b4b4895bb81d0f8",
+            "sha256:3dc83deefa0a97b3bef0fc3f1002cfb179b923e2d8fd32430aef0d8ae17a6e3e",
+            "sha256:d96a2b5cf563baf8a2289afef1044923150972827adf2cd9220303399a72bba7",
+            "sha256:4a0a69c8758db3fc3a664b472e242aadf20e07251cc70c56f8196cfb02da308c"
+          ],
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "package_count": 15,
+          "platform": "linux/amd64",
+          "python": "3.12.16",
+          "size_bytes": 137648408,
+          "source_commit": "895d1bd507f031adcacaaab2bf951f3cbf9480ac",
+          "status": "PASS",
+          "step": "done",
+          "target": "native"
+        },
+        {
+          "build_ms": 137.19,
+          "check_ms": 2079.44,
+          "cleaned": true,
+          "comparison": {
+            "dependencies_sha256": true,
+            "files_sha256": true,
+            "image_id": true,
+            "layers": true,
+            "platform": true,
+            "source_commit": true
+          },
+          "config": "49b3b16cf0562bc0fee2908ce61f239bedc1fc537d1ab757fc29612c97c29208",
+          "dependencies_sha256": "d42c48466855928d69c741fea9bad633bf8b05cd9cf2dbc81ce3aed92402000e",
+          "files_sha256": "2a4b7940f4db717294987f51eb26b9a191641cd22842ac056a9215ab996260af",
+          "image_id": "sha256:4eb6de3f532defcead9fb906982ac7d3c73735143dcbf6e057234879a3cd2971",
+          "inputs": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+          "layers": [
+            "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+            "sha256:72848163ac6321aa287995de02fb1e92c4e0ebe0e614914a12032aee5cd7788c",
+            "sha256:1883e6af60b2a609c53a242bb4a3f8e9ebe1712093e5f204824b6b7b2c506fba",
+            "sha256:084d83421e337facb6bb8c3089fbf43b92b89646a7ce31a2ee98f3193c89b739",
+            "sha256:52a1073d6bdcb51fec0b40324ff0a063231e2823c47ecd9f9b4b4895bb81d0f8",
+            "sha256:3dc83deefa0a97b3bef0fc3f1002cfb179b923e2d8fd32430aef0d8ae17a6e3e",
+            "sha256:d96a2b5cf563baf8a2289afef1044923150972827adf2cd9220303399a72bba7",
+            "sha256:c0c4b5d7c821fa59a21698fe2aa8637fb6180517fed23df4b4e6944539947b5f"
+          ],
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "package_count": 67,
+          "platform": "linux/amd64",
+          "python": "3.12.16",
+          "size_bytes": 352723104,
+          "source_commit": "895d1bd507f031adcacaaab2bf951f3cbf9480ac",
+          "status": "PASS",
+          "step": "done",
+          "target": "hybrid"
+        },
+        {
+          "build_ms": 132.48,
+          "check_ms": 2164.67,
+          "cleaned": true,
+          "comparison": {
+            "dependencies_sha256": true,
+            "files_sha256": true,
+            "image_id": true,
+            "layers": true,
+            "platform": true,
+            "source_commit": true
+          },
+          "config": "450f0070e693d03970300a86b4f8541447c8180a11a5493119a1b9b46d123a56",
+          "dependencies_sha256": "d42c48466855928d69c741fea9bad633bf8b05cd9cf2dbc81ce3aed92402000e",
+          "files_sha256": "6e927235aec37e2cea08b556900073e279072941b81bd05f6c34ec2fe22b3306",
+          "image_id": "sha256:78af9ca85f7a57887582bd829c4edb8061d934b8634d238203101808bb83d050",
+          "inputs": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+          "layers": [
+            "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+            "sha256:72848163ac6321aa287995de02fb1e92c4e0ebe0e614914a12032aee5cd7788c",
+            "sha256:1883e6af60b2a609c53a242bb4a3f8e9ebe1712093e5f204824b6b7b2c506fba",
+            "sha256:084d83421e337facb6bb8c3089fbf43b92b89646a7ce31a2ee98f3193c89b739",
+            "sha256:52a1073d6bdcb51fec0b40324ff0a063231e2823c47ecd9f9b4b4895bb81d0f8",
+            "sha256:3dc83deefa0a97b3bef0fc3f1002cfb179b923e2d8fd32430aef0d8ae17a6e3e",
+            "sha256:d96a2b5cf563baf8a2289afef1044923150972827adf2cd9220303399a72bba7",
+            "sha256:c0c4b5d7c821fa59a21698fe2aa8637fb6180517fed23df4b4e6944539947b5f",
+            "sha256:8003341bcc1d22fb66428d9dc12cd5c20cb6aef073dc687cee97dfa19b64d9d7",
+            "sha256:a72420df7ec45e9aa592d6193f03dfd45ccaf6e61c0d77b932fd845b09bac6fc",
+            "sha256:7294fecc2b2e835994ec4eec6e1a0df6f9796086763d5df518edc1c796c86973",
+            "sha256:5352900701603cce8e82b132464c5fc5f34c46136739096020ee15477977bb8b"
+          ],
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "package_count": 67,
+          "platform": "linux/amd64",
+          "python": "3.12.16",
+          "size_bytes": 352948525,
+          "source_commit": "895d1bd507f031adcacaaab2bf951f3cbf9480ac",
+          "status": "PASS",
+          "step": "done",
+          "target": "evaluation"
+        }
+      ],
+      "step": "complete"
+    },
+    "duration_ms": 40781.217,
+    "name": "ci-docker-repro",
+    "status": "PASS"
+  },
+  "python": [
+    {
+      "attempt": "1",
+      "checkout": "895d1bd507f031adcacaaab2bf951f3cbf9480ac",
+      "checks": {
+        "compile": 136.371,
+        "deps": 6.399,
+        "doctor-ci": 466.938,
+        "doctor-platform": 12.017,
+        "format-check": 24.424,
+        "lint": 21.837,
+        "lock": 6.568,
+        "makefile": 1.415,
+        "shell": 22.427,
+        "suite-fast": 4388.464
+      },
+      "counts": {
+        "collected": 220,
+        "complete": true,
+        "default_digest": "f6f7d8ae58bc2d8d1a25caad84265505f27d90407268adff0577989f343a43dc",
+        "deficient_files": [],
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "files": 4,
+        "first_failure": null,
+        "nemo_passed": 0,
+        "passed": 220,
+        "skipped": 0,
+        "suite_digest": "f6f7d8ae58bc2d8d1a25caad84265505f27d90407268adff0577989f343a43dc",
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "digest": "f6f7d8ae58bc2d8d1a25caad84265505f27d90407268adff0577989f343a43dc",
+      "ms": 5094.219,
+      "paired": null,
+      "python": "3.12.16",
+      "role": "fast",
+      "run": "49056683301",
+      "tree": "6625b62f3954702f2f3d4fce56fa06b4e7f2bcf7",
+      "uv": "0.13.1"
+    },
+    {
+      "attempt": "1",
+      "checkout": "895d1bd507f031adcacaaab2bf951f3cbf9480ac",
+      "checks": {
+        "doctor-ci": 642.801,
+        "suite-default": 20982.088
+      },
+      "counts": {
+        "collected": 802,
+        "complete": true,
+        "default_digest": "b890926e0a98934e0fb681bd17885a3f864b96e7ba1606fa1655847312e0b6b4",
+        "deficient_files": [],
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "files": 24,
+        "first_failure": null,
+        "nemo_passed": 0,
+        "passed": 802,
+        "skipped": 0,
+        "suite_digest": "b890926e0a98934e0fb681bd17885a3f864b96e7ba1606fa1655847312e0b6b4",
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "digest": "b890926e0a98934e0fb681bd17885a3f864b96e7ba1606fa1655847312e0b6b4",
+      "ms": 21645.054,
+      "paired": null,
+      "python": "3.12.16",
+      "role": "default",
+      "run": "49056683301",
+      "tree": "6625b62f3954702f2f3d4fce56fa06b4e7f2bcf7",
+      "uv": "0.13.1"
+    },
+    {
+      "attempt": "1",
+      "checkout": "895d1bd507f031adcacaaab2bf951f3cbf9480ac",
+      "checks": {
+        "dataset": 797.024,
+        "doctor-python": 556.576,
+        "paired": 1164.958,
+        "reproduce": 804.349,
+        "suite-enhanced": 24924.699
+      },
+      "counts": {
+        "collected": 820,
+        "complete": true,
+        "default_digest": "b890926e0a98934e0fb681bd17885a3f864b96e7ba1606fa1655847312e0b6b4",
+        "deficient_files": [],
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "files": 26,
+        "first_failure": null,
+        "nemo_passed": 18,
+        "passed": 820,
+        "skipped": 0,
+        "suite_digest": "7890d376d8f90ccbe2189be17a1ec3f3335b4588e61736f1fd0f8e0a54e2011b",
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "digest": "b890926e0a98934e0fb681bd17885a3f864b96e7ba1606fa1655847312e0b6b4",
+      "ms": 28267.338,
+      "paired": {
+        "historical_match": true,
+        "modes": {
+          "hybrid": {
+            "calls": 50,
+            "samples": 60,
+            "sdk_events": 100
+          },
+          "native": {
+            "calls": 55,
+            "samples": 60,
+            "sdk_events": 0
+          }
+        },
+        "sdk": "0.25.0"
+      },
+      "python": "3.12.16",
+      "role": "enhanced",
+      "run": "49056683301",
+      "tree": "6625b62f3954702f2f3d4fce56fa06b4e7f2bcf7",
+      "uv": "0.13.1"
+    }
+  ],
+  "run": {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-12-13T02:30:23Z",
+    "databaseId": 49056683301,
+    "event": "pull_request",
+    "headSha": "d1878f67756d28284a34a2d056a5e2699c69b039",
+    "jobs": [
+      {
+        "completedAt": "2026-12-13T02:30:53Z",
+        "conclusion": "success",
+        "databaseId": 150898356916,
+        "name": "check / fast",
+        "startedAt": "2026-12-13T02:30:26Z",
+        "status": "completed",
+        "url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49056683301/job/150898356916"
+      },
+      {
+        "completedAt": "2026-12-13T02:31:27Z",
+        "conclusion": "success",
+        "databaseId": 150898510902,
+        "name": "check / default",
+        "startedAt": "2026-12-13T02:30:56Z",
+        "status": "completed",
+        "url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49056683301/job/150898510902"
+      },
+      {
+        "completedAt": "2026-12-13T02:31:39Z",
+        "conclusion": "success",
+        "databaseId": 150898510974,
+        "name": "check / enhanced",
+        "startedAt": "2026-12-13T02:30:56Z",
+        "status": "completed",
+        "url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49056683301/job/150898510974"
+      },
+      {
+        "completedAt": "2026-12-13T02:31:46Z",
+        "conclusion": "success",
+        "databaseId": 150898739445,
+        "name": "check / Python Quality Gate",
+        "startedAt": "2026-12-13T02:31:42Z",
+        "status": "completed",
+        "url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49056683301/job/150898739445"
+      },
+      {
+        "completedAt": "2026-12-13T02:32:38Z",
+        "conclusion": "success",
+        "databaseId": 150898775724,
+        "name": "Docker Build CI",
+        "startedAt": "2026-12-13T02:31:48Z",
+        "status": "completed",
+        "url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49056683301/job/150898775724"
+      },
+      {
+        "completedAt": "2026-12-13T02:32:47Z",
+        "conclusion": "success",
+        "databaseId": 150899027055,
+        "name": "CI Quality Gate",
+        "startedAt": "2026-12-13T02:32:41Z",
+        "status": "completed",
+        "url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49056683301/job/150899027055"
+      }
+    ],
+    "startedAt": "2026-12-13T02:30:23Z",
+    "updatedAt": "2026-12-13T02:32:47Z",
+    "url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49056683301"
+  }
+}

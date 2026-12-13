@@ -15,3 +15,7 @@ Use `make platform` for host facts and `make capabilities` for optional componen
 ## 4.2 Python CI
 
 Run make setup before ci-fast or ci-default. Run make setup-all before ci-enhanced, ci-evaluation or ci-full. Use make test-ci for isolated workflow contracts. ci_suite.py records counts and collection digests. Review ci_inventory.json alongside changes to test files. ci_report.py binds the validated plan to one Actions run. See the [gate contract](../../docs/python-quality-gates.md).
+
+## Image CI
+
+After make setup, run make test-docker-ci offline. Use ci-docker-preflight, ci-docker-build or ci-docker-repro through Make on a clean checkout. image_ci.py owns temporary image tags, imports the existing staging and comparison contracts and emits a receipt after cleanup. No image is published. See [image checks](../../docs/docker-image-verification.md).

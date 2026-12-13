@@ -44,3 +44,10 @@
 3. 本轮真实夹具复现同秒等长改写导致编译漏报，现使用 -f。可运行 make test-ci 单独复核。
 4. 若 default 和 enhanced 的摘要不同，分别按原计划收集 tests，检查目录、平台条件和 marker；不要仅比较总数。
 5. 若 SDK 观察不同，用 make ci-evaluation 重跑。分开看历史报告比较与新批次情况。不要直接覆盖旧档案。
+
+## Phase 4.3
+
+- 实遇。网关没有 Entrypoint 时，直接模板读取可能失败。按可选字段读取，同时检查 CMD。评测入口仍须精确匹配。
+- 实遇。历史 Compose 验收包含来源稳定性检查。在运行期间改变 HEAD 会使证据失效。固定提交后完整复验。
+- 受控。缺失临时 uv.lock 时从 build/load 看 raw_exit，架构预期错误从 inspect 看 identity。先核对 clean 和未运行项，再恢复正确来源。
+- 排查。若最终质量门报告不一致，先比对 run、attempt、checkout、tree，再查具体目标和 cleaned。若遇公开 Registry 限流先记录事件，等待来源恢复，不改用浮动镜像。

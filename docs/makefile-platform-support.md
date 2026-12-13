@@ -98,3 +98,7 @@ A 平台，B Python，C 增强，D 引擎，E 当前镜像，F 服务，G 历史
 |ci-evaluation|历史及新评测|双环境、uv|Mac，Ubuntu 增强子项|
 |ci-full|顺序完整计划|双环境、uv|Mac，Ubuntu 分作业执行|
 |test-ci|工作流契约|默认|Mac，Ubuntu 快速子项|
+
+## 4.3 镜像 CI
+
+新增四个目标，共 91 个帮助入口。先 make setup。test-docker-ci 仅需默认环境。ci-docker-preflight 读取当前本地引擎和源码。ci-docker-build 单轮，ci-docker-repro 双轮，两者都需要可用的索引和依赖来源，临时标签随用随清，允许本机共享缓存。支持范围及参数见[平台表](docker-image-build-ci.md)。

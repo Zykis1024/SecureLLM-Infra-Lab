@@ -4,7 +4,7 @@
 
 ## 从两个独立入口到一个完整结论
 
-[调用者](../.github/workflows/ci.yml)保留全部 PR、push main 和手动事件。原[平台工作流](../.github/workflows/platform-compatibility.yml)保留手动入口并供同一提交调用。自动事件只从一个入口启动。无需设置新的手动参数，远程两种手动入口都运行 Full。原来的 check 与 linux 独立结论已由四个实际作业接替。迁移前查询的 main 未列出必需检查，未改仓库设置。已有使用方若依赖旧名称，应核对最新 Checks。详见[覆盖迁移表](../experiments/phase-4.2/coverage-mapping.json)。
+[调用者](../.github/workflows/ci.yml)保留全部 PR、push main 和手动事件。原[平台工作流](../.github/workflows/platform-compatibility.yml)保留手动入口并供同一提交调用。自动事件只从一个入口启动。无需设置新的手动参数，两种手动入口都运行 Python Full，只有 CI 总入口接续[镜像构建与最终汇总](docker-image-build-ci.md)。原来的 check 与 linux 独立结论已由四个 Python 作业接替。迁移前查询的 main 未列出必需检查，未改仓库设置。已有使用方若依赖旧名称，应核对最新 Checks。详见[覆盖迁移表](../experiments/phase-4.2/coverage-mapping.json)。
 
 ```mermaid
 flowchart LR

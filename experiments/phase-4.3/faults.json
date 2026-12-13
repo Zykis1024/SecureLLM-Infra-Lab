@@ -1,0 +1,249 @@
+{
+  "build/load": {
+    "code": 6,
+    "details": {
+      "bases": [
+        {
+          "child": "sha256:c4ca260ce2a921fb9ea59c6619d4c88c34990b4272524115ab61a70b647d2755",
+          "index": "ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336"
+        },
+        {
+          "child": "sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
+          "index": "python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+        }
+      ],
+      "host": {
+        "builder": "desktop-linux",
+        "buildx": "v0.39.0",
+        "client": "29.10.1",
+        "cores": 10,
+        "driver": "docker",
+        "host": "Darwin",
+        "memory": 8319430656,
+        "platform": "linux/arm64",
+        "server": "29.10.1",
+        "workspace_free": 686789218304
+      },
+      "identity": {
+        "checkout": "d1878f67756d28284a34a2d056a5e2699c69b039",
+        "schema": 1,
+        "tree": "6625b62f3954702f2f3d4fce56fa06b4e7f2bcf7"
+      },
+      "rows": [
+        {
+          "cleaned": true,
+          "inputs": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "platform": "linux/arm64",
+          "source_commit": "d1878f67756d28284a34a2d056a5e2699c69b039",
+          "status": "FAIL",
+          "step": "build/load",
+          "target": "native"
+        },
+        {
+          "status": "NOT_TESTED",
+          "target": "hybrid"
+        },
+        {
+          "status": "NOT_TESTED",
+          "target": "evaluation"
+        }
+      ],
+      "step": "native"
+    },
+    "duration_ms": 4874.706,
+    "hint": "Docker buildx build failed",
+    "name": "ci-docker-build",
+    "raw_exit": 1,
+    "status": "FAIL"
+  },
+  "inspect": {
+    "code": 4,
+    "details": {
+      "bases": [
+        {
+          "child": "sha256:c4ca260ce2a921fb9ea59c6619d4c88c34990b4272524115ab61a70b647d2755",
+          "index": "ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336"
+        },
+        {
+          "child": "sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
+          "index": "python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+        }
+      ],
+      "host": {
+        "builder": "desktop-linux",
+        "buildx": "v0.39.0",
+        "client": "29.10.1",
+        "cores": 10,
+        "driver": "docker",
+        "host": "Darwin",
+        "memory": 8319430656,
+        "platform": "linux/arm64",
+        "server": "29.10.1",
+        "workspace_free": 686788939776
+      },
+      "identity": {
+        "checkout": "d1878f67756d28284a34a2d056a5e2699c69b039",
+        "schema": 1,
+        "tree": "6625b62f3954702f2f3d4fce56fa06b4e7f2bcf7"
+      },
+      "rows": [
+        {
+          "build_ms": 265.4,
+          "cleaned": true,
+          "inputs": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "platform": "linux/arm64",
+          "source_commit": "d1878f67756d28284a34a2d056a5e2699c69b039",
+          "status": "FAIL",
+          "step": "inspect",
+          "target": "native"
+        },
+        {
+          "status": "NOT_TESTED",
+          "target": "hybrid"
+        },
+        {
+          "status": "NOT_TESTED",
+          "target": "evaluation"
+        }
+      ],
+      "step": "native"
+    },
+    "duration_ms": 4903.638,
+    "hint": "Invalid image identity",
+    "name": "ci-docker-build",
+    "raw_exit": null,
+    "status": "FAIL"
+  },
+  "recovery": {
+    "code": 0,
+    "details": {
+      "bases": [
+        {
+          "child": "sha256:c4ca260ce2a921fb9ea59c6619d4c88c34990b4272524115ab61a70b647d2755",
+          "index": "ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336"
+        },
+        {
+          "child": "sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
+          "index": "python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+        }
+      ],
+      "free_after": 686557761536,
+      "host": {
+        "builder": "desktop-linux",
+        "buildx": "v0.39.0",
+        "client": "29.10.1",
+        "cores": 10,
+        "driver": "docker",
+        "host": "Darwin",
+        "memory": 8319430656,
+        "platform": "linux/arm64",
+        "server": "29.10.1",
+        "workspace_free": 686788526080
+      },
+      "identity": {
+        "checkout": "d1878f67756d28284a34a2d056a5e2699c69b039",
+        "schema": 1,
+        "tree": "6625b62f3954702f2f3d4fce56fa06b4e7f2bcf7"
+      },
+      "rows": [
+        {
+          "build_ms": 255.4,
+          "check_ms": 719.03,
+          "cleaned": true,
+          "config": "16e7f91175ac2ab2391ce492035e0a39ca3392c9780a4325f3cd7dd04a59358d",
+          "dependencies_sha256": "dcdfabd545af95b966c9298d22554d7bbb32ff92fe17d3f0f828bd7579ef56e2",
+          "files_sha256": "2a4b7940f4db717294987f51eb26b9a191641cd22842ac056a9215ab996260af",
+          "image_id": "sha256:828c12368258e4b2dd26a75ef1448824bd570b3c3df9b2103f06f41ef8a85001",
+          "inputs": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+          "layers": [
+            "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+            "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+            "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+            "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+            "sha256:4bb3f6eafa761d6b27e7425e574354514be2a8fec7524d7a0751bacce0ebd339",
+            "sha256:250ae0b251ca17488c4a4d4fe25a600169460ff929b9d4392520944b78fe58d9",
+            "sha256:cdc711cb84fa69a5a980e6008d263640dd27bb7a80cf42e179531cec1df93c78",
+            "sha256:6fea50a5914212011da6d1005d2f31941c57ace83e608c5841e13e9d95be2dcc"
+          ],
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "package_count": 15,
+          "platform": "linux/arm64",
+          "python": "3.12.16",
+          "size_bytes": 230238044,
+          "source_commit": "d1878f67756d28284a34a2d056a5e2699c69b039",
+          "status": "PASS",
+          "step": "done",
+          "target": "native"
+        },
+        {
+          "build_ms": 858.67,
+          "check_ms": 1304.09,
+          "cleaned": true,
+          "config": "044bd8242e55c6d5e0e02fa096708eb392c7932bc78c0f90d2c3e5042ebafe60",
+          "dependencies_sha256": "e5796bf09d5ef0b16f66cf99cd8cd31a618cc16e2dae085d6989ef13221f823e",
+          "files_sha256": "2a4b7940f4db717294987f51eb26b9a191641cd22842ac056a9215ab996260af",
+          "image_id": "sha256:cc42c072dafbf83bb71cf6c3a8e394a863957f6400a9365393aed9e4c5b756ba",
+          "inputs": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+          "layers": [
+            "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+            "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+            "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+            "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+            "sha256:4bb3f6eafa761d6b27e7425e574354514be2a8fec7524d7a0751bacce0ebd339",
+            "sha256:250ae0b251ca17488c4a4d4fe25a600169460ff929b9d4392520944b78fe58d9",
+            "sha256:cdc711cb84fa69a5a980e6008d263640dd27bb7a80cf42e179531cec1df93c78",
+            "sha256:824b3c044577fa59edd49a890169e4d0f80f75c5d1df01a98fc0615380170da6"
+          ],
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "package_count": 67,
+          "platform": "linux/arm64",
+          "python": "3.12.16",
+          "size_bytes": 507778457,
+          "source_commit": "d1878f67756d28284a34a2d056a5e2699c69b039",
+          "status": "PASS",
+          "step": "done",
+          "target": "hybrid"
+        },
+        {
+          "build_ms": 882.37,
+          "check_ms": 1285.03,
+          "cleaned": true,
+          "config": "23628d6abace06f1ec2e7ab8236152825944afd31d940d22728791f6fa8d233a",
+          "dependencies_sha256": "e5796bf09d5ef0b16f66cf99cd8cd31a618cc16e2dae085d6989ef13221f823e",
+          "files_sha256": "156305d70dbd1651d19c026b10ac75e0c77cb7817d00eb3cb7cd7fc0182eab3b",
+          "image_id": "sha256:e134c7b210351d9dc2fb29bc7f92a3001b5b38490b549f253eb1be3562d0fd6c",
+          "inputs": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+          "layers": [
+            "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+            "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+            "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+            "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+            "sha256:4bb3f6eafa761d6b27e7425e574354514be2a8fec7524d7a0751bacce0ebd339",
+            "sha256:250ae0b251ca17488c4a4d4fe25a600169460ff929b9d4392520944b78fe58d9",
+            "sha256:cdc711cb84fa69a5a980e6008d263640dd27bb7a80cf42e179531cec1df93c78",
+            "sha256:824b3c044577fa59edd49a890169e4d0f80f75c5d1df01a98fc0615380170da6",
+            "sha256:47e896125730d3135e768a988921a04f28323101108c2a298ab550e32241a9f2",
+            "sha256:1a78557d5d1ee70157cd78072e3d614067abccccac691d75c4c5e295a6f19180",
+            "sha256:0e5b84fa14d32b6fb3645da546be7b3742daddc6bf5b4f12e0d0c94498efdddf",
+            "sha256:44d86ef5ce8afa6d5e5d250dc31fd6587e4ba8195c9d0ce1f57d382273fec560"
+          ],
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "package_count": 67,
+          "platform": "linux/arm64",
+          "python": "3.12.16",
+          "size_bytes": 508147902,
+          "source_commit": "d1878f67756d28284a34a2d056a5e2699c69b039",
+          "status": "PASS",
+          "step": "done",
+          "target": "evaluation"
+        }
+      ],
+      "step": "complete"
+    },
+    "duration_ms": 11154.314,
+    "name": "ci-docker-build",
+    "status": "PASS"
+  }
+}
