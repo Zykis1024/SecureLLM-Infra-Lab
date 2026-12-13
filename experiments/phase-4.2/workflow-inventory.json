@@ -1,0 +1,25 @@
+{
+  "tool": "819e2ccee5e5383d51edd746d9937ad0b85f8c6e",
+  "caller": ".github/workflows/ci.yml",
+  "events": [
+    "pull_request",
+    "push main",
+    "workflow_dispatch"
+  ],
+  "callee": ".github/workflows/platform-compatibility.yml",
+  "callee_events": [
+    "workflow_call",
+    "workflow_dispatch"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "roles": [
+    "fast",
+    "default",
+    "enhanced",
+    "gate"
+  ],
+  "runner": "ubuntu-24.04",
+  "evidence": "github-actions-validation.json"
+}

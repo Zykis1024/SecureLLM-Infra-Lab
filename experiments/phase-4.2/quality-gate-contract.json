@@ -1,0 +1,20 @@
+{
+  "required": [
+    "fast",
+    "default",
+    "enhanced"
+  ],
+  "accepted": "all success + role, checkout, run, attempt, common tree and matching default collection",
+  "reject": [
+    "failure",
+    "skipped",
+    "cancelled",
+    "unknown",
+    "missing job",
+    "missing or invalid receipt",
+    "inconsistent source",
+    "inconsistent collection"
+  ],
+  "outer": "Require complete workflow success at latest head and matching event. No branch protection changes.",
+  "evidence": "tests/test_ci.py"
+}

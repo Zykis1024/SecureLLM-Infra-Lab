@@ -1,0 +1,814 @@
+[
+  {
+    "id": 49053228258,
+    "name": "CI",
+    "path": ".github/workflows/ci.yml",
+    "head_sha": "1221679995fa62869b0a2fc7ebeb2f5283da577b",
+    "event": "pull_request",
+    "head_branch": "ci/python-quality-gates",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053228258",
+    "created_at": "2026-12-13T01:50:45Z",
+    "run_started_at": "2026-12-13T01:50:45Z",
+    "updated_at": "2026-12-13T01:51:51Z",
+    "jobs": [
+      {
+        "name": "check / fast",
+        "id": 150886957509,
+        "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053228258/job/150886957509",
+        "started_at": "2026-12-13T01:50:47Z",
+        "completed_at": "2026-12-13T01:50:59Z",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "job_seconds": 12.0,
+        "start_offset_s": 2.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "started_at": "2026-12-13T01:50:48Z",
+            "completed_at": "2026-12-13T01:50:49Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:50:49Z",
+            "completed_at": "2026-12-13T01:50:50Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:50:50Z",
+            "completed_at": "2026-12-13T01:50:50Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Confirm native Linux x64 checkout",
+            "started_at": "2026-12-13T01:50:50Z",
+            "completed_at": "2026-12-13T01:50:53Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Prepare locked default environment",
+            "started_at": "2026-12-13T01:50:53Z",
+            "completed_at": "2026-12-13T01:50:53Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run required ci-fast plan",
+            "started_at": "2026-12-13T01:50:53Z",
+            "completed_at": "2026-12-13T01:50:57Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Diagnose unsuccessful job",
+            "started_at": "2026-12-13T01:50:57Z",
+            "completed_at": "2026-12-13T01:50:57Z",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:50:57Z",
+            "completed_at": "2026-12-13T01:50:57Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:50:57Z",
+            "completed_at": "2026-12-13T01:50:57Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "started_at": "2026-12-13T01:50:57Z",
+            "completed_at": "2026-12-13T01:50:58Z",
+            "conclusion": "success"
+          }
+        ],
+        "record": {
+          "attempt": "1",
+          "checkout": "eba1922b83a5f1b0e5907a6e2e6abb60b9efa5ee",
+          "checks": {
+            "compile": 121.091,
+            "deps": 7.05,
+            "doctor-ci": 333.991,
+            "doctor-platform": 13.062,
+            "format-check": 19.412,
+            "lint": 18.526,
+            "lock": 7.155,
+            "makefile": 1.447,
+            "shell": 23.274,
+            "suite-fast": 2997.632
+          },
+          "counts": {
+            "collected": 151,
+            "complete": true,
+            "default_digest": "cf76612626353cc53a26a9439beb3fbf2c5c7db00931bf6cbd376dc1c7db68ac",
+            "deficient_files": [],
+            "deselected": 0,
+            "errors": 0,
+            "failed": 0,
+            "files": 3,
+            "first_failure": null,
+            "nemo_passed": 0,
+            "passed": 151,
+            "skipped": 0,
+            "suite_digest": "cf76612626353cc53a26a9439beb3fbf2c5c7db00931bf6cbd376dc1c7db68ac",
+            "xfailed": 0,
+            "xpassed": 0
+          },
+          "digest": "cf76612626353cc53a26a9439beb3fbf2c5c7db00931bf6cbd376dc1c7db68ac",
+          "ms": 3549.371,
+          "paired": null,
+          "python": "3.12.16",
+          "role": "fast",
+          "run": "49053228258",
+          "tree": "bb68affe4c21e056fa2f63808753abe277294a25",
+          "uv": "0.13.1"
+        }
+      },
+      {
+        "name": "check / enhanced",
+        "id": 150887023994,
+        "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053228258/job/150887023994",
+        "started_at": "2026-12-13T01:51:02Z",
+        "completed_at": "2026-12-13T01:51:43Z",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "job_seconds": 41.0,
+        "start_offset_s": 17.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "started_at": "2026-12-13T01:51:02Z",
+            "completed_at": "2026-12-13T01:51:04Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:51:04Z",
+            "completed_at": "2026-12-13T01:51:06Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:51:06Z",
+            "completed_at": "2026-12-13T01:51:06Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Confirm native Linux x64 checkout",
+            "started_at": "2026-12-13T01:51:06Z",
+            "completed_at": "2026-12-13T01:51:08Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Prepare locked dual environment",
+            "started_at": "2026-12-13T01:51:08Z",
+            "completed_at": "2026-12-13T01:51:15Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run required ci-enhanced plan",
+            "started_at": "2026-12-13T01:51:15Z",
+            "completed_at": "2026-12-13T01:51:40Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Diagnose unsuccessful job",
+            "started_at": "2026-12-13T01:51:40Z",
+            "completed_at": "2026-12-13T01:51:40Z",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:51:40Z",
+            "completed_at": "2026-12-13T01:51:40Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:51:40Z",
+            "completed_at": "2026-12-13T01:51:40Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "started_at": "2026-12-13T01:51:40Z",
+            "completed_at": "2026-12-13T01:51:40Z",
+            "conclusion": "success"
+          }
+        ],
+        "record": {
+          "attempt": "1",
+          "checkout": "eba1922b83a5f1b0e5907a6e2e6abb60b9efa5ee",
+          "checks": {
+            "dataset": 731.462,
+            "doctor-python": 489.08,
+            "paired": 1060.893,
+            "reproduce": 726.528,
+            "suite-enhanced": 21700.123
+          },
+          "counts": {
+            "collected": 751,
+            "complete": true,
+            "default_digest": "95980c60fedaf5ef5f9e27f278a7f4ea0358a8e7129acd6f9d6e6b7d88ac97a3",
+            "deficient_files": [],
+            "deselected": 0,
+            "errors": 0,
+            "failed": 0,
+            "files": 25,
+            "first_failure": null,
+            "nemo_passed": 18,
+            "passed": 751,
+            "skipped": 0,
+            "suite_digest": "36e2fff24f70de645439a5f24930d1cee995238c2db86ca12a3280a891f00945",
+            "xfailed": 0,
+            "xpassed": 0
+          },
+          "digest": "95980c60fedaf5ef5f9e27f278a7f4ea0358a8e7129acd6f9d6e6b7d88ac97a3",
+          "ms": 24725.566,
+          "paired": {
+            "historical_match": true,
+            "modes": {
+              "hybrid": {
+                "calls": 50,
+                "samples": 60,
+                "sdk_events": 100
+              },
+              "native": {
+                "calls": 55,
+                "samples": 60,
+                "sdk_events": 0
+              }
+            },
+            "sdk": "0.25.0"
+          },
+          "python": "3.12.16",
+          "role": "enhanced",
+          "run": "49053228258",
+          "tree": "bb68affe4c21e056fa2f63808753abe277294a25",
+          "uv": "0.13.1"
+        }
+      },
+      {
+        "name": "check / default",
+        "id": 150887024047,
+        "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053228258/job/150887024047",
+        "started_at": "2026-12-13T01:51:02Z",
+        "completed_at": "2026-12-13T01:51:28Z",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "job_seconds": 26.0,
+        "start_offset_s": 17.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "started_at": "2026-12-13T01:51:03Z",
+            "completed_at": "2026-12-13T01:51:03Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:51:03Z",
+            "completed_at": "2026-12-13T01:51:05Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:51:05Z",
+            "completed_at": "2026-12-13T01:51:05Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Confirm native Linux x64 checkout",
+            "started_at": "2026-12-13T01:51:05Z",
+            "completed_at": "2026-12-13T01:51:07Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Prepare locked default environment",
+            "started_at": "2026-12-13T01:51:07Z",
+            "completed_at": "2026-12-13T01:51:08Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run required ci-default plan",
+            "started_at": "2026-12-13T01:51:08Z",
+            "completed_at": "2026-12-13T01:51:25Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Diagnose unsuccessful job",
+            "started_at": "2026-12-13T01:51:25Z",
+            "completed_at": "2026-12-13T01:51:25Z",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:51:25Z",
+            "completed_at": "2026-12-13T01:51:26Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:51:26Z",
+            "completed_at": "2026-12-13T01:51:26Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "started_at": "2026-12-13T01:51:26Z",
+            "completed_at": "2026-12-13T01:51:26Z",
+            "conclusion": "success"
+          }
+        ],
+        "record": {
+          "attempt": "1",
+          "checkout": "eba1922b83a5f1b0e5907a6e2e6abb60b9efa5ee",
+          "checks": {
+            "doctor-ci": 393.813,
+            "suite-default": 16773.987
+          },
+          "counts": {
+            "collected": 733,
+            "complete": true,
+            "default_digest": "95980c60fedaf5ef5f9e27f278a7f4ea0358a8e7129acd6f9d6e6b7d88ac97a3",
+            "deficient_files": [],
+            "deselected": 0,
+            "errors": 0,
+            "failed": 0,
+            "files": 23,
+            "first_failure": null,
+            "nemo_passed": 0,
+            "passed": 733,
+            "skipped": 0,
+            "suite_digest": "95980c60fedaf5ef5f9e27f278a7f4ea0358a8e7129acd6f9d6e6b7d88ac97a3",
+            "xfailed": 0,
+            "xpassed": 0
+          },
+          "digest": "95980c60fedaf5ef5f9e27f278a7f4ea0358a8e7129acd6f9d6e6b7d88ac97a3",
+          "ms": 17185.119,
+          "paired": null,
+          "python": "3.12.16",
+          "role": "default",
+          "run": "49053228258",
+          "tree": "bb68affe4c21e056fa2f63808753abe277294a25",
+          "uv": "0.13.1"
+        }
+      },
+      {
+        "name": "check / Python Quality Gate",
+        "id": 150887230391,
+        "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053228258/job/150887230391",
+        "started_at": "2026-12-13T01:51:46Z",
+        "completed_at": "2026-12-13T01:51:51Z",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "job_seconds": 5.0,
+        "start_offset_s": 61.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "started_at": "2026-12-13T01:51:47Z",
+            "completed_at": "2026-12-13T01:51:47Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Require every result and matching checkout evidence",
+            "started_at": "2026-12-13T01:51:47Z",
+            "completed_at": "2026-12-13T01:51:49Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "started_at": "2026-12-13T01:51:49Z",
+            "completed_at": "2026-12-13T01:51:49Z",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "interval_s": 66.0,
+    "checkout": "eba1922b83a5f1b0e5907a6e2e6abb60b9efa5ee",
+    "pr_head": "1221679995fa62869b0a2fc7ebeb2f5283da577b",
+    "pr_base": "84b090295865928dddc9b9c71ef4e9f786c924e9",
+    "tree": "bb68affe4c21e056fa2f63808753abe277294a25",
+    "job_seconds_sum": 84.0
+  },
+  {
+    "id": 49053487743,
+    "name": "CI",
+    "path": ".github/workflows/ci.yml",
+    "head_sha": "819e2ccee5e5383d51edd746d9937ad0b85f8c6e",
+    "event": "pull_request",
+    "head_branch": "ci/python-quality-gates",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053487743",
+    "created_at": "2026-12-13T01:53:46Z",
+    "run_started_at": "2026-12-13T01:53:46Z",
+    "updated_at": "2026-12-13T01:54:48Z",
+    "jobs": [
+      {
+        "name": "check / fast",
+        "id": 150887811386,
+        "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053487743/job/150887811386",
+        "started_at": "2026-12-13T01:53:49Z",
+        "completed_at": "2026-12-13T01:54:05Z",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "job_seconds": 16.0,
+        "start_offset_s": 3.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "started_at": "2026-12-13T01:53:50Z",
+            "completed_at": "2026-12-13T01:53:51Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:53:51Z",
+            "completed_at": "2026-12-13T01:53:53Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:53:53Z",
+            "completed_at": "2026-12-13T01:53:53Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Confirm native Linux x64 checkout",
+            "started_at": "2026-12-13T01:53:53Z",
+            "completed_at": "2026-12-13T01:53:56Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Prepare locked default environment",
+            "started_at": "2026-12-13T01:53:56Z",
+            "completed_at": "2026-12-13T01:53:57Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run required ci-fast plan",
+            "started_at": "2026-12-13T01:53:57Z",
+            "completed_at": "2026-12-13T01:54:01Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Diagnose unsuccessful job",
+            "started_at": "2026-12-13T01:54:01Z",
+            "completed_at": "2026-12-13T01:54:01Z",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:54:01Z",
+            "completed_at": "2026-12-13T01:54:02Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:54:02Z",
+            "completed_at": "2026-12-13T01:54:02Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "started_at": "2026-12-13T01:54:02Z",
+            "completed_at": "2026-12-13T01:54:02Z",
+            "conclusion": "success"
+          }
+        ],
+        "record": {
+          "attempt": "1",
+          "checkout": "89777335bc64609d6962473d9ea1cf4fe9e96914",
+          "checks": {
+            "compile": 195.029,
+            "deps": 8.957,
+            "doctor-ci": 480.857,
+            "doctor-platform": 32.068,
+            "format-check": 36.564,
+            "lint": 28.463,
+            "lock": 8.801,
+            "makefile": 3.134,
+            "shell": 31.183,
+            "suite-fast": 3535.809
+          },
+          "counts": {
+            "collected": 152,
+            "complete": true,
+            "default_digest": "27d1eca10d02e7d2d092ab479980054cdeb700fa173b3445625d8ccbf67bd159",
+            "deficient_files": [],
+            "deselected": 0,
+            "errors": 0,
+            "failed": 0,
+            "files": 3,
+            "first_failure": null,
+            "nemo_passed": 0,
+            "passed": 152,
+            "skipped": 0,
+            "suite_digest": "27d1eca10d02e7d2d092ab479980054cdeb700fa173b3445625d8ccbf67bd159",
+            "xfailed": 0,
+            "xpassed": 0
+          },
+          "digest": "27d1eca10d02e7d2d092ab479980054cdeb700fa173b3445625d8ccbf67bd159",
+          "ms": 4376.318,
+          "paired": null,
+          "python": "3.12.16",
+          "role": "fast",
+          "run": "49053487743",
+          "tree": "47deb8085f70098456d31d2a09d339ab3420bc4d",
+          "uv": "0.13.1"
+        }
+      },
+      {
+        "name": "check / default",
+        "id": 150887900183,
+        "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053487743/job/150887900183",
+        "started_at": "2026-12-13T01:54:07Z",
+        "completed_at": "2026-12-13T01:54:35Z",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "job_seconds": 28.0,
+        "start_offset_s": 21.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "started_at": "2026-12-13T01:54:08Z",
+            "completed_at": "2026-12-13T01:54:09Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:54:09Z",
+            "completed_at": "2026-12-13T01:54:10Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:54:10Z",
+            "completed_at": "2026-12-13T01:54:10Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Confirm native Linux x64 checkout",
+            "started_at": "2026-12-13T01:54:10Z",
+            "completed_at": "2026-12-13T01:54:13Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Prepare locked default environment",
+            "started_at": "2026-12-13T01:54:13Z",
+            "completed_at": "2026-12-13T01:54:13Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run required ci-default plan",
+            "started_at": "2026-12-13T01:54:13Z",
+            "completed_at": "2026-12-13T01:54:33Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Diagnose unsuccessful job",
+            "started_at": "2026-12-13T01:54:33Z",
+            "completed_at": "2026-12-13T01:54:33Z",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:54:33Z",
+            "completed_at": "2026-12-13T01:54:33Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:54:33Z",
+            "completed_at": "2026-12-13T01:54:33Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "started_at": "2026-12-13T01:54:33Z",
+            "completed_at": "2026-12-13T01:54:33Z",
+            "conclusion": "success"
+          }
+        ],
+        "record": {
+          "attempt": "1",
+          "checkout": "89777335bc64609d6962473d9ea1cf4fe9e96914",
+          "checks": {
+            "doctor-ci": 504.103,
+            "suite-default": 18722.584
+          },
+          "counts": {
+            "collected": 734,
+            "complete": true,
+            "default_digest": "f475fa5ce5badaf3bb676fd999824f6449f25b19b79459a318c69d0f7f418102",
+            "deficient_files": [],
+            "deselected": 0,
+            "errors": 0,
+            "failed": 0,
+            "files": 23,
+            "first_failure": null,
+            "nemo_passed": 0,
+            "passed": 734,
+            "skipped": 0,
+            "suite_digest": "f475fa5ce5badaf3bb676fd999824f6449f25b19b79459a318c69d0f7f418102",
+            "xfailed": 0,
+            "xpassed": 0
+          },
+          "digest": "f475fa5ce5badaf3bb676fd999824f6449f25b19b79459a318c69d0f7f418102",
+          "ms": 19246.229,
+          "paired": null,
+          "python": "3.12.16",
+          "role": "default",
+          "run": "49053487743",
+          "tree": "47deb8085f70098456d31d2a09d339ab3420bc4d",
+          "uv": "0.13.1"
+        }
+      },
+      {
+        "name": "check / enhanced",
+        "id": 150887900185,
+        "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053487743/job/150887900185",
+        "started_at": "2026-12-13T01:54:07Z",
+        "completed_at": "2026-12-13T01:54:41Z",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "job_seconds": 34.0,
+        "start_offset_s": 21.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "started_at": "2026-12-13T01:54:08Z",
+            "completed_at": "2026-12-13T01:54:09Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:54:09Z",
+            "completed_at": "2026-12-13T01:54:10Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:54:10Z",
+            "completed_at": "2026-12-13T01:54:10Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Confirm native Linux x64 checkout",
+            "started_at": "2026-12-13T01:54:10Z",
+            "completed_at": "2026-12-13T01:54:12Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Prepare locked dual environment",
+            "started_at": "2026-12-13T01:54:12Z",
+            "completed_at": "2026-12-13T01:54:15Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run required ci-enhanced plan",
+            "started_at": "2026-12-13T01:54:15Z",
+            "completed_at": "2026-12-13T01:54:39Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Diagnose unsuccessful job",
+            "started_at": "2026-12-13T01:54:39Z",
+            "completed_at": "2026-12-13T01:54:39Z",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "started_at": "2026-12-13T01:54:39Z",
+            "completed_at": "2026-12-13T01:54:39Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "started_at": "2026-12-13T01:54:39Z",
+            "completed_at": "2026-12-13T01:54:39Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "started_at": "2026-12-13T01:54:39Z",
+            "completed_at": "2026-12-13T01:54:39Z",
+            "conclusion": "success"
+          }
+        ],
+        "record": {
+          "attempt": "1",
+          "checkout": "89777335bc64609d6962473d9ea1cf4fe9e96914",
+          "checks": {
+            "dataset": 705.896,
+            "doctor-python": 479.441,
+            "paired": 1015.958,
+            "reproduce": 712.144,
+            "suite-enhanced": 20133.196
+          },
+          "counts": {
+            "collected": 752,
+            "complete": true,
+            "default_digest": "f475fa5ce5badaf3bb676fd999824f6449f25b19b79459a318c69d0f7f418102",
+            "deficient_files": [],
+            "deselected": 0,
+            "errors": 0,
+            "failed": 0,
+            "files": 25,
+            "first_failure": null,
+            "nemo_passed": 18,
+            "passed": 752,
+            "skipped": 0,
+            "suite_digest": "f3a21320f6ba4c447e0e490fb9f20ae66b9944204fd68dfce31a1db79e77afd9",
+            "xfailed": 0,
+            "xpassed": 0
+          },
+          "digest": "f475fa5ce5badaf3bb676fd999824f6449f25b19b79459a318c69d0f7f418102",
+          "ms": 23065.021,
+          "paired": {
+            "historical_match": true,
+            "modes": {
+              "hybrid": {
+                "calls": 50,
+                "samples": 60,
+                "sdk_events": 100
+              },
+              "native": {
+                "calls": 55,
+                "samples": 60,
+                "sdk_events": 0
+              }
+            },
+            "sdk": "0.25.0"
+          },
+          "python": "3.12.16",
+          "role": "enhanced",
+          "run": "49053487743",
+          "tree": "47deb8085f70098456d31d2a09d339ab3420bc4d",
+          "uv": "0.13.1"
+        }
+      },
+      {
+        "name": "check / Python Quality Gate",
+        "id": 150888068282,
+        "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49053487743/job/150888068282",
+        "started_at": "2026-12-13T01:54:43Z",
+        "completed_at": "2026-12-13T01:54:47Z",
+        "conclusion": "success",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "job_seconds": 4.0,
+        "start_offset_s": 57.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "started_at": "2026-12-13T01:54:44Z",
+            "completed_at": "2026-12-13T01:54:44Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Require every result and matching checkout evidence",
+            "started_at": "2026-12-13T01:54:44Z",
+            "completed_at": "2026-12-13T01:54:45Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "started_at": "2026-12-13T01:54:45Z",
+            "completed_at": "2026-12-13T01:54:45Z",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "interval_s": 62.0,
+    "checkout": "89777335bc64609d6962473d9ea1cf4fe9e96914",
+    "pr_head": "819e2ccee5e5383d51edd746d9937ad0b85f8c6e",
+    "pr_base": "84b090295865928dddc9b9c71ef4e9f786c924e9",
+    "tree": "47deb8085f70098456d31d2a09d339ab3420bc4d",
+    "job_seconds_sum": 82.0
+  }
+]
