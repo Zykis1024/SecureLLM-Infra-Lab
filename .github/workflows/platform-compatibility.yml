@@ -1,0 +1,63 @@
+name: Platform compatibility
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platform-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Confirm native Linux x64 checkout
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          test "$(uname -sm)" = "Linux x86_64"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'Checkout=%s PRHead=%s PRBase=%s\n' "$GITHUB_SHA" "$PR_HEAD" "$PR_BASE"
+          python --version
+          python -m pip install --only-binary=:all: uv==0.13.1
+          uv --version
+          make help
+          make version
+          make platform
+          make doctor-platform
+      - name: Prepare locked environments
+        run: |
+          make setup
+          make doctor-ci
+          make setup-all
+          make doctor-python
+          make capabilities
+      - name: Check platform and offline operations
+        run: |
+          make verify-platform
+          make verify-fast
+      - name: Validate Python, SDK and dataset contracts
+        run: |
+          make verify-python
+          make test-nemo
+          .venv-nemo/bin/python -B -m scripts.ops.sdk_evidence
+          test -z "$(git status --porcelain)"
