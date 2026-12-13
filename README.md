@@ -1,6 +1,12 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 4.4
+**大模型安全网关与云原生工程实验室** · Phase 4.5
+
+## CI 报告复验
+
+使用项目 Python 3.12。已有默认环境可执行 `make test-ci-evidence ci-cache-plan`，仅复核已提交实验可执行 `.venv/bin/python -I -B experiments/phase-4.5/verify.py`。三个 Python 角色和三种容器继续完整验收，新增独立的制品下载与复验。只缓存特定公开依赖，镜像未发布。报告按 PR 三天、main 七天、手动一天申请留存。
+
+[缓存策略](docs/ci-cache-strategy.md) · [如何下载与验证](docs/ci-artifacts-and-evidence.md) · [实测与限制](docs/phase-4.5-report.md) · [学习 120 问](docs/learning-phase-4.5.md) · [面试](docs/interview-ci-evidence.md)
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -21,7 +27,7 @@ A local FastAPI gateway for studying request controls, response filtering and re
 
 PR 和主线 CI 在同一个 Docker 作业中用第二轮镜像运行三种网关拓扑、内部客户端和断网读写任务。使用合成数据，动态端口只绑定回环。不会推送镜像。
 
-在干净提交上运行 `make setup-all`、`make test-container-ci`，准备本机 Docker 后执行 `make ci-container-preflight` 和 `make ci-container-integration`。只核对已归档的证据可用 `python3 experiments/phase-4.4/verify.py`。
+在干净提交上运行 `make setup-all`、`make test-container-ci`，准备本机 Docker 后执行 `make ci-container-preflight` 和 `make ci-container-integration`。只核对已归档的证据可用 `.venv/bin/python -I -B experiments/phase-4.4/verify.py`。
 
 [容器集成](docs/docker-container-integration-ci.md) · [契约](docs/container-integration-contracts.md) · [验收报告](docs/phase-4.4-report.md) · [120 问](docs/learning-phase-4.4.md) · [面试](docs/interview-container-ci.md)
 

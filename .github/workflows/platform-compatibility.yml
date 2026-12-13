@@ -142,6 +142,7 @@ jobs:
           needs = json.loads(env["RESULTS"])
           roles = {"fast", "default", "enhanced"}
           issues = []
+          reports = {}
           trees = set()
           digests = set()
           if set(needs) != roles:
@@ -159,6 +160,7 @@ jobs:
                           or not re.fullmatch("[0-9a-f]{40}", data["tree"])
                           or not re.fullmatch("[0-9a-f]{64}", data["digest"])):
                       raise ValueError
+                  reports[name] = data
                   trees.add(data["tree"])
                   if name != "fast":
                       digests.add(data["digest"])
@@ -171,7 +173,7 @@ jobs:
           with open(env["GITHUB_STEP_SUMMARY"], "a") as summary:
               print("### Python Quality Gate", env["GITHUB_SHA"], verdict, file=summary)
           if not issues:
-              record = dict(schema=1, role="python", checkout=env["GITHUB_SHA"],
+              record = dict(schema=1, role="python", reports=reports, checkout=env["GITHUB_SHA"],
                             tree=trees.pop(), digest=digests.pop(), run=env["GITHUB_RUN_ID"],
                             attempt=env["GITHUB_RUN_ATTEMPT"])
               with open(env["GITHUB_OUTPUT"], "a") as output:

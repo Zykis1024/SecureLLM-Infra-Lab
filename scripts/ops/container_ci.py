@@ -461,8 +461,17 @@ def run(name):
         report["host"] = preflight()
         if name == "ci-container-preflight":
             return report
-        run_all(report)
+        from . import cache_ci
+
+        start = monotonic()
+        with cache_ci.builder(report, images.docker):
+            run_all(report)
         record = receipt(report)
+        if os.getenv("SL45_ACTIVE") == "yes":
+            with (cache_ci.root() / "observed.json").open("x") as out:
+                json.dump(
+                    dict(duration_ms=elapsed(start), details=report), out, allow_nan=False
+                )
     except (Exception, SystemExit) as exc:
         raw = getattr(exc, "returncode", getattr(exc, "code", None))
         if isinstance(exc, subprocess.TimeoutExpired):

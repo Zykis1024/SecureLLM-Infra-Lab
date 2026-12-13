@@ -1,0 +1,14 @@
+{
+  "files": {
+    "README.md": "32dc4e01d7fdf5389f71242235701eda94fcd2a977c7cc705059905cfb9ad926",
+    "artifact-roundtrip.json": "d3f2b5882c6c64587e55d114a7d2acacff169f601931253d35bdce358ed1403a",
+    "baseline.json": "93638bbc0280d5207b56a0e91afbec85b6dba412458822befed988c26ed40892",
+    "build-evidence.json": "322e97d9a244efce81a6adeb5a2796c365feef769c6cb99a05266852b93604c1",
+    "cache-comparison.json": "64a190ff7ad37a1e2799f6c6de3438687d073b70716114e48832fd770928d99c",
+    "failure-recovery.json": "7ad1f0fa411e5dd779b7a78caa680080841245a34b4494ac266022e677239e4c",
+    "regression.json": "ffcdac0f17a8bc0ae921daa5a4a0a9acca948df47290ba4b5d500c06085a892f",
+    "verify.py": "78ba1be0b59727cdd0998fda17463c12f878b1af0610035c16824274f289a103"
+  },
+  "schema": 1,
+  "tool": "ed5f02108e63e0c6ba7eee570e8185610d69abc4"
+}

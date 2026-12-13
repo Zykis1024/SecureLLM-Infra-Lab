@@ -11,6 +11,7 @@
   "tests/test_container_ci.py": 54,
   "tests/test_current_images.py": 24,
   "tests/test_docker_tools.py": 17,
+  "tests/test_evidence.py": 72,
   "tests/test_evaluation.py": 38,
   "tests/test_evaluation_metrics.py": 3,
   "tests/test_guardrails.py": 46,

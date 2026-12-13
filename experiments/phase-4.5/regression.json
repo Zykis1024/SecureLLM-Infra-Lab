@@ -1,0 +1,58 @@
+{
+  "checks": [
+    "PASS ci-full",
+    "PASS test-ci",
+    "PASS test-ci-evidence",
+    "PASS test-platform",
+    "PASS test-ops",
+    "PASS test-docker",
+    "PASS test-compose",
+    "PASS test-docker-ci",
+    "PASS test-container-ci",
+    "PASS test-nemo"
+  ],
+  "current_and_historical": [
+    "PASS build-current",
+    "PASS doctor-current",
+    "PASS verify-current",
+    "PASS verify-historical"
+  ],
+  "head": "ed5f02108e63e0c6ba7eee570e8185610d69abc4",
+  "independent": [
+    "PASS setup-all",
+    "PASS ci-full"
+  ],
+  "mac": {
+    "fixed.fresh.mac": {
+      "checkout": "ed5f02108e63e0c6ba7eee570e8185610d69abc4",
+      "checks": [
+        "PASS ci-container-integration"
+      ],
+      "ms": 95611.487,
+      "platform": "linux/arm64"
+    },
+    "fixed.mac": {
+      "checkout": "ed5f02108e63e0c6ba7eee570e8185610d69abc4",
+      "checks": [
+        "PASS ci-container-preflight",
+        "PASS ci-container-integration"
+      ],
+      "ms": 105691.605,
+      "platform": "linux/arm64"
+    }
+  },
+  "tests": {
+    "suite-default": 928,
+    "suite-enhanced": 946,
+    "suite-fast": 346,
+    "test-ci": 242,
+    "test-ci-evidence": 72,
+    "test-compose": 93,
+    "test-container-ci": 54,
+    "test-docker": 140,
+    "test-docker-ci": 68,
+    "test-nemo": 18,
+    "test-ops": 67,
+    "test-platform": 37
+  }
+}

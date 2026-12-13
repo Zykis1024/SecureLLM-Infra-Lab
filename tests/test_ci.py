@@ -78,6 +78,7 @@ def test_success(tmp_path):
     record = json.loads((tmp_path / "out").read_text().removeprefix("receipt="))
     assert record == dict(
         schema=1,
+        reports={k: json.loads(v["outputs"]["receipt"]) for k, v in jobs().items()},
         role="python",
         run="101",
         attempt="2",

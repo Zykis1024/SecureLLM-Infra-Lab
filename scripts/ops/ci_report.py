@@ -1,5 +1,6 @@
 """Execute a fixed Make target and bind validated results to one Actions checkout."""
 
+import hashlib
 import json
 import os
 import platform
@@ -108,6 +109,7 @@ def report(role):
     )
     record = dict(
         **receipt,
+        lock=hashlib.sha256(Path("uv.lock").read_bytes()).hexdigest(),
         ms=data["duration_ms"],
         counts=counts,
         checks={r["name"]: r["duration_ms"] for r in data["checks"]},
@@ -125,7 +127,7 @@ def report(role):
         + json.dumps({"tests": counts, "evaluation": record["paired"]}, indent=2)
         + "\n```",
     )
-    append("GITHUB_OUTPUT", "receipt=" + json.dumps(receipt, separators=(",", ":")))
+    append("GITHUB_OUTPUT", "receipt=" + json.dumps(record, separators=(",", ":")))
     return 0
 
 

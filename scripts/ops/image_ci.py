@@ -161,7 +161,7 @@ def arguments(build, host, root, tag):
         "buildx",
         "build",
         "--builder",
-        host["builder"],
+        host.get("cache_builder", host["builder"]),
         "--progress=plain",
         "--platform",
         host["platform"],
@@ -436,7 +436,19 @@ def build_one(build, host, row, sequence, *, retain=None):
         stage(build, root)
         row["step"] = "build/load"
         start = monotonic()
-        docker(*arguments(build, host, root, tag), timeout=900)
+        args = arguments(build, host, root, tag)
+        if sequence == 1 and build.target == "native" and "cache_builder" in host:
+            from . import cache_ci
+
+            if cache_ci.hit("layer"):
+                args[-1:-1] = [
+                    "--cache-from",
+                    "type=local,src=" + str(cache_ci.root() / "layer"),
+                ]
+            log = docker(*args, timeout=900)
+            row["external_native"] = cache_ci.imported_native(log)
+        else:
+            docker(*args, timeout=900)
         row["build_ms"] = round((monotonic() - start) * 1000, 2)
         start = monotonic()
         row["step"] = "inspect"

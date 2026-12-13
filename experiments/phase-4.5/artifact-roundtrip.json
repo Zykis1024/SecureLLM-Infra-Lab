@@ -1,0 +1,166 @@
+{
+  "cold": {
+    "download_sha256": "2c7f63174849fe490e9a85b480c985227c54a709e5558dcd69e73de25b094707",
+    "files": {
+      "cache.json": {
+        "bytes": 458,
+        "sha256": "8fb5a86aa2ee0b3d6e81702378556dcfad8e34c8550e524c493b047a8a4e9146"
+      },
+      "evaluation.json": {
+        "bytes": 3091,
+        "sha256": "b5aa1767336033cad3045605a545b184e6bd1963d75426db9823f91f2a811c5e"
+      },
+      "images.json": {
+        "bytes": 10147,
+        "sha256": "c21eb9a8cee11f2b02e833ecce7ed1ab724b85d9d4f293dbfd72ca6bf68f5c9b"
+      },
+      "integration.json": {
+        "bytes": 6476,
+        "sha256": "90e5fbba9ec9ef8120e3f499ac6aa9603964beff2b6a6947dbab7b1b9ab9e914"
+      },
+      "python.json": {
+        "bytes": 2989,
+        "sha256": "27ac9354e3f272e5ce6dd60553f1702bfc52ed46e3173019d370cf318e1dc817"
+      },
+      "summary.md": {
+        "bytes": 800,
+        "sha256": "a62be6ff901e493416d76c69db45d356e9a887e0302f41050d994297e487327a"
+      },
+      "timings.json": {
+        "bytes": 29,
+        "sha256": "112642b75bee819b89e38d90bea0093c263f5f15971f68613d1095ccad36ddb4"
+      }
+    },
+    "manifest_sha256": "d9d1a6fadeb2e935599440fac2a50f67b18499f64930c1bf82dc8103d247dc0f",
+    "offline": "PASS",
+    "platform": {
+      "created_at": "2026-12-13T05:20:41Z",
+      "digest": "sha256:2c7f63174849fe490e9a85b480c985227c54a709e5558dcd69e73de25b094707",
+      "expired": false,
+      "expires_at": "2026-12-16T05:20:39Z",
+      "id": 16658645136,
+      "name": "sl45-v1-49070704713-1",
+      "size_in_bytes": 7439,
+      "workflow_run": {
+        "head_branch": "ci/cache-artifacts-evidence",
+        "head_repository_id": 1493451478,
+        "head_sha": "ed5f02108e63e0c6ba7eee570e8185610d69abc4",
+        "id": 49070704713,
+        "repository_id": 1493451478
+      }
+    },
+    "receipt": {
+      "archive": "2c7f63174849fe490e9a85b480c985227c54a709e5558dcd69e73de25b094707",
+      "artifact": "16658645136",
+      "attempt": "1",
+      "checkout": "d1a9bcd4ec74ecaa26856d7c22107479089b443b",
+      "config": "fa2aa5b3cd3ee2a2a3b9f9b94b27cc2eb54d85d1d99c79e09c17767e4d7bf457",
+      "event": "pull_request",
+      "evidence": "41a831282a01bfa673d5e592db9fcc7c78c0ed84cba3419c9308a91055ab88ce",
+      "images": [
+        "sha256:9232ac6f9d90953daed7bf108c0e0e4088c787ca75d35dd6dee19b52049300d7",
+        "sha256:7487a78a109939f14e47bc9623b5b5a09218593ac95a62c588c2cf524fe28219",
+        "sha256:bd8fff0513d7a189c1c459c9bdb6c5ebd18bcc0e0232c711460402c4cec3bebc"
+      ],
+      "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+      "manifest": "d9d1a6fadeb2e935599440fac2a50f67b18499f64930c1bf82dc8103d247dc0f",
+      "name": "sl45-v1-49070704713-1",
+      "pr": {
+        "base": "6e989d1712ffaac875db3ad2389ca3bbb8ab881a",
+        "head": "ed5f02108e63e0c6ba7eee570e8185610d69abc4",
+        "number": "20"
+      },
+      "python_digest": "86c51a18a114483dab63264c994ed91f92de9b83e1d8ca6f01adafc7d69efef9",
+      "python_record": "27ac9354e3f272e5ce6dd60553f1702bfc52ed46e3173019d370cf318e1dc817",
+      "repo": "Zykis1024/SecureLLM-Infra-Lab",
+      "repository_id": "1493451478",
+      "role": "verification",
+      "run": "49070704713",
+      "schema": 1,
+      "tree": "e15da52b416787b8a623daa0e0ed948fdd40ce87",
+      "workflow": "CI"
+    }
+  },
+  "warm": {
+    "download_sha256": "a38f1b17253053f410559f765dc54bd01ac8e413301d0a6b907dbd3d1cd4e529",
+    "files": {
+      "cache.json": {
+        "bytes": 436,
+        "sha256": "2642c84c94c2abf0c843602d27c39c93058a94c0bdadc6e4c48aed823788c0fa"
+      },
+      "evaluation.json": {
+        "bytes": 3091,
+        "sha256": "151d3c25c56a63644f0c81579d5429d9aaedcd2889e26f2437604dc17fabf285"
+      },
+      "images.json": {
+        "bytes": 10146,
+        "sha256": "e5e2eb56f4a145f3c2daa65915d0732b4a0ea1530fd423c812ea34144829b460"
+      },
+      "integration.json": {
+        "bytes": 6479,
+        "sha256": "d3a1d59d19e8e2722469d9101876c9ff612d730cb54e03f7583c13f364bd9dc7"
+      },
+      "python.json": {
+        "bytes": 2986,
+        "sha256": "2b682b88093638fc0cdf1986dd67d5b2bed61fbd1f3f66a7d63c3fc6c320e837"
+      },
+      "summary.md": {
+        "bytes": 799,
+        "sha256": "98f3ab89c584cd924d075d0e2e172aaf5fe4f66a13ba36e3c64e37042a0549dd"
+      },
+      "timings.json": {
+        "bytes": 29,
+        "sha256": "c4d535dfce00c7f50924f759c5e65cae40c1a432bbb6211d225e77d8feec970b"
+      }
+    },
+    "manifest_sha256": "63a4cfc94b1a698539b27c3c9c4da8155ea5118ba9ff20edf3bcac25d67f3685",
+    "offline": "PASS",
+    "platform": {
+      "created_at": "2026-12-13T05:27:51Z",
+      "digest": "sha256:a38f1b17253053f410559f765dc54bd01ac8e413301d0a6b907dbd3d1cd4e529",
+      "expired": false,
+      "expires_at": "2026-12-16T05:27:50Z",
+      "id": 16658341878,
+      "name": "sl45-v1-49070704713-2",
+      "size_in_bytes": 7405,
+      "workflow_run": {
+        "head_branch": "ci/cache-artifacts-evidence",
+        "head_repository_id": 1493451478,
+        "head_sha": "ed5f02108e63e0c6ba7eee570e8185610d69abc4",
+        "id": 49070704713,
+        "repository_id": 1493451478
+      }
+    },
+    "receipt": {
+      "archive": "a38f1b17253053f410559f765dc54bd01ac8e413301d0a6b907dbd3d1cd4e529",
+      "artifact": "16658341878",
+      "attempt": "2",
+      "checkout": "d1a9bcd4ec74ecaa26856d7c22107479089b443b",
+      "config": "81931790475e597e5a288688bab5dc9f561b00b670a91051faceb301326b7494",
+      "event": "pull_request",
+      "evidence": "e5bf06c9ca6bf6aee0941e99cc19e588689096cc98c52f5a97bcdfd860e77b02",
+      "images": [
+        "sha256:52c19fcbd9a4f5e2ebf87aaa805800387d9c0db67f865c7925205dc15b17a1a0",
+        "sha256:a4e5f227349b1f0f439c8333c98f88660c071ee57241ceae8112013a1bcab2a0",
+        "sha256:f66e11c3ee0930e05a12e7c969a59d9ca1af731bb2003c88f54c01a354e88789"
+      ],
+      "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+      "manifest": "63a4cfc94b1a698539b27c3c9c4da8155ea5118ba9ff20edf3bcac25d67f3685",
+      "name": "sl45-v1-49070704713-2",
+      "pr": {
+        "base": "6e989d1712ffaac875db3ad2389ca3bbb8ab881a",
+        "head": "ed5f02108e63e0c6ba7eee570e8185610d69abc4",
+        "number": "20"
+      },
+      "python_digest": "86c51a18a114483dab63264c994ed91f92de9b83e1d8ca6f01adafc7d69efef9",
+      "python_record": "2b682b88093638fc0cdf1986dd67d5b2bed61fbd1f3f66a7d63c3fc6c320e837",
+      "repo": "Zykis1024/SecureLLM-Infra-Lab",
+      "repository_id": "1493451478",
+      "role": "verification",
+      "run": "49070704713",
+      "schema": 1,
+      "tree": "e15da52b416787b8a623daa0e0ed948fdd40ce87",
+      "workflow": "CI"
+    }
+  }
+}

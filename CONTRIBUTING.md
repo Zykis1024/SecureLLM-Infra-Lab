@@ -65,3 +65,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 ## 容器集成变更
 
 执行 make setup-all 与 make test-container-ci。提交干净工具版后执行 make ci-container-integration。保留 4.3 独立入口，改动交接时同步更新离线测试、收集下限、生产和消费回执。[完整流程](docs/docker-container-integration-ci.md)包含清理与退出约定。
+
+## CI 报告变更
+
+用项目 Python 3.12 执行 `make test-ci-evidence ci-fast ci-full`。修改字段时同步检查生产者、消费者、旧实验契约和最终门。提交脱敏摘要，禁止加入下载 ZIP。核对事件对应的完整 attempt，失败时须修复后完整重跑。参阅[复验说明](docs/ci-artifacts-and-evidence.md)。

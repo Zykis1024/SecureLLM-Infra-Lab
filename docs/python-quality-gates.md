@@ -53,3 +53,7 @@ flowchart LR
 ## 4.4 最终判定
 
 Python 回执保持原语义。下游 Docker 联合回执还必须绑定第二轮、五项映射与真实运行结果。详见[独立判定](container-integration-contracts.md)。
+
+## 4.5 当前行为
+
+最终门同时要求 Python、Docker 和独立验证成功，核对当前尝试和 Python 记录摘要。 见[作业图与复验](ci-artifacts-and-evidence.md)和[缓存策略](ci-cache-strategy.md)。

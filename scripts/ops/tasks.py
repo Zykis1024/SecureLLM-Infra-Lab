@@ -130,8 +130,11 @@ IMAGE_CI = {"ci-docker-preflight", "ci-docker-build", "ci-docker-repro"}
 COMMANDS["test-docker-ci"] = [PY, *TEST, "tests/test_image_ci.py"]
 CONTAINER_CI = {"ci-container-preflight", "ci-container-integration"}
 COMMANDS["test-container-ci"] = [PY, *TEST, "tests/test_container_ci.py"]
+COMMANDS["test-ci-evidence"] = [PY, *TEST, "tests/test_evidence.py"]
+EVIDENCE = {"ci-cache-plan", "ci-evidence-pack", "ci-evidence-verify"}
 PUBLIC = (
-    CONTAINER_CI
+    EVIDENCE
+    | CONTAINER_CI
     | IMAGE_CI
     | {"test-ci"}
     | (set(COMMANDS) | set(PLANS) | SERVICES | IMAGES | TOOLS)

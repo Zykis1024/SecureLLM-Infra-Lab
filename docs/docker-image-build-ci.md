@@ -59,3 +59,7 @@ make ci-docker-repro
 先定位最早失败的步骤。上游失败时不启动 Docker。单个目标失败会终止本轮，保留后续未运行状态。记录缺失、旧尝试、取消、跳过、超时、整体运行未完成均不能合并。重跑请选择整个工作流。若取消使清理无法完成，先按精确标签、归属和 ID 复核，禁止全局清理。
 
 [镜像契约](docker-image-verification.md) · [本次证据](phase-4.3-report.md) · [排障索引](ci-troubleshooting.md)
+
+## 4.5 当前行为
+
+托管受限域允许从本地 OCI 目录导入 native 依赖层。两轮三目标仍全部执行。 见[作业图与复验](ci-artifacts-and-evidence.md)和[缓存策略](ci-cache-strategy.md)。
