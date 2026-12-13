@@ -55,3 +55,10 @@
 ## 4.4 容器启动和清理
 
 先看 step 和 location，再检查 Compose 版本、服务集合、挂载和健康时间。配置失败时不要输出完整 config。若重建后首个请求失败，核对专属合成身份与三秒窗口。回执跨 attempt 时完整重跑。收尾未知时核对双标签，禁止全局清理。见[退出码与复验](docker-container-integration-ci.md)。
+
+## 4.5 先确定失败层次
+
+1. 使用项目 .venv/bin/python 3.12，系统旧版本可能不支持 zip(strict=True)。从项目根执行 make test-ci-evidence 和 make ci-cache-plan。本地 off 属预期，检查事件、ref 和机器架构，勿伪造托管变量。
+2. miss 可完整重建。损坏、下载残留或动作超时先检查预算、平台服务与实际输入，修复后完整重跑。Invalid cache blob 先区分导出锁与内容摘要错误。只清理自己创建且已结束的临时资源。
+3. 下载报无权限或不存在，核对当前账号、仓库、ID 与到期时间。勿粘贴临时 URL。归档错配先核对传输摘要，再检查清单和业务约束。不要跨尝试复用回执。
+4. 质量门失败从第一个失败 job 回溯。主线另查 push 事件。若仅缓存策略异常，修复 PR 可关闭外部缓存但保留全部验收。详见[命令](ci-artifacts-and-evidence.md)。

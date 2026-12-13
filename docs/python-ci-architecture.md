@@ -61,3 +61,7 @@ sequenceDiagram
 ## 4.4 衔接
 
 Fast、默认和增强均收集容器调度离线测试。总工作流在 Python gate 之后使用 setup-all，增强解释器负责真实宿主参考。独立 Python 运行不能替代[容器验收](docker-container-integration-ci.md)。
+
+## 4.5 当前行为
+
+三角色随 Python 回执移交完整计数与步骤耗时。手动单跑 Python 不上传外层报告。 见[作业图与复验](ci-artifacts-and-evidence.md)和[缓存策略](ci-cache-strategy.md)。

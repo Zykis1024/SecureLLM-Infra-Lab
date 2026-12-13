@@ -9,14 +9,14 @@ make setup-all
 make test-container-ci
 make ci-container-preflight
 make ci-container-integration
-python3 experiments/phase-4.4/verify.py
+.venv/bin/python -I -B experiments/phase-4.4/verify.py
 ```
 
 离线测试执行真实 gate 脚本并替换 Docker 调用。预检核实环境和插件能力。完整命令会构建、加载本机镜像，创建短期容器、回环端口、网络和卷，结束时按归属回收。读取已归档实验只需 Python 3.12 标准库。构建可能访问依赖源并复用引擎缓存。不会发布镜像。
 
 ## 作业关系
 
-[总工作流](../.github/workflows/ci.yml) 处理 pull_request、push main、workflow_dispatch。按事件与引用划分并发组，仅 PR 会取消被取代的运行。独立调试 [Python 工作流](../.github/workflows/platform-compatibility.yml) 不会验证运行镜像。总流程保持六项职责，改变的是 Docker 作业内的执行范围。
+[总工作流](../.github/workflows/ci.yml) 处理 pull_request、push main、workflow_dispatch。按事件与引用划分并发组，仅 PR 会取消被取代的运行。独立调试 [Python 工作流](../.github/workflows/platform-compatibility.yml) 不会验证运行镜像。4.4 的六项职责如下。4.5 在 Docker 与最终门之间增加独立下载作业，当前七作业流程见[报告说明](ci-artifacts-and-evidence.md)。
 
 ```mermaid
 flowchart TD
@@ -94,3 +94,7 @@ PR 事件的 headSha 与实际 GITHUB_SHA 分开记录。树相同不代表提�
 外部强制终止或宿主失联可能截断收尾。在当前引擎按原项目双标签和 ID 只读核查，有争议时保留现场。禁止全局 prune。修复后从干净检出完整重跑。若需撤回，经单独评审的 revert PR 一并撤销新入口、覆盖和 gate 变化，保留历史实验及原 Python 和双轮镜像检查。
 
 [工具实验](phase-4.4-report.md) · [问答](learning-phase-4.4.md) · [面试材料](interview-container-ci.md)
+
+## 4.5 当前行为
+
+Docker 作业完成容器与构建器回收后传输受控报告，独立作业不启动服务。 见[作业图与复验](ci-artifacts-and-evidence.md)和[缓存策略](ci-cache-strategy.md)。

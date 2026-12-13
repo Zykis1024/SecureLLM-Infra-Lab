@@ -23,3 +23,7 @@ After make setup, run make test-docker-ci offline. Use ci-docker-preflight, ci-d
 ## Container CI
 
 Run make setup-all, make test-container-ci, make ci-container-preflight and make ci-container-integration from a clean checkout. The enhanced interpreter runs container_ci.py. The coordinator holds round two references until project cleanup. Only a complete run exports the joint receipt. See the [runtime contract](../../docs/container-integration-contracts.md).
+
+## 4.5 报告
+
+默认环境提供 test-ci-evidence、ci-cache-plan、ci-evidence-pack、ci-evidence-verify。后两者从环境读取明确路径，缺失即失败。运行参数和摘要口径见[说明](../../docs/ci-artifacts-and-evidence.md)。不要转发整个宿主环境给子进程，托管构建使用限定事件字段和独立临时目录。
