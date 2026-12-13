@@ -223,3 +223,29 @@ def test_no_success_on_timeout(monkeypatch):
     with pytest.raises(Failure) as exc:
         ci.run("ci-container-integration")
     assert sent == [None] and exc.value.raw == 124
+
+
+@pytest.mark.parametrize(
+    "options,rendered,valid",
+    [
+        (None, True, True),
+        ({}, True, True),
+        ({"create_host_path": False}, True, True),
+        (None, False, False),
+        ({}, False, False),
+        ({"create_host_path": True}, True, False),
+        ({"create_host_path": 0}, True, False),
+        ({"other": True}, True, False),
+    ],
+)
+def test_bind_representation(options, rendered, valid):
+    item = {} if options is None else {"bind": options}
+    assert ci.cfg.valid_bind(item, rendered) is valid
+
+
+def test_replacement_probe_does_not_consume_first_traffic_quota(monkeypatch):
+    post = Mock()
+    monkeypatch.setattr(ci.gateway.parity.Suite, "post", post)
+    ci.gateway.replacement_probe(Mock(), ci.gateway.parity.identities(), "native")
+    assert post.call_args.args[1] == "replaced"
+    assert post.call_args.args[6] == "restart"

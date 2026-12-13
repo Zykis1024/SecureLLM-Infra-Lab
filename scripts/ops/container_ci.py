@@ -381,6 +381,8 @@ def publish(report, record=None):
             report["step"],
             file=out,
         )
+        if report.get("location"):
+            print("Failure location", *report["location"], file=out)
         if "host" in report:
             h = report["host"]
             print(
@@ -412,7 +414,10 @@ def publish(report, record=None):
                 "|",
                 file=out,
             )
+        print("\nSelected round 2. Actual service image IDs (prefix):", file=out)
         for name, p in report["projects"].items():
+            for service, image in p.get("images", {}).items():
+                print("\n-", name, service, image[:19], file=out)
             print(
                 "\n- ", name, "ms", p.get("duration_ms"), "cleanup", p.get("cleaned"), file=out
             )
@@ -471,6 +476,12 @@ def run(name):
                 raw if isinstance(raw, int) else None,
             )
         )
+        import traceback
+
+        report["location"] = [
+            f"{Path(f.filename).name}:{f.lineno}"
+            for f in traceback.extract_tb(exc.__traceback__)[-4:]
+        ]
         failure.details = report
         try:
             publish(report)

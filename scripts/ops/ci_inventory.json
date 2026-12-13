@@ -8,7 +8,7 @@
   "tests/test_auth_config.py": 43,
   "tests/test_ci.py": 48,
   "tests/test_compose.py": 93,
-  "tests/test_container_ci.py": 45,
+  "tests/test_container_ci.py": 54,
   "tests/test_current_images.py": 24,
   "tests/test_docker_tools.py": 17,
   "tests/test_evaluation.py": 38,
