@@ -51,3 +51,7 @@
 - 实遇。历史 Compose 验收包含来源稳定性检查。在运行期间改变 HEAD 会使证据失效。固定提交后完整复验。
 - 受控。缺失临时 uv.lock 时从 build/load 看 raw_exit，架构预期错误从 inspect 看 identity。先核对 clean 和未运行项，再恢复正确来源。
 - 排查。若最终质量门报告不一致，先比对 run、attempt、checkout、tree，再查具体目标和 cleaned。若遇公开 Registry 限流先记录事件，等待来源恢复，不改用浮动镜像。
+
+## 4.4 容器启动和清理
+
+先看 step 和 location，再检查 Compose 版本、服务集合、挂载和健康时间。配置失败时不要输出完整 config。若重建后首个请求失败，核对专属合成身份与三秒窗口。回执跨 attempt 时完整重跑。收尾未知时核对双标签，禁止全局清理。见[退出码与复验](docker-container-integration-ci.md)。

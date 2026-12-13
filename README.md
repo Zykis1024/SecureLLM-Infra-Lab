@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 4.3
+**大模型安全网关与云原生工程实验室** · Phase 4.4
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -16,6 +16,14 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |已验证应用|Native 与 Hybrid 网关镜像、独立 Evaluation、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
 |已验证运维|双环境、当前与历史镜像分离、双轮复建、五服务验收|本机共享引擎和缓存|
 |计划中|交付流水线、Kubernetes、监控、真实推理|见路线图|
+
+## Docker 容器集成 · Phase 4.4
+
+PR 和主线 CI 在同一个 Docker 作业中用第二轮镜像运行三种网关拓扑、内部客户端和断网读写任务。使用合成数据，动态端口只绑定回环。不会推送镜像。
+
+在干净提交上运行 `make setup-all`、`make test-container-ci`，准备本机 Docker 后执行 `make ci-container-preflight` 和 `make ci-container-integration`。只核对已归档的证据可用 `python3 experiments/phase-4.4/verify.py`。
+
+[容器集成](docs/docker-container-integration-ci.md) · [契约](docs/container-integration-contracts.md) · [验收报告](docs/phase-4.4-report.md) · [120 问](docs/learning-phase-4.4.md) · [面试](docs/interview-container-ci.md)
 
 ## Docker 镜像自动化构建 · Phase 4.3
 

@@ -61,3 +61,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 ## Phase 4.3 镜像变更
 
 执行 make setup 和 make test-docker-ci。干净提交上运行 make ci-docker-repro，核实三种目标的来源、依赖、模式与回收。PR 和 main 还须 Docker Build CI 与 CI Quality Gate 成功。测试期间保持 HEAD 稳定。只提交脱敏摘要，禁止提交镜像包、缓存和本机原始记录。详见[运行手册](docs/docker-image-build-ci.md)。
+
+## 容器集成变更
+
+执行 make setup-all 与 make test-container-ci。提交干净工具版后执行 make ci-container-integration。保留 4.3 独立入口，改动交接时同步更新离线测试、收集下限、生产和消费回执。[完整流程](docs/docker-container-integration-ci.md)包含清理与退出约定。

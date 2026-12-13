@@ -76,7 +76,9 @@ class Project(Local):
         )
         if proc.returncode:
             print("Compose failed", args[0], proc.returncode, flush=True)
-            raise RuntimeError("compose command")
+            error = RuntimeError("compose command")
+            error.returncode = proc.returncode
+            raise error
         return proc.stdout.strip()
 
     def ids(self, kind):

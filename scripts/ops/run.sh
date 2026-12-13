@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")/../.."
 unset PYTHONHOME PYTHONPATH PYTHONOPTIMIZE
 # Bootstrap can run before the default environment exists.
-if [[ -x .venv-nemo/bin/python && ( "${1-}" == dev-check || "${1-}" == verify-current || \
+if [[ -x .venv-nemo/bin/python && ( "${1-}" == ci-container-* || "${1-}" == dev-check || "${1-}" == verify-current || \
     "${1-}" == verify-final || "${1-}" == verify-reproducibility || "${1-}" == integration-current ) ]]; then
     exec .venv-nemo/bin/python -B -m scripts.ops "$@"
 elif [[ -x .venv/bin/python ]]; then

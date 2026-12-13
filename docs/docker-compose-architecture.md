@@ -22,3 +22,7 @@ Native 仅执行本地规则，Hybrid 额外运行 NeMo IORails。两者都是�
 ## Phase 3.7
 
 Current 将临时镜像声明作为第二份 Compose 文件传入。三种辅助角色使用 Evaluation 镜像。直接容器对照写入当前 Compose 运行目录。 参见[工作流选择](docker-workflows.md)。
+
+## 4.4 的调用方式
+
+[新入口](docker-container-integration-ci.md)按原配置与 profile 启用服务。临时文件只替换 image，集成不需要事先建立 current 或历史标签。第三轮受管流量测试和重建探针分配独立合成身份。

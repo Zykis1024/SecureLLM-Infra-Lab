@@ -82,6 +82,10 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name in tasks.CONTAINER_CI:
+        from . import container_ci
+
+        return container_ci.run(name)
     if name in tasks.IMAGE_CI:
         from . import image_ci
 
@@ -157,6 +161,8 @@ def run(op, as_json=False):
         phase = "4.2"
     if op in tasks.IMAGE_CI or op == "test-docker-ci":
         phase = "4.3"
+    if op in tasks.CONTAINER_CI or op == "test-container-ci":
+        phase = "4.4"
     data = dict(
         schema_version=1,
         phase=phase,

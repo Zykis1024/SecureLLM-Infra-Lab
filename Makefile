@@ -24,10 +24,16 @@ override tasks += doctor-current doctor-historical build-current up-current-nati
 override tasks += platform capabilities doctor-platform doctor-ci verify-platform test-platform
 override tasks += ci-fast ci-default ci-enhanced ci-evaluation ci-full test-ci
 override tasks += test-docker-ci ci-docker-preflight ci-docker-build ci-docker-repro
+override tasks += test-container-ci ci-container-preflight ci-container-integration
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ Container CI
+test-container-ci: ## Test integration contracts offline
+ci-container-preflight: ## Check local engine, Compose and enhanced interpreter
+ci-container-integration: ## Rebuild twice, exercise live Compose services and clean up
 
 #@ Image CI
 test-docker-ci: ## Run offline image CI contracts

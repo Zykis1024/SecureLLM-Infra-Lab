@@ -60,3 +60,7 @@ flowchart LR
 两轮复用同一 builder，各自创建新上下文和 tag。依赖摘要编码规范化 Python 包版本映射、排序后的 dpkg-query 输出和 Python 版本。文件摘要基于核验成功的相对路径及内容哈希。沿用 release.compare 的来源、平台、依赖、文件四个硬条件，另外要求目标、锁、输入与选定配置一致。与旧 release.snapshot 的清单编码范围有差异，禁止直接跨工具比较摘要。
 
 层 DiffID 表示解压后的层。Image ID 为引擎返回的本地标识。配置检查摘要只覆盖选定字段，不能当作 OCI 配置 blob digest。索引、平台 manifest、层、配置与本地 ID 分开解释。本轮未推送，自有镜像无已验证的 Registry 发布摘要。任一硬条件失败即阻断。仅 ID 或层差异需结合证据单独评审，未解释的实质内容风险不得合并。
+
+## 容器消费者
+
+独立构建入口仍在逐镜像检查后回收引用。CI 的联合入口另将第二轮保留至最后一个项目结束，用实际 Image 字段反查目标。[运行时契约](container-integration-contracts.md)说明联合回执。

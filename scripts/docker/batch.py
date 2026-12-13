@@ -24,14 +24,14 @@ ENVIRONMENT = {
 }
 
 
-def compare(path, mode, revision):
+def compare(path, mode, revision, *, architecture="aarch64"):
     meta, rows = read(path)
     old, expected = read(HISTORY / mode)
     a, b = meta["conditions"], old["conditions"]
     changes = {k for k in a.keys() | b.keys() if a.get(k) != b.get(k)}
     assert changes <= ENVIRONMENT
     assert a["git_commit"] == revision and a["source_kind"] == "image-build"
-    assert a["git_worktree_dirty"] is False and a["architecture"] == "aarch64"
+    assert a["git_worktree_dirty"] is False and a["architecture"] == architecture
     assert a["operating_system"] == "Linux" and a["dependency_lock_sha256"] == sha(
         Path("uv.lock")
     )

@@ -7,7 +7,7 @@ import re
 import shutil
 import sys
 import tomllib
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import monotonic
@@ -419,7 +419,7 @@ def temporary_tag(build, report, sequence):
                 raise
 
 
-def build_one(build, host, row, sequence):
+def build_one(build, host, row, sequence, *, retain=None):
     row.update(
         target=build.target,
         platform=host["platform"],
@@ -428,7 +428,10 @@ def build_one(build, host, row, sequence):
         lock=build.files["uv.lock"],
         step="staging",
     )
-    with TemporaryDirectory() as directory, temporary_tag(build, row, sequence) as (tag, owned):
+    with TemporaryDirectory() as directory, ExitStack() as local:
+        tag, owned = (retain if retain is not None else local).enter_context(
+            temporary_tag(build, row, sequence)
+        )
         root = Path(directory)
         stage(build, root)
         row["step"] = "build/load"
@@ -448,6 +451,7 @@ def build_one(build, host, row, sequence):
         row["check_ms"] = round((monotonic() - start) * 1000, 2)
         row["step"] = "cleanup"
     row.update(step="done", status="PASS")
+    return tag
 
 
 def repeat(a, b):

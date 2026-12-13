@@ -34,15 +34,15 @@ jobs:
       - name: Prepare locked verification tools
         run: |
           python -m pip install --only-binary=:all: uv==0.13.1
-          make setup
-      - name: Verify and repeat all three local builds
+          make setup-all
+      - name: Build twice and verify live gateways, internal clients and offline volumes
         id: build
         env:
           PYTHON_RECEIPT: ${{ needs.check.outputs.receipt }}
-        run: make ci-docker-repro
+        run: make ci-container-integration
       - name: Record failure
         if: ${{ failure() }}
-        run: echo 'Inspect the first failing step and reproduce using make ci-docker-repro.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'Inspect the first failing step and reproduce using make setup-all then make ci-container-integration.' >> "$GITHUB_STEP_SUMMARY"
 
   quality:
     name: CI Quality Gate
@@ -93,6 +93,25 @@ jobs:
                   require(re.fullmatch("sha256:[a-f0-9]{64}", row["image_id"]))
                   require(digest(row["inputs"]))
               require(len({r["image_id"] for r in rows}) == 3)
+              stage = "live integration"
+              def exact(key, expected):
+                  require(json.dumps(docker[key], sort_keys=True) == json.dumps(expected, sort_keys=True))
+              exact("selected_round", 2)
+              require([r["target"] for r in rows] == ["native", "hybrid", "evaluation"])
+              exact("first", [r["inputs"] for r in rows])
+              native, hybrid, evaluation = [r["image_id"] for r in rows]
+              exact("links", {"gateway-native": native, "gateway-hybrid": hybrid,
+                              "evaluation": evaluation, "evaluation-reader": evaluation,
+                              "integration-client": evaluation})
+              require(digest(docker["config"]) and digest(docker["evidence"]))
+              exact("counts", {"native/native": [22,22,19,19], "hybrid/hybrid": [24,24,21,21],
+                               "dual/native": [22,22,19,19], "dual/hybrid": [24,24,21,21]})
+              exact("dns", [1, 1, 3])
+              exact("operations", ["stop", "start", "restart", "recreate"])
+              exact("peer", "gateway-hybrid")
+              exact("samples", {"native":[60], "hybrid":[60], "first":[60,60], "second":[60,60]})
+              require(docker["persisted"] is True and docker["reproduced"] is True)
+              exact("cleaned", ["dual", "hybrid", "native", "volume"])
               verdict = "PASS: " + py["tree"]
           except (KeyError, TypeError, ValueError):
               verdict = "FAIL: " + stage + " missing or inconsistent. Re-run all jobs."

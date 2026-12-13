@@ -99,6 +99,16 @@ def source(*, check_inputs=True):
     return doc
 
 
+def valid_bind(volume, rendered):
+    # Compose JSON may elide false fields or the resulting empty bind object.
+    # The source YAML is checked first and must always state false explicitly.
+    options = volume.get("bind", {} if rendered else None)
+    return isinstance(options, dict) and (
+        (rendered and not options)
+        or (set(options) == {"create_host_path"} and options["create_host_path"] is False)
+    )
+
+
 def check_service(name, s, rendered):
     p = POLICY.hardened
     required = dict(
@@ -195,7 +205,7 @@ def check_service(name, s, rendered):
                     and v["read_only"] is True
                     and v["source"] == (str(Path(src).absolute()) if rendered else "./" + src)
                     and v["target"] == dst
-                    and v["bind"]["create_host_path"] is False,
+                    and valid_bind(v, rendered),
                     "client file",
                 )
 

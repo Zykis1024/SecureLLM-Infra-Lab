@@ -19,3 +19,7 @@ Run make setup before ci-fast or ci-default. Run make setup-all before ci-enhanc
 ## Image CI
 
 After make setup, run make test-docker-ci offline. Use ci-docker-preflight, ci-docker-build or ci-docker-repro through Make on a clean checkout. image_ci.py owns temporary image tags, imports the existing staging and comparison contracts and emits a receipt after cleanup. No image is published. See [image checks](../../docs/docker-image-verification.md).
+
+## Container CI
+
+Run make setup-all, make test-container-ci, make ci-container-preflight and make ci-container-integration from a clean checkout. The enhanced interpreter runs container_ci.py. The coordinator holds round two references until project cleanup. Only a complete run exports the joint receipt. See the [runtime contract](../../docs/container-integration-contracts.md).

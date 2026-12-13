@@ -26,13 +26,18 @@ def ready(project, cid, start):
     def state(field):
         return runtime.state(project, cid, "{{.State." + field + "}}")
 
-    runtime.until(lambda: state("Running") == "true")
+    def alive():
+        if state("OOMKilled") == "true" or state("Status") in {"dead", "exited", "restarting"}:
+            raise RuntimeError("gateway exited")
+        return state("Running") == "true"
+
+    runtime.until(alive)
     running = elapsed(start)
     url = endpoint(project, cid)
     with httpx.Client(base_url=url, trust_env=False, timeout=8) as client:
-        runtime.until(lambda: runtime.ready(client))
+        runtime.until(lambda: alive() and runtime.ready(client))
         http = elapsed(start)
-    runtime.until(lambda: state("Health.Status") == "healthy", 35)
+    runtime.until(lambda: alive() and state("Health.Status") == "healthy", 35)
     return dict(cid=cid, url=url, running_ms=running, http_ms=http, healthy_ms=elapsed(start))
 
 
@@ -117,14 +122,18 @@ def internal(project, mode, ip, full):
 def contracts(project, mode, row, round_number):
     cid = row["cid"]
     suite = parity.Suite(project.keys, mode=mode)
+    started = monotonic()
     with httpx.Client(base_url=row["url"], trust_env=False, timeout=8) as client:
         suite.run(client)
     stdout, stderr = runtime.logs(project, cid)
     suite.audit(stdout, stderr)
     # This independent Python host process also lets the previous quota expire.
     last = monotonic()
+    loopback_ms = elapsed(started)
     host = parity.host(project.keys, mode)
+    host_ms = elapsed(last)
     sleep(max(0, parity.WINDOW + 0.1 - (monotonic() - last)))
+    started = monotonic()
     remote = internal(project, mode, row["ip"], True)
     after, stderr = runtime.logs(project, cid)
     require(after.startswith(stdout), "audit continuity")
@@ -142,6 +151,9 @@ def contracts(project, mode, row, round_number):
             mode=mode,
             round=round_number,
             total=len(host),
+            loopback_ms=loopback_ms,
+            host_ms=host_ms,
+            internal_ms=elapsed(started),
             matches=len(host),
             differences=[],
             host_sha256=digest,
@@ -149,6 +161,8 @@ def contracts(project, mode, row, round_number):
             internal_sha256=sha(encoded(remote.records)),
             cases=sorted(host),
             audit_groups=len(remote.expected),
+            loopback_groups=len(suite.expected),
+            http={key: value["http"] for key, value in suite.records.items()},
         )
     )
     print("[PASS] HTTP", mode, round_number, len(host), flush=True)
@@ -163,6 +177,13 @@ def stopped(project, cid, url):
     _, err = runtime.logs(project, cid)
     require("Application shutdown complete" in err and "Traceback" not in err, "shutdown")
     return int(state.split()[-1])
+
+
+def replacement_probe(client, identities, mode):
+    # A separate synthetic identity keeps the later traffic suite's quota intact.
+    parity.Suite(identities, mode=mode).post(
+        client, "replaced", parity.payload(), 200, "SYNTHETIC_CHAT", parity.ALLOW, "restart"
+    )
 
 
 def lifecycle(project, services):
@@ -219,6 +240,8 @@ def lifecycle(project, services):
         ip = cfg.inspect_service(project, name, cid, process=True)
         if action == "recreate":
             internal(project, mode, ip, False)
+            with httpx.Client(base_url=current["url"], trust_env=False, timeout=8) as c:
+                replacement_probe(c, project.keys, mode)
         if action in ("start", "restart"):
             suite = parity.Suite(project.keys, mode=mode)
             with httpx.Client(base_url=current["url"], trust_env=False, timeout=8) as c:
@@ -245,6 +268,8 @@ def lifecycle(project, services):
                         "restart",
                     )
     for n, since in peers.items():
+        with httpx.Client(base_url=services[n]["url"], trust_env=False, timeout=8) as c:
+            require(runtime.ready(c), "peer unavailable after replacement")
         require(
             project.service_id(n) == services[n]["cid"]
             and runtime.state(project, services[n]["cid"], "{{.State.StartedAt}}") == since,

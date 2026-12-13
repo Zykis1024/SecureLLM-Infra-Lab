@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "tool": "3c008d4a4b099da9c104f77014fd9bc67269b4ef",
+  "tree": "1e10ad7c60aabf27a1ac3fd99e26256f129d213f",
+  "real": [
+    {
+      "scenario": "stop-ready-native",
+      "step": "native",
+      "status": "FAIL",
+      "code": 6,
+      "raw": null,
+      "cause": "Integration native failed (RuntimeError)",
+      "duration_ms": 23104.772,
+      "checkout": "3c008d4a4b099da9c104f77014fd9bc67269b4ef",
+      "blocked": [
+        "hybrid",
+        "dual",
+        "volume",
+        "receipt"
+      ],
+      "project_cleaned": true,
+      "images_cleaned": 6
+    },
+    {
+      "scenario": "temporary-wrong-parity-digest",
+      "step": "native",
+      "status": "FAIL",
+      "code": 4,
+      "raw": null,
+      "cause": "HTTP or audit mismatch",
+      "duration_ms": 34897.714,
+      "checkout": "3c008d4a4b099da9c104f77014fd9bc67269b4ef",
+      "blocked": [
+        "hybrid",
+        "dual",
+        "volume",
+        "receipt"
+      ],
+      "project_cleaned": true,
+      "images_cleaned": 6
+    }
+  ],
+  "recovery": "arm64.json#recovery",
+  "offline": [
+    "missing links",
+    "wrong round",
+    "stale attempt",
+    "residual volume",
+    "cleanup error with primary failure"
+  ],
+  "initial_failures": [
+    {
+      "tool": "936f0ac",
+      "run": 49059721067,
+      "stage": "compose-config",
+      "error": "KeyError",
+      "code": 6,
+      "cleaned": 6,
+      "make_exit": 2
+    },
+    {
+      "tool": "936f0ac",
+      "stage": "compose-current",
+      "error": "AssertionError during traffic after recreation",
+      "code": 6
+    }
+  ]
+}
