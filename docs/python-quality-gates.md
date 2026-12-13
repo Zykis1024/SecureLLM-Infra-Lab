@@ -49,3 +49,7 @@ flowchart LR
 ## Phase 4.3 下游条件
 
 原 Python gate 的回执通过 workflow_call 导出，只有上游成功且身份一致时才能开始镜像构建。完整 CI 额外要求 Docker Build CI 和 CI Quality Gate 成功。单独的 Python Full 不能替代完整事件。见[镜像检查](docker-image-verification.md)。
+
+## 4.4 最终判定
+
+Python 回执保持原语义。下游 Docker 联合回执还必须绑定第二轮、五项映射与真实运行结果。详见[独立判定](container-integration-contracts.md)。

@@ -1,5 +1,7 @@
 # 从 Python 测试到三个可检查的镜像
 
+自 4.4 起同一个 Docker 作业执行 [ci-container-integration](docker-container-integration-ci.md)，以下独立构建命令保留用于诊断。最终 gate 还要求运行与清理字段。
+
 [总工作流](../.github/workflows/ci.yml) 在 PR、push main、手动 CI 上验证同一份检出。单独手动运行 [Platform compatibility](../.github/workflows/platform-compatibility.yml) 只覆盖 Python。
 
 ```mermaid

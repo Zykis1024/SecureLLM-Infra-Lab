@@ -57,3 +57,7 @@ sequenceDiagram
 ## 官方语义核对
 
 2026-12-13 查阅 GitHub 文档。工作流本地路径和作业依赖见[工作流语法](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)，重跑与调用者上下文见[可复用工作流](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations)。汇总依据 [needs 上下文](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts)和[状态条件](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions)。汇总页和输出分别使用[工作流命令](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands)中的不同环境文件。PR 检出按[事件参考](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)核对，并以每次日志值为准。
+
+## 4.4 衔接
+
+Fast、默认和增强均收集容器调度离线测试。总工作流在 Python gate 之后使用 setup-all，增强解释器负责真实宿主参考。独立 Python 运行不能替代[容器验收](docker-container-integration-ci.md)。

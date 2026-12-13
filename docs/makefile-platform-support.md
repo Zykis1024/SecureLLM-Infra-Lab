@@ -102,3 +102,7 @@ A 平台，B Python，C 增强，D 引擎，E 当前镜像，F 服务，G 历史
 ## 4.3 镜像 CI
 
 新增四个目标，共 91 个帮助入口。先 make setup。test-docker-ci 仅需默认环境。ci-docker-preflight 读取当前本地引擎和源码。ci-docker-build 单轮，ci-docker-repro 双轮，两者都需要可用的索引和依赖来源，临时标签随用随清，允许本机共享缓存。支持范围及参数见[平台表](docker-image-build-ci.md)。
+
+## 4.4 容器集成
+
+新增三个入口，合计 94 个。test-container-ci 在默认环境执行离线测试。ci-container-preflight 与 ci-container-integration 需要 make setup-all、.venv-nemo、干净提交和本地引擎。支持 Mac Desktop ARM64 与 Ubuntu 原生 AMD64。旧受管操作保留原平台限制。详见[启动说明](docker-container-integration-ci.md)。
