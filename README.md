@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 4.1
+**大模型安全网关与云原生工程实验室** · Phase 4.2
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -17,27 +17,20 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |已验证运维|双环境、当前与历史镜像分离、双轮复建、五服务验收|本机共享引擎和缓存|
 |计划中|交付流水线、Kubernetes、监控、真实推理|见路线图|
 
-## Linux 与持续集成 · Phase 4.1
+## Linux 与持续集成 · Phase 4.2
 
 macOS ARM64 与 GitHub 托管 Ubuntu AMD64 已通过同一套 Python 检查。使用 Python 3.12、uv 0.13.1、Git、Bash、GNU Make，在仓库根目录运行下列命令。Python 路径无需启动 Docker。
 
 ```bash
-make platform
-make doctor-platform
 make setup
-make doctor-ci
-make capabilities
-make test-platform
-make verify-platform
-make verify-fast
+make ci-fast
 make setup-all
-make verify-python
-make test-nemo
+make ci-full
 ```
 
-原 CI 检查默认依赖和测试。新增 [Platform compatibility](.github/workflows/platform-compatibility.yml) 在目标为 main 的 PR、主线推送和手动触发时核验实际检出、两套 Python 环境及 SDK。Linux ARM64 只验证 Desktop 内的容器，镜像管理仍要求本机 Desktop。
+[CI](.github/workflows/ci.yml) 接收 PR、push main 和手动运行，调用同一提交的 [Platform compatibility](.github/workflows/platform-compatibility.yml)。快速检查通过后独立验证默认和增强环境。Python Quality Gate 核对三个必要结果、来源及测试集合。工具版在 Mac 和 Ubuntu 通过默认 734、增强 752 项，含 18 项真实 SDK 测试。是否强制阻止人工合并取决于仓库规则。镜像管理仍要求本机 Desktop。
 
-[验收报告](docs/phase-4.1-report.md) · [兼容矩阵](docs/platform-compatibility-matrix.md) · [命令清单](docs/makefile-platform-support.md) · [CI 路线](docs/ci-cd-roadmap.md) · [贡献规范](CONTRIBUTING.md) · [安全说明](SECURITY.md)
+[门禁契约](docs/python-quality-gates.md) · [验收报告](docs/phase-4.2-report.md) · [120 问](docs/learning-phase-4.2.md) · [兼容矩阵](docs/platform-compatibility-matrix.md) · [命令清单](docs/makefile-platform-support.md) · [CI 路线](docs/ci-cd-roadmap.md) · [贡献规范](CONTRIBUTING.md) · [安全说明](SECURITY.md)
 
 ## 新检出快速开始 · Phase 3.7
 
@@ -378,9 +371,9 @@ uv pip check --cache-dir .uv-cache
 .venv/bin/python -m pytest -v -W error
 ```
 
-默认、增强、NeMo 专项测试分别通过 558、576、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
+Phase 2.7 时，默认、增强、NeMo 专项测试分别通过 558、576、18 项，集合存在重叠。另用增强环境执行 `.venv-nemo/bin/python -W error -m tests.live_evaluation` 复核真实 HTTP。双轮实验对照见[复验证据](experiments/phase-2.7/)。
 
-从最新 main 创建短期分支，先完成本地验证，再提交 PR。[基础 CI](.github/workflows/ci.yml) 运行默认环境检查，增强测试和回环验证需另行执行。详见[贡献流程](CONTRIBUTING.md)与[集成记录](docs/git-integration-plan.md)。
+从最新 main 创建短期分支，先完成本地验证，再提交 PR。[基础 CI](.github/workflows/ci.yml) 运行默认与增强环境检查，回环验证另行执行。详见[贡献流程](CONTRIBUTING.md)与[集成记录](docs/git-integration-plan.md)。
 
 ## 文档索引
 
@@ -392,4 +385,4 @@ uv pip check --cache-dir .uv-cache
 
 ## 局限、安全与后续计划
 
-当前支持本机多容器，每个网关只用单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按 [Python CI 设计](docs/python-ci-readiness.md)建设质量门。
+当前支持本机多容器，每个网关只用单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按 [Docker CI 准备评估](docs/docker-ci-readiness.md)规划镜像构建。

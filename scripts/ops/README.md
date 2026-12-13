@@ -11,3 +11,7 @@ release.py 对照 HEAD、文件、引擎 ID 和标签。先 make build-current�
 ## 4.1 Portable entry points
 
 Use `make platform` for host facts and `make capabilities` for optional components. Run `make doctor-platform` before setup and `make doctor-ci` after default setup. `make test-platform` covers platform behavior. `make verify-platform` runs both preflights and the platform suite. See [command coverage](../../docs/makefile-platform-support.md).
+
+## 4.2 Python CI
+
+Run make setup before ci-fast or ci-default. Run make setup-all before ci-enhanced, ci-evaluation or ci-full. Use make test-ci for isolated workflow contracts. ci_suite.py records counts and collection digests. Review ci_inventory.json alongside changes to test files. ci_report.py binds the validated plan to one Actions run. See the [gate contract](../../docs/python-quality-gates.md).
