@@ -1,0 +1,27 @@
+{
+  "cold_recovery": "PASS",
+  "controlled": {
+    "byte": "ValueError",
+    "cross_attempt": "ValueError",
+    "extra": "ValueError",
+    "missing": "ValueError",
+    "rehash": "AssertionError",
+    "wrong_transport": "ValueError"
+  },
+  "early": {
+    "attempt": 1,
+    "conclusion": "failure",
+    "databaseId": 49069349153,
+    "headSha": "5168f49df00135d44fa7590a8c32e3e2bbbdc8d0",
+    "startedAt": "2026-12-13T04:59:39Z",
+    "updatedAt": "2026-12-13T05:04:41Z",
+    "url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49069349153"
+  },
+  "initial_historical": "FAIL verify-compose during checkout change, exact internal exception unknown",
+  "invalidation": "fixture: changed lock, platform and build inputs",
+  "remote_outage": "NOT_TESTED",
+  "repacked": "PASS",
+  "repair": "ed5f02108e63e0c6ba7eee570e8185610d69abc4",
+  "reproduced": "Desktop and isolated scratch export included cache.lock and ingest-locks",
+  "step": "Invalid cache blob"
+}

@@ -1,0 +1,25 @@
+{
+  "base": "6e989d1712ffaac875db3ad2389ca3bbb8ab881a",
+  "base_tree": "51f8b91e0e903ad4880063d1131f8765e16d8ec5",
+  "billing": "unknown",
+  "branches": 20,
+  "checks": [
+    "PASS setup-all",
+    "PASS ci-fast",
+    "PASS ci-full",
+    "PASS test-ci",
+    "PASS test-docker-ci",
+    "PASS test-container-ci"
+  ],
+  "local": "Mac ARM64 / Engine 29.10.1 / shared daemon",
+  "old_experiment": "PASS (Python 3.12)",
+  "remote_caches_before": 0,
+  "tests": {
+    "suite-default": 856,
+    "suite-enhanced": 874,
+    "suite-fast": 274,
+    "test-ci": 170,
+    "test-container-ci": 54,
+    "test-docker-ci": 68
+  }
+}

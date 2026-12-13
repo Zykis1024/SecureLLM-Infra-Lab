@@ -1,0 +1,382 @@
+{
+  "comparison": {
+    "build_load_ms": {
+      "delta": 13235.27,
+      "percent": 25.28
+    },
+    "builder_ms": {
+      "delta": 4964.318,
+      "percent": 70.41
+    },
+    "cleanup_ms": {
+      "delta": -38.77,
+      "percent": -1.82
+    },
+    "export_ms": {
+      "delta": -2731.342,
+      "percent": -100.0
+    },
+    "first_job_delay_s": {
+      "delta": 1.0,
+      "percent": 33.33
+    },
+    "inspect_ms": {
+      "delta": 3845.87,
+      "percent": 27.19
+    },
+    "integration_ms": {
+      "delta": 23263.79,
+      "percent": 11.48
+    },
+    "native_first_ms": {
+      "delta": 1717.92,
+      "percent": 16.37
+    },
+    "runtime_ms": {
+      "delta": 963.782,
+      "percent": 0.84
+    },
+    "sync_ms": {
+      "delta": -1471.402,
+      "percent": -49.32
+    },
+    "uv_seed_ms": {
+      "delta": -1089.708,
+      "percent": -67.05
+    },
+    "wall_s": {
+      "delta": 2.0,
+      "percent": 0.58
+    }
+  },
+  "pairs": 1,
+  "runs": {
+    "cold": {
+      "cache": {
+        "buildkit": {
+          "bytes": 68444943,
+          "consumed": false,
+          "export_ms": 2731.342,
+          "removed": true,
+          "restore": "miss",
+          "setup_ms": 7050.692
+        },
+        "layer": "sl45-v1-trial-20-native-2acf52add6b2caba060037048dcf4d1ae317a9432855b2d533f66971a3d4b32d",
+        "save": "observe-after-upload",
+        "setup_ms": 2983.464,
+        "uv": {
+          "bytes": 12990024,
+          "consumed": false,
+          "ms": 1625.254,
+          "restore": "miss"
+        },
+        "wheel": "sl45-v1-trial-20-wheel-26650d48973af8fb3f5cf039a257ddee3e711092fa0452770f52d86f0a73595a",
+        "zone": "trial-20"
+      },
+      "host": {
+        "builder": "default",
+        "buildx": "v0.39.1",
+        "client": "28.0.4",
+        "compose": "2.38.2",
+        "cores": 2,
+        "driver": "docker",
+        "host": "Linux",
+        "memory": 8317911040,
+        "platform": "linux/amd64",
+        "sdk": "0.25.0",
+        "server": "28.0.4",
+        "workspace_free": 12588785664
+      },
+      "jobs": {
+        "CI Quality Gate": {
+          "end": "2026-12-13T05:21:10Z",
+          "job": 150944832586,
+          "seconds": 5.0,
+          "start": "2026-12-13T05:21:05Z",
+          "steps": {
+            "Require same-attempt Python and image receipts": 2.0
+          }
+        },
+        "Docker Build CI": {
+          "end": "2026-12-13T05:20:53Z",
+          "job": 150943744434,
+          "seconds": 232.0,
+          "start": "2026-12-13T05:17:01Z",
+          "steps": {
+            "Build twice and verify live gateways, internal clients and offline volumes": 204.0,
+            "Plan isolated dependency caches": 3.0,
+            "Restore locked wheels": 0.0,
+            "Restore native dependency layers": 1.0,
+            "Save locked wheels": 3.0,
+            "Save native dependency layers": 5.0,
+            "Seed verified wheels then make setup-all": 5.0,
+            "Upload reviewed data only": 2.0,
+            "Validate and assemble execution evidence": 0.0
+          }
+        },
+        "Evidence Verification": {
+          "end": "2026-12-13T05:21:02Z",
+          "job": 150944790546,
+          "seconds": 7.0,
+          "start": "2026-12-13T05:20:55Z",
+          "steps": {
+            "Fetch this attempt by ID without extracting": 0.0,
+            "Require a single artifact ID": 0.0,
+            "Verify transport, content, identity and observed behavior": 1.0
+          }
+        },
+        "check / Python Quality Gate": {
+          "end": "2026-12-13T05:16:58Z",
+          "job": 150943718620,
+          "seconds": 4.0,
+          "start": "2026-12-13T05:16:54Z",
+          "steps": {
+            "Require every result and matching checkout evidence": 0.0
+          }
+        },
+        "check / default": {
+          "end": "2026-12-13T05:16:38Z",
+          "job": 150943500677,
+          "seconds": 34.0,
+          "start": "2026-12-13T05:16:04Z",
+          "steps": {
+            "Confirm native Linux x64 checkout": 5.0,
+            "Prepare locked default environment": 1.0,
+            "Run required ci-default plan": 19.0
+          }
+        },
+        "check / enhanced": {
+          "end": "2026-12-13T05:16:52Z",
+          "job": 150943500741,
+          "seconds": 47.0,
+          "start": "2026-12-13T05:16:05Z",
+          "steps": {
+            "Confirm native Linux x64 checkout": 2.0,
+            "Prepare locked dual environment": 6.0,
+            "Run required ci-enhanced plan": 32.0
+          }
+        },
+        "check / fast": {
+          "end": "2026-12-13T05:16:02Z",
+          "job": 150943347999,
+          "seconds": 31.0,
+          "start": "2026-12-13T05:15:31Z",
+          "steps": {
+            "Confirm native Linux x64 checkout": 13.0,
+            "Prepare locked default environment": 1.0,
+            "Run required ci-fast plan": 6.0
+          }
+        }
+      },
+      "metrics": {
+        "build_load_ms": 52363.43,
+        "builder_ms": 7050.692,
+        "cleanup_ms": 2135.874,
+        "export_ms": 2731.342,
+        "first_job_delay_s": 3.0,
+        "inspect_ms": 14144.27,
+        "integration_ms": 202701.469,
+        "native_first_ms": 10495.61,
+        "runtime_ms": 115367.306,
+        "sync_ms": 2983.464,
+        "uv_seed_ms": 1625.254,
+        "wall_s": 343.0
+      },
+      "objects": [
+        {
+          "created_at": "2026-12-13T05:20:49.635986Z",
+          "id": 12040114500,
+          "key": "sl45-v1-trial-20-native-2acf52add6b2caba060037048dcf4d1ae317a9432855b2d533f66971a3d4b32d",
+          "last_accessed_at": "2026-12-13T05:20:49.635986Z",
+          "ref": "refs/pull/20/merge",
+          "size_in_bytes": 68154149
+        },
+        {
+          "created_at": "2026-12-13T05:20:44.769830Z",
+          "id": 12040113427,
+          "key": "sl45-v1-trial-20-wheel-26650d48973af8fb3f5cf039a257ddee3e711092fa0452770f52d86f0a73595a",
+          "last_accessed_at": "2026-12-13T05:20:44.769830Z",
+          "ref": "refs/pull/20/merge",
+          "size_in_bytes": 12968259
+        }
+      ],
+      "run": {
+        "attempt": 1,
+        "conclusion": "success",
+        "createdAt": "2026-12-13T05:15:28Z",
+        "databaseId": 49070704713,
+        "event": "pull_request",
+        "headSha": "ed5f02108e63e0c6ba7eee570e8185610d69abc4",
+        "startedAt": "2026-12-13T05:15:28Z",
+        "updatedAt": "2026-12-13T05:21:11Z",
+        "url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49070704713"
+      },
+      "versions": {
+        "python": "3.12.16",
+        "uv": "0.13.1"
+      }
+    },
+    "warm": {
+      "cache": {
+        "buildkit": {
+          "bytes": 68444943,
+          "consumed": true,
+          "removed": true,
+          "restore": "exact",
+          "setup_ms": 12015.01
+        },
+        "layer": "sl45-v1-trial-20-native-2acf52add6b2caba060037048dcf4d1ae317a9432855b2d533f66971a3d4b32d",
+        "save": "observe-after-upload",
+        "setup_ms": 1512.062,
+        "uv": {
+          "bytes": 12990024,
+          "consumed": true,
+          "ms": 535.546,
+          "restore": "exact"
+        },
+        "wheel": "sl45-v1-trial-20-wheel-26650d48973af8fb3f5cf039a257ddee3e711092fa0452770f52d86f0a73595a",
+        "zone": "trial-20"
+      },
+      "host": {
+        "builder": "default",
+        "buildx": "v0.39.1",
+        "client": "28.0.4",
+        "compose": "2.38.2",
+        "cores": 2,
+        "driver": "docker",
+        "host": "Linux",
+        "memory": 8316874752,
+        "platform": "linux/amd64",
+        "sdk": "0.25.0",
+        "server": "28.0.4",
+        "workspace_free": 12525441024
+      },
+      "jobs": {
+        "CI Quality Gate": {
+          "end": "2026-12-13T05:28:08Z",
+          "job": 150946699788,
+          "seconds": 3.0,
+          "start": "2026-12-13T05:28:05Z",
+          "steps": {
+            "Require same-attempt Python and image receipts": 0.0
+          }
+        },
+        "Docker Build CI": {
+          "end": "2026-12-13T05:27:53Z",
+          "job": 150945590456,
+          "seconds": 242.0,
+          "start": "2026-12-13T05:23:51Z",
+          "steps": {
+            "Build twice and verify live gateways, internal clients and offline volumes": 228.0,
+            "Plan isolated dependency caches": 2.0,
+            "Restore locked wheels": 1.0,
+            "Restore native dependency layers": 2.0,
+            "Seed verified wheels then make setup-all": 2.0,
+            "Upload reviewed data only": 1.0,
+            "Validate and assemble execution evidence": 0.0
+          }
+        },
+        "Evidence Verification": {
+          "end": "2026-12-13T05:28:03Z",
+          "job": 150946660098,
+          "seconds": 7.0,
+          "start": "2026-12-13T05:27:56Z",
+          "steps": {
+            "Fetch this attempt by ID without extracting": 1.0,
+            "Require a single artifact ID": 0.0,
+            "Verify transport, content, identity and observed behavior": 0.0
+          }
+        },
+        "check / Python Quality Gate": {
+          "end": "2026-12-13T05:23:49Z",
+          "job": 150945562824,
+          "seconds": 4.0,
+          "start": "2026-12-13T05:23:45Z",
+          "steps": {
+            "Require every result and matching checkout evidence": 0.0
+          }
+        },
+        "check / default": {
+          "end": "2026-12-13T05:23:30Z",
+          "job": 150945321266,
+          "seconds": 39.0,
+          "start": "2026-12-13T05:22:51Z",
+          "steps": {
+            "Confirm native Linux x64 checkout": 2.0,
+            "Prepare locked default environment": 1.0,
+            "Run required ci-default plan": 28.0
+          }
+        },
+        "check / enhanced": {
+          "end": "2026-12-13T05:23:42Z",
+          "job": 150945321332,
+          "seconds": 51.0,
+          "start": "2026-12-13T05:22:51Z",
+          "steps": {
+            "Confirm native Linux x64 checkout": 6.0,
+            "Prepare locked dual environment": 9.0,
+            "Run required ci-enhanced plan": 23.0
+          }
+        },
+        "check / fast": {
+          "end": "2026-12-13T05:22:48Z",
+          "job": 150945219682,
+          "seconds": 20.0,
+          "start": "2026-12-13T05:22:28Z",
+          "steps": {
+            "Confirm native Linux x64 checkout": 3.0,
+            "Prepare locked default environment": 1.0,
+            "Run required ci-fast plan": 8.0
+          }
+        }
+      },
+      "metrics": {
+        "build_load_ms": 65598.7,
+        "builder_ms": 12015.01,
+        "cleanup_ms": 2097.104,
+        "export_ms": 0,
+        "first_job_delay_s": 4.0,
+        "inspect_ms": 17990.14,
+        "integration_ms": 225965.259,
+        "native_first_ms": 12213.53,
+        "runtime_ms": 116331.088,
+        "sync_ms": 1512.062,
+        "uv_seed_ms": 535.546,
+        "wall_s": 345.0
+      },
+      "objects": [
+        {
+          "created_at": "2026-12-13T05:20:49.635986Z",
+          "id": 12040114500,
+          "key": "sl45-v1-trial-20-native-2acf52add6b2caba060037048dcf4d1ae317a9432855b2d533f66971a3d4b32d",
+          "last_accessed_at": "2026-12-13T05:23:59.153612Z",
+          "ref": "refs/pull/20/merge",
+          "size_in_bytes": 68154149
+        },
+        {
+          "created_at": "2026-12-13T05:20:44.769830Z",
+          "id": 12040113427,
+          "key": "sl45-v1-trial-20-wheel-26650d48973af8fb3f5cf039a257ddee3e711092fa0452770f52d86f0a73595a",
+          "last_accessed_at": "2026-12-13T05:23:58.108318Z",
+          "ref": "refs/pull/20/merge",
+          "size_in_bytes": 12968259
+        }
+      ],
+      "run": {
+        "attempt": 2,
+        "conclusion": "success",
+        "createdAt": "2026-12-13T05:15:28Z",
+        "databaseId": 49070704713,
+        "event": "pull_request",
+        "headSha": "ed5f02108e63e0c6ba7eee570e8185610d69abc4",
+        "startedAt": "2026-12-13T05:22:24Z",
+        "updatedAt": "2026-12-13T05:28:09Z",
+        "url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49070704713"
+      },
+      "versions": {
+        "python": "3.12.16",
+        "uv": "0.13.1"
+      }
+    }
+  }
+}
