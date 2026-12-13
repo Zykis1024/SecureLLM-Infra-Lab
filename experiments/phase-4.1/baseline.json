@@ -1,0 +1,983 @@
+[
+ {
+  "name": "before",
+  "clean": true,
+  "clone": false,
+  "created_at": "2026-12-13T00:36:09.372783+00:00",
+  "revision": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+  "tree": "d6800188d5279966b84ee1c73cd95aec4609b72c",
+  "rows": [
+   {
+    "op": "help",
+    "exit": 0,
+    "ms": 8.631,
+    "checks": []
+   },
+   {
+    "op": "version",
+    "exit": 0,
+    "ms": 80.402,
+    "checks": [
+     {
+      "name": "version",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "system": "Darwin",
+       "os": "27.2.1",
+       "machine": "arm64",
+       "cpus": 10,
+       "free_bytes": 692990255104,
+       "python": "3.12.15",
+       "directory": "repository root",
+       "ram_bytes": 25769803776,
+       "make": "3.81",
+       "bash": "3.2.57",
+       "git": "2.54.0",
+       "uv": "0.13.1",
+       "commit": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+       "branch": "infra/ci-platform-baseline",
+       "clean": true
+      },
+      "duration_ms": 46.557
+     }
+    ]
+   },
+   {
+    "op": "doctor-python",
+    "exit": 0,
+    "ms": 200.917,
+    "checks": [
+     {
+      "name": "doctor-python",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "system": "Darwin",
+       "os": "27.2.1",
+       "machine": "arm64",
+       "cpus": 10,
+       "free_bytes": 692990255104,
+       "python": "3.12.15",
+       "directory": "repository root",
+       "ram_bytes": 25769803776,
+       "make": "3.81",
+       "bash": "3.2.57",
+       "git": "2.54.0",
+       "uv": "0.13.1",
+       "commit": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+       "branch": "infra/ci-platform-baseline",
+       "clean": true,
+       "ruff": "0.17.7",
+       "pytest": "9.2.0",
+       "default": "3.12.15",
+       "enhanced": "3.12.15",
+       "nemo": "0.25.0",
+       "lock": true,
+       "deps": true,
+       "deps-nemo": true
+      },
+      "duration_ms": 167.285
+     }
+    ]
+   },
+   {
+    "op": "check",
+    "exit": 0,
+    "ms": 207.734,
+    "checks": [
+     {
+      "name": "lock",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 9.324
+     },
+     {
+      "name": "deps",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.067
+     },
+     {
+      "name": "lint",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 24.635
+     },
+     {
+      "name": "format-check",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 8.205
+     },
+     {
+      "name": "compile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 79.089
+     },
+     {
+      "name": "shell",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "scripts": 18
+      },
+      "duration_ms": 38.743
+     },
+     {
+      "name": "makefile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 6.913
+     }
+    ]
+   },
+   {
+    "op": "verify-fast",
+    "exit": 0,
+    "ms": 1079.104,
+    "checks": [
+     {
+      "name": "lock",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 9.191
+     },
+     {
+      "name": "deps",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.199
+     },
+     {
+      "name": "lint",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 8.303
+     },
+     {
+      "name": "format-check",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 8.25
+     },
+     {
+      "name": "compile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 19.082
+     },
+     {
+      "name": "shell",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "scripts": 18
+      },
+      "duration_ms": 36.212
+     },
+     {
+      "name": "makefile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 6.833
+     },
+     {
+      "name": "test-ops",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 67
+      },
+      "duration_ms": 927.951
+     }
+    ],
+    "summary": {
+     "schema_version": 1,
+     "phase": "3.7",
+     "operation": "verify-fast",
+     "run_id": "52937dff68dd47f2b0a942b93d442147",
+     "started_at": "2026-12-13T00:36:09.979571+00:00",
+     "source_tree": "d6800188d5279966b84ee1c73cd95aec4609b72c",
+     "source_commit": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+     "working_tree_clean": true,
+     "status": "PASS",
+     "code": 0,
+     "finished_at": "2026-12-13T00:36:11.027049+00:00",
+     "duration_ms": 1047.516,
+     "summary": {
+      "PASS": 8,
+      "FAIL": 0,
+      "SKIP": 0,
+      "UNAVAILABLE": 0
+     }
+    }
+   },
+   {
+    "op": "verify-python",
+    "exit": 0,
+    "ms": 32781.389,
+    "checks": [
+     {
+      "name": "lock",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 9.64
+     },
+     {
+      "name": "deps",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.527
+     },
+     {
+      "name": "lint",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 8.436
+     },
+     {
+      "name": "format-check",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 8.136
+     },
+     {
+      "name": "compile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 19.374
+     },
+     {
+      "name": "shell",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "scripts": 18
+      },
+      "duration_ms": 37.179
+     },
+     {
+      "name": "makefile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.092
+     },
+     {
+      "name": "deps-nemo",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 9.544
+     },
+     {
+      "name": "test",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 649
+      },
+      "duration_ms": 15948.328
+     },
+     {
+      "name": "test-enhanced",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 667
+      },
+      "duration_ms": 16359.985
+     },
+     {
+      "name": "dataset",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 170.507
+     },
+     {
+      "name": "reproduce",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 137.591
+     }
+    ],
+    "summary": {
+     "schema_version": 1,
+     "phase": "3.7",
+     "operation": "verify-python",
+     "run_id": "b923bbd18a5248adac93d941943f706a",
+     "started_at": "2026-12-13T00:36:11.077971+00:00",
+     "source_tree": "d6800188d5279966b84ee1c73cd95aec4609b72c",
+     "source_commit": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+     "working_tree_clean": true,
+     "status": "PASS",
+     "code": 0,
+     "finished_at": "2026-12-13T00:36:43.826749+00:00",
+     "duration_ms": 32748.885,
+     "summary": {
+      "PASS": 12,
+      "FAIL": 0,
+      "SKIP": 0,
+      "UNAVAILABLE": 0
+     }
+    }
+   },
+   {
+    "op": "test-nemo",
+    "exit": 0,
+    "ms": 1272.671,
+    "checks": [
+     {
+      "name": "test-nemo",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 18
+      },
+      "duration_ms": 1240.628
+     }
+    ]
+   },
+   {
+    "op": "test-docker",
+    "exit": 0,
+    "ms": 11939.335,
+    "checks": [
+     {
+      "name": "test-docker",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 140
+      },
+      "duration_ms": 11907.269
+     }
+    ]
+   },
+   {
+    "op": "test-compose",
+    "exit": 0,
+    "ms": 581.603,
+    "checks": [
+     {
+      "name": "test-compose",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 93
+      },
+      "duration_ms": 549.478
+     }
+    ]
+   },
+   {
+    "op": "test-ops",
+    "exit": 0,
+    "ms": 704.337,
+    "checks": [
+     {
+      "name": "test-ops",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 67
+      },
+      "duration_ms": 672.317
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "original",
+  "clean": true,
+  "clone": false,
+  "created_at": "2026-12-13T00:37:04.944982+00:00",
+  "revision": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+  "tree": "d6800188d5279966b84ee1c73cd95aec4609b72c",
+  "rows": [
+   {
+    "op": "doctor-current",
+    "exit": 0,
+    "ms": 867.761,
+    "checks": [
+     {
+      "name": "doctor-current",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "result": "VALIDATED",
+       "release": "8060d51235454c3d8e62d1fc596c9cb4",
+       "source": {
+        "source_commit": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+        "source_tree": "d6800188d5279966b84ee1c73cd95aec4609b72c",
+        "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+        "compose_sha256": "d2d09c6cfde235fcdd17347bbe885abc34f391a9cfdd293c51ce64ea751f614a",
+        "dockerfile_sha256": "2faae7f6abfa1d01e8316d288dc017ccdd066f25a4f242b8670f773c350c35e3",
+        "lock_sha256": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742"
+       },
+       "images": {
+        "native": {
+         "image_id": "sha256:226451a19dc69eee6879b892f5586b644328c782357f6515c75007d9ae7cf975",
+         "versioned_reference": "securellm-gateway:current-native-ddae1e06d67f-8060d51235454c3d8e62d1fc596c9cb4",
+         "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+         "platform": "linux/arm64",
+         "package_count": 15,
+         "size_bytes": 230238359,
+         "python": "3.12.16"
+        },
+        "hybrid": {
+         "image_id": "sha256:1334c05f33e2f426289c7f5877ec0a6c7df691132a7c33f750e9c1b671a72e71",
+         "versioned_reference": "securellm-gateway:current-hybrid-ddae1e06d67f-8060d51235454c3d8e62d1fc596c9cb4",
+         "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+         "platform": "linux/arm64",
+         "package_count": 67,
+         "size_bytes": 507778762,
+         "python": "3.12.16"
+        },
+        "evaluation": {
+         "image_id": "sha256:e344181e637b5f5422d3e49102d9174b095f357d1956cc6a33d2815a6456206c",
+         "versioned_reference": "securellm-evaluation:current-evaluation-ddae1e06d67f-8060d51235454c3d8e62d1fc596c9cb4",
+         "inputs_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+         "platform": "linux/arm64",
+         "package_count": 67,
+         "size_bytes": 508148216,
+         "python": "3.12.16"
+        }
+       }
+      },
+      "duration_ms": 823.839
+     }
+    ]
+   },
+   {
+    "op": "verify-current",
+    "exit": 0,
+    "ms": 277650.806,
+    "checks": [
+     {
+      "name": "lock",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 38.705
+     },
+     {
+      "name": "deps",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 12.88
+     },
+     {
+      "name": "lint",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 29.25
+     },
+     {
+      "name": "format-check",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 8.411
+     },
+     {
+      "name": "compile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 23.084
+     },
+     {
+      "name": "shell",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "scripts": 18
+      },
+      "duration_ms": 36.125
+     },
+     {
+      "name": "makefile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 6.91
+     },
+     {
+      "name": "deps-nemo",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 23.022
+     },
+     {
+      "name": "test",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 649
+      },
+      "duration_ms": 15247.636
+     },
+     {
+      "name": "test-enhanced",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 667
+      },
+      "duration_ms": 16048.78
+     },
+     {
+      "name": "dataset",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 134.547
+     },
+     {
+      "name": "reproduce",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 139.357
+     },
+     {
+      "name": "runtime-validate",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 105.097
+     },
+     {
+      "name": "doctor-current",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "result": "VALIDATED",
+       "release": "8060d51235454c3d8e62d1fc596c9cb4",
+       "source": {
+        "source_commit": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+        "source_tree": "d6800188d5279966b84ee1c73cd95aec4609b72c",
+        "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+        "compose_sha256": "d2d09c6cfde235fcdd17347bbe885abc34f391a9cfdd293c51ce64ea751f614a",
+        "dockerfile_sha256": "2faae7f6abfa1d01e8316d288dc017ccdd066f25a4f242b8670f773c350c35e3",
+        "lock_sha256": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742"
+       },
+       "images": {
+        "native": {
+         "image_id": "sha256:226451a19dc69eee6879b892f5586b644328c782357f6515c75007d9ae7cf975",
+         "versioned_reference": "securellm-gateway:current-native-ddae1e06d67f-8060d51235454c3d8e62d1fc596c9cb4",
+         "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+         "platform": "linux/arm64",
+         "package_count": 15,
+         "size_bytes": 230238359,
+         "python": "3.12.16"
+        },
+        "hybrid": {
+         "image_id": "sha256:1334c05f33e2f426289c7f5877ec0a6c7df691132a7c33f750e9c1b671a72e71",
+         "versioned_reference": "securellm-gateway:current-hybrid-ddae1e06d67f-8060d51235454c3d8e62d1fc596c9cb4",
+         "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+         "platform": "linux/arm64",
+         "package_count": 67,
+         "size_bytes": 507778762,
+         "python": "3.12.16"
+        },
+        "evaluation": {
+         "image_id": "sha256:e344181e637b5f5422d3e49102d9174b095f357d1956cc6a33d2815a6456206c",
+         "versioned_reference": "securellm-evaluation:current-evaluation-ddae1e06d67f-8060d51235454c3d8e62d1fc596c9cb4",
+         "inputs_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+         "platform": "linux/arm64",
+         "package_count": 67,
+         "size_bytes": 508148216,
+         "python": "3.12.16"
+        }
+       }
+      },
+      "duration_ms": 849.517
+     },
+     {
+      "name": "runtime-current",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "native": {
+        "evidence": "0268f675afd240078b9b0b4bcb3e1c27",
+        "image_id": "sha256:226451a19dc69eee6879b892f5586b644328c782357f6515c75007d9ae7cf975",
+        "matches": {
+         "source_commit": true,
+         "platform": true,
+         "dependencies_sha256": true,
+         "files_sha256": true,
+         "layers": true,
+         "image_id": true
+        },
+        "behavior": "PASS"
+       },
+       "hybrid": {
+        "evidence": "634d844b9bd7432ca528253ead0fa94d",
+        "image_id": "sha256:1334c05f33e2f426289c7f5877ec0a6c7df691132a7c33f750e9c1b671a72e71",
+        "matches": {
+         "source_commit": true,
+         "platform": true,
+         "dependencies_sha256": true,
+         "files_sha256": true,
+         "layers": true,
+         "image_id": true
+        },
+        "behavior": "PASS"
+       },
+       "evaluation": {
+        "evidence": "737b4ec9dc8742fbb131c6c28acd0932",
+        "image_id": "sha256:e344181e637b5f5422d3e49102d9174b095f357d1956cc6a33d2815a6456206c",
+        "matches": {
+         "source_commit": true,
+         "platform": true,
+         "dependencies_sha256": true,
+         "files_sha256": true,
+         "layers": true,
+         "image_id": true
+        },
+        "behavior": "PASS"
+       }
+      },
+      "duration_ms": 71800.297
+     },
+     {
+      "name": "compose-current",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "evidence": "27c117be32af41b892b5b08504fe0bd6",
+       "release": "8060d51235454c3d8e62d1fc596c9cb4",
+       "projects": 10,
+       "cleaned": true,
+       "http_matches": 184,
+       "dns": 11,
+       "reproduced": true
+      },
+      "duration_ms": 173065.103
+     }
+    ],
+    "summary": {
+     "schema_version": 1,
+     "phase": "3.7",
+     "operation": "verify-current",
+     "run_id": "34d49eefeb9d43929e2f0770d80cc7c2",
+     "started_at": "2026-12-13T00:37:05.874512+00:00",
+     "source_tree": "d6800188d5279966b84ee1c73cd95aec4609b72c",
+     "source_commit": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+     "working_tree_clean": true,
+     "status": "PASS",
+     "code": 0,
+     "finished_at": "2026-12-13T00:41:43.458369+00:00",
+     "duration_ms": 277593.02,
+     "summary": {
+      "PASS": 16,
+      "FAIL": 0,
+      "SKIP": 0,
+      "UNAVAILABLE": 0
+     }
+    }
+   },
+   {
+    "op": "verify-historical",
+    "exit": 0,
+    "ms": 299580.828,
+    "checks": [
+     {
+      "name": "doctor",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "system": "Darwin",
+       "os": "27.2.1",
+       "machine": "arm64",
+       "cpus": 10,
+       "free_bytes": 692935528448,
+       "python": "3.12.15",
+       "directory": "repository root",
+       "ram_bytes": 25769803776,
+       "make": "3.81",
+       "bash": "3.2.57",
+       "git": "2.54.0",
+       "uv": "0.13.1",
+       "commit": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+       "branch": "infra/ci-platform-baseline",
+       "clean": true,
+       "ruff": "0.17.7",
+       "pytest": "9.2.0",
+       "default": "3.12.15",
+       "enhanced": "3.12.15",
+       "nemo": "0.25.0",
+       "lock": true,
+       "deps": true,
+       "deps-nemo": true,
+       "files": {
+        "Dockerfile": true,
+        "compose.yaml": true,
+        "config/docker/runtime.yaml": true
+       },
+       "context": "desktop-linux",
+       "manual_record": false,
+       "engine": [
+        "CLI 29.10.1 API 1.57 darwin/arm64 / Engine 29.10.1 API 1.57 linux/arm64",
+        "CPUs 10 memory 8319430656 storage overlayfs cgroup 2",
+        "Docker Compose version v5.8.1",
+        "github.com/docker/buildx v0.39.0 360040a78d6113dc84e5d4dcdf0f438e1be7a41f",
+        "BuildKit version: v0.35.1"
+       ],
+       "images": [
+        {
+         "target": "native",
+         "reference": "securellm-gateway:native-dba0d2236f6a",
+         "available": true,
+         "id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+         "matches": true,
+         "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+         "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356"
+        },
+        {
+         "target": "hybrid",
+         "reference": "securellm-gateway:hybrid-dba0d2236f6a",
+         "available": true,
+         "id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+         "matches": true,
+         "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+         "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356"
+        },
+        {
+         "target": "evaluation",
+         "reference": "securellm-evaluation:dba0d2236f6a",
+         "available": true,
+         "id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+         "matches": true,
+         "expected_source": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+         "input_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d"
+        }
+       ],
+       "docker": "PASS"
+      },
+      "duration_ms": 1357.793
+     },
+     {
+      "name": "lock",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 11.115
+     },
+     {
+      "name": "deps",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 8.406
+     },
+     {
+      "name": "lint",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 26.906
+     },
+     {
+      "name": "format-check",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 10.576
+     },
+     {
+      "name": "compile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 24.822
+     },
+     {
+      "name": "shell",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "scripts": 18
+      },
+      "duration_ms": 41.596
+     },
+     {
+      "name": "makefile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 8.134
+     },
+     {
+      "name": "deps-nemo",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 8.975
+     },
+     {
+      "name": "test",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 649
+      },
+      "duration_ms": 16426.933
+     },
+     {
+      "name": "test-enhanced",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 667
+      },
+      "duration_ms": 16217.0
+     },
+     {
+      "name": "dataset",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 131.659
+     },
+     {
+      "name": "reproduce",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 136.721
+     },
+     {
+      "name": "runtime-validate",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 98.678
+     },
+     {
+      "name": "smoke",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 13464.837
+     },
+     {
+      "name": "inspect",
+      "status": "PASS",
+      "code": 0,
+      "details": [
+       {
+        "target": "native",
+        "image_id": "sha256:0baee63697057339a168851ee58ad17868f08ed197a5162af6d3d724deaeb23e",
+        "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+        "architecture": "arm64",
+        "os": "linux",
+        "image_size_bytes": 230238349,
+        "package_count": 15,
+        "python": "3.12.16",
+        "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "result": "INSPECTED",
+        "reference": "securellm-gateway:native-dba0d2236f6a"
+       },
+       {
+        "target": "hybrid",
+        "image_id": "sha256:aaf386c937fe5c68b525d6eddbb7aea27fa27374106eadc26ac83843066d5720",
+        "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+        "architecture": "arm64",
+        "os": "linux",
+        "image_size_bytes": 507778814,
+        "package_count": 67,
+        "python": "3.12.16",
+        "input_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "result": "INSPECTED",
+        "reference": "securellm-gateway:hybrid-dba0d2236f6a"
+       },
+       {
+        "target": "evaluation",
+        "image_id": "sha256:8dfee8ead0db7a465b6325f5f97d9acd7e7624648fdb9051a537666c704f171f",
+        "source_commit": "dba0d2236f6aa15b5dc97460257f46eb4056517b",
+        "architecture": "arm64",
+        "os": "linux",
+        "image_size_bytes": 508148256,
+        "package_count": 67,
+        "python": "3.12.16",
+        "input_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+        "result": "INSPECTED",
+        "reference": "securellm-evaluation:dba0d2236f6a"
+       }
+      ],
+      "duration_ms": 4257.808
+     },
+     {
+      "name": "runtime-test",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 71795.291
+     },
+     {
+      "name": "verify-compose",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "evidence": "67f07235cd104d07b02546db514cda45",
+       "projects": 10,
+       "cleaned": true,
+       "http_matches": 184,
+       "dns": 11,
+       "reproduced": true
+      },
+      "duration_ms": 175478.339
+     }
+    ],
+    "summary": {
+     "schema_version": 1,
+     "phase": "3.7",
+     "operation": "verify-historical",
+     "run_id": "2b8c73d629dd48fb93dfe996cf7999f5",
+     "started_at": "2026-12-13T00:41:43.541577+00:00",
+     "source_tree": "d6800188d5279966b84ee1c73cd95aec4609b72c",
+     "source_commit": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19",
+     "working_tree_clean": true,
+     "status": "PASS",
+     "code": 0,
+     "finished_at": "2026-12-13T00:46:43.070567+00:00",
+     "duration_ms": 299529.945,
+     "summary": {
+      "PASS": 18,
+      "FAIL": 0,
+      "SKIP": 0,
+      "UNAVAILABLE": 0
+     }
+    }
+   }
+  ]
+ }
+]

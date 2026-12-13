@@ -1,0 +1,830 @@
+{
+ "method": "git clone --no-local --single-branch from local checkout to new path with spaces and Chinese characters",
+ "absent_at_start": [
+  ".venv",
+  ".venv-nemo",
+  "artifacts",
+  ".env",
+  ".uv-cache"
+ ],
+ "shared": "host, installed toolchain, possible host caches, Desktop engine. No image needed for Python.",
+ "result": {
+  "name": "clone",
+  "clean": true,
+  "clone": true,
+  "created_at": "2026-12-13T00:49:12.609673+00:00",
+  "revision": "550609dc7044571dc404592e5962d96801503ecb",
+  "tree": "4ac7ee360232810191a17df206cfa756257d654e",
+  "rows": [
+   {
+    "op": "help",
+    "exit": 0,
+    "ms": 7.789,
+    "checks": []
+   },
+   {
+    "op": "version",
+    "exit": 0,
+    "ms": 101.22,
+    "checks": [
+     {
+      "name": "version",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "system": "Darwin",
+       "os": "27.2.1",
+       "machine": "arm64",
+       "cpus": 10,
+       "free_bytes": 692831043584,
+       "python": "3.12.15",
+       "directory": "repository root",
+       "ram_bytes": 25769803776,
+       "make": "3.81",
+       "bash": "3.2.57",
+       "git": "2.54.0",
+       "uv": "0.13.1",
+       "commit": "550609dc7044571dc404592e5962d96801503ecb",
+       "branch": "infra/ci-platform-baseline",
+       "clean": true
+      },
+      "duration_ms": 55.274
+     }
+    ]
+   },
+   {
+    "op": "platform",
+    "exit": 0,
+    "ms": 256.281,
+    "checks": [
+     {
+      "name": "platform",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "schema_version": 1,
+       "host": {
+        "distribution": null,
+        "os_version": "27.2.1",
+        "os": "macos",
+        "architecture": "arm64",
+        "python": "3.12.15",
+        "kernel": "27.2.0",
+        "python_platform": "darwin",
+        "execution": "local",
+        "runner_os": "unknown",
+        "runner_arch": "unknown",
+        "mismatch": false,
+        "resources": {
+         "cpu_total": 10,
+         "cpu_affinity": null,
+         "physical_bytes": 25769803776,
+         "available_bytes": null,
+         "cgroup_limit_bytes": null,
+         "free_disk_bytes": 692830965760
+        }
+       },
+       "tools": {
+        "git": "2.54.0",
+        "bash": "3.2.57",
+        "make": "3.81",
+        "uv": "0.13.1"
+       },
+       "capabilities": {
+        "git": "AVAILABLE",
+        "bash": "AVAILABLE",
+        "make": "AVAILABLE",
+        "uv": "AVAILABLE",
+        "os": "AVAILABLE",
+        "architecture": "AVAILABLE",
+        "python": "AVAILABLE",
+        "gnu_make": "AVAILABLE",
+        "checkout": "AVAILABLE",
+        "project": "AVAILABLE"
+       },
+       "docker": {
+        "cli": "AVAILABLE",
+        "engine": "AVAILABLE",
+        "compose": "AVAILABLE",
+        "buildx": "AVAILABLE",
+        "engine_os": "linux",
+        "engine_arch": "arm64",
+        "desktop_workflow": "UNKNOWN",
+        "current_images": "UNKNOWN",
+        "historical_images": "UNKNOWN",
+        "compose_version": "5.8.1",
+        "buildx_version": "0.39.0"
+       }
+      },
+      "duration_ms": 215.826
+     }
+    ]
+   },
+   {
+    "op": "capabilities",
+    "exit": 0,
+    "ms": 854.324,
+    "checks": [
+     {
+      "name": "capabilities",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "schema_version": 1,
+       "host": {
+        "distribution": null,
+        "os_version": "27.2.1",
+        "os": "macos",
+        "architecture": "arm64",
+        "python": "3.12.15",
+        "kernel": "27.2.0",
+        "python_platform": "darwin",
+        "execution": "local",
+        "runner_os": "unknown",
+        "runner_arch": "unknown",
+        "mismatch": false,
+        "resources": {
+         "cpu_total": 10,
+         "cpu_affinity": null,
+         "physical_bytes": 25769803776,
+         "available_bytes": null,
+         "cgroup_limit_bytes": null,
+         "free_disk_bytes": 692831023104
+        }
+       },
+       "tools": {
+        "git": "2.54.0",
+        "bash": "3.2.57",
+        "make": "3.81",
+        "uv": "0.13.1",
+        "default": null,
+        "pytest": null,
+        "ruff": null,
+        "enhanced": null,
+        "nemo": null
+       },
+       "capabilities": {
+        "git": "AVAILABLE",
+        "bash": "AVAILABLE",
+        "make": "AVAILABLE",
+        "uv": "AVAILABLE",
+        "os": "AVAILABLE",
+        "architecture": "AVAILABLE",
+        "python": "AVAILABLE",
+        "gnu_make": "AVAILABLE",
+        "checkout": "AVAILABLE",
+        "project": "AVAILABLE",
+        "default": "UNAVAILABLE",
+        "pytest": "UNAVAILABLE",
+        "ruff": "UNAVAILABLE",
+        "lock": "AVAILABLE",
+        "deps": "UNAVAILABLE",
+        "runner_hints": "AVAILABLE",
+        "enhanced": "UNAVAILABLE",
+        "evaluation": "UNAVAILABLE"
+       },
+       "docker": {
+        "cli": "AVAILABLE",
+        "engine": "AVAILABLE",
+        "compose": "AVAILABLE",
+        "buildx": "AVAILABLE",
+        "engine_os": "linux",
+        "engine_arch": "arm64",
+        "desktop_workflow": "AVAILABLE",
+        "current_images": "UNAVAILABLE",
+        "historical_images": "UNAVAILABLE",
+        "compose_version": "5.8.1",
+        "buildx_version": "0.39.0"
+       }
+      },
+      "duration_ms": 814.176
+     }
+    ]
+   },
+   {
+    "op": "doctor-platform",
+    "exit": 0,
+    "ms": 79.126,
+    "checks": [
+     {
+      "name": "doctor-platform",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "schema_version": 1,
+       "host": {
+        "distribution": null,
+        "os_version": "27.2.1",
+        "os": "macos",
+        "architecture": "arm64",
+        "python": "3.12.15",
+        "kernel": "27.2.0",
+        "python_platform": "darwin",
+        "execution": "local",
+        "runner_os": "unknown",
+        "runner_arch": "unknown",
+        "mismatch": false,
+        "resources": {
+         "cpu_total": 10,
+         "cpu_affinity": null,
+         "physical_bytes": 25769803776,
+         "available_bytes": null,
+         "cgroup_limit_bytes": null,
+         "free_disk_bytes": 692837421056
+        }
+       },
+       "tools": {
+        "git": "2.54.0",
+        "bash": "3.2.57",
+        "make": "3.81",
+        "uv": "0.13.1"
+       },
+       "capabilities": {
+        "git": "AVAILABLE",
+        "bash": "AVAILABLE",
+        "make": "AVAILABLE",
+        "uv": "AVAILABLE",
+        "os": "AVAILABLE",
+        "architecture": "AVAILABLE",
+        "python": "AVAILABLE",
+        "gnu_make": "AVAILABLE",
+        "checkout": "AVAILABLE",
+        "project": "AVAILABLE"
+       }
+      },
+      "duration_ms": 39.012
+     }
+    ]
+   },
+   {
+    "op": "setup",
+    "exit": 0,
+    "ms": 1710.64,
+    "checks": [
+     {
+      "name": "sync",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 1639.399
+     },
+     {
+      "name": "deps",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 31.96
+     }
+    ]
+   },
+   {
+    "op": "doctor-ci",
+    "exit": 0,
+    "ms": 654.248,
+    "checks": [
+     {
+      "name": "doctor-ci",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "schema_version": 1,
+       "host": {
+        "distribution": null,
+        "os_version": "27.2.1",
+        "os": "macos",
+        "architecture": "arm64",
+        "python": "3.12.15",
+        "kernel": "27.2.0",
+        "python_platform": "darwin",
+        "execution": "local",
+        "runner_os": "unknown",
+        "runner_arch": "unknown",
+        "mismatch": false,
+        "resources": {
+         "cpu_total": 10,
+         "cpu_affinity": null,
+         "physical_bytes": 25769803776,
+         "available_bytes": null,
+         "cgroup_limit_bytes": null,
+         "free_disk_bytes": 692792139776
+        }
+       },
+       "tools": {
+        "git": "2.54.0",
+        "bash": "3.2.57",
+        "make": "3.81",
+        "uv": "0.13.1",
+        "default": "3.12.15",
+        "pytest": "9.2.0",
+        "ruff": "0.17.7"
+       },
+       "capabilities": {
+        "git": "AVAILABLE",
+        "bash": "AVAILABLE",
+        "make": "AVAILABLE",
+        "uv": "AVAILABLE",
+        "os": "AVAILABLE",
+        "architecture": "AVAILABLE",
+        "python": "AVAILABLE",
+        "gnu_make": "AVAILABLE",
+        "checkout": "AVAILABLE",
+        "project": "AVAILABLE",
+        "default": "AVAILABLE",
+        "pytest": "AVAILABLE",
+        "ruff": "AVAILABLE",
+        "lock": "AVAILABLE",
+        "deps": "AVAILABLE",
+        "runner_hints": "AVAILABLE"
+       }
+      },
+      "duration_ms": 619.813
+     }
+    ]
+   },
+   {
+    "op": "check",
+    "exit": 0,
+    "ms": 227.546,
+    "checks": [
+     {
+      "name": "lock",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 11.106
+     },
+     {
+      "name": "deps",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.739
+     },
+     {
+      "name": "lint",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 17.509
+     },
+     {
+      "name": "format-check",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 12.105
+     },
+     {
+      "name": "compile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 95.726
+     },
+     {
+      "name": "shell",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "scripts": 18
+      },
+      "duration_ms": 37.909
+     },
+     {
+      "name": "makefile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.448
+     }
+    ]
+   },
+   {
+    "op": "test",
+    "exit": 0,
+    "ms": 16446.757,
+    "checks": [
+     {
+      "name": "test",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 686
+      },
+      "duration_ms": 16414.953
+     }
+    ]
+   },
+   {
+    "op": "setup-all",
+    "exit": 0,
+    "ms": 3170.475,
+    "checks": [
+     {
+      "name": "sync",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 10.968
+     },
+     {
+      "name": "deps",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.242
+     },
+     {
+      "name": "sync-nemo",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 3081.258
+     },
+     {
+      "name": "deps-nemo",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 40.087
+     }
+    ]
+   },
+   {
+    "op": "setup-all",
+    "exit": 0,
+    "ms": 67.875,
+    "checks": [
+     {
+      "name": "sync",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 10.04
+     },
+     {
+      "name": "deps",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.283
+     },
+     {
+      "name": "sync-nemo",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 10.596
+     },
+     {
+      "name": "deps-nemo",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 8.688
+     }
+    ]
+   },
+   {
+    "op": "doctor-python",
+    "exit": 0,
+    "ms": 283.992,
+    "checks": [
+     {
+      "name": "doctor-python",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "system": "Darwin",
+       "os": "27.2.1",
+       "machine": "arm64",
+       "cpus": 10,
+       "free_bytes": 692591968256,
+       "python": "3.12.15",
+       "directory": "repository root",
+       "ram_bytes": 25769803776,
+       "make": "3.81",
+       "bash": "3.2.57",
+       "git": "2.54.0",
+       "uv": "0.13.1",
+       "commit": "550609dc7044571dc404592e5962d96801503ecb",
+       "branch": "infra/ci-platform-baseline",
+       "clean": true,
+       "ruff": "0.17.7",
+       "pytest": "9.2.0",
+       "default": "3.12.15",
+       "enhanced": "3.12.15",
+       "nemo": "0.25.0",
+       "lock": true,
+       "deps": true,
+       "deps-nemo": true
+      },
+      "duration_ms": 253.366
+     }
+    ]
+   },
+   {
+    "op": "test-platform",
+    "exit": 0,
+    "ms": 485.417,
+    "checks": [
+     {
+      "name": "test-platform",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 37
+      },
+      "duration_ms": 454.468
+     }
+    ]
+   },
+   {
+    "op": "verify-platform",
+    "exit": 0,
+    "ms": 745.167,
+    "checks": [
+     {
+      "name": "doctor-platform",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "schema_version": 1,
+       "host": {
+        "distribution": null,
+        "os_version": "27.2.1",
+        "os": "macos",
+        "architecture": "arm64",
+        "python": "3.12.15",
+        "kernel": "27.2.0",
+        "python_platform": "darwin",
+        "execution": "local",
+        "runner_os": "unknown",
+        "runner_arch": "unknown",
+        "mismatch": false,
+        "resources": {
+         "cpu_total": 10,
+         "cpu_affinity": null,
+         "physical_bytes": 25769803776,
+         "available_bytes": null,
+         "cgroup_limit_bytes": null,
+         "free_disk_bytes": 692604047360
+        }
+       },
+       "tools": {
+        "git": "2.54.0",
+        "bash": "3.2.57",
+        "make": "3.81",
+        "uv": "0.13.1"
+       },
+       "capabilities": {
+        "git": "AVAILABLE",
+        "bash": "AVAILABLE",
+        "make": "AVAILABLE",
+        "uv": "AVAILABLE",
+        "os": "AVAILABLE",
+        "architecture": "AVAILABLE",
+        "python": "AVAILABLE",
+        "gnu_make": "AVAILABLE",
+        "checkout": "AVAILABLE",
+        "project": "AVAILABLE"
+       }
+      },
+      "duration_ms": 35.757
+     },
+     {
+      "name": "doctor-ci",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "schema_version": 1,
+       "host": {
+        "distribution": null,
+        "os_version": "27.2.1",
+        "os": "macos",
+        "architecture": "arm64",
+        "python": "3.12.15",
+        "kernel": "27.2.0",
+        "python_platform": "darwin",
+        "execution": "local",
+        "runner_os": "unknown",
+        "runner_arch": "unknown",
+        "mismatch": false,
+        "resources": {
+         "cpu_total": 10,
+         "cpu_affinity": null,
+         "physical_bytes": 25769803776,
+         "available_bytes": null,
+         "cgroup_limit_bytes": null,
+         "free_disk_bytes": 692603965440
+        }
+       },
+       "tools": {
+        "git": "2.54.0",
+        "bash": "3.2.57",
+        "make": "3.81",
+        "uv": "0.13.1",
+        "default": "3.12.15",
+        "pytest": "9.2.0",
+        "ruff": "0.17.7"
+       },
+       "capabilities": {
+        "git": "AVAILABLE",
+        "bash": "AVAILABLE",
+        "make": "AVAILABLE",
+        "uv": "AVAILABLE",
+        "os": "AVAILABLE",
+        "architecture": "AVAILABLE",
+        "python": "AVAILABLE",
+        "gnu_make": "AVAILABLE",
+        "checkout": "AVAILABLE",
+        "project": "AVAILABLE",
+        "default": "AVAILABLE",
+        "pytest": "AVAILABLE",
+        "ruff": "AVAILABLE",
+        "lock": "AVAILABLE",
+        "deps": "AVAILABLE",
+        "runner_hints": "AVAILABLE"
+       }
+      },
+      "duration_ms": 200.997
+     },
+     {
+      "name": "test-platform",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 37
+      },
+      "duration_ms": 453.516
+     }
+    ],
+    "summary": {
+     "schema_version": 1,
+     "phase": "4.1",
+     "operation": "verify-platform",
+     "run_id": "1d61f9709e734b6a9f56b101748a8ead",
+     "started_at": "2026-12-13T00:49:37.249686+00:00",
+     "source_tree": "4ac7ee360232810191a17df206cfa756257d654e",
+     "source_commit": "550609dc7044571dc404592e5962d96801503ecb",
+     "working_tree_clean": true,
+     "status": "PASS",
+     "code": 0,
+     "finished_at": "2026-12-13T00:49:37.962902+00:00",
+     "duration_ms": 713.235,
+     "summary": {
+      "PASS": 3,
+      "FAIL": 0,
+      "SKIP": 0,
+      "UNAVAILABLE": 0
+     },
+     "platform": {
+      "distribution": null,
+      "os_version": "27.2.1",
+      "os": "macos",
+      "architecture": "arm64",
+      "python": "3.12.15",
+      "kernel": "27.2.0",
+      "python_platform": "darwin",
+      "execution": "local",
+      "runner_os": "unknown",
+      "runner_arch": "unknown",
+      "mismatch": false,
+      "resources": {
+       "cpu_total": 10,
+       "cpu_affinity": null,
+       "physical_bytes": 25769803776,
+       "available_bytes": null,
+       "cgroup_limit_bytes": null,
+       "free_disk_bytes": 692604047360
+      }
+     }
+    }
+   },
+   {
+    "op": "verify-python",
+    "exit": 0,
+    "ms": 35747.869,
+    "checks": [
+     {
+      "name": "lock",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 9.011
+     },
+     {
+      "name": "deps",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.55
+     },
+     {
+      "name": "lint",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.35
+     },
+     {
+      "name": "format-check",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 7.847
+     },
+     {
+      "name": "compile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 18.87
+     },
+     {
+      "name": "shell",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "scripts": 18
+      },
+      "duration_ms": 35.227
+     },
+     {
+      "name": "makefile",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 6.878
+     },
+     {
+      "name": "deps-nemo",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 9.489
+     },
+     {
+      "name": "test",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 686
+      },
+      "duration_ms": 15501.831
+     },
+     {
+      "name": "test-enhanced",
+      "status": "PASS",
+      "code": 0,
+      "details": {
+       "passed": 704
+      },
+      "duration_ms": 19765.575
+     },
+     {
+      "name": "dataset",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 158.671
+     },
+     {
+      "name": "reproduce",
+      "status": "PASS",
+      "code": 0,
+      "details": {},
+      "duration_ms": 164.208
+     }
+    ],
+    "summary": {
+     "schema_version": 1,
+     "phase": "3.7",
+     "operation": "verify-python",
+     "run_id": "3307e06c7a8142439edf1478696b28f9",
+     "started_at": "2026-12-13T00:49:38.012817+00:00",
+     "source_tree": "4ac7ee360232810191a17df206cfa756257d654e",
+     "source_commit": "550609dc7044571dc404592e5962d96801503ecb",
+     "working_tree_clean": true,
+     "status": "PASS",
+     "code": 0,
+     "finished_at": "2026-12-13T00:50:13.728612+00:00",
+     "duration_ms": 35715.956,
+     "summary": {
+      "PASS": 12,
+      "FAIL": 0,
+      "SKIP": 0,
+      "UNAVAILABLE": 0
+     }
+    }
+   }
+  ]
+ },
+ "removed": {
+  "removed": true,
+  "revision": "550609dc7044571dc404592e5962d96801503ecb",
+  "steps": 15,
+  "origin": "local",
+  "checks": "owned path, clean, ignored paths scoped"
+ }
+}

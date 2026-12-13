@@ -1,0 +1,149 @@
+{
+ "container_removed": true,
+ "clone": {
+  "removed": true,
+  "revision": "550609dc7044571dc404592e5962d96801503ecb",
+  "steps": 15,
+  "origin": "local",
+  "checks": "owned path, clean, ignored paths scoped"
+ },
+ "scope": "Tool revision, before PR merge. Retain both project environments, official images and builder cache. Final host inventory reported separately.",
+ "checks": [
+  {
+   "name": "compose-current",
+   "status": "PASS",
+   "code": 0,
+   "details": {
+    "evidence": "611f7ef91820414f8e5e7d8609f2f434",
+    "release": "7c21fa3380674c79915a0e7cb2846325",
+    "projects": 10,
+    "cleaned": true,
+    "http_matches": 184,
+    "dns": 11,
+    "reproduced": true
+   },
+   "duration_ms": 181314.056
+  },
+  {
+   "name": "verify-compose",
+   "status": "PASS",
+   "code": 0,
+   "details": {
+    "evidence": "d78000fd75d6436c9aabe4d6f5a5d762",
+    "projects": 10,
+    "cleaned": true,
+    "http_matches": 184,
+    "dns": 11,
+    "reproduced": true
+   },
+   "duration_ms": 194510.43
+  },
+  {
+   "name": "compose-current",
+   "status": "PASS",
+   "code": 0,
+   "details": {
+    "evidence": "a28fca4c100e4749904e1caf17e379ad",
+    "release": "7c21fa3380674c79915a0e7cb2846325",
+    "projects": 10,
+    "cleaned": true,
+    "http_matches": 184,
+    "dns": 11,
+    "reproduced": true
+   },
+   "duration_ms": 183573.664
+  },
+  {
+   "name": "rebuild-current",
+   "status": "PASS",
+   "code": 0,
+   "details": {
+    "native": {
+     "evidence": "3f535e66418b45cf84d2519ad80352b4",
+     "image_id": "sha256:ac13065615c58d43a00ae2f2d035d6622a4a14f63d0bbceaedbf30324f79cd10",
+     "matches": {
+      "source_commit": true,
+      "platform": true,
+      "dependencies_sha256": true,
+      "files_sha256": true,
+      "layers": false,
+      "image_id": false
+     },
+     "behavior": "PASS",
+     "build": {
+      "run_id": "3f535e66418b45cf84d2519ad80352b4",
+      "target": "native",
+      "scenario": "independent",
+      "source_commit": "550609dc7044571dc404592e5962d96801503ecb",
+      "modified_input": false,
+      "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+      "duration_ms": 4049.099,
+      "cached_steps": 2,
+      "uv_step": "executed",
+      "image_id": "sha256:ac13065615c58d43a00ae2f2d035d6622a4a14f63d0bbceaedbf30324f79cd10",
+      "image_size_bytes": 230238376,
+      "exit_code": 0,
+      "status": "PASS"
+     }
+    },
+    "hybrid": {
+     "evidence": "a05197e57c444f2696f675034fc69227",
+     "image_id": "sha256:6ffcd1936f3977b44544285ccce3578f55369bc735d9d726021476f85b4f6000",
+     "matches": {
+      "source_commit": true,
+      "platform": true,
+      "dependencies_sha256": true,
+      "files_sha256": true,
+      "layers": false,
+      "image_id": false
+     },
+     "behavior": "PASS",
+     "build": {
+      "run_id": "a05197e57c444f2696f675034fc69227",
+      "target": "hybrid",
+      "scenario": "independent",
+      "source_commit": "550609dc7044571dc404592e5962d96801503ecb",
+      "modified_input": false,
+      "input_sha256": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+      "duration_ms": 8753.414,
+      "cached_steps": 2,
+      "uv_step": "executed",
+      "image_id": "sha256:6ffcd1936f3977b44544285ccce3578f55369bc735d9d726021476f85b4f6000",
+      "image_size_bytes": 507778855,
+      "exit_code": 0,
+      "status": "PASS"
+     }
+    },
+    "evaluation": {
+     "evidence": "654de7115b884f5f9c03c035e7b6b8c9",
+     "image_id": "sha256:d59cbdaeead078c3c255b15c0b73d38c01eb2cb9419825eb203a687e8c24dc8a",
+     "matches": {
+      "source_commit": true,
+      "platform": true,
+      "dependencies_sha256": true,
+      "files_sha256": true,
+      "layers": false,
+      "image_id": false
+     },
+     "behavior": "PASS",
+     "build": {
+      "run_id": "654de7115b884f5f9c03c035e7b6b8c9",
+      "target": "evaluation",
+      "scenario": "independent",
+      "source_commit": "550609dc7044571dc404592e5962d96801503ecb",
+      "modified_input": false,
+      "input_sha256": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+      "duration_ms": 8911.421,
+      "cached_steps": 2,
+      "uv_step": "executed",
+      "image_id": "sha256:d59cbdaeead078c3c255b15c0b73d38c01eb2cb9419825eb203a687e8c24dc8a",
+      "image_size_bytes": 508148315,
+      "exit_code": 0,
+      "status": "PASS"
+     }
+    }
+   },
+   "duration_ms": 101570.891
+  }
+ ]
+}

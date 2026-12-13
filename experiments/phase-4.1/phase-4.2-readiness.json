@@ -1,0 +1,22 @@
+{
+ "python_312": "PASS",
+ "reuse": [
+  "setup",
+  "doctor-ci",
+  "check",
+  "setup-all",
+  "verify-python",
+  "test-nemo"
+ ],
+ "proposed": [
+  "separate fast and full jobs",
+  "budget measurements",
+  "failure propagation"
+ ],
+ "not_covered": [
+  "GPU",
+  "registry",
+  "Linux Docker builds",
+  "native Linux ARM64 host"
+ ]
+}

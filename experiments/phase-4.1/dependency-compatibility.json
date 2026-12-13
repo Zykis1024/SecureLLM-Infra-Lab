@@ -1,0 +1,16 @@
+{
+ "lock_entries": 74,
+ "lock_blob": "405bb7ef37f4d51998249e790fc3388ee8531a87",
+ "requires_python": "==3.12.*",
+ "uv": "0.13.1",
+ "wheel_filename_counts": {
+  "macosx": 52,
+  "manylinux": 112,
+  "aarch64": 44,
+  "x86_64": 66,
+  "arm64": 41,
+  "none-any": 61
+ },
+ "method": "Overlapping filename counts, not installability. Real --locked --no-build setup and uv pip check in fresh-clone-validation.json and github-actions-validation.json.",
+ "markers": []
+}

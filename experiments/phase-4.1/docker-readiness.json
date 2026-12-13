@@ -1,0 +1,199 @@
+{
+ "name": "image",
+ "clean": true,
+ "clone": false,
+ "created_at": "2026-12-13T00:50:25.973930+00:00",
+ "revision": "550609dc7044571dc404592e5962d96801503ecb",
+ "tree": "4ac7ee360232810191a17df206cfa756257d654e",
+ "rows": [
+  {
+   "op": "build-current",
+   "exit": 0,
+   "ms": 15179.889,
+   "checks": [
+    {
+     "name": "build-current",
+     "status": "PASS",
+     "code": 0,
+     "details": {
+      "result": "BUILT",
+      "release": "7c21fa3380674c79915a0e7cb2846325",
+      "source": {
+       "source_commit": "550609dc7044571dc404592e5962d96801503ecb",
+       "source_tree": "4ac7ee360232810191a17df206cfa756257d654e",
+       "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+       "compose_sha256": "d2d09c6cfde235fcdd17347bbe885abc34f391a9cfdd293c51ce64ea751f614a",
+       "dockerfile_sha256": "2faae7f6abfa1d01e8316d288dc017ccdd066f25a4f242b8670f773c350c35e3",
+       "lock_sha256": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742"
+      },
+      "images": {
+       "native": {
+        "image_id": "sha256:be6ecbee1c49ad64a1a28b657d521e745dd7578f35bed2bffea8d69e9a308ede",
+        "versioned_reference": "securellm-gateway:current-native-550609dc7044-7c21fa3380674c79915a0e7cb2846325",
+        "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "platform": "linux/arm64",
+        "package_count": 15,
+        "size_bytes": 230238348,
+        "python": "3.12.16"
+       },
+       "hybrid": {
+        "image_id": "sha256:3ce08bf9d05799927ccbca0035ebef6b79aa4028db2418426ffc465b31b8e211",
+        "versioned_reference": "securellm-gateway:current-hybrid-550609dc7044-7c21fa3380674c79915a0e7cb2846325",
+        "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "platform": "linux/arm64",
+        "package_count": 67,
+        "size_bytes": 507778871,
+        "python": "3.12.16"
+       },
+       "evaluation": {
+        "image_id": "sha256:d0d5cca1a6abfc9a01b25fda7efcbdbd8e9d2ceb1ce0e05d7ef7994cd2ed34f5",
+        "versioned_reference": "securellm-evaluation:current-evaluation-550609dc7044-7c21fa3380674c79915a0e7cb2846325",
+        "inputs_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+        "platform": "linux/arm64",
+        "package_count": 67,
+        "size_bytes": 508148313,
+        "python": "3.12.16"
+       }
+      }
+     },
+     "duration_ms": 15133.176
+    }
+   ]
+  },
+  {
+   "op": "doctor-current",
+   "exit": 0,
+   "ms": 1194.971,
+   "checks": [
+    {
+     "name": "doctor-current",
+     "status": "PASS",
+     "code": 0,
+     "details": {
+      "result": "VALIDATED",
+      "release": "7c21fa3380674c79915a0e7cb2846325",
+      "source": {
+       "source_commit": "550609dc7044571dc404592e5962d96801503ecb",
+       "source_tree": "4ac7ee360232810191a17df206cfa756257d654e",
+       "runtime_policy_sha256": "114af031333f828aeade396f0b8ba32f6b7ec20d50b4c61e48db0227ee9f689b",
+       "compose_sha256": "d2d09c6cfde235fcdd17347bbe885abc34f391a9cfdd293c51ce64ea751f614a",
+       "dockerfile_sha256": "2faae7f6abfa1d01e8316d288dc017ccdd066f25a4f242b8670f773c350c35e3",
+       "lock_sha256": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742"
+      },
+      "images": {
+       "native": {
+        "image_id": "sha256:be6ecbee1c49ad64a1a28b657d521e745dd7578f35bed2bffea8d69e9a308ede",
+        "versioned_reference": "securellm-gateway:current-native-550609dc7044-7c21fa3380674c79915a0e7cb2846325",
+        "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "platform": "linux/arm64",
+        "package_count": 15,
+        "size_bytes": 230238348,
+        "python": "3.12.16"
+       },
+       "hybrid": {
+        "image_id": "sha256:3ce08bf9d05799927ccbca0035ebef6b79aa4028db2418426ffc465b31b8e211",
+        "versioned_reference": "securellm-gateway:current-hybrid-550609dc7044-7c21fa3380674c79915a0e7cb2846325",
+        "inputs_digest": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+        "platform": "linux/arm64",
+        "package_count": 67,
+        "size_bytes": 507778871,
+        "python": "3.12.16"
+       },
+       "evaluation": {
+        "image_id": "sha256:d0d5cca1a6abfc9a01b25fda7efcbdbd8e9d2ceb1ce0e05d7ef7994cd2ed34f5",
+        "versioned_reference": "securellm-evaluation:current-evaluation-550609dc7044-7c21fa3380674c79915a0e7cb2846325",
+        "inputs_digest": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+        "platform": "linux/arm64",
+        "package_count": 67,
+        "size_bytes": 508148313,
+        "python": "3.12.16"
+       }
+      }
+     },
+     "duration_ms": 1138.848
+    }
+   ]
+  },
+  {
+   "op": "capabilities",
+   "exit": 0,
+   "ms": 1660.057,
+   "checks": [
+    {
+     "name": "capabilities",
+     "status": "PASS",
+     "code": 0,
+     "details": {
+      "schema_version": 1,
+      "host": {
+       "distribution": null,
+       "os_version": "27.2.1",
+       "os": "macos",
+       "architecture": "arm64",
+       "python": "3.12.15",
+       "kernel": "27.2.0",
+       "python_platform": "darwin",
+       "execution": "local",
+       "runner_os": "unknown",
+       "runner_arch": "unknown",
+       "mismatch": false,
+       "resources": {
+        "cpu_total": 10,
+        "cpu_affinity": null,
+        "physical_bytes": 25769803776,
+        "available_bytes": null,
+        "cgroup_limit_bytes": null,
+        "free_disk_bytes": 691678470144
+       }
+      },
+      "tools": {
+       "git": "2.54.0",
+       "bash": "3.2.57",
+       "make": "3.81",
+       "uv": "0.13.1",
+       "default": "3.12.15",
+       "pytest": "9.2.0",
+       "ruff": "0.17.7",
+       "enhanced": "3.12.15",
+       "nemo": "0.25.0"
+      },
+      "capabilities": {
+       "git": "AVAILABLE",
+       "bash": "AVAILABLE",
+       "make": "AVAILABLE",
+       "uv": "AVAILABLE",
+       "os": "AVAILABLE",
+       "architecture": "AVAILABLE",
+       "python": "AVAILABLE",
+       "gnu_make": "AVAILABLE",
+       "checkout": "AVAILABLE",
+       "project": "AVAILABLE",
+       "default": "AVAILABLE",
+       "pytest": "AVAILABLE",
+       "ruff": "AVAILABLE",
+       "lock": "AVAILABLE",
+       "deps": "AVAILABLE",
+       "runner_hints": "AVAILABLE",
+       "enhanced": "AVAILABLE",
+       "evaluation": "AVAILABLE"
+      },
+      "docker": {
+       "cli": "AVAILABLE",
+       "engine": "AVAILABLE",
+       "compose": "AVAILABLE",
+       "buildx": "AVAILABLE",
+       "engine_os": "linux",
+       "engine_arch": "arm64",
+       "desktop_workflow": "AVAILABLE",
+       "current_images": "AVAILABLE",
+       "historical_images": "AVAILABLE",
+       "compose_version": "5.8.1",
+       "buildx_version": "0.39.0"
+      }
+     },
+     "duration_ms": 1613.763
+    }
+   ]
+  }
+ ]
+}
