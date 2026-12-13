@@ -21,6 +21,7 @@ override tasks := version doctor doctor-python doctor-docker diagnose \
   verify-python verify-docker verify-compose verify clean-dry-run \
   clean
 override tasks += doctor-current doctor-historical build-current up-current-native up-current-hybrid up-current-dual integration-current evaluate-current verify-current verify-historical verify-reproducibility verify-final clean-current
+override tasks += platform capabilities doctor-platform doctor-ci verify-platform test-platform
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
@@ -119,3 +120,11 @@ verify-historical: ## Explicit alias for pinned acceptance with preflight
 verify-reproducibility: ## Independently rebuild and compare current images
 verify-final: ## Verify current acceptance and independent rebuilds
 clean-current: ## Release only this checkout's current image tags
+
+#@ Platform and CI
+platform: ## Report host, runner hints and local Docker observations
+capabilities: ## Inspect development tools and optional capabilities
+doctor-platform: ## Require a recognized platform and bootstrap tools
+doctor-ci: ## Require the default locked Python environment without Docker
+test-platform: ## Run offline platform and workflow contracts
+verify-platform: ## Check CI prerequisites and platform contracts

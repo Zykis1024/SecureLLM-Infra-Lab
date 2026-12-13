@@ -109,6 +109,11 @@ PLANS["verify-current"] = [
 PLANS["verify-reproducibility"] = ["doctor-current", "rebuild-current"]
 PLANS["verify-final"] = [*PLANS["verify-current"], "rebuild-current"]
 
+PLATFORM = {"platform", "capabilities", "doctor-platform", "doctor-ci"}
+TOOLS.update(PLATFORM)
+COMMANDS["test-platform"] = [PY, *TEST, "tests/test_platform.py"]
+PLANS["verify-platform"] = ["doctor-platform", "doctor-ci", "test-platform"]
+
 PUBLIC = (set(COMMANDS) | set(PLANS) | SERVICES | IMAGES | TOOLS) - set(
     "sync sync-nemo deps deps-nemo lock makefile shell dataset "
     "runtime-current compose-current rebuild-current".split()
