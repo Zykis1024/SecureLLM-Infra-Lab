@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "tool": "3c008d4a4b099da9c104f77014fd9bc67269b4ef",
+  "tree": "1e10ad7c60aabf27a1ac3fd99e26256f129d213f",
+  "before": [
+    220,
+    802,
+    820
+  ],
+  "after": [
+    274,
+    856,
+    874
+  ],
+  "fresh": [
+    274,
+    856,
+    874
+  ],
+  "managed": {
+    "verify-current": "PASS",
+    "verify-historical": "PASS"
+  },
+  "special": {
+    "test-container-ci": 54,
+    "test-docker-ci": 68,
+    "test-platform": 37,
+    "test-ops": 67,
+    "test-docker": 140,
+    "test-compose": 93,
+    "test-nemo": 18
+  }
+}
