@@ -1,5 +1,6 @@
 """Run a synthetic paired batch and report only aggregate counts."""
 
+import argparse
 import json
 from contextlib import redirect_stderr, redirect_stdout
 from importlib.metadata import version
@@ -11,7 +12,15 @@ from evaluation.__main__ import main
 from evaluation.reporting import read
 
 
-def measure():
+def compare_v1(mode, rows):
+    # reporting.read validates hashes, order and case IDs. Observation rows contain
+    # decision and trace fields, while host, commit and time live in the manifest.
+    _, reference = read(Path("experiments/phase-2.6") / mode)
+    if rows != reference:
+        raise RuntimeError("Evaluation differs from reviewed v1 observations")
+
+
+def measure(compare=False):
     result = {}
     with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), redirect_stderr(StringIO()):
         output = Path(tmp) / "reports"
@@ -19,6 +28,8 @@ def measure():
             raise RuntimeError("Paired evaluation failed")
         for mode in ("native", "hybrid"):
             _, rows = read(output / mode)
+            if compare:
+                compare_v1(mode, rows)
             events = sum(
                 trace["nemo"] != "NOT_RUN" for row in rows for trace in row["trace"].values()
             )
@@ -31,8 +42,13 @@ def measure():
             result[mode] = dict(
                 samples=len(rows), sdk_events=events, calls=sum(r["model_called"] for r in rows)
             )
-    return dict(sdk=version("nemoguardrails"), modes=result)
+    data = dict(sdk=version("nemoguardrails"), modes=result)
+    if compare:
+        data["historical_match"] = True
+    return data
 
 
 if __name__ == "__main__":
-    print(json.dumps(measure(), sort_keys=True))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--compare-v1", action="store_true")
+    print(json.dumps(measure(parser.parse_args().compare_v1), sort_keys=True))

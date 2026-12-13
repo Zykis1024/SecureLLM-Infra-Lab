@@ -1,27 +1,22 @@
 name: Platform compatibility
 
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: platform-${{ github.ref }}
-  cancel-in-progress: true
 
 defaults:
   run:
     shell: bash
 
 jobs:
-  linux:
+  fast:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
+    outputs:
+      receipt: ${{ steps.verify.outputs.receipt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,20 +39,129 @@ jobs:
           make version
           make platform
           make doctor-platform
-      - name: Prepare locked environments
+      - name: Prepare locked default environment
         run: |
           make setup
-          make doctor-ci
+      - name: Run required ci-fast plan
+        id: verify
+        run: .venv/bin/python -B -m scripts.ops.ci_report fast
+      - name: Diagnose unsuccessful job
+        if: ${{ failure() }}
+        run: echo 'Check first failed step. Locally run make setup then make ci-fast.' >> "$GITHUB_STEP_SUMMARY"
+
+  default:
+    needs: fast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      receipt: ${{ steps.verify.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Confirm native Linux x64 checkout
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          test "$(uname -sm)" = "Linux x86_64"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'Checkout=%s PRHead=%s PRBase=%s\n' "$GITHUB_SHA" "$PR_HEAD" "$PR_BASE"
+          python --version
+          python -m pip install --only-binary=:all: uv==0.13.1
+          uv --version
+      - name: Prepare locked default environment
+        run: |
+          make setup
+      - name: Run required ci-default plan
+        id: verify
+        run: .venv/bin/python -B -m scripts.ops.ci_report default
+      - name: Diagnose unsuccessful job
+        if: ${{ failure() }}
+        run: echo 'Check first failed step. Locally run make setup then make ci-default.' >> "$GITHUB_STEP_SUMMARY"
+
+  enhanced:
+    needs: fast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      receipt: ${{ steps.verify.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Confirm native Linux x64 checkout
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          test "$(uname -sm)" = "Linux x86_64"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'Checkout=%s PRHead=%s PRBase=%s\n' "$GITHUB_SHA" "$PR_HEAD" "$PR_BASE"
+          python --version
+          python -m pip install --only-binary=:all: uv==0.13.1
+          uv --version
+      - name: Prepare locked dual environment
+        run: |
           make setup-all
-          make doctor-python
           make capabilities
-      - name: Check platform and offline operations
+      - name: Run required ci-enhanced plan
+        id: verify
+        run: .venv/bin/python -B -m scripts.ops.ci_report enhanced
+      - name: Diagnose unsuccessful job
+        if: ${{ failure() }}
+        run: echo 'Check first failed step. Locally run make setup-all then make ci-enhanced.' >> "$GITHUB_STEP_SUMMARY"
+
+  gate:
+    name: Python Quality Gate
+    needs: [fast, default, enhanced]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Require every result and matching checkout evidence
+        env:
+          RESULTS: ${{ toJSON(needs) }}
         run: |
-          make verify-platform
-          make verify-fast
-      - name: Validate Python, SDK and dataset contracts
-        run: |
-          make verify-python
-          make test-nemo
-          .venv-nemo/bin/python -B -m scripts.ops.sdk_evidence
-          test -z "$(git status --porcelain)"
+          python3 - <<'PY'
+          import json, os, re, sys
+          env = os.environ
+          needs = json.loads(env["RESULTS"])
+          roles = {"fast", "default", "enhanced"}
+          issues = []
+          trees = set()
+          digests = set()
+          if set(needs) != roles:
+              issues.append("Unexpected or missing jobs")
+          for name in sorted(roles):
+              job = needs.get(name, {})
+              if job.get("result") != "success":
+                  issues.append(name + " did not succeed")
+                  continue
+              try:
+                  data = json.loads(job["outputs"]["receipt"])
+                  if (data["role"] != name or data["checkout"] != env["GITHUB_SHA"]
+                          or data["run"] != env["GITHUB_RUN_ID"]
+                          or data["attempt"] != env["GITHUB_RUN_ATTEMPT"]
+                          or not re.fullmatch("[0-9a-f]{40}", data["tree"])
+                          or not re.fullmatch("[0-9a-f]{64}", data["digest"])):
+                      raise ValueError
+                  trees.add(data["tree"])
+                  if name != "fast":
+                      digests.add(data["digest"])
+              except (KeyError, TypeError, ValueError):
+                  issues.append(name + " evidence missing or invalid")
+          if len(trees) != 1 or len(digests) != 1:
+              issues.append("Missing or inconsistent tree or default collection")
+          verdict = "FAIL: " + ", ".join(issues) if issues else "PASS: all three required jobs"
+          print(verdict)
+          with open(env["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print("### Python Quality Gate", env["GITHUB_SHA"], verdict, file=summary)
+          sys.exit(int(bool(issues)))
+          PY

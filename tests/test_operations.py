@@ -50,9 +50,12 @@ def test_make_no_execute():
 
 def test_plans_resolve():
     for stages in tasks.PLANS.values():
-        assert set(stages) <= tasks.COMMANDS.keys() | tasks.IMAGES | tasks.PLATFORM | {
+        assert set(
+            stages
+        ) <= tasks.COMMANDS.keys() | tasks.CI_CHECKS | tasks.IMAGES | tasks.PLATFORM | {
             "shell",
             "doctor",
+            "doctor-python",
         }
         assert len(stages) == len(set(stages))
     assert not set(tasks.PLANS["verify-python"]) & set(tasks.DOCKER_SUITE)
