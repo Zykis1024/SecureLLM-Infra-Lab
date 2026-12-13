@@ -26,13 +26,18 @@ def ready(project, cid, start):
     def state(field):
         return runtime.state(project, cid, "{{.State." + field + "}}")
 
-    runtime.until(lambda: state("Running") == "true")
+    def alive():
+        if state("OOMKilled") == "true" or state("Status") in {"dead", "exited", "restarting"}:
+            raise RuntimeError("gateway exited")
+        return state("Running") == "true"
+
+    runtime.until(alive)
     running = elapsed(start)
     url = endpoint(project, cid)
     with httpx.Client(base_url=url, trust_env=False, timeout=8) as client:
-        runtime.until(lambda: runtime.ready(client))
+        runtime.until(lambda: alive() and runtime.ready(client))
         http = elapsed(start)
-    runtime.until(lambda: state("Health.Status") == "healthy", 35)
+    runtime.until(lambda: alive() and state("Health.Status") == "healthy", 35)
     return dict(cid=cid, url=url, running_ms=running, http_ms=http, healthy_ms=elapsed(start))
 
 
@@ -149,6 +154,8 @@ def contracts(project, mode, row, round_number):
             internal_sha256=sha(encoded(remote.records)),
             cases=sorted(host),
             audit_groups=len(remote.expected),
+            loopback_groups=len(suite.expected),
+            http={key: value["http"] for key, value in suite.records.items()},
         )
     )
     print("[PASS] HTTP", mode, round_number, len(host), flush=True)
@@ -219,6 +226,10 @@ def lifecycle(project, services):
         ip = cfg.inspect_service(project, name, cid, process=True)
         if action == "recreate":
             internal(project, mode, ip, False)
+            with httpx.Client(base_url=current["url"], trust_env=False, timeout=8) as c:
+                parity.Suite(project.keys, mode=mode).post(
+                    c, "replaced", parity.payload(), 200, "SYNTHETIC_CHAT", parity.ALLOW
+                )
         if action in ("start", "restart"):
             suite = parity.Suite(project.keys, mode=mode)
             with httpx.Client(base_url=current["url"], trust_env=False, timeout=8) as c:
@@ -245,6 +256,8 @@ def lifecycle(project, services):
                         "restart",
                     )
     for n, since in peers.items():
+        with httpx.Client(base_url=services[n]["url"], trust_env=False, timeout=8) as c:
+            require(runtime.ready(c), "peer unavailable after replacement")
         require(
             project.service_id(n) == services[n]["cid"]
             and runtime.state(project, services[n]["cid"], "{{.State.StartedAt}}") == since,

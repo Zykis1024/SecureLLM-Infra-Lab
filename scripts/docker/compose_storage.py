@@ -40,7 +40,7 @@ def export(project, folder, dest=None):
     return {name: sha(data.encode()) for name, data in files.items()}
 
 
-def evaluate(project, out):
+def evaluate(project, out, *, architecture="aarch64"):
     revision = cfg.selected()["evaluation"]["source_commit"]
     history = json.loads(Path("experiments/phase-3.4/evaluation-comparison.json").read_text())[
         "hardened"
@@ -59,7 +59,10 @@ def evaluate(project, out):
         hashes[name] = export(project, folder, root)
         modes = cfg.TARGETS if mode == "both" else (mode,)
         results[name] = [
-            batch.compare(root / m if mode == "both" else root, m, revision) for m in modes
+            batch.compare(
+                root / m if mode == "both" else root, m, revision, architecture=architecture
+            )
+            for m in modes
         ]
         require(
             [x["results_sha256"] for x in results[name]]

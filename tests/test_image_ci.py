@@ -34,7 +34,8 @@ def test_dag():
     assert docker["steps"][0]["with"]["persist-credentials"] == "false"
     assert all(len(s["uses"].split("@")[1]) == 40 for s in docker["steps"] if "uses" in s)
     step = next(s for s in docker["steps"] if s.get("id") == "build")
-    assert step["run"] == "make ci-docker-repro"
+    assert step["run"] == "make ci-container-integration"
+    assert any("make setup-all" in s.get("run", "") for s in docker["steps"])
     assert "needs.check.outputs.receipt" in step["env"]["PYTHON_RECEIPT"]
     assert "steps.build.outputs.receipt" in docker["outputs"]["receipt"]
     py = workflow("platform-compatibility")
@@ -68,7 +69,38 @@ def records():
     ]
     return (
         dict(common, role="python", digest=HASH),
-        dict(common, role="docker", platform=HOST["platform"], targets=rows, lock=HASH),
+        dict(
+            common,
+            role="docker",
+            platform=HOST["platform"],
+            targets=rows,
+            lock=HASH,
+            config=HASH,
+            evidence=HASH,
+            selected_round=2,
+            first=[HASH] * 3,
+            links={
+                "gateway-native": rows[0]["image_id"],
+                "gateway-hybrid": rows[1]["image_id"],
+                **dict.fromkeys(
+                    ["evaluation", "evaluation-reader", "integration-client"],
+                    rows[2]["image_id"],
+                ),
+            },
+            counts={
+                "native/native": [22, 22, 19, 19],
+                "hybrid/hybrid": [24, 24, 21, 21],
+                "dual/native": [22, 22, 19, 19],
+                "dual/hybrid": [24, 24, 21, 21],
+            },
+            dns=[1, 1, 3],
+            operations=["stop", "start", "restart", "recreate"],
+            peer="gateway-hybrid",
+            samples={"native": [60], "hybrid": [60], "first": [60, 60], "second": [60, 60]},
+            persisted=True,
+            reproduced=True,
+            cleaned=["dual", "hybrid", "native", "volume"],
+        ),
     )
 
 

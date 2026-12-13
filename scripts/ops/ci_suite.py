@@ -16,12 +16,13 @@ FAST = (
     "tests/test_operations.py",
     "tests/test_ci.py",
     "tests/test_image_ci.py",
+    "tests/test_container_ci.py",
 )
 TARGETS = {
     "fast": FAST,
     "default": ("tests",),
     "enhanced": ("tests", "integration"),
-    "ci": ("tests/test_ci.py", "tests/test_image_ci.py"),
+    "ci": ("tests/test_ci.py", "tests/test_image_ci.py", "tests/test_container_ci.py"),
 }
 
 

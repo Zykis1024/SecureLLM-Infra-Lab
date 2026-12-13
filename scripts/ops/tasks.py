@@ -128,8 +128,11 @@ PLANS.update(CI_PLANS)
 
 IMAGE_CI = {"ci-docker-preflight", "ci-docker-build", "ci-docker-repro"}
 COMMANDS["test-docker-ci"] = [PY, *TEST, "tests/test_image_ci.py"]
+CONTAINER_CI = {"ci-container-preflight", "ci-container-integration"}
+COMMANDS["test-container-ci"] = [PY, *TEST, "tests/test_container_ci.py"]
 PUBLIC = (
-    IMAGE_CI
+    CONTAINER_CI
+    | IMAGE_CI
     | {"test-ci"}
     | (set(COMMANDS) | set(PLANS) | SERVICES | IMAGES | TOOLS)
     - set(
