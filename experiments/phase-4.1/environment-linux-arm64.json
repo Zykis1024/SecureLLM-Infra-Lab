@@ -1,0 +1,49 @@
+{
+ "host": {
+  "distribution": "debian",
+  "os_version": "12",
+  "os": "linux",
+  "architecture": "arm64",
+  "python": "3.12.16",
+  "kernel": "7.0.14-linuxkit",
+  "python_platform": "linux",
+  "execution": "local",
+  "runner_os": "unknown",
+  "runner_arch": "unknown",
+  "mismatch": false,
+  "resources": {
+   "cpu_total": 10,
+   "cpu_affinity": 10,
+   "physical_bytes": 8319430656,
+   "available_bytes": 7711191040,
+   "cgroup_limit_bytes": 1073741824,
+   "free_disk_bytes": 910360125440
+  }
+ },
+ "packages": {
+  "fastapi": "0.165.2",
+  "nemoguardrails": "0.25.0",
+  "httpx": "0.29.0",
+  "pydantic": "2.14.4",
+  "PyYAML": "6.0.4",
+  "uvicorn": "0.56.0"
+ },
+ "sdk": "0.25.0",
+ "modes": {
+  "native": {
+   "samples": 60,
+   "sdk_events": 0,
+   "calls": 55
+  },
+  "hybrid": {
+   "samples": 60,
+   "sdk_events": 100,
+   "calls": 50
+  }
+ },
+ "source_commit": "550609dc7044571dc404592e5962d96801503ecb",
+ "image": "sha256:d0d5cca1a6abfc9a01b25fda7efcbdbd8e9d2ceb1ce0e05d7ef7994cd2ed34f5",
+ "execution": "Desktop Linux ARM64 evaluation container, injected committed ops sources via stdin, no Git checkout",
+ "cleanup": true,
+ "exit": 0
+}

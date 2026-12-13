@@ -106,3 +106,7 @@ Codex 在 c637d18 重跑测试、回环请求和实验 A，比较历史归档，
 本阶段获准仅在合并窗口临时关闭删除头分支的选项，需在成功或异常时恢复并核验。远端结果以实际 PR 和主线检查为准。未改变既有 CI，下一步先处理 Linux 执行器差异。[证据](../experiments/phase-3.7/) · [报告](phase-3.7-report.md)
 
 [PR #15](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/15) · 首次 PR 检查通过，单独保留本机 Docker 证据与 GitHub 基础 CI 的范围。
+
+## Phase 4.1 · 2026-12-13
+
+AI 辅助梳理 Mac 专有 Docker 入口、缺失的 Runner 证据和依赖范围。新增系统探测与能力预检，注册六个目标，保留原 CI，按 PR #16 的实际检出归档。连接器未能访问私库，改用同账号 CLI；用量查询无数据，保留未知。切换工具提交后旧 Current 状态不可用，按来源机制重建。Mac 和 Ubuntu 默认 686、增强 704 项，平台子集 37 项。独立 ARM 容器验证 SDK，回收样本与测试克隆。原生 ARM 主机和 Linux Docker 构建仍待验证。详见[验收](phase-4.1-report.md)与[下一阶段](python-ci-readiness.md)。

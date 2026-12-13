@@ -1258,3 +1258,149 @@ flowchart TD
 |ADR 161|手动任务需连续运行|自动接管|锁和归属核对|避免误停|保护使用者|可能拒绝更新|提示先 down|
 |ADR 162|仅有 ARM64 实测|推断多架构|注明实测平台|防止误用|明确适配范围|缺少 AMD64|后续单测平台|
 |ADR 163|准备引入 CI|复制所有本机任务|列出运行器差距|明确依赖和成本|便于分层|尚未远端运行容器|后续独立立项|
+
+## Phase 4.1 · 平台与持续集成
+
+实线描述当前流程或分层原理，虚线表示规划或对照。CI 中尚未进行容器构建和交付。检查结论按事件及检出提交绑定。
+
+### 35.1 Phase 4 总体架构图
+
+```mermaid
+flowchart LR
+ D[Developer] --> Git --> GitHub --> A[GitHub Actions] --> P[Python CI]
+ P -.计划.-> B[Docker Build] -.-> I[Integration Test] -.-> F[Artifact] -.-> R[Registry] -.-> Deployment
+```
+
+### 35.2 本地开发与远程 CI 对照图
+
+```mermaid
+flowchart TD
+ M[macOS ARM64] --> G[Git Checkout]
+ U[Linux AMD64 Runner] --> G
+ G --> P[Python 3.12] --> uv --> Makefile --> O[Operations CLI] --> Test --> Evidence
+```
+
+### 35.3 平台识别流程图
+
+```mermaid
+flowchart LR
+ OS[OS Detection] --> CPU[Architecture Detection] --> Runtime[Runtime Detection] --> CI[CI Detection] --> Caps[Capability Detection] --> Result
+```
+
+### 35.4 Host、Engine 与 Container 分层图
+
+```mermaid
+flowchart TD
+ H[Physical Host] --> macOS --> D[Docker Desktop] --> V[Linux VM] --> E[Docker Engine] --> C[Container] --> P[Python Process]
+ H -.原生对照.-> L[Linux Host] --> N[Native Engine] --> X[Linux Container]
+```
+
+### 35.5 GitHub Actions Workflow 时序图
+
+```mermaid
+sequenceDiagram
+ Developer->>Git: push branch
+ Git->>PR: update Pull Request
+ PR->>Actions: pull_request
+ Actions->>Runner: schedule Linux Job
+ Runner->>Git: checkout
+ Runner->>Python: setup 3.12
+ Python->>uv: install pinned tool
+ Runner->>Make: setup and verify
+ Make->>uv: sync locked
+ Make->>Tests: run project tests
+ Tests-->>Make: results
+ Make-->>Runner: exit status
+ Runner-->>Actions: conclusion
+ Actions-->>Checks: GitHub Checks
+```
+
+### 35.6 Python 依赖安装流程图
+
+```mermaid
+flowchart TD
+ T[pyproject.toml] --> U[uv sync]
+ L[uv.lock] --> U
+ U --> M[Platform Markers] --> P[Python Version] --> W[Wheel]
+ W --> D[Default Environment] --> V[Dependency Validation]
+ W --> E[Enhanced Environment] --> V
+```
+
+### 35.7 Makefile 与 Operations CLI 架构图
+
+```mermaid
+flowchart LR
+ M[Make Target] --> B[Bash Bootstrap] --> P[Python CLI]
+ P --> E[Environment] --> C[Capability]
+ P --> T[Task] --> X[Exit Code]
+ T --> V[Evidence]
+```
+
+### 35.8 多架构构建原理图
+
+```mermaid
+flowchart TD
+ B[Build Platform] --> T[Target Platform] --> A[ARM64]
+ T -.计划.-> X[AMD64]
+ A --> I[Base Image] --> W[Python Wheel] --> R[ARM64 image]
+ X -.-> D[AMD64 image planned]
+ R -.-> O[OCI Image Index planned]
+ D -.-> O
+```
+
+### 35.9 CI 失败与恢复状态机
+
+```mermaid
+stateDiagram-v2
+ [*] --> Pending
+ Pending --> Queued
+ Queued --> Running
+ Running --> Success
+ Running --> Failure
+ Running --> Cancelled
+ Running --> TimedOut
+ Failure --> Fix
+ Fix --> Rerun
+ Cancelled --> Rerun
+ TimedOut --> Fix
+ Rerun --> Queued
+ Success --> Verified
+ Verified --> [*]
+```
+
+### 35.10 Phase 4.1 Final Acceptance Flow
+
+```mermaid
+flowchart LR
+ B[Baseline] --> P[Platform Detection] --> Y[Python Validation] --> L[Linux Validation] --> R[Local Regression] --> M[Compatibility Matrix] --> G[GitHub Checks] --> Merge --> Cleanup
+```
+
+### 决策记录
+
+|编号|背景|备选|决定|理由|收益|限制|后续影响|
+|---|---|---|---|---|---|---|---|
+|ADR 164|缺少迁移成本依据|直接改流水线|先复跑原入口|区分旧问题与新变化|有可对照样本|耗费机时|保留版本与耗时|
+|ADR 165|目标系统不同|本地模拟|用 Ubuntu 实机|需真实包与文件系统|发现组合问题|依赖调度|记录执行机标签|
+|ADR 166|Mac 有既存依赖|沿用本地目录|从独立检出安装|排除未提交输入|验证自举|仍共享主机|注明缓存状态|
+|ADR 167|同一架构跨系统|只记 CPU|分别记录 OS 与 CPU|系统 ABI 不同|能定位 Wheel 问题|维度增加|按组合验收|
+|ADR 168|名称有多种别名|保留原字符串比较|统一 arm64 和 amd64|减小误判|矩阵可聚合|需维护映射|加入未知值用例|
+|ADR 169|VM 介于主机与容器|沿用主机信息|三层分别采样|内核与限额相异|正确解释资源|需额外取证|限制推断范围|
+|ADR 170|系统支持不等于工具可用|仅查 uname|分离观察与预检|工具可能关闭|可解释缺项|多次调用有成本|为探测设超时|
+|ADR 171|未识别平台|假定 Linux|保留 unknown 并拒绝必要预检|无法证明可运行|避免误报|新平台需接入|扩展前补测|
+|ADR 172|Python 作业无 VM 要求|复用全量 doctor|独立 doctor-ci|不需要引擎|可离线检查|不覆盖容器|另行验收 Docker|
+|ADR 173|SDK 依赖可选|仅测默认环境|单设增强环境|实际加载才能验证|独立定位问题|重复安装|控制运行频率|
+|ADR 174|环境共享基础包|分别维护版本锁|同锁按 extra 同步|减少版本漂移|审查集中|锁变动影响两组|两端重验|
+|ADR 175|锁可包含多种分发|只读元数据|禁构建并实装|文件未必匹配 ABI|暴露缺包|依赖索引可达|保留安装结论|
+|ADR 176|Mac 系统 Shell 较旧|要求升级 Bash|保留 3.2 子集|降低安装门槛|同一引导入口|语法选择较少|两端检查|
+|ADR 177|资源接口多样|堆积命令管道|Python 解析和降级|可对异常做单测|统一数据类型|要求解释器|保留轻量引导|
+|ADR 178|已有操作习惯|另建命令体系|延用 Make|减少迁移成本|帮助集中|受旧版语法限制|逐目标预演|
+|ADR 179|CI 易复制粘贴|另写一套步骤|复用已注册任务|本机可复现|减少偏差|任务可能重叠|统计重复时间|
+|ADR 180|无常驻执行机要求|自托管|托管 Ubuntu|隔离每次检出|维护量较小|工具补丁会变|记录版本|
+|ADR 181|引用可移动|仅用主版本|锁定 Action SHA|审查落在确定源码|版本可追踪|不能自动跟随修订|定期复核升级|
+|ADR 182|检查只需读源码|沿用默认令牌|显式只读|缩小工作流权限|无发布职责|不能写回仓库|另设交付流程|
+|ADR 183|任务可能等待网络|不设期限|限制作业时间|控制占用|失败可定位|过短会误中止|依据样本复核|
+|ADR 184|PR 有测试合并提交|只保存头提交|记录两端及检出|实际树可能不同|可追踪证据|需要日志字段|合并后再核实|
+|ADR 185|基础索引支持双架构|立即发布|先验证单平台应用|还缺目标运行证据|减少误标|暂缺双平台|4.3 补构建|
+|ADR 186|容器共用内核|外推整机能力|单列 ARM 容器|未覆盖主机工具链|明确支持边界|需要后续机器|原生列留待实测|
+|ADR 187|手工汇总容易偏移|只写结论|结构化逐项证据|能核对命令和限制|便于机器解析|字段需维护|校验状态和条数|
+|ADR 188|尚无交付授权和验收|检查后直接发布|只读兼容性作业|发布涉及独立权限|避免外部副作用|没有可分发镜像|另行评审发布流程|

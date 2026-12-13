@@ -1,0 +1,42 @@
+[
+ {
+  "path": ".github/workflows/ci.yml",
+  "ref": "550609dc7044571dc404592e5962d96801503ecb",
+  "triggers": [
+   "push main",
+   "pull_request",
+   "workflow_dispatch"
+  ],
+  "actions": [
+   "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+   "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+  ],
+  "permissions": {
+   "contents": "read"
+  },
+  "timeout_minutes": 10,
+  "runner": "ubuntu-24.04",
+  "job": "check",
+  "deployment": false
+ },
+ {
+  "path": ".github/workflows/platform-compatibility.yml",
+  "ref": "550609dc7044571dc404592e5962d96801503ecb",
+  "triggers": [
+   "push main",
+   "pull_request to main",
+   "workflow_dispatch"
+  ],
+  "actions": [
+   "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+   "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+  ],
+  "permissions": {
+   "contents": "read"
+  },
+  "timeout_minutes": 15,
+  "runner": "ubuntu-24.04",
+  "job": "linux",
+  "deployment": false
+ }
+]

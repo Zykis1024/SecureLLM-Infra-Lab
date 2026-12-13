@@ -82,6 +82,10 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name in tasks.PLATFORM:
+        from . import platform_info
+
+        return platform_info.inspect(name)
     if name in tasks.COMMANDS or name == "shell":
         return command(name)
     if name in ("clean", "clean-dry-run"):
@@ -138,7 +142,7 @@ def run(op, as_json=False):
     checks = []
     data = dict(
         schema_version=1,
-        phase="3.7",
+        phase="4.1" if op in tasks.PLATFORM | {"verify-platform", "test-platform"} else "3.7",
         operation=op,
         run_id=uuid4().hex,
         started_at=now(),
@@ -197,6 +201,9 @@ def run(op, as_json=False):
             in {"verify-current", "verify-reproducibility", "verify-final", "verify-historical"}
             else OUT
         )
+        if op == "verify-platform":
+            folder = Path("artifacts/phase-4.1")
+            data["platform"] = checks[0].get("details", {}).get("host")
         dest = folder / data["run_id"] / "summary.json"
         atomic(dest, data)
         if not as_json:

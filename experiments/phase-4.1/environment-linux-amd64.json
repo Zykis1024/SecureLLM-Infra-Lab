@@ -1,0 +1,68 @@
+{
+ "schema_version": 1,
+ "host": {
+  "distribution": "ubuntu",
+  "os_version": "24.04",
+  "os": "linux",
+  "architecture": "amd64",
+  "python": "3.12.16",
+  "kernel": "7.0.0-1020-azure",
+  "python_platform": "linux",
+  "execution": "github-actions",
+  "runner_os": "linux",
+  "runner_arch": "amd64",
+  "mismatch": false,
+  "resources": {
+   "cpu_total": 2,
+   "cpu_affinity": 2,
+   "physical_bytes": 8316874752,
+   "available_bytes": 7409262592,
+   "cgroup_limit_bytes": null,
+   "free_disk_bytes": 12663304192
+  }
+ },
+ "tools": {
+  "git": "2.56.1",
+  "bash": "5.2.21",
+  "make": "4.3",
+  "uv": "0.13.1",
+  "default": "3.12.16",
+  "pytest": "9.2.0",
+  "ruff": "0.17.7",
+  "enhanced": "3.12.16",
+  "nemo": "0.25.0"
+ },
+ "capabilities": {
+  "git": "AVAILABLE",
+  "bash": "AVAILABLE",
+  "make": "AVAILABLE",
+  "uv": "AVAILABLE",
+  "os": "AVAILABLE",
+  "architecture": "AVAILABLE",
+  "python": "AVAILABLE",
+  "gnu_make": "AVAILABLE",
+  "checkout": "AVAILABLE",
+  "project": "AVAILABLE",
+  "default": "AVAILABLE",
+  "pytest": "AVAILABLE",
+  "ruff": "AVAILABLE",
+  "lock": "AVAILABLE",
+  "deps": "AVAILABLE",
+  "runner_hints": "AVAILABLE",
+  "enhanced": "AVAILABLE",
+  "evaluation": "AVAILABLE"
+ },
+ "docker": {
+  "cli": "AVAILABLE",
+  "engine": "AVAILABLE",
+  "compose": "AVAILABLE",
+  "buildx": "AVAILABLE",
+  "engine_os": "linux",
+  "engine_arch": "amd64",
+  "desktop_workflow": "UNSUPPORTED",
+  "current_images": "UNSUPPORTED",
+  "historical_images": "UNSUPPORTED",
+  "compose_version": "2.38.2",
+  "buildx_version": "0.39.1"
+ }
+}

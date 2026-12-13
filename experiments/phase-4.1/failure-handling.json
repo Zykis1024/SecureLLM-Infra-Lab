@@ -1,0 +1,58 @@
+{
+ "simulated_tests": [
+  "architecture",
+  "linux_memory_and_limits",
+  "unreadable_resources",
+  "mac_no_proc",
+  "unknown_platform_not_accepted",
+  "hints_cannot_change_host",
+  "plain_ci_no_claim_of_github",
+  "ci_without_docker_or_nemo",
+  "required_tool_missing",
+  "missing_checkout_files",
+  "unsupported_python",
+  "no_client",
+  "explicit_override_is_not_contacted",
+  "context_check",
+  "local_engine_does_not_authorize_linux_workflow",
+  "linux_desktop_gate",
+  "platform_summary_on_failure",
+  "workflow",
+  "optional_components_not_needed_for_default",
+  "reject_runner_mismatch",
+  "nonzero_and_timeout",
+  "interrupt_is_not_missing_capability",
+  "plugin_version_with_v_prefix",
+  "evidence_write_failure"
+ ],
+ "method": "See tests/test_platform.py for mocked failures, actual local subprocess and workflow assertions. Not runner incidents.",
+ "observed": [
+  "GitHub connector unavailable; used authenticated CLI for private repository",
+  "Usage query unavailable; no billing estimate"
+ ],
+ "actual": {
+  "op": "test-platform",
+  "exit": 0,
+  "ms": 345.61,
+  "checks": [
+   {
+    "name": "test-platform",
+    "status": "PASS",
+    "code": 0,
+    "details": {
+     "passed": 37
+    },
+    "duration_ms": 312.184
+   }
+  ]
+ },
+ "linux": {
+  "name": "test-platform",
+  "code": 0,
+  "status": "PASS",
+  "duration_ms": 1280.681,
+  "details": {
+   "passed": 37
+  }
+ }
+}

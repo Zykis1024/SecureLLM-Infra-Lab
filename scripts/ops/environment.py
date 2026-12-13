@@ -14,6 +14,10 @@ from .tasks import COMMANDS, NEMO, PY, RUFF
 
 def docker():
     # Only affects this process and its children, like common.sh.
+    if sys.platform != "darwin":
+        raise Failure(
+            3, "Managed Docker requires local macOS ARM64 Desktop. Use make platform."
+        )
     if not shutil.which("docker"):
         os.environ["PATH"] = (
             "/Applications/Docker.app/Contents/Resources/bin:" + os.environ.get("PATH", "")

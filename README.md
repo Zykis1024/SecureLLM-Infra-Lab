@@ -1,6 +1,6 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 3.7
+**大模型安全网关与云原生工程实验室** · Phase 4.1
 
 A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
 
@@ -16,6 +16,28 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |已验证应用|Native 与 Hybrid 网关镜像、独立 Evaluation、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
 |已验证运维|双环境、当前与历史镜像分离、双轮复建、五服务验收|本机共享引擎和缓存|
 |计划中|交付流水线、Kubernetes、监控、真实推理|见路线图|
+
+## Linux 与持续集成 · Phase 4.1
+
+macOS ARM64 与 GitHub 托管 Ubuntu AMD64 已通过同一套 Python 检查。使用 Python 3.12、uv 0.13.1、Git、Bash、GNU Make，在仓库根目录运行下列命令。Python 路径无需启动 Docker。
+
+```bash
+make platform
+make doctor-platform
+make setup
+make doctor-ci
+make capabilities
+make test-platform
+make verify-platform
+make verify-fast
+make setup-all
+make verify-python
+make test-nemo
+```
+
+原 CI 检查默认依赖和测试。新增 [Platform compatibility](.github/workflows/platform-compatibility.yml) 在目标为 main 的 PR、主线推送和手动触发时核验实际检出、两套 Python 环境及 SDK。Linux ARM64 只验证 Desktop 内的容器，镜像管理仍要求本机 Desktop。
+
+[验收报告](docs/phase-4.1-report.md) · [兼容矩阵](docs/platform-compatibility-matrix.md) · [命令清单](docs/makefile-platform-support.md) · [CI 路线](docs/ci-cd-roadmap.md) · [贡献规范](CONTRIBUTING.md) · [安全说明](SECURITY.md)
 
 ## 新检出快速开始 · Phase 3.7
 
@@ -370,4 +392,4 @@ uv pip check --cache-dir .uv-cache
 
 ## 局限、安全与后续计划
 
-当前支持本机多容器，每个网关只用单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按 [CI/CD 准备评估](docs/ci-cd-readiness.md)设计自动化检查。
+当前支持本机多容器，每个网关只用单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按 [Python CI 设计](docs/python-ci-readiness.md)建设质量门。

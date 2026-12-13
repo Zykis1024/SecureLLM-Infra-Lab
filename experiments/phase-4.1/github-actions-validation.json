@@ -1,0 +1,742 @@
+[
+ {
+  "id": 49047720011,
+  "run_attempt": 1,
+  "name": "CI",
+  "event": "pull_request",
+  "head_branch": "infra/ci-platform-baseline",
+  "head_sha": "550609dc7044571dc404592e5962d96801503ecb",
+  "status": "completed",
+  "conclusion": "success",
+  "run_started_at": "2026-12-13T00:49:19Z",
+  "updated_at": "2026-12-13T00:49:51Z",
+  "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49047720011",
+  "path": ".github/workflows/ci.yml",
+  "job": {
+   "id": 150869073828,
+   "name": "check",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49047720011/job/150869073828",
+   "started_at": "2026-12-13T00:49:22Z",
+   "completed_at": "2026-12-13T00:49:50Z",
+   "conclusion": "success"
+  },
+  "steps": [
+   {
+    "name": "Set up job",
+    "started_at": "2026-12-13T00:49:22Z",
+    "completed_at": "2026-12-13T00:49:24Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "started_at": "2026-12-13T00:49:24Z",
+    "completed_at": "2026-12-13T00:49:28Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+    "started_at": "2026-12-13T00:49:28Z",
+    "completed_at": "2026-12-13T00:49:28Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Install and verify locked dependencies",
+    "started_at": "2026-12-13T00:49:28Z",
+    "completed_at": "2026-12-13T00:49:33Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Lint and check formatting",
+    "started_at": "2026-12-13T00:49:33Z",
+    "completed_at": "2026-12-13T00:49:33Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Compile Python modules",
+    "started_at": "2026-12-13T00:49:33Z",
+    "completed_at": "2026-12-13T00:49:33Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Run tests with warnings treated as errors",
+    "started_at": "2026-12-13T00:49:33Z",
+    "completed_at": "2026-12-13T00:49:47Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+    "started_at": "2026-12-13T00:49:47Z",
+    "completed_at": "2026-12-13T00:49:47Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "started_at": "2026-12-13T00:49:47Z",
+    "completed_at": "2026-12-13T00:49:47Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Complete job",
+    "started_at": "2026-12-13T00:49:47Z",
+    "completed_at": "2026-12-13T00:49:47Z",
+    "conclusion": "success"
+   }
+  ],
+  "pytest": [
+   "686"
+  ],
+  "checks": [],
+  "checkout": "dd0c4e891d1011d07403ba0ea0dc05fcf1f84d56"
+ },
+ {
+  "id": 49047720133,
+  "run_attempt": 1,
+  "name": "Platform compatibility",
+  "event": "pull_request",
+  "head_branch": "infra/ci-platform-baseline",
+  "head_sha": "550609dc7044571dc404592e5962d96801503ecb",
+  "status": "completed",
+  "conclusion": "success",
+  "run_started_at": "2026-12-13T00:49:19Z",
+  "updated_at": "2026-12-13T00:50:32Z",
+  "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49047720133",
+  "path": ".github/workflows/platform-compatibility.yml",
+  "job": {
+   "id": 150869074048,
+   "name": "linux",
+   "labels": [
+    "ubuntu-24.04"
+   ],
+   "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49047720133/job/150869074048",
+   "started_at": "2026-12-13T00:49:21Z",
+   "completed_at": "2026-12-13T00:50:31Z",
+   "conclusion": "success"
+  },
+  "steps": [
+   {
+    "name": "Set up job",
+    "started_at": "2026-12-13T00:49:23Z",
+    "completed_at": "2026-12-13T00:49:24Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "started_at": "2026-12-13T00:49:24Z",
+    "completed_at": "2026-12-13T00:49:25Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+    "started_at": "2026-12-13T00:49:25Z",
+    "completed_at": "2026-12-13T00:49:25Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Confirm native Linux x64 checkout",
+    "started_at": "2026-12-13T00:49:25Z",
+    "completed_at": "2026-12-13T00:49:34Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Prepare locked environments",
+    "started_at": "2026-12-13T00:49:34Z",
+    "completed_at": "2026-12-13T00:49:38Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Check platform and offline operations",
+    "started_at": "2026-12-13T00:49:38Z",
+    "completed_at": "2026-12-13T00:49:42Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Validate Python, SDK and dataset contracts",
+    "started_at": "2026-12-13T00:49:42Z",
+    "completed_at": "2026-12-13T00:50:29Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+    "started_at": "2026-12-13T00:50:29Z",
+    "completed_at": "2026-12-13T00:50:29Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "started_at": "2026-12-13T00:50:29Z",
+    "completed_at": "2026-12-13T00:50:30Z",
+    "conclusion": "success"
+   },
+   {
+    "name": "Complete job",
+    "started_at": "2026-12-13T00:50:30Z",
+    "completed_at": "2026-12-13T00:50:30Z",
+    "conclusion": "success"
+   }
+  ],
+  "pytest": [],
+  "sdk": {
+   "modes": {
+    "hybrid": {
+     "calls": 50,
+     "samples": 60,
+     "sdk_events": 100
+    },
+    "native": {
+     "calls": 55,
+     "samples": 60,
+     "sdk_events": 0
+    }
+   },
+   "sdk": "0.25.0"
+  },
+  "checks": [
+   {
+    "name": "version",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 124.973
+   },
+   {
+    "name": "platform",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 5456.642,
+    "details": {
+     "schema_version": 1,
+     "host": {
+      "distribution": "ubuntu",
+      "os_version": "24.04",
+      "os": "linux",
+      "architecture": "amd64",
+      "python": "3.12.16",
+      "kernel": "7.0.0-1020-azure",
+      "python_platform": "linux",
+      "execution": "github-actions",
+      "runner_os": "linux",
+      "runner_arch": "amd64",
+      "mismatch": false,
+      "resources": {
+       "cpu_total": 2,
+       "cpu_affinity": 2,
+       "physical_bytes": 8316874752,
+       "available_bytes": 7377821696,
+       "cgroup_limit_bytes": null,
+       "free_disk_bytes": 12938366976
+      }
+     },
+     "tools": {
+      "git": "2.56.1",
+      "bash": "5.2.21",
+      "make": "4.3",
+      "uv": "0.13.1"
+     },
+     "capabilities": {
+      "git": "AVAILABLE",
+      "bash": "AVAILABLE",
+      "make": "AVAILABLE",
+      "uv": "AVAILABLE",
+      "os": "AVAILABLE",
+      "architecture": "AVAILABLE",
+      "python": "AVAILABLE",
+      "gnu_make": "AVAILABLE",
+      "checkout": "AVAILABLE",
+      "project": "AVAILABLE"
+     },
+     "docker": {
+      "cli": "AVAILABLE",
+      "engine": "AVAILABLE",
+      "compose": "AVAILABLE",
+      "buildx": "AVAILABLE",
+      "engine_os": "linux",
+      "engine_arch": "amd64",
+      "desktop_workflow": "UNSUPPORTED",
+      "current_images": "UNSUPPORTED",
+      "historical_images": "UNSUPPORTED",
+      "compose_version": "2.38.2",
+      "buildx_version": "0.39.1"
+     }
+    }
+   },
+   {
+    "name": "doctor-platform",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 16.793,
+    "details": {
+     "schema_version": 1,
+     "host": {
+      "distribution": "ubuntu",
+      "os_version": "24.04",
+      "os": "linux",
+      "architecture": "amd64",
+      "python": "3.12.16",
+      "kernel": "7.0.0-1020-azure",
+      "python_platform": "linux",
+      "execution": "github-actions",
+      "runner_os": "linux",
+      "runner_arch": "amd64",
+      "mismatch": false,
+      "resources": {
+       "cpu_total": 2,
+       "cpu_affinity": 2,
+       "physical_bytes": 8316874752,
+       "available_bytes": 7427559424,
+       "cgroup_limit_bytes": null,
+       "free_disk_bytes": 12938358784
+      }
+     },
+     "tools": {
+      "git": "2.56.1",
+      "bash": "5.2.21",
+      "make": "4.3",
+      "uv": "0.13.1"
+     },
+     "capabilities": {
+      "git": "AVAILABLE",
+      "bash": "AVAILABLE",
+      "make": "AVAILABLE",
+      "uv": "AVAILABLE",
+      "os": "AVAILABLE",
+      "architecture": "AVAILABLE",
+      "python": "AVAILABLE",
+      "gnu_make": "AVAILABLE",
+      "checkout": "AVAILABLE",
+      "project": "AVAILABLE"
+     }
+    }
+   },
+   {
+    "name": "sync",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 369.297
+   },
+   {
+    "name": "deps",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 52.774
+   },
+   {
+    "name": "doctor-ci",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 448.81,
+    "details": {
+     "schema_version": 1,
+     "host": {
+      "distribution": "ubuntu",
+      "os_version": "24.04",
+      "os": "linux",
+      "architecture": "amd64",
+      "python": "3.12.16",
+      "kernel": "7.0.0-1020-azure",
+      "python_platform": "linux",
+      "execution": "github-actions",
+      "runner_os": "linux",
+      "runner_arch": "amd64",
+      "mismatch": false,
+      "resources": {
+       "cpu_total": 2,
+       "cpu_affinity": 2,
+       "physical_bytes": 8316874752,
+       "available_bytes": 7418408960,
+       "cgroup_limit_bytes": null,
+       "free_disk_bytes": 12887519232
+      }
+     },
+     "tools": {
+      "git": "2.56.1",
+      "bash": "5.2.21",
+      "make": "4.3",
+      "uv": "0.13.1",
+      "default": "3.12.16",
+      "pytest": "9.2.0",
+      "ruff": "0.17.7"
+     },
+     "capabilities": {
+      "git": "AVAILABLE",
+      "bash": "AVAILABLE",
+      "make": "AVAILABLE",
+      "uv": "AVAILABLE",
+      "os": "AVAILABLE",
+      "architecture": "AVAILABLE",
+      "python": "AVAILABLE",
+      "gnu_make": "AVAILABLE",
+      "checkout": "AVAILABLE",
+      "project": "AVAILABLE",
+      "default": "AVAILABLE",
+      "pytest": "AVAILABLE",
+      "ruff": "AVAILABLE",
+      "lock": "AVAILABLE",
+      "deps": "AVAILABLE",
+      "runner_hints": "AVAILABLE"
+     }
+    }
+   },
+   {
+    "name": "sync",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 10.248
+   },
+   {
+    "name": "deps",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 13.515
+   },
+   {
+    "name": "sync-nemo",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 788.182
+   },
+   {
+    "name": "deps-nemo",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 55.513
+   },
+   {
+    "name": "doctor-python",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 512.457
+   },
+   {
+    "name": "capabilities",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 1856.417,
+    "details": {
+     "schema_version": 1,
+     "host": {
+      "distribution": "ubuntu",
+      "os_version": "24.04",
+      "os": "linux",
+      "architecture": "amd64",
+      "python": "3.12.16",
+      "kernel": "7.0.0-1020-azure",
+      "python_platform": "linux",
+      "execution": "github-actions",
+      "runner_os": "linux",
+      "runner_arch": "amd64",
+      "mismatch": false,
+      "resources": {
+       "cpu_total": 2,
+       "cpu_affinity": 2,
+       "physical_bytes": 8316874752,
+       "available_bytes": 7409262592,
+       "cgroup_limit_bytes": null,
+       "free_disk_bytes": 12663304192
+      }
+     },
+     "tools": {
+      "git": "2.56.1",
+      "bash": "5.2.21",
+      "make": "4.3",
+      "uv": "0.13.1",
+      "default": "3.12.16",
+      "pytest": "9.2.0",
+      "ruff": "0.17.7",
+      "enhanced": "3.12.16",
+      "nemo": "0.25.0"
+     },
+     "capabilities": {
+      "git": "AVAILABLE",
+      "bash": "AVAILABLE",
+      "make": "AVAILABLE",
+      "uv": "AVAILABLE",
+      "os": "AVAILABLE",
+      "architecture": "AVAILABLE",
+      "python": "AVAILABLE",
+      "gnu_make": "AVAILABLE",
+      "checkout": "AVAILABLE",
+      "project": "AVAILABLE",
+      "default": "AVAILABLE",
+      "pytest": "AVAILABLE",
+      "ruff": "AVAILABLE",
+      "lock": "AVAILABLE",
+      "deps": "AVAILABLE",
+      "runner_hints": "AVAILABLE",
+      "enhanced": "AVAILABLE",
+      "evaluation": "AVAILABLE"
+     },
+     "docker": {
+      "cli": "AVAILABLE",
+      "engine": "AVAILABLE",
+      "compose": "AVAILABLE",
+      "buildx": "AVAILABLE",
+      "engine_os": "linux",
+      "engine_arch": "amd64",
+      "desktop_workflow": "UNSUPPORTED",
+      "current_images": "UNSUPPORTED",
+      "historical_images": "UNSUPPORTED",
+      "compose_version": "2.38.2",
+      "buildx_version": "0.39.1"
+     }
+    }
+   },
+   {
+    "name": "doctor-platform",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 15.96,
+    "details": {
+     "schema_version": 1,
+     "host": {
+      "distribution": "ubuntu",
+      "os_version": "24.04",
+      "os": "linux",
+      "architecture": "amd64",
+      "python": "3.12.16",
+      "kernel": "7.0.0-1020-azure",
+      "python_platform": "linux",
+      "execution": "github-actions",
+      "runner_os": "linux",
+      "runner_arch": "amd64",
+      "mismatch": false,
+      "resources": {
+       "cpu_total": 2,
+       "cpu_affinity": 2,
+       "physical_bytes": 8316874752,
+       "available_bytes": 7395069952,
+       "cgroup_limit_bytes": null,
+       "free_disk_bytes": 12663279616
+      }
+     },
+     "tools": {
+      "git": "2.56.1",
+      "bash": "5.2.21",
+      "make": "4.3",
+      "uv": "0.13.1"
+     },
+     "capabilities": {
+      "git": "AVAILABLE",
+      "bash": "AVAILABLE",
+      "make": "AVAILABLE",
+      "uv": "AVAILABLE",
+      "os": "AVAILABLE",
+      "architecture": "AVAILABLE",
+      "python": "AVAILABLE",
+      "gnu_make": "AVAILABLE",
+      "checkout": "AVAILABLE",
+      "project": "AVAILABLE"
+     }
+    }
+   },
+   {
+    "name": "doctor-ci",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 446.011,
+    "details": {
+     "schema_version": 1,
+     "host": {
+      "distribution": "ubuntu",
+      "os_version": "24.04",
+      "os": "linux",
+      "architecture": "amd64",
+      "python": "3.12.16",
+      "kernel": "7.0.0-1020-azure",
+      "python_platform": "linux",
+      "execution": "github-actions",
+      "runner_os": "linux",
+      "runner_arch": "amd64",
+      "mismatch": false,
+      "resources": {
+       "cpu_total": 2,
+       "cpu_affinity": 2,
+       "physical_bytes": 8316874752,
+       "available_bytes": 7395069952,
+       "cgroup_limit_bytes": null,
+       "free_disk_bytes": 12663279616
+      }
+     },
+     "tools": {
+      "git": "2.56.1",
+      "bash": "5.2.21",
+      "make": "4.3",
+      "uv": "0.13.1",
+      "default": "3.12.16",
+      "pytest": "9.2.0",
+      "ruff": "0.17.7"
+     },
+     "capabilities": {
+      "git": "AVAILABLE",
+      "bash": "AVAILABLE",
+      "make": "AVAILABLE",
+      "uv": "AVAILABLE",
+      "os": "AVAILABLE",
+      "architecture": "AVAILABLE",
+      "python": "AVAILABLE",
+      "gnu_make": "AVAILABLE",
+      "checkout": "AVAILABLE",
+      "project": "AVAILABLE",
+      "default": "AVAILABLE",
+      "pytest": "AVAILABLE",
+      "ruff": "AVAILABLE",
+      "lock": "AVAILABLE",
+      "deps": "AVAILABLE",
+      "runner_hints": "AVAILABLE"
+     }
+    }
+   },
+   {
+    "name": "test-platform",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 1280.681,
+    "details": {
+     "passed": 37
+    }
+   },
+   {
+    "name": "lock",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 9.128
+   },
+   {
+    "name": "deps",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 8.73
+   },
+   {
+    "name": "lint",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 28.207
+   },
+   {
+    "name": "format-check",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 30.26
+   },
+   {
+    "name": "compile",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 165.562
+   },
+   {
+    "name": "shell",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 27.54
+   },
+   {
+    "name": "makefile",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 1.951
+   },
+   {
+    "name": "test-ops",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 1793.371,
+    "details": {
+     "passed": 67
+    }
+   },
+   {
+    "name": "lock",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 8.987
+   },
+   {
+    "name": "deps",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 8.463
+   },
+   {
+    "name": "lint",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 7.103
+   },
+   {
+    "name": "format-check",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 9.859
+   },
+   {
+    "name": "compile",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 37.664
+   },
+   {
+    "name": "shell",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 27.719
+   },
+   {
+    "name": "makefile",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 1.953
+   },
+   {
+    "name": "deps-nemo",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 10.775
+   },
+   {
+    "name": "test",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 18479.767,
+    "details": {
+     "passed": 686
+    }
+   },
+   {
+    "name": "test-enhanced",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 22298.958,
+    "details": {
+     "passed": 704
+    }
+   },
+   {
+    "name": "dataset",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 443.395
+   },
+   {
+    "name": "reproduce",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 460.367
+   },
+   {
+    "name": "test-nemo",
+    "code": 0,
+    "status": "PASS",
+    "duration_ms": 4036.727,
+    "details": {
+     "passed": 18
+    }
+   }
+  ],
+  "checkout": "dd0c4e891d1011d07403ba0ea0dc05fcf1f84d56",
+  "pr_head": "550609dc7044571dc404592e5962d96801503ecb",
+  "pr_base": "ddae1e06d67f9e4f9c78c8440f6cf47390ba8e19"
+ }
+]
