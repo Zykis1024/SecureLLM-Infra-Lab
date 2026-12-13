@@ -1,5 +1,6 @@
 """Exercise real CI aggregation logic without connecting to a Docker daemon."""
 
+import hashlib
 import json
 import os
 import subprocess
@@ -26,7 +27,7 @@ def workflow(name="ci"):
 def test_dag():
     caller = workflow()
     jobs = caller["jobs"]
-    assert set(jobs) == {"check", "docker-build", "quality"}
+    assert set(jobs) == {"check", "docker-build", "verify", "quality"}
     assert caller["permissions"] == {"contents": "read"}
     docker = jobs["docker-build"]
     assert docker["needs"] == "check" and "if" not in docker
@@ -35,7 +36,12 @@ def test_dag():
     assert all(len(s["uses"].split("@")[1]) == 40 for s in docker["steps"] if "uses" in s)
     step = next(s for s in docker["steps"] if s.get("id") == "build")
     assert step["run"] == "make ci-container-integration"
-    assert any("make setup-all" in s.get("run", "") for s in docker["steps"])
+    import inspect
+
+    from scripts.ops import cache_ci
+
+    assert any("scripts.ops.cache_ci prepare" in s.get("run", "") for s in docker["steps"])
+    assert '["make", "setup-all"]' in inspect.getsource(cache_ci.main)
     assert "needs.check.outputs.receipt" in step["env"]["PYTHON_RECEIPT"]
     assert "steps.build.outputs.receipt" in docker["outputs"]["receipt"]
     py = workflow("platform-compatibility")
@@ -45,7 +51,9 @@ def test_dag():
     assert "steps.validate.outputs.receipt" in py["jobs"]["gate"]["outputs"]["receipt"]
     assert py["jobs"]["gate"]["steps"][0]["id"] == "validate"
     gate = jobs["quality"]
-    assert set(gate["needs"]) == {"check", "docker-build"} and "always()" in gate["if"]
+    assert (
+        set(gate["needs"]) == {"check", "docker-build", "verify"} and "always()" in gate["if"]
+    )
     assert not gate["permissions"] and not any("uses" in s for s in gate["steps"])
     for word in (
         "continue-on-error",
@@ -54,7 +62,7 @@ def test_dag():
         "packages: write",
         "pull_request_target",
         "secrets.",
-        "upload-artifact",
+        "overwrite: true",
     ):
         assert word not in json.dumps(caller)
 
@@ -104,11 +112,40 @@ def records():
     )
 
 
-def decide(tmp_path, py, image, job="check", state="success"):
+def decide(tmp_path, py, image, job="check", state="success", alter=None):
     needs = {
         name: dict(result="success", outputs=dict(receipt=json.dumps(value)))
         for name, value in [("check", py), ("docker-build", image)]
     }
+    outputs = needs["docker-build"]["outputs"]
+    outputs.update(tree=TREE, artifact="456", name="sl45-v1-12-1", archive=HASH, manifest=HASH)
+    proof = dict(
+        schema=1,
+        role="verification",
+        tree=TREE,
+        checkout=SHA,
+        run="12",
+        attempt="1",
+        event="push",
+        workflow="CI",
+        repo="Zykis1024/SecureLLM-Infra-Lab",
+        repository_id="1493451478",
+        artifact="456",
+        name="sl45-v1-12-1",
+        archive=HASH,
+        manifest=HASH,
+        lock=HASH,
+        config=HASH,
+        evidence=HASH,
+        images=[f"sha256:{str(i) * 64}" for i in (1, 2, 3)],
+        python_digest=HASH,
+        python_record=hashlib.sha256(
+            json.dumps(py, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest(),
+    )
+    if alter:
+        proof.update(alter)
+    needs["verify"] = dict(result="success", outputs=dict(receipt=json.dumps(proof)))
     if state == "missing":
         del needs[job]
     elif state == "invalid":
@@ -125,6 +162,9 @@ def decide(tmp_path, py, image, job="check", state="success"):
             PATH=os.environ["PATH"],
             RESULTS=json.dumps(needs),
             GITHUB_SHA=SHA,
+            GITHUB_EVENT_NAME="push",
+            GITHUB_REPOSITORY="Zykis1024/SecureLLM-Infra-Lab",
+            GITHUB_REPOSITORY_ID="1493451478",
             GITHUB_RUN_ID="12",
             GITHUB_RUN_ATTEMPT="1",
             GITHUB_STEP_SUMMARY=str(summary),

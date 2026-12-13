@@ -24,6 +24,16 @@ jobs:
     timeout-minutes: 40
     outputs:
       receipt: ${{ steps.build.outputs.receipt }}
+      manifest: ${{ steps.pack.outputs.manifest }}
+      tree: ${{ steps.pack.outputs.tree }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive: ${{ steps.upload.outputs.artifact-digest }}
+      name: ${{ steps.pack.outputs.name }}
+    env:
+      HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+      PR_HEAD: ${{ github.event.pull_request.head.sha }}
+      PR_BASE: ${{ github.event.pull_request.base.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,22 +41,120 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Prepare locked verification tools
+      - name: Plan isolated dependency caches
+        id: plan
         run: |
           python -m pip install --only-binary=:all: uv==0.13.1
-          make setup-all
+          python -B -m scripts.ops.cache_ci plan
+      - name: Restore locked wheels
+        id: wheel
+        if: steps.plan.outputs.zone != 'off'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 3
+        with:
+          path: ${{ runner.temp }}/sl45/wheel
+          key: ${{ steps.plan.outputs.wheel }}
+      - name: Restore native dependency layers
+        id: layer
+        if: steps.plan.outputs.zone != 'off'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 4
+        with:
+          path: ${{ runner.temp }}/sl45/layer
+          key: ${{ steps.plan.outputs.layer }}
+      - name: Seed verified wheels then make setup-all
+        env:
+          WHEEL_HIT: ${{ steps.wheel.outputs.cache-hit }}
+          WHEEL_MATCH: ${{ steps.wheel.outputs.cache-matched-key }}
+        run: python -B -m scripts.ops.cache_ci prepare
       - name: Build twice and verify live gateways, internal clients and offline volumes
         id: build
         env:
+          SL45_ACTIVE: 'yes'
+          SL45_RUNNER: ${{ runner.environment }}
+          LAYER_HIT: ${{ steps.layer.outputs.cache-hit }}
+          LAYER_MATCH: ${{ steps.layer.outputs.cache-matched-key }}
           PYTHON_RECEIPT: ${{ needs.check.outputs.receipt }}
         run: make ci-container-integration
+      - name: Validate and assemble execution evidence
+        id: pack
+        env:
+          PYTHON_RECEIPT: ${{ needs.check.outputs.receipt }}
+        run: python -I scripts/ops/evidence.py --hosted pack
+      - name: Upload reviewed data only
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        timeout-minutes: 3
+        with:
+          path: ${{ runner.temp }}/sl45/bundle
+          name: ${{ steps.pack.outputs.name }}
+          retention-days: ${{ steps.pack.outputs.days }}
+          if-no-files-found: error
+          include-hidden-files: false
+          overwrite: false
+      - name: Save locked wheels
+        if: steps.plan.outputs.zone != 'off' && steps.wheel.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 3
+        with:
+          key: ${{ steps.plan.outputs.wheel }}
+          path: ${{ runner.temp }}/sl45/wheel
+      - name: Save native dependency layers
+        if: steps.plan.outputs.zone != 'off' && steps.layer.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 4
+        with:
+          key: ${{ steps.plan.outputs.layer }}
+          path: ${{ runner.temp }}/sl45/layer
       - name: Record failure
         if: ${{ failure() }}
-        run: echo 'Inspect the first failing step and reproduce using make setup-all then make ci-container-integration.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'Inspect the first failed operation. Verify setup, cache and evidence separately.' >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    name: Evidence Verification
+    needs: docker-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      receipt: ${{ steps.verify.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Require a single artifact ID
+        env:
+          ARTIFACT: ${{ needs.docker-build.outputs.artifact }}
+          TREE: ${{ needs.docker-build.outputs.tree }}
+        run: |
+          [[ "$ARTIFACT" =~ ^[1-9][0-9]*$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$TREE"
+      - name: Fetch this attempt by ID without extracting
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.docker-build.outputs.artifact }}
+          skip-decompress: true
+          digest-mismatch: error
+          path: ${{ runner.temp }}/sl45/download
+      - name: Verify transport, content, identity and observed behavior
+        id: verify
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_TREE: ${{ needs.docker-build.outputs.tree }}
+          ARTIFACT_ID: ${{ needs.docker-build.outputs.artifact }}
+          ARTIFACT_NAME: ${{ needs.docker-build.outputs.name }}
+          ARCHIVE: ${{ needs.docker-build.outputs.archive }}
+          MANIFEST: ${{ needs.docker-build.outputs.manifest }}
+        run: python -I scripts/ops/evidence.py --hosted verify
 
   quality:
     name: CI Quality Gate
-    needs: [check, docker-build]
+    needs: [check, docker-build, verify]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     permissions: {}
@@ -54,10 +162,13 @@ jobs:
     steps:
       - name: Require same-attempt Python and image receipts
         env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
           RESULTS: ${{ toJSON(needs) }}
         run: |
           python3 - <<'PY'
-          import json, os, re, sys
+          import hashlib, json, os, re, sys
           env = os.environ
           def require(ok):
               if not ok:
@@ -77,7 +188,7 @@ jobs:
           stage = "job set"
           try:
               needs = json.loads(env["RESULTS"])
-              require(set(needs) == {"check", "docker-build"})
+              require(set(needs) == {"check", "docker-build", "verify"})
               stage = "Python gate"
               py = receipt("check", "python")
               require(digest(py["digest"]))
@@ -112,6 +223,24 @@ jobs:
               exact("samples", {"native":[60], "hybrid":[60], "first":[60,60], "second":[60,60]})
               require(docker["persisted"] is True and docker["reproduced"] is True)
               exact("cleaned", ["dual", "hybrid", "native", "volume"])
+              stage = "artifact identity"
+              proof = receipt("verify", "verification")
+              transport = needs["docker-build"]["outputs"]
+              require(proof["tree"] == docker["tree"] == transport["tree"])
+              require(proof["event"] == env["GITHUB_EVENT_NAME"] and proof["workflow"] == "CI")
+              require(proof["repo"] == env["GITHUB_REPOSITORY"] == "Zykis1024/SecureLLM-Infra-Lab")
+              require(proof["repository_id"] == env["GITHUB_REPOSITORY_ID"] == "1493451478")
+              if proof["event"] == "pull_request":
+                  require(proof["pr"] == dict(number=env["PR_NUMBER"],head=env["PR_HEAD"],base=env["PR_BASE"]))
+              require(proof["artifact"] == transport["artifact"] and re.fullmatch("[1-9][0-9]*", proof["artifact"]))
+              require(proof["name"] == transport["name"] == "sl45-v1-"+proof["run"]+"-"+proof["attempt"])
+              for k in ("manifest", "archive"):
+                  require(proof[k] == transport[k] and digest(proof[k]))
+              for k in ("lock", "config", "evidence"):
+                  require(proof[k] == docker[k])
+              require(proof["images"] == [native, hybrid, evaluation])
+              require(proof["python_digest"] == py["digest"])
+              require(proof["python_record"] == hashlib.sha256(json.dumps(py,sort_keys=True,separators=(",",":")).encode()).hexdigest())
               verdict = "PASS: " + py["tree"]
           except (KeyError, TypeError, ValueError):
               verdict = "FAIL: " + stage + " missing or inconsistent. Re-run all jobs."

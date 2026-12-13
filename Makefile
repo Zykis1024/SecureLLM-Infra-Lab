@@ -25,10 +25,17 @@ override tasks += platform capabilities doctor-platform doctor-ci verify-platfor
 override tasks += ci-fast ci-default ci-enhanced ci-evaluation ci-full test-ci
 override tasks += test-docker-ci ci-docker-preflight ci-docker-build ci-docker-repro
 override tasks += test-container-ci ci-container-preflight ci-container-integration
+override tasks += test-ci-evidence ci-cache-plan ci-evidence-pack ci-evidence-verify
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ CI evidence
+test-ci-evidence: ## Test cache and evidence contracts offline
+ci-cache-plan: ## Show current cache scope and exact keys
+ci-evidence-pack: ## Package explicit EVIDENCE_INPUT into EVIDENCE_OUTPUT
+ci-evidence-verify: ## Check EVIDENCE_BUNDLE against EVIDENCE_SHA256
 
 #@ Container CI
 test-container-ci: ## Test integration contracts offline

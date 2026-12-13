@@ -82,6 +82,18 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name in tasks.EVIDENCE:
+        from . import cache_ci, evidence
+
+        if name == "ci-cache-plan":
+            return cache_ci.plan(os.environ)
+        if name == "ci-evidence-verify":
+            return evidence.verify(
+                Path(os.environ["EVIDENCE_BUNDLE"]), os.environ["EVIDENCE_SHA256"]
+            )
+        return evidence.pack(
+            Path(os.environ["EVIDENCE_INPUT"]), Path(os.environ["EVIDENCE_OUTPUT"])
+        )
     if name in tasks.CONTAINER_CI:
         from . import container_ci
 
