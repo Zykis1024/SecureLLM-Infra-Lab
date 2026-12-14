@@ -93,6 +93,10 @@ def checked_set(r, s):
     fields(p, "kind digest issued expires status")
     positive(p["issued"], p["expires"])
     need(
+        timestamp(r["started"]) - 1 <= p["issued"] <= timestamp(r["events"][0]["started"]),
+        "permit chronology",
+    )
+    need(
         p["kind"] == "loopback-only"
         and p["digest"] == bound(c)
         and p["expires"] - p["issued"] == 1800
@@ -105,7 +109,8 @@ def checked_set(r, s):
         fields(
             row,
             "top media manifest config layers blob_bytes source_id consumer target inputs "
-            "lock diff_ids files dependencies image_bytes build_ms transfer_ms resumed",
+            "lock diff_ids files dependencies image_bytes build_ms transfer_ms "
+            "resumed sizes runtime",
         )
         need(
             row["target"] == t
@@ -114,6 +119,8 @@ def checked_set(r, s):
             "manifest",
         )
         ids([row[k] for k in ("top", "config", "source_id", "consumer")])
+        need(row["runtime"] == c["version"], "runtime version")
+        verify_manifest(row)
         ids(row["layers"])
         ids(row["diff_ids"])
         need(
@@ -133,6 +140,41 @@ def timestamp(v):
     dt = datetime.fromisoformat(v)
     need(dt.utcoffset() is not None and dt.utcoffset().total_seconds() == 0, "UTC")
     return dt.timestamp()
+
+
+def check_inputs(sets):
+    # The two gateway stages use the same input files but different dependency profiles.
+    for item in sets.values():
+        n, h, e = [item["rows"][k] for k in TARGETS]
+        need(
+            n["inputs"] == h["inputs"] != e["inputs"]
+            and n["dependencies"] != h["dependencies"],
+            "expected shared gateway sources and different dependencies",
+        )
+    for t in TARGETS:
+        a, b = [sets[s]["rows"][t] for s in "ab"]
+        need(
+            a["inputs"] != b["inputs"] and a["lock"] != b["lock"] and a["files"] != b["files"],
+            "unchanged RC projection",
+        )
+
+
+def verify_manifest(row):
+    sizes = row["sizes"]
+    need(type(sizes) is list and len(sizes) == 1 + len(row["layers"]), "descriptor count")
+    positive(*sizes)
+    need(sum(sizes[1:]) == row["blob_bytes"], "descriptor sizes")
+    media = "application/vnd.oci.image."
+    manifest = dict(
+        schemaVersion=2,
+        mediaType=row["media"],
+        config=dict(mediaType=media + "config.v1+json", size=sizes[0], digest=row["config"]),
+        layers=[
+            dict(mediaType=media + "layer.v1.tar+gzip", size=n, digest=d)
+            for n, d in zip(sizes[1:], row["layers"], strict=True)
+        ],
+    )
+    need("sha256:" + bound(manifest) == row["top"], "distribution identity")
 
 
 def validate(r):
@@ -184,7 +226,8 @@ def validate(r):
         and not a["version"].endswith("rc0"),
         "version ordering",
     )
-    for key in ("top", "consumer", "config", "inputs", "source_id"):
+    check_inputs(r["sets"])
+    for key in ("top", "consumer", "config", "source_id"):
         need(
             len({row[key] for x in r["sets"].values() for row in x["rows"].values()}) == 6,
             "mixed identities",

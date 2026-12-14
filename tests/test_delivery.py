@@ -305,3 +305,44 @@ def test_delivery_workflow():
         jobs["quality"]["steps"][-1]["env"]["DELIVERY"]
         == "${{ needs.verify.outputs.delivery }}"
     )
+
+
+@pytest.mark.parametrize("fault", ["none", "lock", "inputs", "files", "dependencies"])
+def test_shared_sources(fault):
+    sets = {
+        s: dict(
+            rows={
+                t: dict(inputs=s + str(t == "evaluation"), files=s, dependencies=t, lock=s)
+                for t in policy.TARGETS
+            }
+        )
+        for s in "ab"
+    }
+    if fault == "none":
+        proof.check_inputs(sets)
+        return
+    other = "native" if fault == "dependencies" else "hybrid"
+    sets["b"]["rows"]["hybrid"][fault] = sets["a"]["rows"][other][fault]
+    with pytest.raises(ValueError):
+        proof.check_inputs(sets)
+
+
+@pytest.mark.parametrize("fault", ["blob", "config"])
+def test_manifest_rehash(fault):
+    from scripts.ops import transport
+
+    row = dict(media=transport.MANIFEST, sizes=[12, 8], config=D, layers=[D], blob_bytes=8)
+    manifest = dict(
+        schemaVersion=2,
+        mediaType=transport.MANIFEST,
+        config=dict(mediaType=transport.OCI + "config.v1+json", size=12, digest=D),
+        layers=[dict(mediaType=transport.OCI + "layer.v1.tar+gzip", size=8, digest=D)],
+    )
+    row["top"] = "sha256:" + proof.bound(manifest)
+    proof.verify_manifest(row)
+    if fault == "blob":
+        row["layers"][0] = "sha256:" + "5" * 64
+    else:
+        row["config"] = "sha256:" + "6" * 64
+    with pytest.raises(ValueError):
+        proof.verify_manifest(row)

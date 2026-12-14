@@ -50,7 +50,11 @@ for f in [*(p for top in Path('.').iterdir() if top.name != '.venv'
     if f.is_file():
         files[str(f)] = hashlib.sha256(f.read_bytes()).hexdigest()
 deb = subprocess.check_output(['dpkg-query','-W'],text=True).splitlines()
-print(json.dumps(dict(uid=os.getuid(),gid=os.getgid(),exe=sys.executable,
+import ast
+runtime, = [k.value.value for n in ast.walk(ast.parse(Path("app/factory.py").read_bytes()))
+            if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=="FastAPI"
+            for k in n.keywords if k.arg=="version" and isinstance(k.value,ast.Constant)]
+print(json.dumps(dict(runtime=runtime,uid=os.getuid(),gid=os.getgid(),exe=sys.executable,
     python=platform.python_version(),packages=packages,deb=sorted(deb),files=files)))
 """
 

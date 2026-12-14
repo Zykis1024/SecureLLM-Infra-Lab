@@ -118,6 +118,7 @@ class Registry:
             manifest=manifest,
             config=config,
             layers=layers,
+            sizes=[obj["config"]["size"], *[x["size"] for x in obj["layers"]]],
             blob_bytes=sum(x["size"] for x in obj["layers"]),
         )
 
@@ -159,7 +160,15 @@ class Registry:
         )
         alias = "securellm-ci:download-" + uuid4().hex
         require(not tag_id(alias), "Alias exists")
-        loaded = o.load(self.port, repo, manifest, alias)
+        try:
+            loaded = o.load(self.port, repo, manifest, alias)
+        except BaseException:
+            if tag_id(alias):
+                before = inspect_image(image)
+                after = inspect_image(alias)
+                if all(before[k] == after[k] for k in ("RootFS.Layers", "Config.Labels")):
+                    self.local[alias] = after["Id"]
+            raise
         self.local[alias] = loaded
         result.update(source_id=image, consumer=loaded)
         return result, alias, existing is not None

@@ -138,7 +138,9 @@ def distribute(server, root, report, slot, v, overlay, stack):
             and images.config(build, report["_host"], info) == row["config"],
             "Consumer identity",
         )
-        verified = images.contents(build, images.probe(info["Id"], t))
+        probe = images.probe(info["Id"], t)
+        require(probe["runtime"] == v["python"], "Wrong embedded runtime version")
+        verified = images.contents(build, probe)
         require(verified.items() <= row.items(), "Different consumer content")
         selection[t] = dict(
             versioned_reference=alias,
@@ -157,6 +159,7 @@ def distribute(server, root, report, slot, v, overlay, stack):
             build_ms=max(1, round(row["build_ms"])),
             transfer_ms=ms(start),
             resumed=reused,
+            runtime=probe["runtime"],
         )
     receipt = permit.finish(candidate, {k: r["top"] for k, r in rows.items()})
     reject(lambda: permit.check(candidate), "Inactive permit")
@@ -376,7 +379,10 @@ def run(name):
             )
         if "NEXT_VERSION" in os.environ:
             data = versions.preview(os.environ["NEXT_VERSION"], expected=v["python"])
-            plan.update(changes={f: sha(b) for f, b in data.items()})
+            plan.update(
+                next_version=versions.version(os.environ["NEXT_VERSION"]),
+                changes={f: sha(b) for f, b in data.items()},
+            )
         return plan
     from . import container_ci as ci
 
