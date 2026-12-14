@@ -24,7 +24,7 @@ ENVIRONMENT = {
 }
 
 
-def compare(path, mode, revision, *, architecture="aarch64"):
+def compare(path, mode, revision, *, architecture="aarch64", expected_lock=None):
     meta, rows = read(path)
     old, expected = read(HISTORY / mode)
     a, b = meta["conditions"], old["conditions"]
@@ -32,9 +32,8 @@ def compare(path, mode, revision, *, architecture="aarch64"):
     assert changes <= ENVIRONMENT
     assert a["git_commit"] == revision and a["source_kind"] == "image-build"
     assert a["git_worktree_dirty"] is False and a["architecture"] == architecture
-    assert a["operating_system"] == "Linux" and a["dependency_lock_sha256"] == sha(
-        Path("uv.lock")
-    )
+    lock = sha(Path("uv.lock")) if expected_lock is None else expected_lock
+    assert a["operating_system"] == "Linux" and a["dependency_lock_sha256"] == lock
     assert a["dataset_sha256"] == sha(DEFAULT)
     assert rows == expected and len(rows) == meta["valid_cases"] == 60
     assert all(r["contract_ok"] for r in rows)

@@ -132,7 +132,12 @@ CONTAINER_CI = {"ci-container-preflight", "ci-container-integration"}
 COMMANDS["test-container-ci"] = [PY, *TEST, "tests/test_container_ci.py"]
 COMMANDS["test-ci-evidence"] = [PY, *TEST, "tests/test_evidence.py"]
 EVIDENCE = {"ci-cache-plan", "ci-evidence-pack", "ci-evidence-verify"}
-PUBLIC = (
+COMMANDS["test-delivery"] = [PY, *TEST, "tests/test_delivery.py"]
+DELIVERY = set(
+    "version-check release-plan delivery-preflight delivery-rehearsal "
+    "delivery-verify rollback-plan rollback-rehearsal".split()
+)
+PUBLIC = DELIVERY | (
     EVIDENCE
     | CONTAINER_CI
     | IMAGE_CI

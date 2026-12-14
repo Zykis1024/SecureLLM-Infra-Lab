@@ -152,7 +152,10 @@ def bases(platform_name):
 
 
 def labels(build):
-    return {OWNER: SOURCE, REV: build.rev, VARIANT: build.target, DIGEST: build.digest}
+    values = {OWNER: SOURCE, REV: build.rev, VARIANT: build.target, DIGEST: build.digest}
+    if hasattr(build, "delivery_version"):
+        values["org.opencontainers.image.version"] = build.delivery_version
+    return values
 
 
 def arguments(build, host, root, tag):
