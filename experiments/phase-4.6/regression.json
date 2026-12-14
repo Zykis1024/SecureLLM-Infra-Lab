@@ -1,0 +1,129 @@
+{
+  "approval": "loopback-only",
+  "counts": {
+    "default": 1014,
+    "delivery": 86,
+    "enhanced": 1032,
+    "fast": 432,
+    "nemo": 18
+  },
+  "current_checks": 16,
+  "external_publication": "NOT_TESTED",
+  "historical_checks": 18,
+  "local_ms": {
+    "ci-container-integration": 93585,
+    "compile": 116,
+    "dataset": 199,
+    "delivery-rehearsal": 182718,
+    "deps": 8,
+    "deps-nemo": 39,
+    "doctor-ci": 564,
+    "doctor-platform": 46,
+    "doctor-python": 291,
+    "format-check": 15,
+    "lint": 17,
+    "lock": 10,
+    "makefile": 9,
+    "paired": 472,
+    "release-plan": 338,
+    "reproduce": 169,
+    "rollback-plan": 262,
+    "shell": 49,
+    "suite-default": 22169,
+    "suite-enhanced": 23397,
+    "suite-fast": 7998,
+    "sync": 27,
+    "sync-nemo": 69,
+    "test-ci": 7018,
+    "test-ci-evidence": 1837,
+    "test-container-ci": 1675,
+    "test-delivery": 608,
+    "test-docker-ci": 2052,
+    "test-nemo": 1370,
+    "version-check": 659
+  },
+  "negative_cases": [
+    "wrong digest",
+    "wrong intent",
+    "expired",
+    "scope changed",
+    "cancelled",
+    "mixed run",
+    "missing step",
+    "revoked",
+    "replayed",
+    "first pull progress"
+  ],
+  "observed_archive_rejections": {
+    "approval": "permit",
+    "attempt": "receipts",
+    "changed": "file digest",
+    "config": "distribution identity",
+    "entry": "activation",
+    "missing": "file set",
+    "mixed": "activation",
+    "proof": "scope or cleanup",
+    "role": "manifest",
+    "rollback": "fault not preserved",
+    "tool": "CI origin",
+    "truncated-0": "archive digest",
+    "truncated-2457": "archive digest",
+    "withdrawn": "permit",
+    "wrong-job": "job set",
+    "wrong-set": "recovery"
+  },
+  "observed_workflow_mutation": [
+    "FAIL",
+    "PASS"
+  ],
+  "original_gate": "ci-container-integration",
+  "partial": "loopback",
+  "registry_failure_run": 49259551448,
+  "rollback_failed": "fixture",
+  "tests": "tests/test_delivery.py",
+  "version_plan": {
+    "changes": {
+      "app/factory.py": "8986c810ce2759cf1ce64bebc27d8cf83010984345c27d2e9d2900af9c035380",
+      "pyproject.toml": "149cb2e4bde5dbc461372ed07543960f92e41b7e421fe88f1e994df49ea5d62e",
+      "uv.lock": "c9518f5d24ca2df64f46637959b689725a5cff73b36ec16f1c077bd346fdf052"
+    },
+    "identity": {
+      "checkout": "729ed27321671174b96c9ae7a232fac4c7eeac53",
+      "schema": 1,
+      "tree": "a4605bd6e298b2067ca65faff4e1d66b8e33ea91"
+    },
+    "next_version": {
+      "order": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "proposed_git_tag": "v0.1.1-rc.1",
+      "python": "0.1.1rc1",
+      "semver": "0.1.1-rc.1"
+    },
+    "platform": "linux/amd64",
+    "reason": "No verified approval channel or package access",
+    "repository": "Zykis1024/SecureLLM-Infra-Lab",
+    "repository_id": "1493451478",
+    "status": "BLOCKED",
+    "targets": {
+      "evaluation": "ghcr.io/zykis1024/securellm-infra-lab-evaluation",
+      "hybrid": "ghcr.io/zykis1024/securellm-infra-lab-hybrid",
+      "native": "ghcr.io/zykis1024/securellm-infra-lab-native"
+    },
+    "version": {
+      "order": [
+        0,
+        1,
+        0,
+        100000000
+      ],
+      "proposed_git_tag": "v0.1.0",
+      "python": "0.1.0",
+      "semver": "0.1.0"
+    },
+    "visibility": "private"
+  }
+}

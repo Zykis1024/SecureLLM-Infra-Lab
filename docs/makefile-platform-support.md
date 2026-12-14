@@ -107,6 +107,10 @@ A 平台，B Python，C 增强，D 引擎，E 当前镜像，F 服务，G 历史
 
 新增三个入口，合计 94 个。test-container-ci 在默认环境执行离线测试。ci-container-preflight 与 ci-container-integration 需要 make setup-all、.venv-nemo、干净提交和本地引擎。支持 Mac Desktop ARM64 与 Ubuntu 原生 AMD64。旧受管操作保留原平台限制。详见[启动说明](docker-container-integration-ci.md)。
 
-## 4.5 当前行为
+## 4.5 行为
 
 共 98 个目标。Mac ARM64 和 Ubuntu x64 均可在默认环境执行 make test-ci-evidence、ci-cache-plan、ci-evidence-pack 和 ci-evidence-verify。托管缓存读写限定 Linux x64 事件。 见[作业图与复验](ci-artifacts-and-evidence.md)和[缓存策略](ci-cache-strategy.md)。
+
+## 4.6 八个新增命令
+
+Python 3.12 与 uv 支持 version-check、release-plan、rollback-plan、test-delivery 和 delivery-verify。预览要求干净检出，NEXT_VERSION 可选。离线核验显式指定 DELIVERY_FILE 与 DELIVERY_SHA256。delivery-preflight、delivery-rehearsal 和 rollback-rehearsal 依赖完整双环境与本地引擎，支持 Desktop ARM64 和原生 Linux AMD64。后两条共用整套演练，执行一条即可。

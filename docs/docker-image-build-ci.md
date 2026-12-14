@@ -60,6 +60,10 @@ make ci-docker-repro
 
 [镜像契约](docker-image-verification.md) · [本次证据](phase-4.3-report.md) · [排障索引](ci-troubleshooting.md)
 
-## 4.5 当前行为
+## 4.5 行为
 
 托管受限域允许从本地 OCI 目录导入 native 依赖层。两轮三目标仍全部执行。 见[作业图与复验](ci-artifacts-and-evidence.md)和[缓存策略](ci-cache-strategy.md)。
+
+## 4.6 候选对象
+
+原两轮构建的对象继续按约定回收。交付另行构建带版本标签的 A、B 各三份，校验内容后冻结摘要，按原 ID 再次导出并验证分发字节。详见[身份链](automated-delivery.md)。

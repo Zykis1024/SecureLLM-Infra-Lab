@@ -27,3 +27,7 @@ Run make setup-all, make test-container-ci, make ci-container-preflight and make
 ## 4.5 报告
 
 默认环境提供 test-ci-evidence、ci-cache-plan、ci-evidence-pack、ci-evidence-verify。后两者从环境读取明确路径，缺失即失败。运行参数和摘要口径见[说明](../../docs/ci-artifacts-and-evidence.md)。不要转发整个宿主环境给子进程，托管构建使用限定事件字段和独立临时目录。
+
+## 4.6 隔离交付
+
+versions 负责只读投影。delivery_policy 限定本轮许可，upstream 校验明确提供的主线快照。registry 与 transport 只接触本轮回环实例。delivery 负责准备、切换和恢复。delivery_record 仅用标准库验证内容。见[命令矩阵](../../docs/makefile-platform-support.md)和[回退](../../docs/rollback-runbook.md)。入口报告 code 0 成功，2 参数问题，3 环境缺失，4 契约拒绝，6 子命令或校验异常，124 超时。外层 make 可统一返回 2，排查时先读首个失败步骤。

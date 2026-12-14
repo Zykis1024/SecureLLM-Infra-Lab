@@ -95,6 +95,10 @@ PR 事件的 headSha 与实际 GITHUB_SHA 分开记录。树相同不代表提�
 
 [工具实验](phase-4.4-report.md) · [问答](learning-phase-4.4.md) · [面试材料](interview-container-ci.md)
 
-## 4.5 当前行为
+## 4.5 行为
 
 Docker 作业完成容器与构建器回收后传输受控报告，独立作业不启动服务。 见[作业图与复验](ci-artifacts-and-evidence.md)和[缓存策略](ci-cache-strategy.md)。
+
+## 4.6 交付扩展
+
+保留原 CI 的两轮构建。另在回环仓库消费后的 B 上重跑原容器契约，再对 A、B、A、故障 B、恢复 A 五次选择逐次验证。额外检查不并入原 92 个位置的计数。见[回退手册](rollback-runbook.md)。
