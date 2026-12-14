@@ -346,3 +346,23 @@ def test_manifest_rehash(fault):
         row["config"] = "sha256:" + "6" * 64
     with pytest.raises(ValueError):
         proof.verify_manifest(row)
+
+
+def test_frozen_preview_is_repeatable(monkeypatch):
+    before = {f: Path(f).read_bytes() for f in versions.FILES}
+    checks = []
+    original = versions.execute
+
+    def observe(args, **kw):
+        checks.append(args[1])
+        assert "--offline" in args
+        assert ("--frozen" if args[1] == "version" else "--check") in args
+        return original(args, **kw)
+
+    monkeypatch.setattr(versions, "execute", observe)
+    v = versions.check()
+    a = versions.predecessor(v)["python"]
+    one = versions.preview(a, expected=v["python"], rehearsal=True)
+    assert one == versions.preview(a, expected=v["python"], rehearsal=True)
+    assert checks == ["version", "lock"] * 2
+    assert all(before[f] == Path(f).read_bytes() != one[f] for f in versions.FILES)

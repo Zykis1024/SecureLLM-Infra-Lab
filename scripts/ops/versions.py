@@ -96,7 +96,29 @@ def preview(value, *, expected, root=ROOT, rehearsal=False):
                 "uv",
                 "version",
                 value,
-                "--no-sync",
+                "--frozen",
+                "--offline",
+                "--directory",
+                str(stage),
+                "--python",
+                sys.executable,
+            ],
+            timeout=90,
+        )
+        # uv's frozen operation does not need index metadata. Project the one virtual
+        # root, then require uv to accept the result without a resolution or a sync.
+        anchor = (
+            f'name = "{PROJECT}"\nversion = "{expected}"\nsource = {{ virtual = "." }}'.encode()
+        )
+        lock = original["uv.lock"]
+        require(lock.count(anchor) == 1, "Ambiguous root lock projection")
+        updated = anchor.replace(expected.encode(), value.encode())
+        (stage / "uv.lock").write_bytes(lock.replace(anchor, updated))
+        execute(
+            [
+                "uv",
+                "lock",
+                "--check",
                 "--offline",
                 "--directory",
                 str(stage),
