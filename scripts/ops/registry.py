@@ -181,10 +181,13 @@ class Registry:
     @contextmanager
     def serving(self):
         with TemporaryDirectory() as root:
-            self.config = str(Path(root).resolve())
+            cid = Path(root).resolve() / "cid"
             try:
-                self.cid = docker(
+                # A first pull emits progress to stderr. Never parse the merged CLI stream.
+                docker(
                     "run",
+                    "--cidfile",
+                    str(cid),
                     "-d",
                     "--name",
                     self.name,
@@ -205,7 +208,9 @@ class Registry:
                     DISTRIBUTION,
                     timeout=180,
                 )
-                require(re.fullmatch("[a-f0-9]{64}", self.cid), "Registry identity")
+                value = cid.read_text().strip()
+                require(re.fullmatch("[a-f0-9]{64}", value), "Registry identity")
+                self.cid = value
                 self.addr = docker("port", self.cid, "5000/tcp")
                 require(re.fullmatch(r"127\.0\.0\.1:[1-9]\d{0,4}", self.addr), "Not loopback")
                 self.port = int(self.addr.split(":")[1])

@@ -366,3 +366,30 @@ def test_frozen_preview_is_repeatable(monkeypatch):
     assert one == versions.preview(a, expected=v["python"], rehearsal=True)
     assert checks == ["version", "lock"] * 2
     assert all(before[f] == Path(f).read_bytes() != one[f] for f in versions.FILES)
+
+
+def test_first_pull_noise(monkeypatch):
+    from scripts.ops import registry
+
+    cid = "7" * 64
+    server = registry.Registry("local")
+    removed = []
+
+    def fake(*args, **kwargs):
+        if args[0] == "run":
+            Path(args[args.index("--cidfile") + 1]).write_text(cid)
+            return "Downloading a cold image\n" + cid
+        if args[0] == "port":
+            return "127.0.0.1:32123"
+        if args[0] == "inspect":
+            return cid + " " + server.name
+        if args[0] == "ps":
+            return "" if removed else cid
+        assert args == ("rm", "-fv", cid)
+        removed.append(cid)
+
+    monkeypatch.setattr(registry, "docker", fake)
+    monkeypatch.setattr(server, "read", lambda _: None)
+    with server.serving():
+        assert server.cid == cid and server.port == 32123
+    assert removed == [cid]
