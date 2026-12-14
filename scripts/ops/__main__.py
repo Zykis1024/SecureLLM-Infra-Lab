@@ -82,6 +82,10 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name in tasks.DELIVERY:
+        from . import delivery
+
+        return delivery.run(name)
     if name in tasks.EVIDENCE:
         from . import cache_ci, evidence
 
@@ -175,6 +179,8 @@ def run(op, as_json=False):
         phase = "4.3"
     if op in tasks.CONTAINER_CI or op == "test-container-ci":
         phase = "4.4"
+    if op in tasks.DELIVERY or op == "test-delivery":
+        phase = "4.6"
     data = dict(
         schema_version=1,
         phase=phase,
@@ -190,6 +196,8 @@ def run(op, as_json=False):
             working_tree_clean=not execute(["git", "status", "--porcelain"]),
         )
     exclusive = op in tasks.SERVICES | tasks.CURRENT | {
+        "delivery-rehearsal",
+        "rollback-rehearsal",
         "verify-current",
         "verify-final",
         "verify-reproducibility",

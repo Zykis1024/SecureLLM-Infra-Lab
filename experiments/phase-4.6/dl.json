@@ -1,0 +1,16 @@
+{
+  "archive": "4194ba068d5614a01a678e13d5ed4fb1be606517946ed5010f727dcb5de2ad09",
+  "artifact": "16738472396",
+  "digest": "2a58d70f43f7e4cd442163986258120db1ac7a41b5aa04101a8289791ddf0e82",
+  "evidence": "b4075b4e7d8189ae683c82f7a8b2464ed6ff5f37e77502927604770de37498f4",
+  "name": "sl46-rehearsal-0.1.0-49260817376-1",
+  "platform": "linux/amd64",
+  "source": {
+    "attempt": "1",
+    "checkout": "0aae3567b6553edea3dcf04ca9ad0d3111f2e4ec",
+    "run": "49260817376",
+    "schema": 1,
+    "tree": "a4605bd6e298b2067ca65faff4e1d66b8e33ea91"
+  },
+  "version": "0.1.0"
+}

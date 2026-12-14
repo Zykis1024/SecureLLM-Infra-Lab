@@ -59,3 +59,7 @@ flowchart TD
 ## 预算与恢复
 
 两个目录每一组上限合计 320 MiB，实际服务存储另计，历史键可能累积。只用精确键，不设宽泛回退。空返回或 false 走无可用命中路径，平台原因未知时保留未知。服务故障若表现为无命中且目录干净，则完整重建。硬错误、动作超时、残留内容、来源错误或清理异常按失败处理。不要清共享缓存。必要时单独 PR 把 scope 改为 off 并更新策略测试，保留下载验证。变更格式时提升键版本。参考 [GitHub 缓存作用域](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)、[Docker local](https://docs.docker.com/build/cache/backends/local/)、[uv CI](https://docs.astral.sh/uv/guides/integration/github/)。
+
+## 4.6 交付缓存边界
+
+原缓存只用于受限依赖。候选复用同一引擎的构建层，独立生成并验证三份镜像。uv 冻结预览不依赖缓存里的解析索引。OCI 内容、审批事实与选择状态不得进入 Actions Cache。

@@ -1,6 +1,12 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 4.5
+**大模型安全网关与云原生工程实验室** · Phase 4.6
+
+## 隔离交付与回滚
+
+当前软件版本 **0.1.0，未发布**。在项目根目录运行 `make version-check test-delivery` 或用 Python 3.12 离线执行 `python3.12 -I -B experiments/phase-4.6/verify.py`。完成 `make setup-all` 并确认本机可启动临时服务后，运行 `make delivery-preflight delivery-rehearsal`。三种镜像只进入临时回环仓库，CI 无 GHCR 写权限。演练使用合成数据，不接管已有服务。
+
+[版本规则](docs/version-management.md) · [交付流程](docs/automated-delivery.md) · [审批边界](docs/release-approval.md) · [回退手册](docs/rollback-runbook.md) · [实验](docs/phase-4.6-report.md) · [120 问](docs/learning-phase-4.6.md) · [面试](docs/interview-versioned-delivery.md)
 
 ## CI 报告复验
 

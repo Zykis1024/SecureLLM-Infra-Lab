@@ -1,0 +1,13 @@
+{
+  "base": "b9fae16cf90a4387f62a755d3f58643357711975",
+  "branches_sha256": "9a57231e9940586eabd3535e6674c368373d3855d0a7788ce05fb67308a30251",
+  "created": "2026-12-14T10:15:46.559929+00:00",
+  "dockerfile_sha256": "2faae7f6abfa1d01e8316d288dc017ccdd066f25a4f242b8670f773c350c35e3",
+  "ghcr": "BLOCKED",
+  "head": "729ed27321671174b96c9ae7a232fac4c7eeac53",
+  "refs": 21,
+  "registry": "registry@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2",
+  "tree": "a4605bd6e298b2067ca65faff4e1d66b8e33ea91",
+  "version": "0.1.0",
+  "workflow_sha256": "2c3282e30e14eb116beba7e59c0b87a407aef76ac4472c3a3cfec22ab1c6ff62"
+}

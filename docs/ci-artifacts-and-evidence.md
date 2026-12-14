@@ -92,3 +92,15 @@ flowchart LR
 ```
 
 正式主线的 SHA 与制品写回 [PR](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/20)，避免自指提交。参考 [GitHub 制品](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow)。
+
+## 4.6 第二份制品
+
+原八文件保持不变。新增 sl46-rehearsal-版本-run-attempt，含单个 delivery.json。两者均按 PR 3 天、push 7 天、手动 1 天申请。检查 DELIVERY_RECORD 回执与平台 ID、归属、大小、到期和 ZIP 摘要。独立作业只读取数据，验证程序来自可信检出。SHA-256 不能代替签发者身份。
+
+本机已生成的单文件可执行 `DELIVERY_FILE="$file" DELIVERY_SHA256="$expected" make delivery-verify`，两个值取本次成功输出。对下载的 ZIP，在可信项目根执行以下命令，参数依次是显式文件、独立文件摘要和平台归档摘要，均需来自目标运行。不要将包内脚本作为核验工具。
+
+```bash
+.venv/bin/python -B -c 'import sys,pathlib; from scripts.ops.delivery_record import verify; print(verify(pathlib.Path(sys.argv[1]),*sys.argv[2:]))' "$zip" "$expected" "$archive"
+```
+
+对照返回的 source、evidence、version 与 4.5 回执及本次检出。超过保留期只能核验归档观测，重新取得交付资格须完整重跑。

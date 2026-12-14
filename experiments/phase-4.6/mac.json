@@ -1,0 +1,575 @@
+{
+  "schema": 1,
+  "started": "2026-12-14T10:03:21.761456+00:00",
+  "source": {
+    "schema": 1,
+    "checkout": "729ed27321671174b96c9ae7a232fac4c7eeac53",
+    "tree": "a4605bd6e298b2067ca65faff4e1d66b8e33ea91"
+  },
+  "evidence": "1248edc5da1aff4ac51deb106096d69181274078a81c576c1454310dd86e4043",
+  "config": "2cc1f6982629d0c17f0dab2756cfd6712d0b7a11c98b87b38aae2dd5faf36b0a",
+  "platform": "linux/arm64",
+  "sets": {
+    "a": {
+      "candidate": {
+        "repo": "Zykis1024/SecureLLM-Infra-Lab",
+        "id": "1493451478",
+        "operation": "f54984c1fa984d048a0dd20ec45cf75e",
+        "intent": "loopback",
+        "instance": "sl46-949eb5c8d9b743efbb2ea3f8ac113fa2",
+        "slot": "a",
+        "source": {
+          "schema": 1,
+          "checkout": "729ed27321671174b96c9ae7a232fac4c7eeac53",
+          "tree": "a4605bd6e298b2067ca65faff4e1d66b8e33ea91"
+        },
+        "config": "2cc1f6982629d0c17f0dab2756cfd6712d0b7a11c98b87b38aae2dd5faf36b0a",
+        "platform": "linux/arm64",
+        "version": "0.1.0rc1",
+        "evidence": "1248edc5da1aff4ac51deb106096d69181274078a81c576c1454310dd86e4043",
+        "targets": {
+          "native": "sha256:10b6263cf82952c17e2014fb2f0da7114c0b47dcba39fdb3d044865ff2bf971a",
+          "hybrid": "sha256:310819766efa279391e6aee60eb2fac48a380711de9123ed5053aefbf86a01bf",
+          "evaluation": "sha256:af42eddc3277702065b65b54f0242bd41458616933ca1d98855a0cac3d0457a0"
+        }
+      },
+      "permit": {
+        "kind": "loopback-only",
+        "digest": "e4baba7df6219f62362df1dbcf6bfc8df360c76e892dfd0091bb6d09a66bf71f",
+        "issued": 1797242616,
+        "expires": 1797244416,
+        "status": "verified"
+      },
+      "rows": {
+        "native": {
+          "top": "sha256:10b6263cf82952c17e2014fb2f0da7114c0b47dcba39fdb3d044865ff2bf971a",
+          "media": "application/vnd.oci.image.manifest.v1+json",
+          "manifest": "sha256:10b6263cf82952c17e2014fb2f0da7114c0b47dcba39fdb3d044865ff2bf971a",
+          "config": "sha256:cefe5db66a58ca75b79d2a572aff74a4b2bfaa8b09b17f0c5ab4387a54ba3bd0",
+          "layers": [
+            "sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e",
+            "sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae",
+            "sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3",
+            "sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803",
+            "sha256:cdce289291b5b8403099f4d10d30633bd785bdab58710959964c473410f17773",
+            "sha256:0611caa956fa5875d9f0c0b02a4a7a427cedeef1448dd7295edb68600dfefd35",
+            "sha256:1d2931e6f396141d787cadb5e6205c3c093db3b02e600f0b81097880aa7dea66",
+            "sha256:a26f986d7ae693c1f20a345dfe96846c16c8cb7b37a157f2ac58faa102fb59f6"
+          ],
+          "sizes": [
+            8823,
+            28144305,
+            3174126,
+            13610489,
+            249,
+            93,
+            13513,
+            439,
+            4146964
+          ],
+          "blob_bytes": 49090178,
+          "source_id": "sha256:f0db325ec37c9457c8f103f6bfb226739c38dacc782b2d2f6970afe65b522ed8",
+          "consumer": "sha256:fc90f90608ed7a1e4d86dc669e1214b09f1799a526da5aab938d12d0c3afa676",
+          "target": "native",
+          "inputs": "7231a665bd241ff0e7235d229d6491e558d949df95519594b44b41287da74a08",
+          "lock": "988e6aba5b6ce8a4dcd025c819fbe293156de6bec0c918e0881f107717ae4799",
+          "diff_ids": [
+            "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+            "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+            "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+            "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+            "sha256:a615e699abe25fa355bd3f852eee38a9920ed7587c8d855fae95cbc46b9440c9",
+            "sha256:40ccfd6117cea42acf81cab73981bddd07156bd7845723bac2d49dc30fedc029",
+            "sha256:16344eb9719cf3cdffeab9156aaa4788f4680fe041e7c0090e0284cae13eb18a",
+            "sha256:68ef119abfd2aca0e53437794cfc735cbb62c15f1154c012470f909afb11d741"
+          ],
+          "files": "4a0cbb5a3cc04449b345b28f3179cceedf5afda4b058b7a2ca193c071c34eaa1",
+          "dependencies": "dcdfabd545af95b966c9298d22554d7bbb32ff92fe17d3f0f828bd7579ef56e2",
+          "image_bytes": 230238221,
+          "build_ms": 734,
+          "transfer_ms": 6715,
+          "resumed": true,
+          "runtime": "0.1.0rc1"
+        },
+        "hybrid": {
+          "top": "sha256:310819766efa279391e6aee60eb2fac48a380711de9123ed5053aefbf86a01bf",
+          "media": "application/vnd.oci.image.manifest.v1+json",
+          "manifest": "sha256:310819766efa279391e6aee60eb2fac48a380711de9123ed5053aefbf86a01bf",
+          "config": "sha256:81e5641b449126de226c3021d181cb656374003eaeb8feba44d274288edfeb09",
+          "layers": [
+            "sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e",
+            "sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae",
+            "sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3",
+            "sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803",
+            "sha256:cdce289291b5b8403099f4d10d30633bd785bdab58710959964c473410f17773",
+            "sha256:0611caa956fa5875d9f0c0b02a4a7a427cedeef1448dd7295edb68600dfefd35",
+            "sha256:1d2931e6f396141d787cadb5e6205c3c093db3b02e600f0b81097880aa7dea66",
+            "sha256:9155ea3aa2a44b847f2af159930788625df889aaeff16995d5ac633407a0674b"
+          ],
+          "sizes": [
+            8823,
+            28144305,
+            3174126,
+            13610489,
+            249,
+            93,
+            13513,
+            439,
+            69096301
+          ],
+          "blob_bytes": 114039515,
+          "source_id": "sha256:ef002ea6d1b205ea06e9cbd0905be09f42e36cb97dd8ff3ac8124d0b5bed7185",
+          "consumer": "sha256:db6727dec013e71e8f925f7cc7126acb6261ebd6c5698059d0bdbaffd566e7b7",
+          "target": "hybrid",
+          "inputs": "7231a665bd241ff0e7235d229d6491e558d949df95519594b44b41287da74a08",
+          "lock": "988e6aba5b6ce8a4dcd025c819fbe293156de6bec0c918e0881f107717ae4799",
+          "diff_ids": [
+            "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+            "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+            "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+            "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+            "sha256:a615e699abe25fa355bd3f852eee38a9920ed7587c8d855fae95cbc46b9440c9",
+            "sha256:40ccfd6117cea42acf81cab73981bddd07156bd7845723bac2d49dc30fedc029",
+            "sha256:16344eb9719cf3cdffeab9156aaa4788f4680fe041e7c0090e0284cae13eb18a",
+            "sha256:76afe4bc60496fcaebd8ff348541860718b03052e87e839ad22ae06803d0940b"
+          ],
+          "files": "4a0cbb5a3cc04449b345b28f3179cceedf5afda4b058b7a2ca193c071c34eaa1",
+          "dependencies": "e5796bf09d5ef0b16f66cf99cd8cd31a618cc16e2dae085d6989ef13221f823e",
+          "image_bytes": 507778151,
+          "build_ms": 4704,
+          "transfer_ms": 7234,
+          "resumed": false,
+          "runtime": "0.1.0rc1"
+        },
+        "evaluation": {
+          "top": "sha256:af42eddc3277702065b65b54f0242bd41458616933ca1d98855a0cac3d0457a0",
+          "media": "application/vnd.oci.image.manifest.v1+json",
+          "manifest": "sha256:af42eddc3277702065b65b54f0242bd41458616933ca1d98855a0cac3d0457a0",
+          "config": "sha256:4c104a783629f88ea92593b530dcca0121b5227f7034c085c18d1ac06f35d03a",
+          "layers": [
+            "sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e",
+            "sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae",
+            "sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3",
+            "sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803",
+            "sha256:cdce289291b5b8403099f4d10d30633bd785bdab58710959964c473410f17773",
+            "sha256:0611caa956fa5875d9f0c0b02a4a7a427cedeef1448dd7295edb68600dfefd35",
+            "sha256:1d2931e6f396141d787cadb5e6205c3c093db3b02e600f0b81097880aa7dea66",
+            "sha256:9155ea3aa2a44b847f2af159930788625df889aaeff16995d5ac633407a0674b",
+            "sha256:6ac63a4bb338f6fcf0cc5764b8fe7876dd36e11fcd0f0c57df8b94269a630a27",
+            "sha256:cc5835c60c618614a34990e014902156f87ea55530b7637af896d1eb7be62e68",
+            "sha256:a1a81277b0f016e74ddefa16b3c4aff84baee6da93789ef8f93085cb21e0422a",
+            "sha256:4e1b871cbe71053147854c3e1c391592275d8bdd37a3d54e366754afd356a37f"
+          ],
+          "sizes": [
+            8540,
+            28144305,
+            3174126,
+            13610489,
+            249,
+            93,
+            13513,
+            439,
+            69096301,
+            13909,
+            3489,
+            44046,
+            330
+          ],
+          "blob_bytes": 114101289,
+          "source_id": "sha256:af3ed43c395c1c9c2d1684ae7aae998b1767b992224b019300964eb65f780adb",
+          "consumer": "sha256:d7e42e189eb5e850caebd41d01d4df6c8717e24d7c191a295711287d1615b3db",
+          "target": "evaluation",
+          "inputs": "e4d90c29fa158dc49696aaae41c875bc00ad013444bc2ba2edd120503ddd81ed",
+          "lock": "988e6aba5b6ce8a4dcd025c819fbe293156de6bec0c918e0881f107717ae4799",
+          "diff_ids": [
+            "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+            "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+            "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+            "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+            "sha256:a615e699abe25fa355bd3f852eee38a9920ed7587c8d855fae95cbc46b9440c9",
+            "sha256:40ccfd6117cea42acf81cab73981bddd07156bd7845723bac2d49dc30fedc029",
+            "sha256:16344eb9719cf3cdffeab9156aaa4788f4680fe041e7c0090e0284cae13eb18a",
+            "sha256:76afe4bc60496fcaebd8ff348541860718b03052e87e839ad22ae06803d0940b",
+            "sha256:12b3817e64443bd84dfc3731cc84d68ad10cef03883cab1172c0f45be52a7926",
+            "sha256:969a338487ee6136c4c36576f1257c5d169e185d074583bdaa7fc3bb7e39cbae",
+            "sha256:f3a29832adf313a27a9eec938ba9b3397383475b44ab54f9668f20a6c8952644",
+            "sha256:065be9cd39c0425c57005e627e1546ad347579e19e2fe0fc5fe30ce834469a81"
+          ],
+          "files": "97d50e923ef9dbdb07215a3f3e3fa59ef6bc34553a7f9a9154ae2c8d10b3f15f",
+          "dependencies": "e5796bf09d5ef0b16f66cf99cd8cd31a618cc16e2dae085d6989ef13221f823e",
+          "image_bytes": 508147599,
+          "build_ms": 1019,
+          "transfer_ms": 7612,
+          "resumed": false,
+          "runtime": "0.1.0rc1"
+        }
+      }
+    },
+    "b": {
+      "candidate": {
+        "repo": "Zykis1024/SecureLLM-Infra-Lab",
+        "id": "1493451478",
+        "operation": "680728de6fc143878be88bedb4a4351f",
+        "intent": "loopback",
+        "instance": "sl46-949eb5c8d9b743efbb2ea3f8ac113fa2",
+        "slot": "b",
+        "source": {
+          "schema": 1,
+          "checkout": "729ed27321671174b96c9ae7a232fac4c7eeac53",
+          "tree": "a4605bd6e298b2067ca65faff4e1d66b8e33ea91"
+        },
+        "config": "2cc1f6982629d0c17f0dab2756cfd6712d0b7a11c98b87b38aae2dd5faf36b0a",
+        "platform": "linux/arm64",
+        "version": "0.1.0",
+        "evidence": "1248edc5da1aff4ac51deb106096d69181274078a81c576c1454310dd86e4043",
+        "targets": {
+          "native": "sha256:9de39277377bf665fc17e94f4e554d714bbe85b32af365f3b53dac83c47e120d",
+          "hybrid": "sha256:70caff7f6755b9e3188cb53949c7de43b65d787175ab7e51b198b8b92f7e2fb6",
+          "evaluation": "sha256:be33c5565e6a5e6e7a7b4dc50425ff6db20ad69048ba0332d9a27f0c769e1383"
+        }
+      },
+      "permit": {
+        "kind": "loopback-only",
+        "digest": "d95c65c5058680555a98f86246c0eff3ed8b42c0a68b227c05233c942ed686e8",
+        "issued": 1797242647,
+        "expires": 1797244447,
+        "status": "verified"
+      },
+      "rows": {
+        "native": {
+          "top": "sha256:9de39277377bf665fc17e94f4e554d714bbe85b32af365f3b53dac83c47e120d",
+          "media": "application/vnd.oci.image.manifest.v1+json",
+          "manifest": "sha256:9de39277377bf665fc17e94f4e554d714bbe85b32af365f3b53dac83c47e120d",
+          "config": "sha256:53ecb2da731cde84bcf032926c07aa111f0524089927d388c78c783c6a871544",
+          "layers": [
+            "sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e",
+            "sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae",
+            "sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3",
+            "sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803",
+            "sha256:cdce289291b5b8403099f4d10d30633bd785bdab58710959964c473410f17773",
+            "sha256:b37e9e9b46e840ab25111d4592eb0f4c8a81472fb3420ce4c755c2828493ac68",
+            "sha256:7241fef4ade5c51eebbd49114f857e617d16616c6c41f130018b2ed92924ec52",
+            "sha256:ebc35d59227339ea2194b06c3292d6107fc8efd41dca48840cbb168322d81285"
+          ],
+          "sizes": [
+            8818,
+            28144305,
+            3174126,
+            13610489,
+            249,
+            93,
+            13511,
+            438,
+            4146945
+          ],
+          "blob_bytes": 49090156,
+          "source_id": "sha256:5160b20ce035be1b5b7d6f7a4de28fbd60a1b8ea86bc2334d53189329b55fa8f",
+          "consumer": "sha256:814557c5993d9c23242ee2cd988b56d083e7440c5904ef0010e169265f4872cc",
+          "target": "native",
+          "inputs": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "diff_ids": [
+            "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+            "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+            "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+            "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+            "sha256:a615e699abe25fa355bd3f852eee38a9920ed7587c8d855fae95cbc46b9440c9",
+            "sha256:e39198ca46be1d8ac753d9aa85aca1c82c120651cf1d804cf7cf1ce0b0f54b51",
+            "sha256:e51503e93f7bd26d9c37ae89b70556fd9ef71c6b6300e9dce3b491360ba8768a",
+            "sha256:15747370d41efc4dd938f1aee388e02bfee211bcb495c54e931498ca4d71d907"
+          ],
+          "files": "2a4b7940f4db717294987f51eb26b9a191641cd22842ac056a9215ab996260af",
+          "dependencies": "dcdfabd545af95b966c9298d22554d7bbb32ff92fe17d3f0f828bd7579ef56e2",
+          "image_bytes": 230238194,
+          "build_ms": 322,
+          "transfer_ms": 6946,
+          "resumed": true,
+          "runtime": "0.1.0"
+        },
+        "hybrid": {
+          "top": "sha256:70caff7f6755b9e3188cb53949c7de43b65d787175ab7e51b198b8b92f7e2fb6",
+          "media": "application/vnd.oci.image.manifest.v1+json",
+          "manifest": "sha256:70caff7f6755b9e3188cb53949c7de43b65d787175ab7e51b198b8b92f7e2fb6",
+          "config": "sha256:64656ecf13d91c305b66b73e128d7a4917729c7c8e6de18a01a46d31a543d942",
+          "layers": [
+            "sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e",
+            "sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae",
+            "sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3",
+            "sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803",
+            "sha256:cdce289291b5b8403099f4d10d30633bd785bdab58710959964c473410f17773",
+            "sha256:b37e9e9b46e840ab25111d4592eb0f4c8a81472fb3420ce4c755c2828493ac68",
+            "sha256:7241fef4ade5c51eebbd49114f857e617d16616c6c41f130018b2ed92924ec52",
+            "sha256:e57d201226e1f8383a38dfad4f53339cec7030cc1a9dd498e3f1daad06017a71"
+          ],
+          "sizes": [
+            8818,
+            28144305,
+            3174126,
+            13610489,
+            249,
+            93,
+            13511,
+            438,
+            69097327
+          ],
+          "blob_bytes": 114040538,
+          "source_id": "sha256:9a55ad837c3e2e3ed9dff57a4231de7dc27fcb88fb22c18452f016fb62a007b2",
+          "consumer": "sha256:1c9c7b89d19311b4809aab7f731e3ff7001a79f9ba2fa157510c1f998a6c9521",
+          "target": "hybrid",
+          "inputs": "f7542f4070b5ea01e0c96fc93e6ae81027972ef5dd3a87a3c7720726c9c93356",
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "diff_ids": [
+            "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+            "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+            "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+            "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+            "sha256:a615e699abe25fa355bd3f852eee38a9920ed7587c8d855fae95cbc46b9440c9",
+            "sha256:e39198ca46be1d8ac753d9aa85aca1c82c120651cf1d804cf7cf1ce0b0f54b51",
+            "sha256:e51503e93f7bd26d9c37ae89b70556fd9ef71c6b6300e9dce3b491360ba8768a",
+            "sha256:7df0850e47052d69a1fdbfccce3bfbeb7720c975712f5511278567871011b021"
+          ],
+          "files": "2a4b7940f4db717294987f51eb26b9a191641cd22842ac056a9215ab996260af",
+          "dependencies": "e5796bf09d5ef0b16f66cf99cd8cd31a618cc16e2dae085d6989ef13221f823e",
+          "image_bytes": 507779169,
+          "build_ms": 231,
+          "transfer_ms": 6923,
+          "resumed": false,
+          "runtime": "0.1.0"
+        },
+        "evaluation": {
+          "top": "sha256:be33c5565e6a5e6e7a7b4dc50425ff6db20ad69048ba0332d9a27f0c769e1383",
+          "media": "application/vnd.oci.image.manifest.v1+json",
+          "manifest": "sha256:be33c5565e6a5e6e7a7b4dc50425ff6db20ad69048ba0332d9a27f0c769e1383",
+          "config": "sha256:e2f543329bb32fdd19df01f372f551c6a4b6f6a538fafce9e6e534b7b2370156",
+          "layers": [
+            "sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e",
+            "sha256:d141e1bd6e2723d582c51a7e27d5f26c69bd9141513874cdc1c65604f75b63ae",
+            "sha256:26e3e88d5ee23002b4357b56a5ad87fa1931ffbaceac38fdc2e0fc0b11f40eb3",
+            "sha256:0b59b11107a0e699ce213ed795e934d2d5125d59a8f249f3e4c25672af1b1803",
+            "sha256:cdce289291b5b8403099f4d10d30633bd785bdab58710959964c473410f17773",
+            "sha256:b37e9e9b46e840ab25111d4592eb0f4c8a81472fb3420ce4c755c2828493ac68",
+            "sha256:7241fef4ade5c51eebbd49114f857e617d16616c6c41f130018b2ed92924ec52",
+            "sha256:e57d201226e1f8383a38dfad4f53339cec7030cc1a9dd498e3f1daad06017a71",
+            "sha256:d2e7425302102f8f1a4256b47e386cb4305299252ce9dc3531c1bcb399d2c1af",
+            "sha256:aa4e8758698ba4cedbcfc35c60938eafdd06395cc723becda422b3f16102c8a1",
+            "sha256:6996b017ab7434567cb3f64f2a218b6216d439376dc630f6d7f7e94d44a0f9e1",
+            "sha256:9b6e48c0ff06c73a69a2e5c538a9d1df00ca3f3ace1fea75932cd3683a464048"
+          ],
+          "sizes": [
+            8535,
+            28144305,
+            3174126,
+            13610489,
+            249,
+            93,
+            13511,
+            438,
+            69097327,
+            13909,
+            3489,
+            44043,
+            330
+          ],
+          "blob_bytes": 114102309,
+          "source_id": "sha256:25613e648aeec50f87fb3c0a7da0a11b2157aeb4ca6abafeb26ad44635569221",
+          "consumer": "sha256:c96fd326aba5b366698a9d65c46b7c9985273c15860dc9e63a00425b5ebc82aa",
+          "target": "evaluation",
+          "inputs": "a1f9dd0730abd3178f78b231a4b705a4aca70b3484ae20582ff015faf1677c6d",
+          "lock": "7ba1bc92044d226d5b34c8a819432a281b3a659586c747de1561cfd0fd4e6742",
+          "diff_ids": [
+            "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+            "sha256:4886bdefe90d5259dd6651994c594a0dfae22fc47cc40f2f277cec3aa83f31c7",
+            "sha256:8e212f0d17a78b1a9a0c06231c16301fc47d0d9b42864f676080f45e43ba3b68",
+            "sha256:8effca8f2ccbe0ad25c2315ed0839be1fc3a188357a1c3a319d16d94b0578b4e",
+            "sha256:a615e699abe25fa355bd3f852eee38a9920ed7587c8d855fae95cbc46b9440c9",
+            "sha256:e39198ca46be1d8ac753d9aa85aca1c82c120651cf1d804cf7cf1ce0b0f54b51",
+            "sha256:e51503e93f7bd26d9c37ae89b70556fd9ef71c6b6300e9dce3b491360ba8768a",
+            "sha256:7df0850e47052d69a1fdbfccce3bfbeb7720c975712f5511278567871011b021",
+            "sha256:4cfbb62ba040f75086a6d7d7879431bb54b476426a420eaefd756e3509816fcf",
+            "sha256:5c274b6d3459bc0921386562a542bd5e5d02f2475414527ef582dec3d169803f",
+            "sha256:19cc2c82750819338a1572a44d546d604741abcde9bfc6169e74960336b9a8d7",
+            "sha256:618a7b0e74d61c8505931706678e0b8c62280947b5bad53a1b344226bdb3f750"
+          ],
+          "files": "efc3d537d12c7a8c0a9ad86b5d7e971a58e22f9b85200fcebeceeafc18a0f104",
+          "dependencies": "e5796bf09d5ef0b16f66cf99cd8cd31a618cc16e2dae085d6989ef13221f823e",
+          "image_bytes": 508148614,
+          "build_ms": 245,
+          "transfer_ms": 7736,
+          "resumed": false,
+          "runtime": "0.1.0"
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "slot": "a",
+      "started": "2026-12-14T10:05:47.502805+00:00",
+      "observed": {
+        "native": "0.1.0rc1",
+        "hybrid": "0.1.0rc1"
+      },
+      "images": {
+        "gateway-native": "sha256:fc90f90608ed7a1e4d86dc669e1214b09f1799a526da5aab938d12d0c3afa676",
+        "gateway-hybrid": "sha256:db6727dec013e71e8f925f7cc7126acb6261ebd6c5698059d0bdbaffd566e7b7",
+        "evaluation": "sha256:d7e42e189eb5e850caebd41d01d4df6c8717e24d7c191a295711287d1615b3db",
+        "evaluation-reader": "sha256:d7e42e189eb5e850caebd41d01d4df6c8717e24d7c191a295711287d1615b3db"
+      },
+      "digest": "e4baba7df6219f62362df1dbcf6bfc8df360c76e892dfd0091bb6d09a66bf71f",
+      "healthy_ms": 3320,
+      "business_ms": 3332,
+      "samples": [
+        60,
+        60
+      ],
+      "elapsed_ms": 6907,
+      "expected": "0.1.0rc1",
+      "cleaned": true,
+      "code": 0
+    },
+    {
+      "slot": "b",
+      "started": "2026-12-14T10:05:54.411680+00:00",
+      "observed": {
+        "native": "0.1.0",
+        "hybrid": "0.1.0"
+      },
+      "images": {
+        "gateway-native": "sha256:814557c5993d9c23242ee2cd988b56d083e7440c5904ef0010e169265f4872cc",
+        "gateway-hybrid": "sha256:1c9c7b89d19311b4809aab7f731e3ff7001a79f9ba2fa157510c1f998a6c9521",
+        "evaluation": "sha256:c96fd326aba5b366698a9d65c46b7c9985273c15860dc9e63a00425b5ebc82aa",
+        "evaluation-reader": "sha256:c96fd326aba5b366698a9d65c46b7c9985273c15860dc9e63a00425b5ebc82aa"
+      },
+      "digest": "d95c65c5058680555a98f86246c0eff3ed8b42c0a68b227c05233c942ed686e8",
+      "healthy_ms": 3337,
+      "business_ms": 3348,
+      "samples": [
+        60,
+        60
+      ],
+      "elapsed_ms": 6640,
+      "expected": "0.1.0",
+      "cleaned": true,
+      "code": 0
+    },
+    {
+      "slot": "a",
+      "started": "2026-12-14T10:06:01.053090+00:00",
+      "observed": {
+        "native": "0.1.0rc1",
+        "hybrid": "0.1.0rc1"
+      },
+      "images": {
+        "gateway-native": "sha256:fc90f90608ed7a1e4d86dc669e1214b09f1799a526da5aab938d12d0c3afa676",
+        "gateway-hybrid": "sha256:db6727dec013e71e8f925f7cc7126acb6261ebd6c5698059d0bdbaffd566e7b7",
+        "evaluation": "sha256:d7e42e189eb5e850caebd41d01d4df6c8717e24d7c191a295711287d1615b3db",
+        "evaluation-reader": "sha256:d7e42e189eb5e850caebd41d01d4df6c8717e24d7c191a295711287d1615b3db"
+      },
+      "digest": "e4baba7df6219f62362df1dbcf6bfc8df360c76e892dfd0091bb6d09a66bf71f",
+      "healthy_ms": 3407,
+      "business_ms": 3417,
+      "samples": [
+        60,
+        60
+      ],
+      "elapsed_ms": 7005,
+      "expected": "0.1.0rc1",
+      "cleaned": true,
+      "code": 0
+    },
+    {
+      "slot": "b",
+      "started": "2026-12-14T10:06:08.059352+00:00",
+      "observed": {
+        "native": "0.1.0",
+        "hybrid": "0.1.0"
+      },
+      "images": {
+        "gateway-native": "sha256:814557c5993d9c23242ee2cd988b56d083e7440c5904ef0010e169265f4872cc",
+        "gateway-hybrid": "sha256:1c9c7b89d19311b4809aab7f731e3ff7001a79f9ba2fa157510c1f998a6c9521",
+        "evaluation": "sha256:c96fd326aba5b366698a9d65c46b7c9985273c15860dc9e63a00425b5ebc82aa",
+        "evaluation-reader": "sha256:c96fd326aba5b366698a9d65c46b7c9985273c15860dc9e63a00425b5ebc82aa"
+      },
+      "digest": "d95c65c5058680555a98f86246c0eff3ed8b42c0a68b227c05233c942ed686e8",
+      "healthy_ms": 3433,
+      "business_ms": 3444,
+      "samples": [
+        60,
+        60
+      ],
+      "elapsed_ms": 6714,
+      "expected": "0.1.0rc1",
+      "cleaned": true,
+      "code": 6
+    },
+    {
+      "slot": "a",
+      "started": "2026-12-14T10:06:14.775303+00:00",
+      "observed": {
+        "native": "0.1.0rc1",
+        "hybrid": "0.1.0rc1"
+      },
+      "images": {
+        "gateway-native": "sha256:fc90f90608ed7a1e4d86dc669e1214b09f1799a526da5aab938d12d0c3afa676",
+        "gateway-hybrid": "sha256:db6727dec013e71e8f925f7cc7126acb6261ebd6c5698059d0bdbaffd566e7b7",
+        "evaluation": "sha256:d7e42e189eb5e850caebd41d01d4df6c8717e24d7c191a295711287d1615b3db",
+        "evaluation-reader": "sha256:d7e42e189eb5e850caebd41d01d4df6c8717e24d7c191a295711287d1615b3db"
+      },
+      "digest": "e4baba7df6219f62362df1dbcf6bfc8df360c76e892dfd0091bb6d09a66bf71f",
+      "healthy_ms": 3267,
+      "business_ms": 3278,
+      "samples": [
+        60,
+        60
+      ],
+      "elapsed_ms": 6673,
+      "expected": "0.1.0rc1",
+      "cleaned": true,
+      "code": 0
+    }
+  ],
+  "ghcr": "BLOCKED",
+  "integration": {
+    "digest": "ad194a1aa4d9e818213fa3d3e970d73e31314fee9a0db8902226b7618542328a",
+    "topologies": [
+      "dual",
+      "hybrid",
+      "native",
+      "volume"
+    ],
+    "dual": {
+      "gateway-native": "sha256:814557c5993d9c23242ee2cd988b56d083e7440c5904ef0010e169265f4872cc",
+      "gateway-hybrid": "sha256:1c9c7b89d19311b4809aab7f731e3ff7001a79f9ba2fa157510c1f998a6c9521",
+      "integration-client": "sha256:c96fd326aba5b366698a9d65c46b7c9985273c15860dc9e63a00425b5ebc82aa"
+    },
+    "volume": {
+      "evaluation": "sha256:c96fd326aba5b366698a9d65c46b7c9985273c15860dc9e63a00425b5ebc82aa",
+      "evaluation-reader": "sha256:c96fd326aba5b366698a9d65c46b7c9985273c15860dc9e63a00425b5ebc82aa"
+    },
+    "reproduced": true,
+    "persisted": true
+  },
+  "final": {
+    "schema": 1,
+    "operation": "b9f700a67fda41119ba8dbb2b0efa06f",
+    "sets": {
+      "a": "e4baba7df6219f62362df1dbcf6bfc8df360c76e892dfd0091bb6d09a66bf71f",
+      "b": "d95c65c5058680555a98f86246c0eff3ed8b42c0a68b227c05233c942ed686e8"
+    },
+    "config": "2cc1f6982629d0c17f0dab2756cfd6712d0b7a11c98b87b38aae2dd5faf36b0a",
+    "active": "e4baba7df6219f62362df1dbcf6bfc8df360c76e892dfd0091bb6d09a66bf71f",
+    "previous": "e4baba7df6219f62362df1dbcf6bfc8df360c76e892dfd0091bb6d09a66bf71f",
+    "pending": null,
+    "status": "rolled_back",
+    "updated": "2026-12-14T10:06:21.449455+00:00",
+    "failure": 6
+  },
+  "elapsed_ms": 181306,
+  "cleaned": true,
+  "tools": {
+    "server": "29.10.1",
+    "compose": "5.8.1",
+    "buildx": "v0.39.0",
+    "sdk": "0.25.0"
+  }
+}

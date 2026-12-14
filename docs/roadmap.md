@@ -23,6 +23,7 @@
 |4.3|[Docker 镜像 CI](phase-4.3-report.md)|[PR #18](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/18) · 最终状态见 Checks|工具 d1878f6|
 |4.4|[容器集成 CI](phase-4.4-report.md)|[PR #19](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/19) · 最终状态见 Checks|工具 3c008d4|
 |4.5|[缓存和制品](phase-4.5-report.md)|[PR #20](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/20) · 最终状态见 Checks|见工具头与对照记录|
+|4.6|[隔离交付和回退](phase-4.6-report.md)|[PR #21](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/21) · 主线结果见 Checks|工具 729ed27|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
@@ -31,7 +32,7 @@
 
 |阶段|工作|验收方向|
 |---|---|---|
-|4.6–4.7|[从质量门到构建交付](ci-cd-roadmap.md)|检查失败处理、镜像和构建证据|
+|4.7|[从质量门到构建交付](ci-cd-roadmap.md)|检查失败处理、镜像和构建证据|
 |5|Kubernetes|kind、探针、恢复与滚动更新|
 |6|可观测性与性能评测|基于实测负载的指标与报告|
 |7|本地真实模型推理|许可、资源、后端比较|

@@ -69,3 +69,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 ## CI 报告变更
 
 用项目 Python 3.12 执行 `make test-ci-evidence ci-fast ci-full`。修改字段时同步检查生产者、消费者、旧实验契约和最终门。提交脱敏摘要，禁止加入下载 ZIP。核对事件对应的完整 attempt，失败时须修复后完整重跑。参阅[复验说明](docs/ci-artifacts-and-evidence.md)。
+
+## 版本改动与交付检查
+
+提交前运行 `make version-check test-delivery ci-fast`。干净检出按[版本规则](docs/version-management.md)预览修改。保持原有工作流、测试收集和 4.5 报告兼容。下载验收须逐一核对两个制品及来源。合并代码不授予发布许可。不得把回环实例改成任意注册表或提交下载原件。

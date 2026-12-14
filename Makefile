@@ -26,10 +26,21 @@ override tasks += ci-fast ci-default ci-enhanced ci-evaluation ci-full test-ci
 override tasks += test-docker-ci ci-docker-preflight ci-docker-build ci-docker-repro
 override tasks += test-container-ci ci-container-preflight ci-container-integration
 override tasks += test-ci-evidence ci-cache-plan ci-evidence-pack ci-evidence-verify
+override tasks += test-delivery version-check release-plan delivery-preflight delivery-rehearsal delivery-verify rollback-plan rollback-rehearsal
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ Versioned delivery / 隔离交付
+version-check: ## 核验版本、锁和应用声明
+release-plan: ## 预览 NEXT_VERSION 和受限目标，不发布
+delivery-preflight: ## 检查引擎与演练资源
+test-delivery: ## 离线测试版本和交付策略
+delivery-rehearsal: ## 在临时回环仓库完成双版本交付与回退
+delivery-verify: ## 离线核验 DELIVERY_FILE 和 DELIVERY_SHA256
+rollback-plan: ## 预览演练回退范围
+rollback-rehearsal: ## 运行完整演练及故障恢复
 
 #@ CI evidence
 test-ci-evidence: ## Test cache and evidence contracts offline
