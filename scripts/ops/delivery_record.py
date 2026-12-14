@@ -330,6 +330,8 @@ def hosted():
         "CI mismatch",
     )
     row.update(artifact=env["ARTIFACT_ID"], archive=env["ARCHIVE"], name=env["NAME"])
+    with Path(env["GITHUB_OUTPUT"]).open("a") as output:
+        print("delivery=" + row["digest"], file=output)
     print("DELIVERY_RECORD=" + json.dumps(row, sort_keys=True, separators=(",", ":")))
 
 
