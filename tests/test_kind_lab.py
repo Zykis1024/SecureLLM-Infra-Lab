@@ -114,6 +114,13 @@ def test_cleanup_on_create_failure(monkeypatch, tmp_path):
         inputs_digest="c" * 64,
     )
     monkeypatch.setattr(lab.release, "resolve", lambda ctx: dict(images=dict(native=row)))
+    from contextlib import nullcontext
+
+    from scripts.ops import transport
+
+    monkeypatch.setattr(
+        transport, "frozen", lambda *_: nullcontext((b'{"config":{"digest":"fake"}}', {}))
+    )
     seen = []
 
     def fake(args, env, stage, *rest, **kwargs):
@@ -143,3 +150,10 @@ def test_no_child_output(monkeypatch):
     with pytest.raises(Failure) as err:
         lab.call(["example"], {}, "probe")
     assert "synthetic-private" not in str(err.value)
+
+
+def test_import_identity():
+    config = "sha256:" + "3" * 64
+    lab.check_import(config, dict(id=config))
+    with pytest.raises(Failure):
+        lab.check_import(config, dict(id="sha256:" + "4" * 64))

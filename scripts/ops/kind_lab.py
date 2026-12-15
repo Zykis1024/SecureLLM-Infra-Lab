@@ -376,9 +376,22 @@ def exercise(name, path, env, image, report):
     report.update(checks=observations)
 
 
+def check_import(expected, status):
+    require(
+        re.fullmatch(r"sha256:[a-f0-9]{64}", expected) and status["id"] == expected,
+        "Imported configuration differs",
+    )
+
+
 def live(ctx, env, report, path, name):
+    from .transport import frozen
+
     row = release.resolve(ctx)["images"]["native"]
     image = row["versioned_reference"]
+    # Docker Desktop may identify an OCI index. CRI reports the selected config digest.
+    with frozen(row["image_id"], "linux/arm64") as (manifest, _):
+        config_id = json.loads(manifest)["config"]["digest"]
+    report["config_id"] = config_id
     report.update(
         commit=row["source_commit"],
         tree=row["source_tree"],
@@ -434,7 +447,8 @@ def live(ctx, env, report, path, name):
         inspect = json.loads(
             docker("exec", name + "-control-plane", "crictl", "inspecti", image)
         )
-        require(inspect["status"]["id"] == row["image_id"], "Imported image differs")
+        check_import(config_id, inspect["status"])
+        report["imported_id"] = inspect["status"]["id"]
         exercise(name, path, env, image, report)
     finally:
         try:

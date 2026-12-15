@@ -21,7 +21,7 @@
   "tests/test_image_targets.py": 30,
   "tests/test_input_guard.py": 11,
   "tests/test_native_docker.py": 17,
-  "tests/test_kind_lab.py": 20,
+  "tests/test_kind_lab.py": 21,
   "tests/test_operations.py": 67,
   "tests/test_output_guard.py": 16,
   "tests/test_platform.py": 37,
