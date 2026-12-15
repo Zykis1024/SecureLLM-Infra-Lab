@@ -225,7 +225,9 @@ class Local:
             "packages",
         )
         if self.target == "native":
-            require(not {"httpx", "nemoguardrails"}.intersection(packages), "native isolation")
+            require(
+                "httpx" in packages and "nemoguardrails" not in packages, "native isolation"
+            )
         else:
             require(packages["nemoguardrails"] == "0.25.0", "SDK")
         if batch:

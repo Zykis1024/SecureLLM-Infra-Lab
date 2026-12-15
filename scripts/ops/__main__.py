@@ -82,6 +82,14 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name == "deepseek-live":
+        from . import deepseek_local
+
+        return deepseek_local.run()
+    if name == "deepseek-verify":
+        from . import deepseek_lab
+
+        return deepseek_lab.run()
     if name in tasks.OBS:
         from . import observability
 
@@ -219,6 +227,17 @@ def run(op, as_json=False):
         phase = "5.3"
     if op in tasks.PLATFORM_LAB or op == "test-kube-platform":
         phase = "5.7"
+    if op in tasks.DEEPSEEK or op == "test-deepseek":
+        phase = "7"
+    if op in {"deepseek-key", "deepseek-serve"}:
+        from . import deepseek_local
+
+        require(not as_json, "Use a private terminal")
+        if op == "deepseek-serve":
+            deepseek_local.serve()
+        else:
+            deepseek_local.install()
+        return 0
     if op in tasks.OBS or op == "test-observability":
         phase = "6"
     data = dict(
@@ -237,7 +256,8 @@ def run(op, as_json=False):
         )
     exclusive = (
         op
-        in tasks.OBS
+        in tasks.DEEPSEEK
+        | tasks.OBS
         | tasks.PLATFORM_LAB
         | tasks.WORKLOADS
         | tasks.KUBE

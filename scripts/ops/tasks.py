@@ -149,8 +149,11 @@ PLATFORM_LAB = {"kube-platform-prepare", "kube-platform-verify"}
 COMMANDS["test-kube-platform"] = [PY, *TEST, "tests/test_kube_platform.py"]
 OBS = set("obs-prepare obs-up obs-status obs-bench obs-verify obs-down".split())
 COMMANDS["test-observability"] = [PY, *TEST, "tests/test_observability.py"]
+DEEPSEEK = {"deepseek-serve", "deepseek-live", "deepseek-key", "deepseek-verify"}
+COMMANDS["test-deepseek"] = [PY, *TEST, "tests/test_deepseek.py"]
 PUBLIC = (
-    OBS
+    DEEPSEEK
+    | OBS
     | PLATFORM_LAB
     | {"kube-reliability"}
     | WORKLOADS

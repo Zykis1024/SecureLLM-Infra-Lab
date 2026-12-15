@@ -332,7 +332,7 @@ def contents(build, data):
             if build.target == "native"
             else installed.get("nemoguardrails") == "0.25.0"
         )
-        and (build.target != "evaluation" or "httpx" in installed),
+        and "httpx" in installed,
         "Wrong dependency profile",
     )
     return dict(
