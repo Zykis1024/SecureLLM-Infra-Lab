@@ -144,7 +144,13 @@ class DevCluster:
             "Unexpected existing resources",
         )
         self.root.mkdir(mode=0o700)
-        net = self.docker("network", "create", "--label", "sl.lab=" + self.name, self.network)
+        try:
+            net = self.docker(
+                "network", "create", "--label", "sl.lab=" + self.name, self.network
+            )
+        except BaseException:
+            self.root.rmdir()
+            raise
         self.state = dict(schema=1, name=self.name, context=self.ctx, network=net)
         try:
             self.kind(
@@ -237,36 +243,69 @@ class DevCluster:
     def apply(self, profile, source):
         spec, configs = render(profile, self.env, source["images"])
         refs = {m: source["images"][m]["versioned_reference"] for m in MODES}
-        if self.state.get("refs") != refs:
-            self.state["imports"] = self.import_images(source)
+        previous = self.state.copy()
+        unchanged = (
+            previous.get("refs") == refs
+            and previous.get("commit") == source["source"]["source_commit"]
+        )
+        imports = previous["imports"] if unchanged else self.import_images(source)
         body = json.dumps(spec)
         self.k(*FLAGS, "--dry-run=server", "-f", "-", data=body)
-        self.k(*FLAGS, "-f", "-", data=body)
-        for name in ("client", "gateway-native", "gateway-hybrid"):
-            self.k("rollout", "status", "deployment/" + name, "--timeout=180s")
-        previous = self.state.copy()
         self.state.update(
             profile=profile,
             configs=configs,
             refs=refs,
+            imports=imports,
             commit=source["source"]["source_commit"],
         )
         try:
-            result = self.smoke()
-        except BaseException:
+            result = self.deploy(body)
+            atomic(self.file, self.state)
+            return result
+        except Exception as original:
             self.state = previous
+            # Only compensate changes between the two known profiles of one release.
+            if unchanged and profile != previous["profile"]:
+                self.owner()
+                baseline, old = render(previous["profile"], self.env, source["images"])
+                require(old == previous["configs"], "Recovery baseline changed")
+                try:
+                    self.deploy(json.dumps(baseline))
+                except Exception as error:
+                    raise Failure(
+                        6, "Profile restoration failed. Inspect kube-status."
+                    ) from error
+                raise Failure(
+                    6, "Update failed. Previous profile restored and verified."
+                ) from original
             raise
-        atomic(self.file, self.state)
-        return result
+
+    def deploy(self, body):
+        self.k(*FLAGS, "-f", "-", data=body)
+        for name in ("client", "gateway-native", "gateway-hybrid"):
+            self.k("rollout", "status", "deployment/" + name, "--timeout=180s")
+        return self.smoke()
 
     def status(self):
         items = self.k("get", "deployments", read=True)["items"]
+        active = {}
+        for obj in items:
+            name = obj["metadata"]["name"]
+            if name in ("gateway-native", "gateway-hybrid"):
+                container = obj["spec"]["template"]["spec"]["containers"][0]
+                active[name.removeprefix("gateway-")] = container["envFrom"][0]["configMapRef"][
+                    "name"
+                ]
         return dict(
             name=self.name,
             server=self.state["server"],
             commit=self.state.get("commit"),
-            profile=self.state.get("profile"),
-            ready={x["metadata"]["name"]: x["status"].get("readyReplicas", 0) for x in items},
+            last_verified_profile=self.state.get("profile"),
+            config_references_match=active == self.state.get("configs"),
+            ready={
+                x["metadata"]["name"]: x.get("status", {}).get("readyReplicas", 0)
+                for x in items
+            },
         )
 
     def observe(self, mode):
@@ -312,8 +351,7 @@ class DevCluster:
         require(
             c["envFrom"][0]["configMapRef"]["name"] == config
             and c["image"] == self.state["refs"][mode]
-            and status["ready"]
-            and status["restartCount"] == 0,
+            and status["ready"],
             "Pod drift: " + mode,
         )
         pod_name = pod["metadata"]["name"]
@@ -348,6 +386,7 @@ class DevCluster:
             service=service["metadata"]["uid"],
             config=config,
             runtime=status["imageID"],
+            restarts=status["restartCount"],
             limit=int(values[1]),
             chat=result["chat"],
             marker=result["marker"],

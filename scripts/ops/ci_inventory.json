@@ -30,5 +30,5 @@
   "tests/test_rate_limiter.py": 12,
   "tests/test_runtime_hardening.py": 76,
   "tests/test_security_pipeline.py": 14,
-  "tests/test_workloads.py": 39
+  "tests/test_workloads.py": 44
 }

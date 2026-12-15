@@ -189,3 +189,48 @@ def test_cleanup_on_workload_failure():
     with pytest.raises(Failure):
         ops.rehearse(lab, dict(source=dict(source_commit="a", source_tree="b")))
     assert lab.removed
+
+
+@pytest.mark.parametrize("fault", ["rollout", "restore", "preflight", "owner", "release"])
+def test_profile_recovery_boundaries(monkeypatch, fault):
+    cluster = object.__new__(ops.DevCluster)
+    refs = dict(native="n", hybrid="h")
+    cluster.state = dict(refs=refs, commit="current", profile="dev", imports={}, configs="dev")
+    cluster.env = {}
+    source = dict(
+        images={k: dict(versioned_reference=v) for k, v in refs.items()},
+        source=dict(source_commit="changed" if fault == "release" else "current"),
+    )
+    applied = []
+
+    def deploy(body):
+        applied.append(json.loads(body))
+        if len(applied) == 1 or fault == "restore":
+            raise Failure(6, "rollout")
+
+    def owner():
+        if fault == "owner":
+            raise Failure(6, "owner")
+
+    def preflight(*args, **kwargs):
+        assert "--dry-run=server" in args
+        if fault == "preflight":
+            raise Failure(6, "preflight")
+
+    monkeypatch.setattr(ops, "render", lambda profile, *_: (profile, profile))
+    monkeypatch.setattr(cluster, "deploy", deploy)
+    monkeypatch.setattr(cluster, "owner", owner)
+    monkeypatch.setattr(cluster, "k", preflight)
+    monkeypatch.setattr(cluster, "import_images", lambda _: {})
+    match = dict(
+        rollout="restored and verified",
+        restore="restoration failed",
+        owner="owner",
+        preflight="preflight",
+        release="rollout",
+    )
+    with pytest.raises(Failure, match=match[fault]):
+        cluster.apply("tuned", source)
+    assert cluster.state["profile"] == "dev"
+    expected = {"owner": ["tuned"], "preflight": [], "release": ["tuned"]}
+    assert applied == expected.get(fault, ["tuned", "dev"])
