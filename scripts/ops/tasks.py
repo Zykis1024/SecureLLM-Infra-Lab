@@ -140,8 +140,13 @@ DELIVERY = set(
 COMMANDS["test-acceptance"] = [PY, *TEST, "tests/test_acceptance.py"]
 KUBE = {"kube-prepare", "kube-doctor", "kube-verify"}
 COMMANDS["test-kube"] = [PY, *TEST, "tests/test_kind_lab.py"]
+WORKLOADS = set(
+    "kube-render kube-up kube-tune kube-status kube-smoke kube-down kube-rehearse".split()
+)
+COMMANDS["test-workloads"] = [PY, *TEST, "tests/test_workloads.py"]
 PUBLIC = (
-    KUBE
+    WORKLOADS
+    | KUBE
     | {"ci-history", "ci-acceptance"}
     | DELIVERY
     | (
