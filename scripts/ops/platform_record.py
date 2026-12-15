@@ -181,7 +181,11 @@ def snapshot():
         "Checksum",
     )
     data = json.loads(raw)
-    return verify(data, data["commit"], data["tree"])
+    return verify(
+        data,
+        "41b009abcfb1657f2143e54776e5aced64ecb953",
+        "e4ed46ce7cd689fb99c7ad016ac864b95f01d591",
+    )
 
 
 if __name__ == "__main__":
