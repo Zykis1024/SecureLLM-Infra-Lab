@@ -30,10 +30,15 @@ override tasks += test-delivery version-check release-plan delivery-preflight de
 override tasks += test-acceptance ci-history ci-acceptance
 override tasks += kube-prepare kube-doctor kube-verify test-kube
 override tasks += kube-render kube-up kube-tune kube-status kube-smoke kube-down kube-rehearse test-workloads
+override tasks += kube-reliability test-reliability
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ Kubernetes reliability / 滚动更新与回滚
+kube-reliability: ## 独立集群验证双副本发布、回滚与持续流量
+test-reliability: ## 离线验证发布与流量测量契约
 
 #@ Kubernetes development / 双模式开发集群
 kube-render: ## 校验开发与调优配置及资源引用

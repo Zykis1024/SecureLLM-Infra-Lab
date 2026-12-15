@@ -85,3 +85,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 ## Kubernetes 工作负载
 
 修改部署清单或运行器时执行 `make test-workloads`，在支持的干净检出上按[操作手册](docs/kubernetes-workloads.md)运行独立演练。仅归档脱敏观测，保留本地状态目录的忽略规则。
+
+## 滚动更新与回滚
+
+修改实验时运行 `make test-reliability` 并按[手册](docs/kubernetes-reliability.md)复验。保留旧快照，区分远端离线契约测试与本地集群结果。

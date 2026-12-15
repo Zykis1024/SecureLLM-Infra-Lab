@@ -82,6 +82,10 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name == "kube-reliability":
+        from . import reliability
+
+        return reliability.run()
     if name in tasks.WORKLOADS:
         from . import workloads
 
@@ -203,6 +207,8 @@ def run(op, as_json=False):
         phase = "5.1"
     if op in tasks.WORKLOADS or op == "test-workloads":
         phase = "5.2"
+    if op in {"kube-reliability", "test-reliability"}:
+        phase = "5.3"
     data = dict(
         schema_version=1,
         phase=phase,
@@ -218,6 +224,7 @@ def run(op, as_json=False):
             working_tree_clean=not execute(["git", "status", "--porcelain"]),
         )
     exclusive = op in tasks.WORKLOADS | tasks.KUBE | tasks.SERVICES | tasks.CURRENT | {
+        "kube-reliability",
         "delivery-rehearsal",
         "rollback-rehearsal",
         "verify-current",

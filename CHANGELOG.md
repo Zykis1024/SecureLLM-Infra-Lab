@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 5.3 · 2026-12-15 · 未发布
+
+新增[滚动发布演练](docs/kubernetes-reliability.md)、双副本故障恢复、合成请求采样、离线证据校验和 65 项专项测试。
+
 ## Phase 5.2 · 2026-12-15 · 未发布
 
 新增[双网关开发环境](docs/kubernetes-workloads.md)、分层配置、同版本配置切换失败恢复、独立集群复验和 48 项工作负载专项测试。

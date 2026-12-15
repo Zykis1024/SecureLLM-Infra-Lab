@@ -43,3 +43,7 @@ Run `make test-kube` for offline checks. Follow the [local guide](../../docs/kub
 ## 本地开发集群
 
 [操作手册](../../docs/kubernetes-workloads.md)说明工作区归属与清理。workload_config 负责渲染和绑定，workloads 负责生命周期，workload_client 在客户端 Pod 内执行。工作负载入口只用于本地。
+
+## 滚动更新与回滚
+
+reliability 管理临时资源和版本切换，rollout_client 在客户端采样，reliability_record 独立复核时序和恢复范围。见[手册](../../docs/kubernetes-reliability.md)。

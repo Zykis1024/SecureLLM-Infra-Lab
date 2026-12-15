@@ -144,8 +144,10 @@ WORKLOADS = set(
     "kube-render kube-up kube-tune kube-status kube-smoke kube-down kube-rehearse".split()
 )
 COMMANDS["test-workloads"] = [PY, *TEST, "tests/test_workloads.py"]
+COMMANDS["test-reliability"] = [PY, *TEST, "tests/test_reliability.py"]
 PUBLIC = (
-    WORKLOADS
+    {"kube-reliability"}
+    | WORKLOADS
     | KUBE
     | {"ci-history", "ci-acceptance"}
     | DELIVERY

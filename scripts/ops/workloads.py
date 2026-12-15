@@ -438,15 +438,20 @@ def rehearse(cluster, source):
     return dict(**report, cleaned=True)
 
 
-def run(op):
-    require(not os.environ.get("CI"), "Local development operations only")
-    ctx, _ = environment.docker()
+def local_env(ctx):
     env = {
         k: v
         for k, v in os.environ.items()
         if not k.startswith(("KUBE", "KIND", "SECURELLM_", "PYTHON", "COMPOSE_", "DOCKER_"))
     }
     env["DOCKER_CONTEXT"] = ctx
+    return env
+
+
+def run(op):
+    require(not os.environ.get("CI"), "Local development operations only")
+    ctx, _ = environment.docker()
+    env = local_env(ctx)
     root = safe(ROOT)
     root.mkdir(parents=True, exist_ok=True)
     if op == "kube-down" and not (root / "dev").exists():
