@@ -28,7 +28,8 @@
   "tests/test_policy_config.py": 40,
   "tests/test_policy_integration.py": 9,
   "tests/test_rate_limiter.py": 12,
+  "tests/test_reliability.py": 65,
   "tests/test_runtime_hardening.py": 76,
   "tests/test_security_pipeline.py": 14,
-  "tests/test_workloads.py": 44
+  "tests/test_workloads.py": 48
 }

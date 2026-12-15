@@ -332,19 +332,36 @@ class Trial:
         self.k("delete", "pod", first["metadata"]["name"], "--wait=false")
         return dict(deleted=first["metadata"]["uid"], state=self.stable("A"))
 
+    def restore(self, version, target):
+        started = False
+
+        def rollback():
+            nonlocal started
+            started = True
+            return self.undo(target)
+
+        try:
+            return measure(self.cluster, version, rollback)
+        finally:
+            # An unavailable sampler must not prevent the recovery operation.
+            if not started:
+                rollback()
+
     def execute(self):
         initial = self.prepare()
         steps = {}
-        steps["upgrade"] = measure(self.cluster, "A", self.upgrade)
-        steps["undo"] = measure(self.cluster, "B", lambda: self.undo(initial["revision"]))
+        try:
+            steps["upgrade"] = measure(self.cluster, "A", self.upgrade)
+        finally:
+            if revision(self.deployment()) > initial["revision"]:
+                steps["undo"] = self.restore("B", initial["revision"])
+        require("undo" in steps, "Missing revision rollback")
         baseline = steps["undo"]["state"]
         try:
             steps["failed"] = measure(self.cluster, "A", self.bad_release)
         finally:
             if revision(self.deployment()) > baseline["revision"]:
-                steps["recover"] = measure(
-                    self.cluster, "A", lambda: self.undo(baseline["revision"])
-                )
+                steps["recover"] = self.restore("A", baseline["revision"])
         require("recover" in steps, "No automatic recovery")
         current = steps["recover"]["state"]
         steps["replace"] = measure(self.cluster, "A", lambda: self.replace(current))

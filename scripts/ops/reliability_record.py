@@ -32,6 +32,7 @@ def metrics(rows):
             and result in ("A", "B", "transport", "bad", "http"),
             "Invalid sample",
         )
+        require(t - end <= 1000, "Sampling stalled")
         end = finish
         if result in ("A", "B"):
             successes.append(finish)
@@ -150,7 +151,9 @@ def verify(data, commit, tree):
     require(runtimes["A"] != runtimes["B"], "Indistinguishable builds")
     control = data["control"]
     require(
-        control["before"] == control["after"]
+        set(control["before"])
+        == {"uid", "service", "config", "runtime", "chat", "marker", "restarts"}
+        and control["before"] == control["after"]
         and control["after"]["chat"] == 200
         and control["after"]["marker"] == 403
         and control["after"]["restarts"] == 0,
@@ -167,4 +170,12 @@ def snapshot():
         "Checksum",
     )
     data = json.loads(raw)
-    return verify(data, data["commit"], data["tree"])
+    return verify(
+        data,
+        "c1a9503e5d2c689a064f6f45e745cd2a4b3a790d",
+        "52163cc9e9b5ce968b14392c1549d7f6ed7d2837",
+    )
+
+
+if __name__ == "__main__":
+    print(json.dumps(snapshot(), indent=2))
