@@ -1,0 +1,19 @@
+# Strategic merge patch, applied only to the disposable Native Deployment.
+spec:
+  replicas: 2
+  minReadySeconds: 3
+  progressDeadlineSeconds: 20
+  revisionHistoryLimit: 4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    spec:
+      containers:
+        - name: gateway
+          lifecycle:
+            preStop:
+              exec:
+                command: ["python", "-c", "import time; time.sleep(4)"]
