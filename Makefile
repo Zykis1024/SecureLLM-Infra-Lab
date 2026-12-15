@@ -29,10 +29,21 @@ override tasks += test-ci-evidence ci-cache-plan ci-evidence-pack ci-evidence-ve
 override tasks += test-delivery version-check release-plan delivery-preflight delivery-rehearsal delivery-verify rollback-plan rollback-rehearsal
 override tasks += test-acceptance ci-history ci-acceptance
 override tasks += kube-prepare kube-doctor kube-verify test-kube
+override tasks += kube-render kube-up kube-tune kube-status kube-smoke kube-down kube-rehearse test-workloads
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ Kubernetes development / 双模式开发集群
+kube-render: ## 校验开发与调优配置及资源引用
+kube-up: ## 创建或更新本地双网关，应用开发配置
+kube-tune: ## 调整 Native 配置并验证两种模式
+kube-status: ## 查看项目集群和部署的就绪状态
+kube-smoke: ## 从独立 Pod 访问两条业务路径
+kube-down: ## 仅销毁本项目拥有的开发集群
+kube-rehearse: ## 在独立临时集群验收双模式、配置回退和恢复
+test-workloads: ## 运行部署与配置离线契约测试
 
 #@ Local Kubernetes / 本地 Kubernetes
 kube-prepare: ## 下载并校验项目内 kind 和固定 ARM64 节点镜像

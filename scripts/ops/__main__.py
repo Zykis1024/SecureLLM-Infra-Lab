@@ -82,6 +82,10 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name in tasks.WORKLOADS:
+        from . import workloads
+
+        return workloads.run(name)
     if name in tasks.KUBE:
         from . import kind_lab
 
@@ -197,6 +201,8 @@ def run(op, as_json=False):
         phase = "4.7"
     if op in tasks.KUBE or op == "test-kube":
         phase = "5.1"
+    if op in tasks.WORKLOADS or op == "test-workloads":
+        phase = "5.2"
     data = dict(
         schema_version=1,
         phase=phase,
@@ -211,7 +217,7 @@ def run(op, as_json=False):
             source_commit=execute(["git", "rev-parse", "HEAD"]),
             working_tree_clean=not execute(["git", "status", "--porcelain"]),
         )
-    exclusive = op in tasks.KUBE | tasks.SERVICES | tasks.CURRENT | {
+    exclusive = op in tasks.WORKLOADS | tasks.KUBE | tasks.SERVICES | tasks.CURRENT | {
         "delivery-rehearsal",
         "rollback-rehearsal",
         "verify-current",

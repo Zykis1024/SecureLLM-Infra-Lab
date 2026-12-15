@@ -13,15 +13,15 @@
   "tests/test_current_images.py": 24,
   "tests/test_delivery.py": 86,
   "tests/test_docker_tools.py": 17,
-  "tests/test_evidence.py": 72,
   "tests/test_evaluation.py": 38,
   "tests/test_evaluation_metrics.py": 3,
+  "tests/test_evidence.py": 72,
   "tests/test_guardrails.py": 46,
   "tests/test_image_ci.py": 68,
   "tests/test_image_targets.py": 30,
   "tests/test_input_guard.py": 11,
-  "tests/test_native_docker.py": 17,
   "tests/test_kind_lab.py": 24,
+  "tests/test_native_docker.py": 17,
   "tests/test_operations.py": 67,
   "tests/test_output_guard.py": 16,
   "tests/test_platform.py": 37,
@@ -29,5 +29,6 @@
   "tests/test_policy_integration.py": 9,
   "tests/test_rate_limiter.py": 12,
   "tests/test_runtime_hardening.py": 76,
-  "tests/test_security_pipeline.py": 14
+  "tests/test_security_pipeline.py": 14,
+  "tests/test_workloads.py": 39
 }

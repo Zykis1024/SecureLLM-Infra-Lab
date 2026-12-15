@@ -1,0 +1,37 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+nameSuffix: -hybrid
+labels:
+  - pairs:
+      mode: hybrid
+    includeSelectors: true
+    includeTemplates: true
+configMapGenerator:
+  - name: settings
+    behavior: merge
+    literals:
+      - SECURELLM_GUARDRAILS_MODE=hybrid
+generatorOptions:
+  immutable: true
+images:
+  - name: local.invalid/gateway
+    newName: local.invalid/hybrid
+patches:
+  - target:
+      kind: Deployment
+      name: gateway
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/env/0/valueFrom/secretKeyRef/name
+        value: lab-access-hybrid
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: 512Mi
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: 2Gi
+      - op: replace
+        path: /spec/template/spec/containers/0/startupProbe/failureThreshold
+        value: 60
