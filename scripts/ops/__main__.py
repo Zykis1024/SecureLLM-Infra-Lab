@@ -82,6 +82,14 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name in {"ci-acceptance", "ci-history"}:
+        from . import acceptance
+
+        if name == "ci-history":
+            return acceptance.history()
+        return acceptance.verify_pair(
+            Path(os.environ["CI_ZIP"]), Path(os.environ["DELIVERY_ZIP"]), os.environ
+        )
     if name in tasks.DELIVERY:
         from . import delivery
 
@@ -181,6 +189,8 @@ def run(op, as_json=False):
         phase = "4.4"
     if op in tasks.DELIVERY or op == "test-delivery":
         phase = "4.6"
+    if op in {"ci-history", "ci-acceptance", "test-acceptance"}:
+        phase = "4.7"
     data = dict(
         schema_version=1,
         phase=phase,
