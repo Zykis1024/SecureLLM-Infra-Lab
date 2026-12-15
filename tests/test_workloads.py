@@ -2,10 +2,12 @@
 
 import copy
 import json
+from unittest.mock import Mock
 
 import pytest
 import yaml
 
+from scripts.ops import workload_client as client
 from scripts.ops import workload_config as cfg
 from scripts.ops import workloads as ops
 from scripts.ops.core import Failure
@@ -234,3 +236,23 @@ def test_profile_recovery_boundaries(monkeypatch, fault):
     assert cluster.state["profile"] == "dev"
     expected = {"owner": ["tuned"], "preflight": [], "release": ["tuned"]}
     assert applied == expected.get(fault, ["tuned", "dev"])
+
+
+@pytest.mark.parametrize("stage", ["connect", "exhausted", "send", "receive"])
+def test_chat_never_replays(monkeypatch, stage):
+    connection = Mock()
+    connection.getresponse.return_value.status = 200
+    connection.getresponse.return_value.read.return_value = b"{}"
+    monkeypatch.setattr(client.http.client, "HTTPConnection", Mock(return_value=connection))
+    monkeypatch.setattr(client.time, "sleep", lambda _: None)
+    if stage == "connect":
+        connection.connect.side_effect = [TimeoutError(), None]
+        assert client.post("service", "{}", {}) == (200, {}, 2)
+    else:
+        method = {"exhausted": "connect", "send": "request", "receive": "getresponse"}[stage]
+        getattr(connection, method).side_effect = TimeoutError()
+        with pytest.raises(TimeoutError):
+            client.post("service", "{}", {})
+    assert connection.request.call_count == int(stage != "exhausted")
+    assert connection.connect.call_count == {"connect": 2, "exhausted": 6}.get(stage, 1)
+    assert connection.close.call_count == connection.connect.call_count

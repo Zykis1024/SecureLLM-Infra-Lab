@@ -378,7 +378,9 @@ class DevCluster:
         require(
             result["chat"] == 200
             and result["marker"] == (403 if mode == "hybrid" else 200)
-            and 1 <= result["health_attempts"] <= 6,
+            and 1 <= result["health_attempts"] <= 6
+            and len(result["connects"]) == 2
+            and all(1 <= n <= 6 for n in result["connects"]),
             "Client contract",
         )
         return dict(
@@ -391,6 +393,7 @@ class DevCluster:
             chat=result["chat"],
             marker=result["marker"],
             attempts=result["health_attempts"],
+            connects=result["connects"],
         )
 
     def smoke(self):
