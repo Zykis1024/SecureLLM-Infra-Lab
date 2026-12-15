@@ -47,3 +47,7 @@ Run `make test-kube` for offline checks. Follow the [local guide](../../docs/kub
 ## 滚动更新与回滚
 
 reliability 管理临时资源和版本切换，rollout_client 在客户端采样，reliability_record 独立复核时序和恢复范围。见[手册](../../docs/kubernetes-reliability.md)。
+
+## Kubernetes 综合验收
+
+kube_platform 管理一次集群生命周期，cluster_addons 准备固定组件，platform_network 核对准入和路由，autoscale 观察伸缩，platform_record 离线复核。参见[操作手册](../../docs/kubernetes-platform.md)。

@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 5.4–5.7 · 2026-12-15 · 未发布
+
+整合资源准入、指标与自动伸缩、集群内 Ingress、网络策略和 Helm 发布。新增[单集群综合演练](docs/kubernetes-platform.md)、76 项离线测试和可复算的原始观测。
+
 ## Phase 5.3 · 2026-12-15 · 未发布
 
 新增[滚动发布演练](docs/kubernetes-reliability.md)、双副本故障恢复、合成请求采样、离线证据校验和 65 项专项测试。
