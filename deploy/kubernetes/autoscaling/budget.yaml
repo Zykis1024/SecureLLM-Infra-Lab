@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: gateway-container
+  namespace: sl-dev
+spec:
+  limits:
+    - type: Container
+      min: {cpu: 10m, memory: 32Mi}
+      max: {cpu: "1", memory: 2Gi}
+      defaultRequest: {cpu: 100m, memory: 128Mi}
+      default: {cpu: 500m, memory: 512Mi}
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: gateway-budget
+  namespace: sl-dev
+spec:
+  hard:
+    pods: "6"
+    requests.cpu: 600m
+    requests.memory: 1280Mi
+    limits.cpu: "6"
+    limits.memory: 7Gi

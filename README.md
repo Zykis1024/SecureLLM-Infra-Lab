@@ -1,6 +1,12 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 5.3
+**大模型安全网关与云原生工程实验室** · Phase 5.7
+
+## Kubernetes 综合验收
+
+已准备好环境时运行 `make kube-platform-verify`。一次建群完成资源配额、内部路由、Helm 发布、CPU 扩缩容和滚动恢复，再卸载并回收本轮资源。Docker Desktop 全程保持运行。首次执行按[准备与验收手册](docs/kubernetes-platform.md)配置。离线测试使用 `make test-kube-platform`。
+
+[Helm Chart](deploy/helm/securellm/) · [实测报告](docs/phase-5.7-report.md) · [复算快照](experiments/phase-5.7/) · [120 问](docs/learning-phase-5.7.md) · [面试资料](docs/interview-kubernetes-platform.md)
 
 ## Kubernetes 滚动更新与可靠性
 

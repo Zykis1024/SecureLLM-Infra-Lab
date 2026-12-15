@@ -31,10 +31,16 @@ override tasks += test-acceptance ci-history ci-acceptance
 override tasks += kube-prepare kube-doctor kube-verify test-kube
 override tasks += kube-render kube-up kube-tune kube-status kube-smoke kube-down kube-rehearse test-workloads
 override tasks += kube-reliability test-reliability
+override tasks += kube-platform-prepare kube-platform-verify test-kube-platform
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ Kubernetes integration / 资源管理、路由与应用交付
+kube-platform-prepare: ## 准备固定版本的 Helm 与集群组件
+kube-platform-verify: ## 一次建群验收配额、HPA、路由、Helm 与恢复
+test-kube-platform: ## 离线检查集群交付与扩缩容契约
 
 #@ Kubernetes reliability / 滚动更新与回滚
 kube-reliability: ## 独立集群验证双副本发布、回滚与持续流量

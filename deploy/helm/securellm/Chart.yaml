@@ -1,0 +1,6 @@
+apiVersion: v2
+name: securellm
+description: Dual local mock gateways with controlled ingress and optional CPU scaling
+version: 0.1.0
+appVersion: "0.1.0"
+type: application

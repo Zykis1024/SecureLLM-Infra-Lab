@@ -89,3 +89,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 ## 滚动更新与回滚
 
 修改实验时运行 `make test-reliability` 并按[手册](docs/kubernetes-reliability.md)复验。保留旧快照，区分远端离线契约测试与本地集群结果。
+
+## Kubernetes 综合验收
+
+涉及 Chart、路由、资源和伸缩时运行 `make test-kube-platform`，按[手册](docs/kubernetes-platform.md)在干净检出执行联合验收。不要提交本机工具、集群访问配置或测试身份。

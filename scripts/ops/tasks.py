@@ -145,8 +145,11 @@ WORKLOADS = set(
 )
 COMMANDS["test-workloads"] = [PY, *TEST, "tests/test_workloads.py"]
 COMMANDS["test-reliability"] = [PY, *TEST, "tests/test_reliability.py"]
+PLATFORM_LAB = {"kube-platform-prepare", "kube-platform-verify"}
+COMMANDS["test-kube-platform"] = [PY, *TEST, "tests/test_kube_platform.py"]
 PUBLIC = (
-    {"kube-reliability"}
+    PLATFORM_LAB
+    | {"kube-reliability"}
     | WORKLOADS
     | KUBE
     | {"ci-history", "ci-acceptance"}

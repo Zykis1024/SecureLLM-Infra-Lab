@@ -368,3 +368,7 @@ Protocol 描述“实现应提供哪些方法”。Adapter 将第三方接口转
 ## Phase 5.3
 
 [发布与恢复 120 问](learning-phase-5.3.md) · [面试与简历](interview-kubernetes-reliability.md)
+
+## Phase 5.4–5.7
+
+[联合复盘 120 问](learning-phase-5.7.md) · [面试与简历](interview-kubernetes-platform.md)

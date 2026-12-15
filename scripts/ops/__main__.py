@@ -82,6 +82,10 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name in tasks.PLATFORM_LAB:
+        from . import kube_platform
+
+        return kube_platform.run(name)
     if name == "kube-reliability":
         from . import reliability
 
@@ -209,6 +213,8 @@ def run(op, as_json=False):
         phase = "5.2"
     if op in {"kube-reliability", "test-reliability"}:
         phase = "5.3"
+    if op in tasks.PLATFORM_LAB or op == "test-kube-platform":
+        phase = "5.7"
     data = dict(
         schema_version=1,
         phase=phase,
@@ -223,19 +229,29 @@ def run(op, as_json=False):
             source_commit=execute(["git", "rev-parse", "HEAD"]),
             working_tree_clean=not execute(["git", "status", "--porcelain"]),
         )
-    exclusive = op in tasks.WORKLOADS | tasks.KUBE | tasks.SERVICES | tasks.CURRENT | {
-        "kube-reliability",
-        "delivery-rehearsal",
-        "rollback-rehearsal",
-        "verify-current",
-        "verify-final",
-        "verify-reproducibility",
-    } or op in (
-        "clean",
-        "setup",
-        "setup-nemo",
-        "setup-all",
-        "format",
+    exclusive = (
+        op
+        in tasks.PLATFORM_LAB
+        | tasks.WORKLOADS
+        | tasks.KUBE
+        | tasks.SERVICES
+        | tasks.CURRENT
+        | {
+            "kube-reliability",
+            "delivery-rehearsal",
+            "rollback-rehearsal",
+            "verify-current",
+            "verify-final",
+            "verify-reproducibility",
+        }
+        or op
+        in (
+            "clean",
+            "setup",
+            "setup-nemo",
+            "setup-all",
+            "format",
+        )
     )
     with lock() if exclusive else nullcontext():
         for name in tasks.PLANS.get(op, [op]):

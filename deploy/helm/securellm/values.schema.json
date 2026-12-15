@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "properties": {
+    "gateways": {
+      "type": "object",
+      "properties": {
+        "native": {
+          "type": "object",
+          "properties": {
+            "image": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9./:_@-]+$"
+            },
+            "requestsPerMinute": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "secret": {
+              "enum": [
+                "lab-access-native"
+              ]
+            }
+          },
+          "required": [
+            "image",
+            "requestsPerMinute",
+            "secret"
+          ],
+          "additionalProperties": false
+        },
+        "hybrid": {
+          "type": "object",
+          "properties": {
+            "image": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9./:_@-]+$"
+            },
+            "requestsPerMinute": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "secret": {
+              "enum": [
+                "lab-access-hybrid"
+              ]
+            }
+          },
+          "required": [
+            "image",
+            "requestsPerMinute",
+            "secret"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "native",
+        "hybrid"
+      ],
+      "additionalProperties": false
+    },
+    "autoscaling": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "maxReplicas": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 3
+        },
+        "targetCPU": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 90
+        }
+      },
+      "required": [
+        "enabled",
+        "maxReplicas",
+        "targetCPU"
+      ],
+      "additionalProperties": false
+    },
+    "ingress": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "class": {
+          "enum": [
+            "sl-local"
+          ]
+        }
+      },
+      "required": [
+        "enabled",
+        "class"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "gateways",
+    "autoscaling",
+    "ingress"
+  ],
+  "additionalProperties": false
+}

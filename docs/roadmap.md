@@ -27,7 +27,11 @@
 |4.7|[综合验收](phase-4.7-report.md)|[PR #22](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/22) · 最终状态见 Checks|工具 8a11fab → 129ec40|
 |5.1|[本地集群兼容性](phase-5.1-report.md)|[PR #23](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/23) 三轮独立 kind 实验|5508abf → da7d926|
 |5.2|[工作负载部署与分层配置](phase-5.2-report.md)|[PR #24](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/24) 双网关与配置恢复|5efe444 → 0c57e7a|
-|5.3|[更新、回滚与可靠性](phase-5.3-report.md)|双副本、故障发布恢复与采样|实测 c1a9503、1c4b059|
+|5.3|[更新、回滚与可靠性](phase-5.3-report.md)|[PR #25](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/25) 双副本与回退|8bb0132 → 1fc6910|
+|5.4|[资源管理与伸缩](kubernetes-platform.md)|配额、资源指标和真实 CPU HPA|实测 41b009a|
+|5.5|[网络与服务治理](kubernetes-platform.md)|内部 Ingress、模式路由、直连限制|实测 41b009a|
+|5.6|[Helm 封装](../deploy/helm/securellm/)|安装、升级、回滚、卸载|实测 41b009a|
+|5.7|[Kubernetes 综合验收](phase-5.7-report.md)|单集群连续验收与回收|实测 41b009a|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
@@ -36,7 +40,6 @@
 
 |阶段|工作|验收方向|
 |---|---|---|
-|5.4 起|Kubernetes 部署工程|运行观测与资源治理|
 |6|可观测性与性能评测|基于实测负载的指标与报告|
 |7|本地真实模型推理|许可、资源、后端比较|
 |8|项目发布与成果整理|双语资料、复现、隐私、许可证和公开授权|
