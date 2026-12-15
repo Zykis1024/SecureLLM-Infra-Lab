@@ -1,0 +1,17 @@
+# One release per dedicated namespace. Substitute local immutable image references.
+gateways:
+  native:
+    image: local.invalid/native:unbound
+    requestsPerMinute: 60
+    secret: lab-access-native
+  hybrid:
+    image: local.invalid/hybrid:unbound
+    requestsPerMinute: 60
+    secret: lab-access-hybrid
+autoscaling:
+  enabled: false
+  maxReplicas: 3
+  targetCPU: 30
+ingress:
+  enabled: true
+  class: sl-local
