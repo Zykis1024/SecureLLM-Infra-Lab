@@ -1,6 +1,12 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 4.7
+**大模型安全网关与云原生工程实验室** · Phase 5.1
+
+## 本地 Kubernetes 验证
+
+Apple Silicon 上启动 Docker Desktop，准备 Python 3.12、uv 和 kubectl。在干净检出里运行 `make setup-all test-kube`，随后运行 `make kube-prepare kube-doctor build-current kube-verify`。流程用单节点 kind 验证 Native 网关，经过真实 Service 请求、受控 Pod 替换、滚动更新和回滚后自动回收。没有常驻集群。
+
+[操作手册与架构图](docs/kubernetes-local.md) · [实测记录](docs/phase-5.1-report.md) · [120 问](docs/learning-phase-5.1.md) · [面试复盘](docs/interview-kubernetes.md)
 
 ## CI/CD 综合验收
 
@@ -33,7 +39,8 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |已验证环境|Docker Desktop 4.102.0、Engine 29.10.1、Compose 5.8.1、Buildx 0.39.0、BuildKit 0.35.1|M5 上 Linux ARM64 两轮各 14 项，Compose 五服务按需编排|
 |已验证应用|Native 与 Hybrid 网关镜像、独立 Evaluation、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
 |已验证运维|双环境、当前与历史镜像分离、双轮复建、五服务验收|本机共享引擎和缓存|
-|计划中|交付流水线、Kubernetes、监控、真实推理|见路线图|
+|本地已验证|单节点 kind、Native 部署与恢复|仅临时集群、同镜像模板切换|
+|计划中|长期集群部署、监控、真实推理|见路线图|
 
 ## Docker 容器集成 · Phase 4.4
 
