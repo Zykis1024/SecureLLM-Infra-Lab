@@ -352,3 +352,7 @@ Protocol 描述“实现应提供哪些方法”。Adapter 将第三方接口转
 ## Phase 4.2
 
 [持续集成 120 问](learning-phase-4.2.md) · [门禁契约](python-quality-gates.md) · [面试复盘](interview-python-ci.md) · [验收证据](phase-4.2-report.md)
+
+## Phase 4.7
+
+[综合验收 120 问](learning-phase-4.7.md) · [面试复盘](interview-ci-acceptance.md) · [实测](phase-4.7-report.md)

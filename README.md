@@ -1,6 +1,12 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 4.6
+**大模型安全网关与云原生工程实验室** · Phase 4.7
+
+## CI/CD 综合验收
+
+用 Python 3.12 执行 `make ci-history test-acceptance` 复核历史资料和联合验收逻辑，首次使用先运行 `make setup-all`。使用 `python3.12 -I -B experiments/phase-4.7/verify.py` 独立复算本轮归档。每次 CI 在两份制品分别验收后，按三个镜像目标核对源码、依赖和应用内容。外部发布保持关闭。
+
+[复验手册与流程图](docs/ci-cd-acceptance.md) · [实测记录](docs/phase-4.7-report.md) · [120 问](docs/learning-phase-4.7.md) · [面试与简历](docs/interview-ci-acceptance.md)
 
 ## 隔离交付与回滚
 

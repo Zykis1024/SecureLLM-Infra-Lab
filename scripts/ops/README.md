@@ -31,3 +31,7 @@ Run make setup-all, make test-container-ci, make ci-container-preflight and make
 ## 4.6 隔离交付
 
 versions 负责只读投影。delivery_policy 限定本轮许可，upstream 校验明确提供的主线快照。registry 与 transport 只接触本轮回环实例。delivery 负责准备、切换和恢复。delivery_record 仅用标准库验证内容。见[命令矩阵](../../docs/makefile-platform-support.md)和[回退](../../docs/rollback-runbook.md)。入口报告 code 0 成功，2 参数问题，3 环境缺失，4 契约拒绝，6 子命令或校验异常，124 超时。外层 make 可统一返回 2，排查时先读首个失败步骤。
+
+## 4.7 Joint acceptance
+
+Run `make ci-history test-acceptance` from the root. For the original pair of ZIP files provide CI_ZIP, DELIVERY_ZIP, MANIFEST, ARCHIVE, DELIVERY_SHA256 and DELIVERY_ARCHIVE to `make ci-acceptance`. Check the reported source against the trusted run. See the [runbook](../../docs/ci-cd-acceptance.md).

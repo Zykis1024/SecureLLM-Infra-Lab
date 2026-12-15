@@ -1,0 +1,12 @@
+{
+  "control": 0,
+  "MANIFEST": 2,
+  "ARCHIVE": 2,
+  "DELIVERY_ARCHIVE": 2,
+  "DELIVERY_SHA256": 2,
+  "truncated": 2,
+  "native": 2,
+  "hybrid": 2,
+  "evaluation": 2,
+  "previous_run": 2
+}

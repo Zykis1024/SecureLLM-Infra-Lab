@@ -73,3 +73,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 ## 版本改动与交付检查
 
 提交前运行 `make version-check test-delivery ci-fast`。干净检出按[版本规则](docs/version-management.md)预览修改。保持原有工作流、测试收集和 4.5 报告兼容。下载验收须逐一核对两个制品及来源。合并代码不授予发布许可。不得把回环实例改成任意注册表或提交下载原件。
+
+## CI/CD 验收
+
+更改构建输入、交付证据或验收工作流时运行 `make ci-history test-acceptance ci-full`。变更测试清单时保留旧用例，审查逐文件计数。PR 和 main 分别检查运行与制品，详见[复验手册](docs/ci-cd-acceptance.md)。
