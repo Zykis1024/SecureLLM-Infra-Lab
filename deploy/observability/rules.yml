@@ -1,0 +1,18 @@
+groups:
+  - name: gateway
+    rules:
+      - alert: GatewayUnavailable
+        expr: up{job="gateway"} == 0
+        for: 10s
+        labels: {severity: critical}
+        annotations: {summary: "Check gateway readiness and scrape connectivity."}
+      - alert: GatewayServerErrors
+        expr: sum by (mode) (increase(securellm_requests_total{result="5xx"}[1m])) > 0
+        for: 6s
+        labels: {severity: warning}
+        annotations: {summary: "Review upstream errors and timeouts."}
+      - alert: PolicyBurst
+        expr: sum by (mode) (increase(securellm_policy_hits_total{action="BLOCK"}[20s])) >= 3
+        for: 2s
+        labels: {severity: info}
+        annotations: {summary: "Inspect aggregate policy decisions by stage."}

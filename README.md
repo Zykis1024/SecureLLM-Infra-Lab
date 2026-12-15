@@ -1,6 +1,12 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 5.7
+**大模型安全网关与云原生工程实验室** · Phase 6
+
+## 可观测性与性能工程
+
+在准备好的 Apple Silicon Docker Desktop 环境中，从干净提交运行 `make obs-up obs-bench`，打开 [Grafana 双网关看板](http://127.0.0.1:3000/d/securellm)。运行 `make obs-down` 回收。独立验收用 `make obs-verify`。仅需复算时运行 `make test-observability`。
+
+[监控与压测手册](docs/observability.md) · [实验报告](docs/phase-6-report.md) · [原始样本](experiments/phase-6/preview.json) · [120 问](docs/learning-phase-6.md) · [面试资料](docs/interview-observability.md)
 
 ## Kubernetes 综合验收
 

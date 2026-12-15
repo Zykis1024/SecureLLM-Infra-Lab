@@ -23,8 +23,25 @@ def project():
     return p
 
 
+@pytest.mark.parametrize("target", sorted(cfg.HISTORY))
+def test_pinned_input_manifest(target):
+    row = cfg.HISTORY[target]
+    assert cfg.sha(cfg.encoded(row["input_sha256"])) == row["inputs_digest"]
+    assert row["build"]["input_sha256"] == row["inputs_digest"]
+
+
+def test_runtime_rejects_changed_source(monkeypatch):
+    def altered(target):
+        return {**cfg.HISTORY[target]["input_sha256"], "app/main.py": "0" * 64}
+
+    monkeypatch.setattr(cfg, "inputs", altered)
+    with pytest.raises(RuntimeError, match="build inputs"):
+        cfg.source()
+
+
 def test_declared_profiles_and_source():
-    services = cfg.source()["services"]
+    # Inspect declarations independently of the historical gateway revision.
+    services = cfg.source(check_inputs=False)["services"]
     assert {n: v["profiles"][0] for n, v in services.items()} == cfg.PROFILES
     assert services[cfg.WRITER]["image"] == services[cfg.CLIENT]["image"]
 
@@ -65,7 +82,7 @@ def test_declared_profiles_and_source():
     ],
 )
 def test_service_drift(key, value):
-    item = cfg.source()["services"]["gateway-native"]
+    item = cfg.source(check_inputs=False)["services"]["gateway-native"]
     with pytest.raises(RuntimeError):
         cfg.check_service("gateway-native", {**item, key: value}, False)
 
@@ -85,7 +102,7 @@ def test_service_drift(key, value):
     ],
 )
 def test_job_drift(service, key, bad):
-    item = cfg.source()["services"][service]
+    item = cfg.source(check_inputs=False)["services"][service]
     with pytest.raises(RuntimeError):
         cfg.check_service(service, {**item, key: bad}, False)
 
@@ -273,7 +290,7 @@ def test_client_privacy():
 
 
 def test_config_projection_does_not_preserve_credentials(project):
-    base = cfg.source()
+    base = cfg.source(check_inputs=False)
     entry = base["services"]["gateway-native"]
     entry["environment"][cfg.REGISTRY] = "hidden-value"
     entry["mem_limit"] = "1073741824"

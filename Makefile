@@ -32,10 +32,20 @@ override tasks += kube-prepare kube-doctor kube-verify test-kube
 override tasks += kube-render kube-up kube-tune kube-status kube-smoke kube-down kube-rehearse test-workloads
 override tasks += kube-reliability test-reliability
 override tasks += kube-platform-prepare kube-platform-verify test-kube-platform
+override tasks += obs-prepare obs-up obs-status obs-bench obs-verify obs-down test-observability
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ Observability / 可观测性与性能
+obs-prepare: ## 准备固定摘要的监控组件
+obs-up: ## 创建或检查独立双网关监控环境
+obs-status: ## 核对采集目标、数据源与面板
+obs-bench: ## 执行限量并发实验并保存逐请求观测
+obs-verify: ## 独立构建、测量、验收并回收临时环境
+obs-down: ## 回收当前工作区的监控环境
+test-observability: ## 离线验证指标、告警与性能证据
 
 #@ Kubernetes integration / 资源管理、路由与应用交付
 kube-platform-prepare: ## 准备固定版本的 Helm 与集群组件

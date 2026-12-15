@@ -15,6 +15,7 @@ from app.access.config import AccessConfig, load_access
 from app.access.rate_limiter import RateLimiter, SlidingWindow
 from app.adapters import MockModel, ModelAdapter, complete_with_timeout
 from app.observability.audit import RequestAudit, Sink, stdout_line
+from app.observability.metrics import Metrics
 from app.observability.request_context import CHAT, ChatContext
 from app.schemas import ChatRequest, ChatResponse, Choice, ErrorDetail, ErrorResponse, Reply
 from app.security.nemo import MARKERS, EngineError
@@ -54,6 +55,7 @@ def create_app(
     access: AccessConfig | None = None,
     limiter: RateLimiter | None = None,
     rail: Rail | None = None,
+    metrics_enabled: bool = False,
     nemo_path: Path = MARKERS,
 ) -> FastAPI:
     policy = load_security_policy(policy_path)
@@ -61,8 +63,12 @@ def create_app(
     backend = MockModel() if adapter is None else adapter
     pipeline = Pipeline(policy, rail=rail, path=nemo_path)
     api = FastAPI(title="SecureLLM-Infra-Lab", version="0.1.0", lifespan=pipeline.lifespan)
+    metrics = Metrics() if metrics_enabled else None
+    if metrics is not None:
+        api.add_api_route("/metrics", metrics.scrape, methods=["GET"], include_in_schema=False)
     api.add_middleware(
         ChatContext,
+        metrics=metrics,
         version=policy.policy_version,
         rail_version=pipeline.rail.version if pipeline.rail is not None else None,
         sink=audit_sink,

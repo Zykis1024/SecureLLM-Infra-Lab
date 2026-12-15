@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: SecureLLM
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    options: {path: /boards}

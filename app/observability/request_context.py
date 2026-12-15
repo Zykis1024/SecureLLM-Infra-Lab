@@ -10,6 +10,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from app.access.authentication import Authenticator
 from app.access.rate_limiter import RateLimitDecision, RateLimiter
 from app.observability.audit import RequestAudit, Sink
+from app.observability.metrics import Metrics
 
 CHAT = "/v1/chat/completions"
 
@@ -27,9 +28,11 @@ class ChatContext:
         sink: Sink,
         authenticator: Authenticator,
         limiter: RateLimiter,
+        metrics: Metrics | None = None,
         rail_version: str | None = None,
     ):
         self.app = app
+        self.metrics = metrics
         self.rail_version = rail_version
         self.version = version
         self.sink = sink
@@ -69,7 +72,13 @@ class ChatContext:
             return await self.app(scope, receive, send)
 
         start = perf_counter()
-        audit = RequestAudit(uuid4(), self.version, self.sink, rail_version=self.rail_version)
+        audit = RequestAudit(
+            uuid4(),
+            self.version,
+            self.sink,
+            metrics=self.metrics,
+            rail_version=self.rail_version,
+        )
         status = None
         quota: RateLimitDecision | None = None
 
@@ -86,34 +95,48 @@ class ChatContext:
                         headers["Retry-After"] = str(quota.retry_after_seconds)
             await send(message)
 
-        try:
-            result = await self._admit(scope, audit)
-            if isinstance(result, JSONResponse):
-                await result(scope, receive, correlated_send)
-            else:
-                quota = result
-                if not result.allowed:
-                    response = rejected(
-                        429, "rate_limit_exceeded", "Too many requests. Please retry later."
-                    )
-                    await response(scope, receive, correlated_send)
+        async def admitted_request() -> None:
+            nonlocal quota
+            try:
+                result = await self._admit(scope, audit)
+                if isinstance(result, JSONResponse):
+                    await result(scope, receive, correlated_send)
                 else:
-                    state = {
-                        **scope.get("state", {}),
-                        "audit": audit,
-                        "identity": audit.identity,
-                    }
-                    headers = [
-                        (k, v) for k, v in scope["headers"] if k.lower() != b"authorization"
-                    ]
-                    await self.app(
-                        {**scope, "state": state, "headers": headers}, receive, correlated_send
-                    )
-        except Exception:
-            if status is not None:
-                raise
-            response = rejected(500, "internal_error", "Internal error.")
-            await response(scope, receive, correlated_send)
+                    quota = result
+                    if not result.allowed:
+                        response = rejected(
+                            429, "rate_limit_exceeded", "Too many requests. Please retry later."
+                        )
+                        await response(scope, receive, correlated_send)
+                    else:
+                        state = {
+                            **scope.get("state", {}),
+                            "audit": audit,
+                            "identity": audit.identity,
+                        }
+                        headers = [
+                            (k, v) for k, v in scope["headers"] if k.lower() != b"authorization"
+                        ]
+                        await self.app(
+                            {**scope, "state": state, "headers": headers},
+                            receive,
+                            correlated_send,
+                        )
+            except Exception:
+                if status is not None:
+                    raise
+                response = rejected(500, "internal_error", "Internal error.")
+                await response(scope, receive, correlated_send)
+
+        if self.metrics is not None:
+            self.metrics.start()
+        complete = False
+        try:
+            await admitted_request()
+            complete = True
+        finally:
+            if self.metrics is not None:
+                self.metrics.finish(status if complete else None, perf_counter() - start)
 
         if status is not None:
             audit.completed(status, (perf_counter() - start) * 1000)
