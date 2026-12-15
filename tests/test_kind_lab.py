@@ -157,3 +157,42 @@ def test_import_identity():
     lab.check_import(config, dict(id=config))
     with pytest.raises(Failure):
         lab.check_import(config, dict(id="sha256:" + "4" * 64))
+
+
+@pytest.mark.parametrize("condition", ["recovered", "unavailable", "wrong-address"])
+def test_bounded_health_wait(condition, monkeypatch):
+    from io import BytesIO
+
+    from scripts.ops import kind_probe as probe
+
+    calls = []
+
+    def lookup(name):
+        calls.append(name)
+        if condition == "wrong-address":
+            return "10.0.0.3"
+        if condition == "unavailable" or len(calls) < 3:
+            raise ConnectionRefusedError
+        return "10.0.0.2"
+
+    class Client:
+        def request(self, method, path):
+            assert (method, path) == ("GET", "/health")
+
+        def getresponse(self):
+            response = BytesIO(b'{"status":"ok"}')
+            response.status = 200
+            return response
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(probe.socket, "gethostbyname", lookup)
+    monkeypatch.setattr(probe.http.client, "HTTPConnection", lambda *args, **kwargs: Client())
+    monkeypatch.setattr(probe.time, "sleep", lambda _: None)
+    if condition == "recovered":
+        assert probe.connect("10.0.0.2")[1] == 3
+    else:
+        with pytest.raises(RuntimeError):
+            probe.connect("10.0.0.2")
+        assert len(calls) == (1 if condition == "wrong-address" else 6)

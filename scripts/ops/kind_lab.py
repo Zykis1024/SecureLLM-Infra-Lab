@@ -273,12 +273,16 @@ def observe(k, service, token, old=None):
         CLIENT.read_text(),
         data=service + "\n" + token + "\n",
     )
-    require(result == "dns health chat", "Service probe")
+    if re.fullmatch(r"failed (uid|address|health|transport|chat|response)", result):
+        raise Failure(6, "Service probe " + result)
+    require(re.fullmatch(r"dns health chat [1-6]", result), "Service probe")
+    verdict, attempts = result.rsplit(" ", 1)
     (status,) = pod["status"]["containerStatuses"]
     require(status["ready"] and status["restartCount"] == 0, "Gateway restarted")
     return pod, dict(
         uid=uid,
-        probe=result,
+        probe=verdict,
+        health_attempts=int(attempts),
         ready=True,
         restarts=0,
         revision=pod["metadata"]
@@ -341,9 +345,11 @@ def exercise(name, path, env, image, report):
     )
     addr = service["clusterIP"]
     observations = []
+    report["checks"] = observations
     old = None
     previous = None
     for action in ("initial", "replace", "rollout", "undo"):
+        report["action"] = action
         started = monotonic()
         if action == "replace":
             require(previous, "Missing original pod")
@@ -373,7 +379,7 @@ def exercise(name, path, env, image, report):
         and len({r["image_id"] for r in observations}) == 1,
         "Pod identity",
     )
-    report.update(checks=observations)
+    report.pop("action")
 
 
 def check_import(expected, status):
