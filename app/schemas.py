@@ -12,7 +12,7 @@ class Message(BaseModel):
     content: str = Field(min_length=1, max_length=4096)
 
 
-class ChatRequest(BaseModel):
+class ProviderRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     model: Literal["mock", "deepseek-flash", "deepseek-v4-pro"] = "mock"
@@ -33,6 +33,26 @@ class ChatRequest(BaseModel):
         return self
 
 
+class ChatRequest(ProviderRequest):
+    model: Literal["mock"] = "mock"
+    stream: Literal[False] = False
+
+    @field_validator("stream", mode="before")
+    @classmethod
+    def non_streaming_only(cls, value: object) -> bool:
+        if value is not False:
+            raise ValueError("Only stream=false is supported.")
+        return False
+
+
+class FlashRequest(ProviderRequest):
+    model: Literal["mock", "deepseek-flash"] = "mock"
+
+
+class ProRequest(ProviderRequest):
+    model: Literal["mock", "deepseek-v4-pro"] = "mock"
+
+
 class Reply(BaseModel):
     role: Literal["assistant"] = "assistant"
     content: str
@@ -41,6 +61,10 @@ class Reply(BaseModel):
 class Choice(BaseModel):
     index: int = 0
     message: Reply
+    finish_reason: Literal["stop"] = "stop"
+
+
+class ProviderChoice(Choice):
     finish_reason: Literal["stop", "length"] = "stop"
 
 
@@ -50,6 +74,10 @@ class ChatResponse(BaseModel):
     created: int
     model: str
     choices: list[Choice]
+
+
+class ProviderResponse(ChatResponse):
+    choices: list[ProviderChoice]
     usage: dict[str, int] | None = None
 
 

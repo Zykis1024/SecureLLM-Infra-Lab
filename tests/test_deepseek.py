@@ -110,12 +110,29 @@ async def test_full_path(ledger, stream, text, expected, status):
 @pytest.mark.parametrize("model", [FLASH, "deepseek-v4-pro"])
 async def test_explicit_enablement(model):
     async with client() as c:
-        assert (await c.post(CHAT, json=request(model=model))).status_code == 422
+        spec = (await c.get("/openapi.json")).json()
+        assert model not in json.dumps(spec)
+        assert (
+            "text/event-stream"
+            not in spec["paths"][CHAT]["post"]["responses"]["200"]["content"]
+        )
+        r = await c.post(CHAT, json=request(model=model))
+        assert (
+            r.status_code == 422
+            and r.json()["error"]["message"] == "Only model 'mock' is supported."
+        )
+        r = await c.post(CHAT, json=request(stream=True, model="mock"))
+        assert (
+            r.status_code == 422
+            and r.json()["error"]["message"] == "Only stream=false is supported."
+        )
 
 
 async def test_no_fallback_or_bad_model(ledger):
     p = service(ledger)
     async with client(p) as c:
+        spec = (await c.get("/openapi.json")).text
+        assert FLASH in spec and "deepseek-v4-pro" not in spec and "text/event-stream" in spec
         r = await c.post(CHAT, json=request(model="mock"))
         assert r.json()["choices"][0]["message"]["content"] == "Mock: hello"
         assert "usage" not in r.json()

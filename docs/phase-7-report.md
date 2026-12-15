@@ -32,3 +32,7 @@
 - `make test-deepseek ci-full test-nemo ci-history` 通过。专项 50、快速 475、默认 1363、增强 1381、NeMo 18，套件有重叠，不能相加。配对评测与历史基准一致。
 - `make deepseek-verify` 用干净提交重新构建，收据含完整提交、源码树、两套环境数据、摘要及校验值。`scripts.ops.deepseek_lab.verify` 重新核对指标和响应，`digest` 复算数据摘要。摘要不证明数据来源，需结合同一提交和 CI 记录。
 - GitHub Checks 提供独立 Linux 回归。真实调用只发生在本地开发期间，不作为持续集成的前置条件。提交后重验仅使用模拟上游。生产级分布式预算、真实上游压力和长时可用性不在本次结论内。
+
+### 兼容性修复
+
+[首次 PR 检查](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49561052375) 在 Native 集成阶段失败。本机复现发现默认实例的 OpenAPI 和参数校验提示变化。改为按实例选择请求与响应模型，恢复默认 Mock 的错误提示并在专项测试中检查契约。重新采样的 Native 22 项、Hybrid 24 项均与原 Phase 3.4 行为摘要逐字节一致。未修改历史预期。真实调用记录保留初次开发的时间和用量，修复后不追加实付请求。
