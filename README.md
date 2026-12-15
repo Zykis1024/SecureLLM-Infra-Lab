@@ -1,6 +1,12 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 5.2
+**大模型安全网关与云原生工程实验室** · Phase 5.3
+
+## Kubernetes 滚动更新与可靠性
+
+用 `make test-reliability` 运行离线专项测试。准备好本地环境后，运行 `make kube-reliability` 在临时集群中验证双副本更新、按修订回退、未就绪发布恢复和单 Pod 替换。客户端分别在五个操作窗口采样，开发集群保持原状。
+
+[运行手册](docs/kubernetes-reliability.md) · [实测结果](docs/phase-5.3-report.md) · [原始观测](experiments/phase-5.3/) · [120 问](docs/learning-phase-5.3.md) · [面试复盘](docs/interview-kubernetes-reliability.md)
 
 ## Kubernetes 双网关开发环境
 
