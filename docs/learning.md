@@ -360,3 +360,7 @@ Protocol 描述“实现应提供哪些方法”。Adapter 将第三方接口转
 ## Phase 5.1
 
 [本地 Kubernetes 120 问](learning-phase-5.1.md) · [面试复盘](interview-kubernetes.md)
+
+## Phase 5.2
+
+[双网关与分层配置 120 问](learning-phase-5.2.md) · [面试与简历](interview-kubernetes-workloads.md)

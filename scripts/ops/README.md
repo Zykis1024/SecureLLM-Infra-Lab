@@ -39,3 +39,7 @@ Run `make ci-history test-acceptance` from the root. For the original pair of ZI
 ## 5.1 Local Kubernetes
 
 Run `make test-kube` for offline checks. Follow the [local guide](../../docs/kubernetes-local.md) for the disposable Apple Silicon lab. The live run requires a clean checkout and matching current images.
+
+## 本地开发集群
+
+[操作手册](../../docs/kubernetes-workloads.md)说明工作区归属与清理。workload_config 负责渲染和绑定，workloads 负责生命周期，workload_client 在客户端 Pod 内执行。工作负载入口只用于本地。

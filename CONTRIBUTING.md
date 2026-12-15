@@ -81,3 +81,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 ## 本地 Kubernetes
 
 变更集群模板后运行 `make test-kube`。在 Mac 上用干净提交复跑 `make build-current kube-verify`，记录四个服务检查与清理结果。不要提交 kubeconfig 或运行时身份材料。见[操作手册](docs/kubernetes-local.md)。
+
+## Kubernetes 工作负载
+
+修改部署清单或运行器时执行 `make test-workloads`，在支持的干净检出上按[操作手册](docs/kubernetes-workloads.md)运行独立演练。仅归档脱敏观测，保留本地状态目录的忽略规则。

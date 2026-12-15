@@ -25,7 +25,8 @@
 |4.5|[缓存和制品](phase-4.5-report.md)|[PR #20](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/20) · 最终状态见 Checks|见工具头与对照记录|
 |4.6|[隔离交付和回退](phase-4.6-report.md)|[PR #21](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/21) · 主线结果见 Checks|工具 729ed27|
 |4.7|[综合验收](phase-4.7-report.md)|[PR #22](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/22) · 最终状态见 Checks|工具 8a11fab → 129ec40|
-|5.1|[本地集群兼容性](phase-5.1-report.md)|三轮独立 kind 实验|实测工具 c0c9376|
+|5.1|[本地集群兼容性](phase-5.1-report.md)|[PR #23](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/23) 三轮独立 kind 实验|5508abf → da7d926|
+|5.2|[工作负载部署与分层配置](phase-5.2-report.md)|双网关、配置复原、独立演练|实测工具 b070c91|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
@@ -34,7 +35,7 @@
 
 |阶段|工作|验收方向|
 |---|---|---|
-|5.2 起|Kubernetes 部署工程|常驻开发环境、配置分层、跨版本更新与运行观测|
+|5.3 起|Kubernetes 部署工程|跨版本更新、故障恢复与运行观测|
 |6|可观测性与性能评测|基于实测负载的指标与报告|
 |7|本地真实模型推理|许可、资源、后端比较|
 |8|项目发布与成果整理|双语资料、复现、隐私、许可证和公开授权|

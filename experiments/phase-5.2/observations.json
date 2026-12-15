@@ -1,0 +1,376 @@
+{
+  "dev": {
+    "after": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "c0b7e4bf-9013-4fee-92d9-62170e2cb5f5",
+        "uid": "a22f2b5a-e2ed-45fc-ad39-38266cab1dc6"
+      },
+      "native": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-native-c22f69ft55",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "b56d2315-b7d4-4d86-a8ae-72cd8604f07d",
+        "uid": "39ade0d1-44a1-4190-8563-25f0f1b2cf3f"
+      }
+    },
+    "before": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "c0b7e4bf-9013-4fee-92d9-62170e2cb5f5",
+        "uid": "a22f2b5a-e2ed-45fc-ad39-38266cab1dc6"
+      },
+      "native": {
+        "attempts": 2,
+        "chat": 200,
+        "config": "settings-native-c22f69ft55",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "b56d2315-b7d4-4d86-a8ae-72cd8604f07d",
+        "uid": "39ade0d1-44a1-4190-8563-25f0f1b2cf3f"
+      }
+    },
+    "cleanup": [
+      "removed",
+      "absent"
+    ],
+    "cluster": "sl52-84c232921fb3"
+  },
+  "fault": {
+    "after": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "c0b7e4bf-9013-4fee-92d9-62170e2cb5f5",
+        "uid": "a22f2b5a-e2ed-45fc-ad39-38266cab1dc6"
+      },
+      "native": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-native-c22f69ft55",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "b56d2315-b7d4-4d86-a8ae-72cd8604f07d",
+        "uid": "abe3210b-c6b2-4893-8515-1bcedf1816df"
+      }
+    },
+    "before": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "c0b7e4bf-9013-4fee-92d9-62170e2cb5f5",
+        "uid": "a22f2b5a-e2ed-45fc-ad39-38266cab1dc6"
+      },
+      "native": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-native-c22f69ft55",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "b56d2315-b7d4-4d86-a8ae-72cd8604f07d",
+        "uid": "4c7d1258-9195-4339-966d-21114469f052"
+      }
+    },
+    "blocked": true,
+    "restored": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "c0b7e4bf-9013-4fee-92d9-62170e2cb5f5",
+        "uid": "a22f2b5a-e2ed-45fc-ad39-38266cab1dc6"
+      },
+      "native": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-native-c22f69ft55",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "b56d2315-b7d4-4d86-a8ae-72cd8604f07d",
+        "uid": "abe3210b-c6b2-4893-8515-1bcedf1816df"
+      }
+    },
+    "tuned": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "c0b7e4bf-9013-4fee-92d9-62170e2cb5f5",
+        "uid": "a22f2b5a-e2ed-45fc-ad39-38266cab1dc6"
+      },
+      "native": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-native-gchb2bdb54",
+        "connects": [
+          2,
+          1
+        ],
+        "limit": 30,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "b56d2315-b7d4-4d86-a8ae-72cd8604f07d",
+        "uid": "28989120-0e16-48f9-9201-2a0506052c58"
+      }
+    }
+  },
+  "rehearsal": {
+    "cleaned": true,
+    "cluster": "sl52-d8376ab185ff",
+    "commit": "b070c91ca7eb1d315f0882ac00a4d01597fda33b",
+    "imports": {
+      "hybrid": "sha256:e8c018b1b4e1929a48ad4dd42ec6ebd30e45388a3277f7ec14688763d3ccf859",
+      "native": "sha256:d47ee472f8ab1fe2d948dcb79973b12ceee239b1167d95d032f86c8b3d2c311b"
+    },
+    "initial": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "5f36fd6a-c122-4432-a82f-f8a7e322dcbd",
+        "uid": "7ef115f9-0572-4494-8e10-5625b32cf034"
+      },
+      "native": {
+        "attempts": 2,
+        "chat": 200,
+        "config": "settings-native-c22f69ft55",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "208af233-995b-494a-87ab-fc4db23dfc42",
+        "uid": "63390dc3-1f57-416f-bf12-5fb785387206"
+      }
+    },
+    "ms": 53201,
+    "recovered": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "5f36fd6a-c122-4432-a82f-f8a7e322dcbd",
+        "uid": "7ef115f9-0572-4494-8e10-5625b32cf034"
+      },
+      "native": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-native-c22f69ft55",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "208af233-995b-494a-87ab-fc4db23dfc42",
+        "uid": "94219fb0-b0fe-45d8-94d0-cae21d0a595b"
+      }
+    },
+    "repeat": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "5f36fd6a-c122-4432-a82f-f8a7e322dcbd",
+        "uid": "7ef115f9-0572-4494-8e10-5625b32cf034"
+      },
+      "native": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-native-c22f69ft55",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "208af233-995b-494a-87ab-fc4db23dfc42",
+        "uid": "63390dc3-1f57-416f-bf12-5fb785387206"
+      }
+    },
+    "restored": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "5f36fd6a-c122-4432-a82f-f8a7e322dcbd",
+        "uid": "7ef115f9-0572-4494-8e10-5625b32cf034"
+      },
+      "native": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-native-c22f69ft55",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "208af233-995b-494a-87ab-fc4db23dfc42",
+        "uid": "8145a41c-f88e-40ff-91ae-a13586666a44"
+      }
+    },
+    "server": "v1.36.4",
+    "tree": "47bceaa53700e8cd3a378ae2701b27c86ef4c076",
+    "tuned": {
+      "hybrid": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-hybrid-tdkktk26bm",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 60,
+        "marker": 403,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:ba0120517200b1ecb470ce66a78550d090034d287a3d2e84195bc928ac4e4555",
+        "service": "5f36fd6a-c122-4432-a82f-f8a7e322dcbd",
+        "uid": "7ef115f9-0572-4494-8e10-5625b32cf034"
+      },
+      "native": {
+        "attempts": 1,
+        "chat": 200,
+        "config": "settings-native-gchb2bdb54",
+        "connects": [
+          1,
+          1
+        ],
+        "limit": 30,
+        "marker": 200,
+        "restarts": 0,
+        "runtime": "docker.io/library/import-2026-12-15@sha256:7ab84f066affcd18d6e7a888a15dc02ec4a21abbea0aded28184297d1d46d160",
+        "service": "208af233-995b-494a-87ab-fc4db23dfc42",
+        "uid": "b2ac521b-9182-4773-b95e-8d503615b7bc"
+      }
+    }
+  }
+}

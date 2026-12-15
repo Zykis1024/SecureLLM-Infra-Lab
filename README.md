@@ -1,8 +1,14 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 5.1
+**大模型安全网关与云原生工程实验室** · Phase 5.2
 
-## 本地 Kubernetes 验证
+## Kubernetes 双网关开发环境
+
+已启动时用 `make kube-status kube-smoke` 查看副本并经集群 DNS 验证 Native 和 Hybrid。首次部署请按[开发手册](docs/kubernetes-workloads.md)准备 Docker Desktop、kind 与镜像。执行 `make kube-up` 创建或恢复默认配置，`make kube-tune` 只调整 Native。结束后可用 `make kube-down` 回收该工作区的环境。单独演练用 `make kube-rehearse`。
+
+[部署清单](deploy/kubernetes/) · [实测记录](docs/phase-5.2-report.md) · [离线复核](experiments/phase-5.2/) · [120 问](docs/learning-phase-5.2.md) · [面试复盘](docs/interview-kubernetes-workloads.md)
+
+## Phase 5.1 单次本地 Kubernetes 验证
 
 Apple Silicon 上启动 Docker Desktop，准备 Python 3.12、uv 和 kubectl。在干净检出里运行 `make setup-all test-kube`，随后运行 `make kube-prepare kube-doctor build-current kube-verify`。流程用单节点 kind 验证 Native 网关，经过真实 Service 请求、受控 Pod 替换、滚动更新和回滚后自动回收。没有常驻集群。
 
