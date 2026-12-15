@@ -396,14 +396,16 @@ def test_stop_on_failure(monkeypatch, target, code):
     assert calls == list(ci.TARGETS[: ci.TARGETS.index(target) + 1])
 
 
-@pytest.mark.parametrize("mistake", ["nemo", "version", "uid", "file", "missing", "dev"])
+@pytest.mark.parametrize(
+    "mistake", ["nemo", "version", "uid", "file", "missing", "dev", "httpx"]
+)
 def test_image_contents(mistake):
     b = build()
     locked = {
         p["name"]: p.get("version")
         for p in ci.tomllib.loads(Path("uv.lock").read_text())["package"]
     }
-    packages = {k: locked[k] for k in ("fastapi", "pydantic", "uvicorn", "pyyaml")}
+    packages = {k: locked[k] for k in ("fastapi", "pydantic", "uvicorn", "pyyaml", "httpx")}
     info = dict(
         uid=65532,
         gid=65532,
@@ -413,7 +415,7 @@ def test_image_contents(mistake):
         files={},
         packages=list(packages.items()),
     )
-    assert ci.contents(b, info)["package_count"] == 4
+    assert ci.contents(b, info)["package_count"] == 5
     if mistake == "nemo":
         packages["nemoguardrails"] = "0.25.0"
     elif mistake == "version":
@@ -424,6 +426,8 @@ def test_image_contents(mistake):
         info["files"]["extra"] = HASH
     elif mistake == "missing":
         packages.pop("pyyaml")
+    elif mistake == "httpx":
+        packages.pop("httpx")
     else:
         packages["pytest"] = locked["pytest"]
     info["packages"] = list(packages.items())

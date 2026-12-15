@@ -7,17 +7,31 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.exceptions import HTTPException
 
 from app.access.authentication import Authenticator
 from app.access.config import AccessConfig, load_access
 from app.access.rate_limiter import RateLimiter, SlidingWindow
 from app.adapters import MockModel, ModelAdapter, complete_with_timeout
+from app.budget import Exhausted
+from app.deepseek import Provider, Unavailable
+from app.deepseek_protocol import buffered_sse
 from app.observability.audit import RequestAudit, Sink, stdout_line
 from app.observability.metrics import Metrics
 from app.observability.request_context import CHAT, ChatContext
-from app.schemas import ChatRequest, ChatResponse, Choice, ErrorDetail, ErrorResponse, Reply
+from app.schemas import (
+    ChatRequest,
+    ChatResponse,
+    Choice,
+    ErrorDetail,
+    ErrorResponse,
+    FlashRequest,
+    ProRequest,
+    ProviderChoice,
+    ProviderResponse,
+    Reply,
+)
 from app.security.nemo import MARKERS, EngineError
 from app.security.pipeline import Pipeline, Rail
 from app.security.policy_loader import DEFAULT_PATH, load_security_policy
@@ -28,16 +42,17 @@ def error(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse(status_code=status, content=body.model_dump())
 
 
-def invalid_request(_: Request, exc: RequestValidationError) -> JSONResponse:
+def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
     # Never expose Pydantic's input, arbitrary field names or validator context.
     issue = exc.errors()[0]
     if issue["type"] == "json_invalid":
         return error(400, "invalid_json", "Malformed JSON body.")
     if issue["type"] == "extra_forbidden":
         return error(422, "invalid_request", "Unsupported field in request.")
+    cloud = request.app.state.cloud
     hints = {
-        "model": "Only model 'mock' is supported.",
-        "stream": "Only stream=false is supported.",
+        "model": "Unsupported text model." if cloud else "Only model 'mock' is supported.",
+        "stream": "Invalid stream option." if cloud else "Only stream=false is supported.",
         "messages": "Send 1 to 32 messages ending with a user message.",
         "role": "Role must be system, user or assistant.",
         "content": "Content must be nonblank text of at most 4096 characters.",
@@ -55,6 +70,7 @@ def create_app(
     access: AccessConfig | None = None,
     limiter: RateLimiter | None = None,
     rail: Rail | None = None,
+    provider: Provider | None = None,
     metrics_enabled: bool = False,
     nemo_path: Path = MARKERS,
 ) -> FastAPI:
@@ -63,7 +79,7 @@ def create_app(
     backend = MockModel() if adapter is None else adapter
     pipeline = Pipeline(policy, rail=rail, path=nemo_path)
     api = FastAPI(title="SecureLLM-Infra-Lab", version="0.1.0", lifespan=pipeline.lifespan)
-    metrics = Metrics() if metrics_enabled else None
+    metrics = Metrics(provider) if metrics_enabled else None
     if metrics is not None:
         api.add_api_route("/metrics", metrics.scrape, methods=["GET"], include_in_schema=False)
     api.add_middleware(
@@ -133,12 +149,25 @@ def create_app(
         504: "Backend timeout: model_timeout.",
     }
 
+    # Advertise only the contract available on this instance.
+    api.state.cloud = provider is not None
+    request_schema = ChatRequest
+    response_schema = ChatResponse
+    success = {"headers": quota_headers}
+    if provider is not None:
+        request_schema = {"deepseek-flash": FlashRequest, "deepseek-v4-pro": ProRequest}[
+            provider.model
+        ]
+        response_schema = ProviderResponse
+        success["content"] = {"text/event-stream": {}}
+
     @api.post(
         CHAT,
-        response_model=ChatResponse,
+        response_model=response_schema,
+        response_model_exclude_none=True,
         openapi_extra={"security": [{"BearerAuth": []}]},
         responses={
-            200: {"headers": quota_headers},
+            200: success,
             **{
                 status: {
                     "model": ErrorResponse,
@@ -149,9 +178,14 @@ def create_app(
             },
         },
     )
-    async def chat(request: Request, payload: ChatRequest) -> ChatResponse | JSONResponse:
+    async def chat(
+        request: Request, payload: request_schema
+    ) -> ChatResponse | JSONResponse | StreamingResponse:
         """Check all input messages before generation and mask or block the final reply."""
         audit: RequestAudit = request.state.audit
+        external = payload.model != "mock"
+        if external and (provider is None or payload.model != provider.model):
+            return error(422, "invalid_request", "Model is not enabled.")
         try:
             clean = await pipeline.input(payload.messages, audit)
         except Exception as exc:
@@ -161,8 +195,22 @@ def create_app(
         if clean is None:
             return error(403, "input_policy_blocked", "Request blocked by input policy.")
 
+        usage = None
+        finish = "stop"
         try:
-            text = await complete_with_timeout(backend, clean, timeout_seconds)
+            if external:
+                result = await provider.complete(clean, payload.stream)
+                text = result.content
+                finish = result.finish
+                usage = result.usage.public()
+            else:
+                text = await complete_with_timeout(backend, clean, timeout_seconds)
+        except Exhausted:
+            return error(503, "budget_exhausted", "Request exceeds the local budget.")
+        except Unavailable as exc:
+            if exc.reason == "size":
+                return error(422, "invalid_request", "Model input too large.")
+            return error(503, "model_" + exc.reason, "Model temporarily unavailable.")
         except TimeoutError:
             return error(504, "model_timeout", "Model response timed out.")
         except Exception:
@@ -177,12 +225,15 @@ def create_app(
             return error(503, "output_check_failed", "Output check unavailable.")
         if checked is None:
             return error(403, "output_policy_blocked", "Response blocked by output policy.")
-        reply = Reply(content=checked)
-        return ChatResponse(
-            id=f"chatcmpl-{uuid4().hex}",
-            created=int(time()),
-            model=payload.model,
-            choices=[Choice(message=reply)],
+        meta = dict(id=f"chatcmpl-{uuid4().hex}", created=int(time()), model=payload.model)
+        if payload.stream:
+            return buffered_sse(meta, checked, finish, usage)
+        if not external:
+            return ChatResponse(**meta, choices=[Choice(message=Reply(content=checked))])
+        return ProviderResponse(
+            **meta,
+            usage=usage,
+            choices=[ProviderChoice(message=Reply(content=checked), finish_reason=finish)],
         )
 
     # Document the ASGI check without asking FastAPI to authenticate a second time.

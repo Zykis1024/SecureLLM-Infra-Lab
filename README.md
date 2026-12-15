@@ -1,6 +1,14 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 6
+**大模型安全网关与云原生工程实验室** · Phase 7
+
+## DeepSeek API 接入
+
+默认运行 Mock。使用已配置的本机密钥执行 `make deepseek-serve`，仅监听 `127.0.0.1:8017`。启动本身不调用模型。只有显式选择 `deepseek-flash` 的请求才会把通过检查的消息发送给 DeepSeek，可能产生费用。回复完整检查后才发送，包括 SSE。
+
+用 `make test-deepseek` 跑离线测试，或按手册准备好 Docker 与 kind 后运行 `make deepseek-verify`。两者均不需要真实密钥。
+
+[接入手册](docs/deepseek.md) · [验收报告](docs/phase-7-report.md) · [实测数据](experiments/phase-7/) · [120 问](docs/learning-phase-7.md) · [面试资料](docs/interview-deepseek.md)
 
 ## 可观测性与性能工程
 

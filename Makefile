@@ -33,10 +33,18 @@ override tasks += kube-render kube-up kube-tune kube-status kube-smoke kube-down
 override tasks += kube-reliability test-reliability
 override tasks += kube-platform-prepare kube-platform-verify test-kube-platform
 override tasks += obs-prepare obs-up obs-status obs-bench obs-verify obs-down test-observability
+override tasks += test-deepseek deepseek-key deepseek-serve deepseek-live deepseek-verify
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ DeepSeek / 模型接入
+deepseek-serve: ## 启动本机 Flash 网关，仅显式模型请求产生费用
+deepseek-key: ## 仅在本机终端交互式保存密钥，不发起请求
+test-deepseek: ## 离线测试 DeepSeek 接口、流式响应、预算和可靠性
+deepseek-verify: ## 在临时 Docker 和 kind 环境中进行无付费验收
+deepseek-live: ## 显式付费验收，仅提交两次固定 Flash 合成问答
 
 #@ Observability / 可观测性与性能
 obs-prepare: ## 准备固定摘要的监控组件

@@ -1,0 +1,183 @@
+{
+  "data": {
+    "base": "de05c700d8b755833fe20189c3c38c5529485dff",
+    "fingerprint": "e77c98ea681162b292587a1abf607c0060767aa4211c494c8483280476599bbf",
+    "compose": {
+      "native": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          403,
+          403,
+          503
+        ],
+        "metrics": {
+          "calls_total": 6.0,
+          "success_total": 5.0,
+          "failed_total": 1.0,
+          "retries_total": 0.0,
+          "rejected_total": 0.0,
+          "input_tokens_total": 50.0,
+          "output_tokens_total": 20.0,
+          "cached_tokens_total": 10.0,
+          "first_content_seconds_total": 0.027501624999786145,
+          "streams_total": 3.0,
+          "estimated_yuan_total": 0.0002404,
+          "daily_committed_yuan": 0.0002404,
+          "daily_remaining_yuan": 0.9997596,
+          "remaining_yuan": 9.9997596,
+          "in_flight": 0.0,
+          "circuit_open": 0.0
+        }
+      },
+      "hybrid": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          403,
+          403,
+          503
+        ],
+        "metrics": {
+          "calls_total": 6.0,
+          "success_total": 5.0,
+          "failed_total": 1.0,
+          "retries_total": 0.0,
+          "rejected_total": 0.0,
+          "input_tokens_total": 50.0,
+          "output_tokens_total": 20.0,
+          "cached_tokens_total": 10.0,
+          "first_content_seconds_total": 0.027992333001748193,
+          "streams_total": 3.0,
+          "estimated_yuan_total": 0.0002404,
+          "daily_committed_yuan": 0.0002404,
+          "daily_remaining_yuan": 0.9997596,
+          "remaining_yuan": 9.9997596,
+          "in_flight": 0.0,
+          "circuit_open": 0.0
+        }
+      },
+      "panels": {
+        "1": {
+          "native": 6.0,
+          "hybrid": 6.0
+        },
+        "2": {
+          "native": 20.0,
+          "hybrid": 20.0
+        },
+        "3": {
+          "native": 0.2,
+          "hybrid": 0.2
+        },
+        "4": {
+          "native": 0.0002404,
+          "hybrid": 0.0002404
+        },
+        "5": {
+          "native": 0.9997596,
+          "hybrid": 0.9997596
+        },
+        "6": {
+          "native": 9.9997596,
+          "hybrid": 9.9997596
+        },
+        "7": {
+          "native": 0.009167208333262048,
+          "hybrid": 0.009330777667249398
+        },
+        "8": {
+          "native": 50.0,
+          "hybrid": 50.0
+        },
+        "9": {
+          "native": 0.0,
+          "hybrid": 0.0
+        },
+        "10": {
+          "native": 0.0002404,
+          "hybrid": 0.0002404
+        },
+        "11": {
+          "native": 1.0,
+          "hybrid": 1.0
+        },
+        "12": {
+          "native": 0.0,
+          "hybrid": 0.0
+        }
+      }
+    },
+    "kind": {
+      "native": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          403,
+          403,
+          503
+        ],
+        "metrics": {
+          "calls_total": 6.0,
+          "success_total": 5.0,
+          "failed_total": 1.0,
+          "retries_total": 0.0,
+          "rejected_total": 0.0,
+          "input_tokens_total": 50.0,
+          "output_tokens_total": 20.0,
+          "cached_tokens_total": 10.0,
+          "first_content_seconds_total": 0.03849879199879069,
+          "streams_total": 3.0,
+          "estimated_yuan_total": 0.0002404,
+          "daily_committed_yuan": 0.0002404,
+          "daily_remaining_yuan": 0.9997596,
+          "remaining_yuan": 9.9997596,
+          "in_flight": 0.0,
+          "circuit_open": 0.0
+        }
+      },
+      "hybrid": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          403,
+          403,
+          503
+        ],
+        "metrics": {
+          "calls_total": 6.0,
+          "success_total": 5.0,
+          "failed_total": 1.0,
+          "retries_total": 0.0,
+          "rejected_total": 0.0,
+          "input_tokens_total": 50.0,
+          "output_tokens_total": 20.0,
+          "cached_tokens_total": 10.0,
+          "first_content_seconds_total": 0.03155245800007833,
+          "streams_total": 3.0,
+          "estimated_yuan_total": 0.0002404,
+          "daily_committed_yuan": 0.0002404,
+          "daily_remaining_yuan": 0.9997596,
+          "remaining_yuan": 9.9997596,
+          "in_flight": 0.0,
+          "circuit_open": 0.0
+        }
+      }
+    }
+  },
+  "summary": {
+    "requests": 28,
+    "provider_calls": 24,
+    "panels": 12,
+    "paid_calls": 0
+  },
+  "sha256": "2c2b7daa0f6ee02a4e76b0808cf8127ac5185277c2fcec417cf86105a1a892f8"
+}

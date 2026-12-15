@@ -1,0 +1,27 @@
+{
+  "provider": "deepseek-flash",
+  "requests": [
+    {
+      "stream": false,
+      "usage": {
+        "prompt_tokens": 12,
+        "completion_tokens": 2,
+        "total_tokens": 14,
+        "prompt_cache_hit_tokens": 0
+      },
+      "elapsed_ms": 795.542
+    },
+    {
+      "stream": true,
+      "usage": {
+        "prompt_tokens": 12,
+        "completion_tokens": 2,
+        "total_tokens": 14,
+        "prompt_cache_hit_tokens": 0
+      },
+      "elapsed_ms": 366.033
+    }
+  ],
+  "peak_estimate_yuan": 8e-05,
+  "upstream_first_ms": 179.365
+}

@@ -1,0 +1,17 @@
+# Compose override. Paths are relative to deploy/observability/compose.yaml.
+services:
+  native:
+    environment:
+      SECURELLM_PROVIDER: fixture
+  hybrid:
+    environment:
+      SECURELLM_PROVIDER: fixture
+  probe:
+    command: ["python", "-m", "uvicorn", "deepseek_fixture:app", "--app-dir", "/fixture",
+              "--host", "0.0.0.0", "--port", "18080", "--no-access-log"]
+    volumes:
+      - ../../scripts/ops/deepseek_fixture.py:/fixture/deepseek_fixture.py:ro
+      - ../../scripts/ops/deepseek_client.py:/fixture/check.py:ro
+  grafana:
+    volumes:
+      - ../deepseek/dashboard.json:/boards/provider.json:ro

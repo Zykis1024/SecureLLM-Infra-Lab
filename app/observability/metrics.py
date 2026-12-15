@@ -40,7 +40,8 @@ def resident_bytes():
 
 
 class Metrics:
-    def __init__(self):
+    def __init__(self, provider=None):
+        self.provider = provider
         self.lock = Lock()
         self.active = 0
         self.responses = dict.fromkeys(("2xx", "3xx", "4xx", "5xx", "aborted"), 0)
@@ -114,6 +115,8 @@ class Metrics:
         if rss is not None:
             mem = family("process_resident_memory_bytes", "gauge", "Worker RSS on Linux.")
             lines.append(f"{mem} {rss}")
+        if self.provider is not None:
+            lines.extend(self.provider.exposition())
         return Response(
             "\n".join(lines) + "\n", media_type="text/plain; version=0.0.4; charset=utf-8"
         )

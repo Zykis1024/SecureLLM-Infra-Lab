@@ -10,6 +10,8 @@ __pycache__/
 !.env.example
 *.pem
 *.key
+*.sqlite
+*.sqlite-*
 *.log
 .DS_Store
 
