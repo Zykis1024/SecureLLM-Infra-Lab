@@ -82,6 +82,10 @@ def command(name):
 
 
 def dispatch(name, tail):
+    if name in tasks.OBS:
+        from . import observability
+
+        return observability.run(name)
     if name in tasks.PLATFORM_LAB:
         from . import kube_platform
 
@@ -215,6 +219,8 @@ def run(op, as_json=False):
         phase = "5.3"
     if op in tasks.PLATFORM_LAB or op == "test-kube-platform":
         phase = "5.7"
+    if op in tasks.OBS or op == "test-observability":
+        phase = "6"
     data = dict(
         schema_version=1,
         phase=phase,
@@ -231,7 +237,8 @@ def run(op, as_json=False):
         )
     exclusive = (
         op
-        in tasks.PLATFORM_LAB
+        in tasks.OBS
+        | tasks.PLATFORM_LAB
         | tasks.WORKLOADS
         | tasks.KUBE
         | tasks.SERVICES

@@ -147,8 +147,11 @@ COMMANDS["test-workloads"] = [PY, *TEST, "tests/test_workloads.py"]
 COMMANDS["test-reliability"] = [PY, *TEST, "tests/test_reliability.py"]
 PLATFORM_LAB = {"kube-platform-prepare", "kube-platform-verify"}
 COMMANDS["test-kube-platform"] = [PY, *TEST, "tests/test_kube_platform.py"]
+OBS = set("obs-prepare obs-up obs-status obs-bench obs-verify obs-down".split())
+COMMANDS["test-observability"] = [PY, *TEST, "tests/test_observability.py"]
 PUBLIC = (
-    PLATFORM_LAB
+    OBS
+    | PLATFORM_LAB
     | {"kube-reliability"}
     | WORKLOADS
     | KUBE

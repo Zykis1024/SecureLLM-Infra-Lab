@@ -1,0 +1,82 @@
+x-common: &common
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 160
+  mem_limit: 512m
+  cpus: 1
+  networks: [metrics]
+  tmpfs: ["/tmp:rw,nosuid,nodev,size=64m,mode=1777"]
+  logging:
+    driver: json-file
+    options: {max-size: 4m, max-file: "2"}
+
+x-gateway: &gateway
+  <<: *common
+  environment:
+    SECURELLM_METRICS: "1"
+    SECURELLM_API_KEY_DIGESTS: '{"lab":"${OBS_DIGEST:?missing lab digest}"}'
+    SECURELLM_RATE_LIMIT_REQUESTS: "2500"
+    SECURELLM_RATE_LIMIT_WINDOW_SECONDS: "60"
+
+services:
+  native:
+    <<: *gateway
+    image: ${OBS_NATIVE:?missing image}
+  hybrid:
+    <<: *gateway
+    image: ${OBS_HYBRID:?missing image}
+    mem_limit: 1536m
+  probe:
+    <<: *common
+    image: ${OBS_NATIVE:?missing image}
+    command: ["python", "-c", "import signal;signal.pause()"]
+    healthcheck: {disable: true}
+    volumes:
+      - ../../scripts/ops/obs_probe.py:/probe.py:ro
+      - ./dashboard.json:/dashboard.json:ro
+  prometheus:
+    <<: *common
+    image: docker.io/prom/prometheus@sha256:d1934055e9c30c9a1bc811adf08651805b9939ab782faee312988f6fe8e327bd
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=6h
+      - --storage.tsdb.retention.size=96MB
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./rules.test.yml:/etc/prometheus/rules.test.yml:ro
+      - ./rules.yml:/etc/prometheus/rules.yml:ro
+    tmpfs:
+      - /prometheus:rw,nosuid,nodev,size=256m,uid=65534,gid=65534
+      - /tmp:rw,nosuid,nodev,size=32m,mode=1777
+  grafana:
+    <<: *common
+    image: docker.io/grafana/grafana@sha256:62c1a430ef163ae4a8b3713874dbd1fc1d0e179168f236946e5420df5597207c
+    networks: [metrics, viewer]
+    ports: ["127.0.0.1:${OBS_PORT:?missing port}:3000"]
+    environment:
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /boards/gateway.json
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=32m,mode=1777
+      - /var/lib/grafana:rw,nosuid,nodev,size=96m,uid=472,gid=0
+    volumes:
+      - ./datasource.yaml:/etc/grafana/provisioning/datasources/gateway.yaml:ro
+      - ./provider.yaml:/etc/grafana/provisioning/dashboards/gateway.yaml:ro
+      - ./dashboard.json:/boards/gateway.json:ro
+
+networks:
+  metrics:
+    internal: true
+  viewer: {}

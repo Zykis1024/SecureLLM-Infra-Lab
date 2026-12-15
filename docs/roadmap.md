@@ -32,6 +32,7 @@
 |5.5|[网络与服务治理](kubernetes-platform.md)|内部 Ingress、模式路由、直连限制|实测 41b009a|
 |5.6|[Helm 封装](../deploy/helm/securellm/)|安装、升级、回滚、卸载|实测 41b009a|
 |5.7|[Kubernetes 综合验收](phase-5.7-report.md)|单集群连续验收与回收|实测 41b009a|
+|6|[可观测性与性能工程](observability.md)|[双模式实测与复算](phase-6-report.md)|工作区实测与提交后独立验收|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
@@ -40,7 +41,6 @@
 
 |阶段|工作|验收方向|
 |---|---|---|
-|6|可观测性与性能评测|基于实测负载的指标与报告|
 |7|本地真实模型推理|许可、资源、后端比较|
 |8|项目发布与成果整理|双语资料、复现、隐私、许可证和公开授权|
 

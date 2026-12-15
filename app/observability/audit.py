@@ -10,6 +10,7 @@ from uuid import UUID
 
 from app.access.authentication import ClientIdentity
 from app.access.rate_limiter import RateLimitDecision
+from app.observability.metrics import Metrics
 from app.security.policies import DEFAULT_INPUT, DEFAULT_OUTPUT, Action
 
 type Sink = Callable[[str], None]
@@ -47,7 +48,11 @@ class RequestAudit:
     rail_version: str | None = None
     unavailable: Literal["AUTHENTICATION_UNAVAILABLE", "RATE_LIMIT_UNAVAILABLE"] | None = None
 
+    metrics: Metrics | None = None
+
     def _emit(self, event_type: str, stage: str, **metadata: object) -> None:
+        if self.metrics is not None and event_type == "security_decision":
+            self.metrics.decision(stage, metadata.get("engine", "native"), metadata["action"])
         try:
             event = {
                 "event_schema_version": 3 if self.rail_version else 2,
