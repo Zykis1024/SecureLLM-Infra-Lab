@@ -19,6 +19,7 @@ FAST = (
     "tests/test_container_ci.py",
     "tests/test_evidence.py",
     "tests/test_delivery.py",
+    "tests/test_acceptance.py",
 )
 TARGETS = {
     "fast": FAST,
@@ -30,6 +31,7 @@ TARGETS = {
         "tests/test_container_ci.py",
         "tests/test_evidence.py",
         "tests/test_delivery.py",
+        "tests/test_acceptance.py",
     ),
 }
 

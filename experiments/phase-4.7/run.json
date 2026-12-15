@@ -1,0 +1,359 @@
+{
+  "id": 49449454097,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "head_sha": "8a11fab0072fab91949fc2e94f8c03767dbc5f04",
+  "path": ".github/workflows/ci.yml",
+  "html_url": "https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49449454097",
+  "created_at": "2026-12-15T02:45:48Z",
+  "updated_at": "2026-12-15T02:55:49Z",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 152218970345,
+      "name": "check / fast",
+      "started_at": "2026-12-15T02:45:50Z",
+      "completed_at": "2026-12-15T02:46:07Z",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Confirm native Linux x64 checkout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare locked default environment",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run required ci-fast plan",
+          "conclusion": "success"
+        },
+        {
+          "name": "Diagnose unsuccessful job",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 152219118694,
+      "name": "check / default",
+      "started_at": "2026-12-15T02:46:09Z",
+      "completed_at": "2026-12-15T02:46:34Z",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Confirm native Linux x64 checkout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare locked default environment",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run required ci-default plan",
+          "conclusion": "success"
+        },
+        {
+          "name": "Diagnose unsuccessful job",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 152219118737,
+      "name": "check / enhanced",
+      "started_at": "2026-12-15T02:46:09Z",
+      "completed_at": "2026-12-15T02:47:01Z",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Confirm native Linux x64 checkout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare locked dual environment",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run required ci-enhanced plan",
+          "conclusion": "success"
+        },
+        {
+          "name": "Diagnose unsuccessful job",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 152219540896,
+      "name": "check / Python Quality Gate",
+      "started_at": "2026-12-15T02:47:03Z",
+      "completed_at": "2026-12-15T02:47:06Z",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require every result and matching checkout evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 152219578323,
+      "name": "Docker Build CI",
+      "started_at": "2026-12-15T02:47:08Z",
+      "completed_at": "2026-12-15T02:55:23Z",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Plan isolated dependency caches",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore locked wheels",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore native dependency layers",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Seed verified wheels then make setup-all",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build twice and verify live gateways, internal clients and offline volumes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate and assemble execution evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload reviewed data only",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rehearse isolated delivery and rollback",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload delivery record",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save locked wheels",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Save native dependency layers",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Record failure",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 152223383334,
+      "name": "Evidence Verification",
+      "started_at": "2026-12-15T02:55:26Z",
+      "completed_at": "2026-12-15T02:55:44Z",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require a single artifact ID",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch this attempt by ID without extracting",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify transport, content, identity and observed behavior",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require delivery artifact ID",
+          "conclusion": "success"
+        },
+        {
+          "name": "Download delivery by ID",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify version sets and fault recovery",
+          "conclusion": "success"
+        },
+        {
+          "name": "Correlate CI images and delivery contents",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 152223540307,
+      "name": "CI Quality Gate",
+      "started_at": "2026-12-15T02:55:46Z",
+      "completed_at": "2026-12-15T02:55:49Z",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require same-attempt Python and image receipts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require joint acceptance for this checkout",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require verified delivery from the same run",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

@@ -21,11 +21,13 @@ REQUIRED = {
     "Evidence Verification": {
         "Verify transport, content, identity and observed behavior",
         "Download delivery by ID",
+        "Correlate CI images and delivery contents",
         "Verify version sets and fault recovery",
     },
     "CI Quality Gate": {
         "Require same-attempt Python and image receipts",
         "Require verified delivery from the same run",
+        "Require joint acceptance for this checkout",
     },
 }
 OPTIONAL = {

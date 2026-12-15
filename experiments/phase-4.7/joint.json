@@ -1,0 +1,21 @@
+{
+  "source": {
+    "schema": 1,
+    "checkout": "d859ee1bca8a4bacf5f7a1a7d1f7abc52c9aaa1b",
+    "tree": "6625a5599060bc53c65a2342719a755787e009c4",
+    "run": "49449454097",
+    "attempt": "1"
+  },
+  "version": "0.1.0",
+  "targets": {
+    "native": "4497ea1054c3c6417760ca558af93185bfb496855b3d23e2a4cfd405c7b978e5",
+    "hybrid": "77c0d7620af3cb9406badc566df5c820a8f5547318311a5958eb464650a48d5d",
+    "evaluation": "1ebc937f376a360908283f95eaae8fed97af35f39bee1d295a39c0143f9d29c3"
+  },
+  "manifest": "e35c5d4ddd1261d7e4c173a68c3fff2fc19bcae09212872d02b6f9c229f0c985",
+  "config": "2cc1f6982629d0c17f0dab2756cfd6712d0b7a11c98b87b38aae2dd5faf36b0a",
+  "platform": "linux/amd64",
+  "delivery": "0ea5a3acaadd5521a50aa4e41fbebbbadc2fc94073dd1464f093b22c54504aac",
+  "archive": "18cb53665c106b6a72ab90e6316552c5760a58e37cf552d4ea1afd8120606a2d",
+  "delivery_archive": "882e064fbd9b94d80ef2fa0f6320d01af1c1b6df3c8cff9b9bbc06574e8fcb6f"
+}

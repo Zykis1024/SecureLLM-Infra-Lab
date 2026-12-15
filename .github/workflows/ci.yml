@@ -139,6 +139,7 @@ jobs:
     outputs:
       receipt: ${{ steps.verify.outputs.receipt }}
       delivery: ${{ steps.review.outputs.delivery }}
+      acceptance: ${{ steps.acceptance.outputs.acceptance }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -194,6 +195,19 @@ jobs:
           NAME: ${{ needs.docker-build.outputs.delivery_name }}
           MANIFEST: ${{ needs.docker-build.outputs.manifest }}
         run: python -I -B scripts/ops/delivery_record.py
+
+      - name: Correlate CI images and delivery contents
+        id: acceptance
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_TREE: ${{ needs.docker-build.outputs.tree }}
+          ARCHIVE: ${{ needs.docker-build.outputs.archive }}
+          MANIFEST: ${{ needs.docker-build.outputs.manifest }}
+          DELIVERY_SHA256: ${{ needs.docker-build.outputs.delivery_sha }}
+          DELIVERY_ARCHIVE: ${{ needs.docker-build.outputs.delivery_archive }}
+        run: python -B -m scripts.ops.acceptance --hosted
 
   quality:
     name: CI Quality Gate
@@ -292,6 +306,14 @@ jobs:
               print("### CI Quality Gate", env["GITHUB_SHA"], verdict, file=out)
           sys.exit(int(verdict.startswith("FAIL")))
           PY
+      - name: Require joint acceptance for this checkout
+        env:
+          ACCEPTANCE: ${{ needs.verify.outputs.acceptance }}
+          MANIFEST: ${{ needs.docker-build.outputs.manifest }}
+          DELIVERY: ${{ needs.docker-build.outputs.delivery_sha }}
+        run: |
+          [[ "$MANIFEST" =~ ^[0-9a-f]{64}$ && "$DELIVERY" =~ ^[0-9a-f]{64}$ ]]
+          test "$ACCEPTANCE" = "$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT.$GITHUB_SHA.$MANIFEST.$DELIVERY"
       - name: Require verified delivery from the same run
         env:
           DELIVERY: ${{ needs.verify.outputs.delivery }}

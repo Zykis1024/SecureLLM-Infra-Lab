@@ -1,0 +1,33 @@
+{
+  "ms": {
+    "setup-all": 415688.736,
+    "ci-full": 62024.383,
+    "test-ci": 8012.499,
+    "test-acceptance": 1179.116,
+    "test-delivery": 620.973,
+    "test-nemo": 1444.577,
+    "ci-history": 80.967,
+    "ci-container-integration": 92442.019,
+    "delivery-rehearsal": 175387.919,
+    "build-current": 39454.821,
+    "doctor-current": 1177.385,
+    "doctor-historical": 925.465,
+    "verify-current": 304182.251,
+    "verify-historical": 331899.52
+  },
+  "counts": {
+    "fast": 474,
+    "default": 1056,
+    "enhanced": 1074
+  },
+  "container": {
+    "platform": "linux/arm64",
+    "projects": [
+      "dual",
+      "hybrid",
+      "native",
+      "volume"
+    ],
+    "builds": 6
+  }
+}

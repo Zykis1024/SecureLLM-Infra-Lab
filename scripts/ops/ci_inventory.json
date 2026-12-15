@@ -1,6 +1,7 @@
 {
   "integration/test_evaluation_nemo.py": 1,
   "integration/test_nemo.py": 17,
+  "tests/test_acceptance.py": 42,
   "tests/test_access_pipeline.py": 33,
   "tests/test_adapters.py": 6,
   "tests/test_api.py": 27,

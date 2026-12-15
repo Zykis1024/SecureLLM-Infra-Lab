@@ -114,3 +114,7 @@ A 平台，B Python，C 增强，D 引擎，E 当前镜像，F 服务，G 历史
 ## 4.6 八个新增命令
 
 Python 3.12 与 uv 支持 version-check、release-plan、rollback-plan、test-delivery 和 delivery-verify。预览要求干净检出，NEXT_VERSION 可选。离线核验显式指定 DELIVERY_FILE 与 DELIVERY_SHA256。delivery-preflight、delivery-rehearsal 和 rollback-rehearsal 依赖完整双环境与本地引擎，支持 Desktop ARM64 和原生 Linux AMD64。后两条共用整套演练，执行一条即可。
+
+## 4.7 综合复核
+
+test-acceptance 使用默认环境 pytest。ci-history、ci-acceptance 使用项目 Python 3.12 标准库，不启动引擎。后者需要两个直接 ZIP 路径及四个摘要，详见[变量表](ci-cd-acceptance.md)。

@@ -137,14 +137,19 @@ DELIVERY = set(
     "version-check release-plan delivery-preflight delivery-rehearsal "
     "delivery-verify rollback-plan rollback-rehearsal".split()
 )
-PUBLIC = DELIVERY | (
-    EVIDENCE
-    | CONTAINER_CI
-    | IMAGE_CI
-    | {"test-ci"}
-    | (set(COMMANDS) | set(PLANS) | SERVICES | IMAGES | TOOLS)
-    - set(
-        "sync sync-nemo deps deps-nemo lock makefile shell dataset "
-        "runtime-current compose-current rebuild-current".split()
+COMMANDS["test-acceptance"] = [PY, *TEST, "tests/test_acceptance.py"]
+PUBLIC = (
+    {"ci-history", "ci-acceptance"}
+    | DELIVERY
+    | (
+        EVIDENCE
+        | CONTAINER_CI
+        | IMAGE_CI
+        | {"test-ci"}
+        | (set(COMMANDS) | set(PLANS) | SERVICES | IMAGES | TOOLS)
+        - set(
+            "sync sync-nemo deps deps-nemo lock makefile shell dataset "
+            "runtime-current compose-current rebuild-current".split()
+        )
     )
 )

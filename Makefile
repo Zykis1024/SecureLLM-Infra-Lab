@@ -27,10 +27,16 @@ override tasks += test-docker-ci ci-docker-preflight ci-docker-build ci-docker-r
 override tasks += test-container-ci ci-container-preflight ci-container-integration
 override tasks += test-ci-evidence ci-cache-plan ci-evidence-pack ci-evidence-verify
 override tasks += test-delivery version-check release-plan delivery-preflight delivery-rehearsal delivery-verify rollback-plan rollback-rehearsal
+override tasks += test-acceptance ci-history ci-acceptance
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ Final acceptance / 综合验收
+test-acceptance: ## 离线测试联合验收与质量门
+ci-history: ## 离线复核 4.1 至 4.6 历史证据
+ci-acceptance: ## 比对 CI_ZIP 和 DELIVERY_ZIP 及四个外部摘要
 
 #@ Versioned delivery / 隔离交付
 version-check: ## 核验版本、锁和应用声明
