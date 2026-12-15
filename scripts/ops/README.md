@@ -35,3 +35,7 @@ versions 负责只读投影。delivery_policy 限定本轮许可，upstream 校�
 ## 4.7 Joint acceptance
 
 Run `make ci-history test-acceptance` from the root. For the original pair of ZIP files provide CI_ZIP, DELIVERY_ZIP, MANIFEST, ARCHIVE, DELIVERY_SHA256 and DELIVERY_ARCHIVE to `make ci-acceptance`. Check the reported source against the trusted run. See the [runbook](../../docs/ci-cd-acceptance.md).
+
+## 5.1 Local Kubernetes
+
+Run `make test-kube` for offline checks. Follow the [local guide](../../docs/kubernetes-local.md) for the disposable Apple Silicon lab. The live run requires a clean checkout and matching current images.

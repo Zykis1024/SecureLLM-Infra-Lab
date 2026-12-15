@@ -28,10 +28,17 @@ override tasks += test-container-ci ci-container-preflight ci-container-integrat
 override tasks += test-ci-evidence ci-cache-plan ci-evidence-pack ci-evidence-verify
 override tasks += test-delivery version-check release-plan delivery-preflight delivery-rehearsal delivery-verify rollback-plan rollback-rehearsal
 override tasks += test-acceptance ci-history ci-acceptance
+override tasks += kube-prepare kube-doctor kube-verify test-kube
 .PHONY: help $(tasks)
 $(tasks):
 	@exec /bin/bash scripts/ops/run.sh "$@"
 
+
+#@ Local Kubernetes / 本地 Kubernetes
+kube-prepare: ## 下载并校验项目内 kind 和固定 ARM64 节点镜像
+kube-doctor: ## 核对本地引擎、工具版本与节点镜像
+kube-verify: ## 在临时集群验证当前 Native 网关并清理
+test-kube: ## 离线验证 Kubernetes 契约
 
 #@ Final acceptance / 综合验收
 test-acceptance: ## 离线测试联合验收与质量门

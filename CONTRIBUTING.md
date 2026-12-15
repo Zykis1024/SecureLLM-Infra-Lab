@@ -77,3 +77,7 @@ uv pip check --cache-dir .uv-cache --python .venv-nemo/bin/python
 ## CI/CD 验收
 
 更改构建输入、交付证据或验收工作流时运行 `make ci-history test-acceptance ci-full`。变更测试清单时保留旧用例，审查逐文件计数。PR 和 main 分别检查运行与制品，详见[复验手册](docs/ci-cd-acceptance.md)。
+
+## 本地 Kubernetes
+
+变更集群模板后运行 `make test-kube`。在 Mac 上用干净提交复跑 `make build-current kube-verify`，记录四个服务检查与清理结果。不要提交 kubeconfig 或运行时身份材料。见[操作手册](docs/kubernetes-local.md)。

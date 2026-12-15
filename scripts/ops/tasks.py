@@ -138,8 +138,11 @@ DELIVERY = set(
     "delivery-verify rollback-plan rollback-rehearsal".split()
 )
 COMMANDS["test-acceptance"] = [PY, *TEST, "tests/test_acceptance.py"]
+KUBE = {"kube-prepare", "kube-doctor", "kube-verify"}
+COMMANDS["test-kube"] = [PY, *TEST, "tests/test_kind_lab.py"]
 PUBLIC = (
-    {"ci-history", "ci-acceptance"}
+    KUBE
+    | {"ci-history", "ci-acceptance"}
     | DELIVERY
     | (
         EVIDENCE
