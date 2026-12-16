@@ -1,7 +1,10 @@
 [project]
 name = "securellm-infra-lab"
 version = "0.1.0"
-description = "Local FastAPI gateway with a deterministic mock model"
+description = "An LLM gateway and reproducible cloud-native infrastructure lab"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "httpx>=0.28.1,<0.30",

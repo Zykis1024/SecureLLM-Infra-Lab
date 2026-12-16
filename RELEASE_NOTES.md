@@ -1,6 +1,8 @@
 # SecureLLM-Infra-Lab v0.1.0 · Draft / 发行说明草案
 
-**未发布 · Unreleased**　拟议首个源码版本。没有正式发行日期、发布标签、下载附件或外部镜像地址。实际发布内容、许可与目标仍待批准。详见[发布清单](docs/release/README.md)。
+**未发布 · Unreleased**　拟议首个源码版本。没有正式发行日期、发布标签、下载附件或外部镜像地址。自有材料采用 [Apache-2.0](LICENSE)。首版计划仅发布源码，仓库公开、标签和发行仍待分别确认。详见[发布清单](docs/release/README.md)。
+
+**Source only.** The proposed source distribution includes project code, tests, documentation, synthetic fixtures and deployment definitions. It excludes runtime images, dependencies, real data, credentials and raw CI archives. [License](LICENSE) · [Third-party scope](THIRD_PARTY.md) · [Verification](docs/release/README.md)
 
 ## What is included / 主要能力
 

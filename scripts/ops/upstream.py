@@ -60,12 +60,17 @@ def jobs(rows, attempt):
             )
 
 
-def admit(run, rows, head, tree, ci, delivery, *, now=None):
+def admit(run, rows, head, tree, ci, delivery, *, now=None, visibility="private"):
     """Inputs must come from authenticated live reads and both offline verifiers."""
     now = now or datetime.now(UTC)
+    # Visibility is a maintainer expectation, never inferred from the run being evaluated.
+    require(visibility in ("private", "public"), "Unknown expected visibility")
     for repo in (run["repository"], run["head_repository"]):
         require(
-            repo["full_name"] == REPO and str(repo["id"]) == RID and repo["private"] is True,
+            repo["full_name"] == REPO
+            and str(repo["id"]) == RID
+            and repo.get("private") is (visibility == "private")
+            and repo.get("visibility", visibility) == visibility,
             "Repository mismatch",
         )
     require(

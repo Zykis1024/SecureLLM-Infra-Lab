@@ -32,13 +32,3 @@
 **验证器也在 PR 里，可信吗？** 它能发现意外错配，不能独立担保恶意改动。审阅工作流和从可信检出复核仍必要。
 
 **有没有真的断开 GitHub 服务？** 没有。无命中是实测，异常输入是受控模拟，服务中断的处理属于策略。
-
-## 双语简历素材
-
-|方向|中文|English|
-|---|---|---|
-|AI Infra|AI 辅助个人实验，关联双模式 SDK 验证与三种运行镜像。|AI-assisted personal lab linking dual-mode SDK checks to three container targets.|
-|DevOps|AI 辅助个人实验，在 Actions 实测依赖恢复和制品往返。|Measured dependency reuse and artifact round trips in an AI-assisted personal Actions lab.|
-|平台工程|AI 辅助个人实验，设计按运行身份隔离的证据格式与独立消费者。|Designed per-attempt evidence and an independent consumer in an AI-assisted personal platform lab.|
-|Python 后端|AI 辅助个人实验，用标准库核对收集摘要和归档业务约束。|Validated collection digests and archive semantics with Python in an AI-assisted personal lab.|
-|AI 安全|AI 辅助个人实验，核对合成样本的审计计数、离线评测和报告数据范围。|Checked synthetic audit counts, offline evaluations and report scope in an AI-assisted personal lab.|

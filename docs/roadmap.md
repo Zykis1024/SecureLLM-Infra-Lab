@@ -41,6 +41,10 @@
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
 
+## Phase 11 · 原库公开准备
+
+已选择 Apache-2.0，准备源码首版、社区规范和工程复核。公开、标签、发行与镜像分开决策。详见[清单](release/README.md)。
+
 ## 后续阶段（均为计划）
 
 |阶段|工作|验收方向|

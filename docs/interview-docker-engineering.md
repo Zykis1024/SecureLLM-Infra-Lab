@@ -40,15 +40,3 @@
 |并发|多个终端可能写同一状态|保护手动任务|目录锁、原子写和归属检查|并发测试和拒绝清理可查|
 |新检出|缺少历史镜像引用|独立开发|按当前源码建立发布记录|可启动三种拓扑|
 |归档|日志与提交易混淆|可追踪结果|先提交工具再按运行 ID 汇总|可回查源码树与实测结果|
-
-## 双语简历候选
-
-以下每条均适用于 AI 辅助的本地实验，避免增添生产经历。
-
-|方向|中文|English|
-|---|---|---|
-|AI Infra|使用 AI 辅助开发三目标 ARM64 镜像，通过合成数据对照宿主与容器。|Built three ARM64 image targets with AI assistance and compared host and container behavior on synthetic inputs.|
-|DevOps|在本机实验中借助 AI 统一 75 个 Make 入口，记录构建和回收证据。|Consolidated 75 Make targets in an AI-assisted local lab and recorded build and cleanup evidence.|
-|Cloud Native|借助 AI 编排五种 Compose 角色，验证服务发现及跨任务读卷。|Validated service discovery and volume handoff across five Compose roles in an AI-assisted local lab.|
-|Python Backend|通过 AI 辅助开发的 FastAPI 实验对照每轮 22 项 Native 与 24 项 Hybrid 契约。|Compared 22 Native and 24 Hybrid cases per round in an AI-assisted FastAPI lab.|
-|AI Security|使用 AI 辅助的离线评测对照 60 条合成样本，区分历史一致性与标注正确性。|Compared 60 synthetic cases in an AI-assisted local evaluation, separating historical agreement from label accuracy.|

@@ -1,4 +1,4 @@
-# 面试讲解与简历素材
+# 面试讲解
 
 这是个人 AI 辅助工程实验。描述本人能够从仓库和 Actions 复核的事实，避免将其写成生产履历。
 
@@ -29,15 +29,3 @@
 **追问二**　如何证明质量门拒绝错误结果？早停和临时错误摘要在本机真实执行，缺失字段、失败收尾和旧 attempt 由离线测试覆盖。首次远程配置错误也实际触发了拒绝。
 
 **追问三**　为什么没有给出性能提升比例？实验混合共享缓存和不同原生硬件，无法推出服务吞吐或成本变化。缓存发布、真实推理与生产部署没有在本阶段执行。
-
-## 中英文简历候选
-
-以下每条使用时标注“AI 辅助个人实验 / AI-assisted personal lab”，按实际能复述的职责选用。
-
-|方向|中文|English|
-|---|---|---|
-|AI Infra|在双架构上核对三种镜像和五类消费者，验证双模式离线复现。|Verified three images and five Compose roles on two native architectures, including offline evaluation replay.|
-|DevOps|扩展六作业 CI，以实际检出和运行轮次核对构建、集成与清理。|Extended a six-job pipeline with checkout-bound integration and cleanup checks.|
-|平台工程|统一 Make 入口与项目级资源回收，验证独立克隆重复运行。|Added Make entry points and scoped cleanup, then repeated runs from clean clones.|
-|Python 后端|对照宿主、回环与容器内 FastAPI 请求，复核响应和审计分组。|Compared FastAPI responses and audit groups across host, loopback and internal clients.|
-|AI 安全|在合成数据上区分 NeMo 规则契约、标签匹配与模型调用。|Separated NeMo rule conformance, label agreement and mock calls on synthetic data.|

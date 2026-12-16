@@ -2,6 +2,8 @@
 
 [中文首页](../README.md) · [English](../README.en.md) · [API 与命令参考](../REFERENCE.md) · [按阶段查找](roadmap.md) · [实验与证据](../experiments/README.md)
 
+[学习中心](learning-center.md) · [贡献流程](../CONTRIBUTING.md) · [社区准则](../CODE_OF_CONDUCT.md) · [许可证](../LICENSE)
+
 ## 从问题出发
 
 |要解决的问题|先读|再动手|
@@ -19,7 +21,7 @@
 
 ## 三条建议阅读路线
 
-- **准备演示**　[两页报告](demo/README.md) → [系统图](system-design.md) → [证据索引](../experiments/README.md) → [讲解与面试](project-brief.md)。
+- **准备演示**　[两页报告](demo/README.md) → [系统图](system-design.md) → [证据索引](../experiments/README.md) → [项目讲解](project-brief.md)。
 - **参与维护**　[贡献指南](../CONTRIBUTING.md) → [Git 流程](git-workflow.md) → [工程整改](phase-8.1-report.md) → [排障](troubleshooting.md) → [CI 排障](ci-troubleshooting.md)。
 - **系统学习**　[网关基础](learning.md) → [配对评测](learning-phase-2.6.md) → [容器](learning-phase-3.7.md) → [CI/CD](learning-phase-4.7.md) → [Kubernetes](learning-phase-5.7.md) → [监控](learning-phase-6.md) → [云端协议](learning-phase-7.md)。
 

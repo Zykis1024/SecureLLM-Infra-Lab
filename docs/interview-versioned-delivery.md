@@ -30,13 +30,3 @@
 **如何排查失败？** 先按首次失败区分依赖准备、镜像构建、描述符、版本探针和制品下载。核对 run 与 attempt，再查各自回执。不要用后续恢复掩盖初始错误。
 
 **是生产回滚吗？** 这是隔离合成实验。进程内许可没有独立审核者，实验未写 GHCR，未操作生产流量。
-
-## 中英文简历素材
-
-|方向|中文|English|
-|---|---|---|
-|AI Infra|AI 辅助个人实验，验证两种网关与离线评测镜像的版本一致性。|AI-assisted personal lab validating two gateway profiles and an offline evaluation image.|
-|DevOps|AI 辅助个人实验，在 Actions 的独立运行器复核交付报告。|AI-assisted personal project verifying delivery records on a separate Actions runner.|
-|平台工程|AI 辅助个人实验，实现回环 OCI 分发与整组回退演练。|AI-assisted personal lab implementing loopback OCI transfer and coordinated rollback drills.|
-|Python 后端|AI 辅助个人实验，校验虚拟项目版本、锁文件与 FastAPI 运行投影。|AI-assisted personal project reconciling Python metadata, a virtual lock root and FastAPI versions.|
-|AI 安全|AI 辅助个人实验，复核合成请求、真实 NeMo 集成和版本恢复。|AI-assisted personal lab testing synthetic requests, NeMo integration and recovery across versions.|

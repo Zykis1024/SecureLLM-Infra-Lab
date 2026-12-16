@@ -1,0 +1,21 @@
+name: "Feature request · 功能建议"
+description: "Describe a use case and a measurable outcome. 描述场景和验收方式。"
+title: "[Feature] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: "Use case · 哪个环节遇到了什么困难？"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Expected change and test · 预期行为与验收样例"
+      description: "Use synthetic data only. 仅使用合成数据。"
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: "Alternatives and impact · 替代方案、兼容性、隐私与费用影响"
