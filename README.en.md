@@ -4,6 +4,8 @@
 
 [Learning center](docs/learning-center.md) · [Contribute](CONTRIBUTING.md) · [Community conduct](CODE_OF_CONDUCT.md) · [Apache-2.0](LICENSE)
 
+**[v0.1.0 · Initial Public Release](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)** · [ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
+
 **SecureLLM-Infra-Lab is a security gateway for language models and a cloud-native lab that runs on one machine.** It sits between applications and a model provider, checking client identity, limiting traffic, masking sensitive text, tracking cost and reviewing generated replies.
 
 Consider a support assistant and an internal office assistant that both call a language model. Support wants to remove customer IDs before sending messages. Finance wants to limit spending. Operations wants to find out why replies are slow. Both clients can use one chat endpoint, while engineers replay synthetic requests to check policies, measure latency and rehearse rollouts and recovery.
@@ -278,8 +280,8 @@ Most detailed guides are in Chinese.
 | Bidirectional checks on synthetic cases, per-process rate limits, local spending estimates and best-effort audit events | Performance on real traffic, shared quotas across replicas and durable audit storage |
 | Container integration, isolated delivery rehearsals, single-node scaling and recovery | External publication, automatic production deployment, multi-node failover and production availability commitments |
 
-Version `0.1.0` is unreleased. Project-authored code, documentation, illustrations and synthetic examples use [Apache-2.0](LICENSE). [Third-party materials](THIRD_PARTY.md) retain their own terms. Use synthetic data on loopback only. Keep credentials, real conversations and unreviewed logs out of this repository.
+Source version `v0.1.0`. Project-authored code, documentation, illustrations and synthetic examples use [Apache-2.0](LICENSE). [Third-party materials](THIRD_PARTY.md) retain their own terms. Use synthetic data on loopback only. Keep credentials, real conversations and unreviewed logs out of this repository.
 
 [Contributing](CONTRIBUTING.md) · [Quality gates](docs/python-quality-gates.md) · [Roadmap](docs/roadmap.md) · [Walkthrough](docs/project-brief.md) · [AI-assisted development log](docs/ai-development-log.md) · [Changelog](CHANGELOG.md)
 
-[Usage boundaries](SECURITY.md) · [Draft release notes](RELEASE_NOTES.md) · [Third-party inventory](THIRD_PARTY.md) · [Privacy](docs/release/privacy.md) · [Release checklist](docs/release/README.md)
+[Usage boundaries](SECURITY.md) · [Release notes](RELEASE_NOTES.md) · [Third-party inventory](THIRD_PARTY.md) · [Privacy](docs/release/privacy.md) · [Release checklist](docs/release/README.md)

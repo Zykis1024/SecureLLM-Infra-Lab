@@ -2,7 +2,7 @@
 
 [文档导航](docs/README.md) · [演示复现](docs/demo/README.md) · [发布检查](docs/release/README.md)
 
-感谢你参与项目。私有准备期仅已有协作者能提交，公开后可从 Fork 向原库 main 发起 PR。请先阅读[社区准则](CODE_OF_CONDUCT.md)与[私下反馈说明](SECURITY.md)。提交前确认有权按 [Apache-2.0](LICENSE) 贡献，注明第三方来源、许可、AI 辅助范围和实际验证。请勿提交个人凭据、真实数据或未审阅的运行附件。
+感谢你参与项目。可从 Fork 向原库 main 发起 PR。请先阅读[社区准则](CODE_OF_CONDUCT.md)与[私下反馈说明](SECURITY.md)。提交前确认有权按 [Apache-2.0](LICENSE) 贡献，注明第三方来源、许可、AI 辅助范围和实际验证。请勿提交个人凭据、真实数据或未审阅的运行附件。
 
 ## First contribution · 第一次贡献
 
