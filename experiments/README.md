@@ -14,6 +14,7 @@
 |模型协议|[模拟上游](phase-7/preview.json) · [历史 Flash](phase-7/flash.json) · [方法](../docs/phase-7-report.md)|模拟协议回归和两次真实小样本分开报告，不评估通用回答质量|
 |工程整改|[8.1 测量](phase-8.1/measurements.json) · [方法](../docs/phase-8.1-report.md)|按 pytest 进程统计语句与分支，宿主之外的实际运行单独验收|
 |整理前基线|[精选摘要](phase-9/baseline.json) · [原 CI](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49693527561)|主线 `d872645` 与独立构建提交 `50ccbed` 共用源码树。原始收据在本机，摘要不能独立证明原始运行|
+|开源准备|[Phase 11 离线验收](phase-11/readiness.json) · [审查范围](../docs/release/privacy.md)|私库候选的干净克隆，双环境回归与历史证据复核。公开、正式发行和真实外部贡献未执行|
 
 ## 复核顺序
 

@@ -1,0 +1,69 @@
+{
+  "commit": "b4d44b9fc712a4701f5d723891bb74cbe4ab41b3",
+  "evaluation": {
+    "historical_match": true,
+    "modes": {
+      "hybrid": {
+        "calls": 50,
+        "samples": 60,
+        "sdk_events": 100
+      },
+      "native": {
+        "calls": 55,
+        "samples": 60,
+        "sdk_events": 0
+      }
+    },
+    "sdk": "0.25.0"
+  },
+  "history": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6"
+  ],
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "lock_sha256": "96ca649f1c055c00b9befab3963659acb59a674cab86576349d3fa22240b47f5",
+  "nemo": {
+    "passed": 18
+  },
+  "paid_calls": 0,
+  "platform": {
+    "machine": "arm64",
+    "python": "3.12.15",
+    "system": "Darwin"
+  },
+  "publication": "BLOCKED",
+  "schema": 1,
+  "scope": "offline candidate, private repository",
+  "suites": {
+    "default": {
+      "collected": 1462,
+      "complete": true,
+      "errors": 0,
+      "failed": 0,
+      "passed": 1462,
+      "skipped": 0
+    },
+    "enhanced": {
+      "collected": 1480,
+      "complete": true,
+      "errors": 0,
+      "failed": 0,
+      "passed": 1480,
+      "skipped": 0
+    },
+    "fast": {
+      "collected": 492,
+      "complete": true,
+      "errors": 0,
+      "failed": 0,
+      "passed": 492,
+      "skipped": 0
+    }
+  },
+  "tree": "eab74a46e71e189743c84a5499b33a5a353b4a11",
+  "version": "0.1.0"
+}

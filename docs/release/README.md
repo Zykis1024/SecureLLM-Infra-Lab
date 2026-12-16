@@ -29,6 +29,10 @@
 | Git 标签与 Release | 尚未授权 | 冻结最终提交、复验并确认实际发布对象 |
 | GHCR、Docker Hub 和付费调用 | 本轮不启用 | 各自独立授权、来源、费用和回退决策 |
 
+## 私库候选验收
+
+[本地验收摘要](../../experiments/phase-11/readiness.json)绑定实现提交及源码树。在全新克隆中复制 uv 下载缓存，重建两个独立环境，运行下列版本计划、回退计划、完整 Python 检查和离线演示。默认与增强套件存在重叠，专项测试计入相应集合。摘要仅说明该次实测，后续提交以 [PR 检查](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/33/checks)为准。未进行公开切换、外部推理、真实发行或新一轮集群压测。
+
 ## 最终提交复验顺序
 
 1. 从固定提交干净检出，执行 `make setup-all`、`make version-check`、`make release-plan` 和 `make rollback-plan`。比对项目版本、虚拟根和 FastAPI 版本。计划只供审阅。
