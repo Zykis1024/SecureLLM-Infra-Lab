@@ -36,7 +36,8 @@
 |7|[DeepSeek 云端推理](deepseek.md)|[双协议实测与平台复核](phase-7-report.md)|Flash 小样本、离线集成与独立回归|
 |8|全项目独立验收|[复核结论](phase-8.1-report.md)及待办|54e7a3d|
 |8.1|[工程整改与复验](phase-8.1-report.md)|文档、测试清单、运维恢复、工具下载与镜像身份|[PR #29](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/29) → d872645|
-|9|[项目整理与开源准备](release/README.md)|双语入口、架构、演示、材料清点与发布草案|公开授权待定|
+|9|[项目整理与开源准备](release/README.md)|双语入口、架构、演示、材料清点与发布草案|已完成|
+|11|[原库公开与源码发行](release/README.md)|Apache-2.0、双语发行说明、源码包与校验清单|[v0.1.0](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 

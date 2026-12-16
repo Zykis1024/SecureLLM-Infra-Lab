@@ -17,7 +17,7 @@
 |如何搭建本机集群？|[依赖准备](kubernetes-local.md) · [工作负载](kubernetes-workloads.md)|[滚动恢复](kubernetes-reliability.md) · [伸缩与 Helm](kubernetes-platform.md)|
 |性能数据代表什么？|[监控手册](observability.md) · [样本口径](phase-6-report.md)|[原始样本](../experiments/phase-6/preview.json)|
 |云端调用会产生费用吗？|[DeepSeek 接入](deepseek.md) · [运行边界](../SECURITY.md)|[协议验收](phase-7-report.md) · [模拟上游](../scripts/ops/deepseek_fixture.py)|
-|能否公开或发布？|[发布前清单](release/README.md) · [第三方材料](../THIRD_PARTY.md)|[隐私审查](release/privacy.md) · [发行说明](../RELEASE_NOTES.md)|
+|如何下载和核验源码？|[源码发行清单](release/README.md) · [第三方材料](../THIRD_PARTY.md)|[隐私审查](release/privacy.md) · [发行说明](../RELEASE_NOTES.md)|
 
 ## 三条建议阅读路线
 

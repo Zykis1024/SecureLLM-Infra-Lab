@@ -4,6 +4,8 @@
 
 [学习中心](docs/learning-center.md) · [参与贡献](CONTRIBUTING.md) · [社区准则](CODE_OF_CONDUCT.md) · [Apache-2.0](LICENSE)
 
+**[v0.1.0 · 首个公开版](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)** · [ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
+
 **SecureLLM-Infra-Lab 是一个大模型安全网关，也是一套能在单机复现的云原生工程实验环境。** 它放在应用与大语言模型之间，统一处理调用身份、请求频率、输入脱敏、模型费用和回答审核。
 
 假设客服助手和内部办公助手都要调用大模型。客服希望在发送前隐去客户编号，财务希望控制调用费用，运维希望知道服务变慢的原因。两个应用可以共用一个聊天接口，网关负责执行规则，工程团队则可以用同一批合成请求验证规则、测量延迟、演练升级和回退。
@@ -276,8 +278,8 @@ make test-observability  # 从历史样本复核性能指标
 | 针对合成样本的双向检查、按进程限流、本机预算、尽力写入的审计 | 真实数据上的规则效果、跨副本统一限流与预算、持久化审计服务 |
 | 容器集成、隔离交付演练、单节点扩缩容与故障恢复 | 对外镜像发布、自动部署到生产集群、多节点容灾和生产可用性承诺 |
 
-版本 `0.1.0` 尚未发行。项目自有代码、文档、图示与合成样例采用 [Apache-2.0](LICENSE)，[第三方材料](THIRD_PARTY.md)按各自条款处理。仅在本机回环地址使用合成数据，请勿提交密钥、真实对话或未经审查的运行日志。
+源码版本为 `v0.1.0`。项目自有代码、文档、图示与合成样例采用 [Apache-2.0](LICENSE)，[第三方材料](THIRD_PARTY.md)按各自条款处理。仅在本机回环地址使用合成数据，请勿提交密钥、真实对话或未经审查的运行日志。
 
 [贡献指南](CONTRIBUTING.md) · [质量门](docs/python-quality-gates.md) · [开发路线](docs/roadmap.md) · [项目讲解](docs/project-brief.md) · [AI 辅助开发记录](docs/ai-development-log.md) · [更新日志](CHANGELOG.md)
 
-[使用边界](SECURITY.md) · [发行说明草案](RELEASE_NOTES.md) · [第三方依赖](THIRD_PARTY.md) · [隐私审查](docs/release/privacy.md) · [发布清单](docs/release/README.md)
+[使用边界](SECURITY.md) · [发行说明](RELEASE_NOTES.md) · [第三方依赖](THIRD_PARTY.md) · [隐私审查](docs/release/privacy.md) · [发布清单](docs/release/README.md)

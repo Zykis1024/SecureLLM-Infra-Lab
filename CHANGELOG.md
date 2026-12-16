@@ -1,48 +1,52 @@
 # Changelog
 
-## Phase 11 · 未发行 / Unreleased
+## [v0.1.0](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0) · 2026-12-16 · Initial Public Release
+
+首次公开发行网关、合成评测数据、容器与集群配置、CI 工作流和可观测性实验。参阅[发行说明](RELEASE_NOTES.md)下载 ZIP 或 tar.gz，核验 SHA-256 并复现三条请求。容器镜像与模型权重不随本版分发。
+
+## Phase 11 · 2026-12-16
 
 采用 [Apache-2.0](LICENSE)，增加中英文贡献与反馈流程、学习索引、分享封面和[公开前复核](docs/release/README.md)。交付核验可显式选择预期可见性，默认继续校验私库，未开启远端发布。
 
-## Phase 9 · 2026-12-16 · 未发布
+## Phase 9 · 2026-12-16
 
-增加中英文首页、[文档索引](docs/README.md)、[离线演示](docs/demo/README.md)、[第三方依赖清单](THIRD_PARTY.md)与 [v0.1.0 发行说明草案](RELEASE_NOTES.md)。保留[完整命令与 API 参考](REFERENCE.md)。软件版本未变。
+增加中英文首页、[文档索引](docs/README.md)、[离线演示](docs/demo/README.md)、[第三方依赖清单](THIRD_PARTY.md)与 [v0.1.0 发行说明](RELEASE_NOTES.md)。保留[完整命令与 API 参考](REFERENCE.md)。软件版本未变。
 
-## Phase 8.1 · 2026-12-16 · 未发布
+## Phase 8.1 · 2026-12-16
 
 根据[独立复核](docs/phase-8.1-report.md)修订运行模式说明、逐文件收集数量门禁、运维恢复测试和 kind 下载路径。为三种镜像统一构建上下文元数据，独立复建与 CI 双轮比较增加层和镜像身份检查。保留历史实验的原始判定口径。
 
-## Phase 7 · 2026-12-15 · 未发布
+## Phase 7 · 2026-12-15
 
 新增[可选 DeepSeek 后端](docs/deepseek.md)、双重显式选择、JSON 与审核后 SSE、用量结算与预算预留、并发限制及熔断。增加本地启动入口、12 个模型面板、50 项离线测试及双平台复核。Mock 继续作为默认后端。
 
-## Phase 6 · 2026-12-15 · 未发布
+## Phase 6 · 2026-12-15
 
 新增[可观测性与性能工程](docs/observability.md)。提供按需启用的指标、14 个面板、告警规则、双网关闭环压测和逐请求复算。新增 39 项专项测试和 4 项历史 Compose 来源测试。
 
-## Phase 5.4–5.7 · 2026-12-15 · 未发布
+## Phase 5.4–5.7 · 2026-12-15
 
 整合资源准入、指标与自动伸缩、集群内 Ingress、网络策略和 Helm 发布。新增[单集群综合演练](docs/kubernetes-platform.md)、76 项离线测试和可复算的原始观测。
 
-## Phase 5.3 · 2026-12-15 · 未发布
+## Phase 5.3 · 2026-12-15
 
 新增[滚动发布演练](docs/kubernetes-reliability.md)、双副本故障恢复、合成请求采样、离线证据校验和 65 项专项测试。
 
-## Phase 5.2 · 2026-12-15 · 未发布
+## Phase 5.2 · 2026-12-15
 
 新增[双网关开发环境](docs/kubernetes-workloads.md)、分层配置、同版本配置切换失败恢复、独立集群复验和 48 项工作负载专项测试。
 
-## Phase 5.1 · 2026-12-15 · 未发布
+## Phase 5.1 · 2026-12-15
 
 - 新增项目内 kind 环境准备、预检、临时集群完整验证和 24 项离线契约测试。
 - 归档三轮独立运行及 [Kubernetes 复验手册](docs/kubernetes-local.md)。
 
-## Phase 4.7 · 2026-12-15 · 未发布
+## Phase 4.7 · 2026-12-15
 
 - 增加跨制品内容核验及必需的运行回执，沿用原七个 CI 作业。
 - 补充历史快照复核、双制品离线命令、42 项专项测试和[综合验收记录](docs/phase-4.7-report.md)。
 
-## Phase 4.6 · 2026-12-14 · 未发布
+## Phase 4.6 · 2026-12-14
 
 0.1.0 的版本声明、锁和 FastAPI 投影保持一致。新增只读版本预览、双版本回环交付、实际回退以及独立报告复核。保持 /v1、健康响应、依赖与业务配置不变。升级开发环境后应重新执行 setup-all 和版本预检。实验 RC 不写入主线的版本声明。回滚只限本轮合成环境，不恢复用户数据。缺少可信远端审核通道与包状态，未发布 GHCR 候选、正式标签或 Release。见[验收边界](docs/phase-4.6-report.md)。
 
@@ -76,7 +80,7 @@
 
 按阶段记录工程变化。阶段号与 Python 包版本分别管理。这里没有创建正式 Release 或版本标签。
 
-## Unreleased
+## 早期开发记录 / Early development
 
 ### 2026-12-13 · Phase 3.6
 

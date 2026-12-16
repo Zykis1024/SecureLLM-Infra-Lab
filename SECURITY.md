@@ -12,9 +12,9 @@
 
 ## 反馈
 
-私有准备期请用已有的维护者私下渠道联系 @Zykis1024。公开后若仓库 Security 页面已启用 **Report a vulnerability**，请通过该入口私下提交。如入口不可用，请仅请求私下联系方式，暂缓提供事件细节。只附受影响版本、组件和脱敏后的现象。请勿发送凭据、真实用户数据、完整日志或私人配置。
+请通过 GitHub 的 [Report a vulnerability](https://github.com/Zykis1024/SecureLLM-Infra-Lab/security/advisories/new) 私下提交。如入口不可用，请仅请求私下联系方式，暂缓提供事件细节。只附受影响版本、组件和脱敏后的现象。请勿发送凭据、真实用户数据、完整日志或私人配置。
 
-**Private reporting.** Use an established private maintainer channel during preparation. Once available, use **Security → Report a vulnerability**. If unavailable, request a private contact without disclosing details. Include the revision, affected component and sanitized impact. Do not open a public issue or PR containing sensitive information.
+**Private reporting.** Use GitHub’s [private reporting form](https://github.com/Zykis1024/SecureLLM-Infra-Lab/security/advisories/new). If unavailable, request a private contact without disclosing details. Include the revision, affected component and sanitized impact. Do not open a public issue or PR containing sensitive information.
 
 [工程安全边界](docs/security.md)说明具体控制与局限。[认证说明](docs/authentication.md)和[审计说明](docs/audit-logging.md)分别介绍本地配置及允许记录的元数据。
 

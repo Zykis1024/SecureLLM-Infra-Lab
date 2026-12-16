@@ -1,35 +1,19 @@
-# v0.1.0 源码发行准备 · Release readiness
+# v0.1.0 源码发行 · Initial Public Release
 
-**原库方案 A，保持私有，等待维护者确认。** [许可](../../LICENSE) · [第三方](../../THIRD_PARTY.md) · [隐私](privacy.md) · [维护手册](maintainers.md) · [发行草案](../../RELEASE_NOTES.md)
+[GitHub Release](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0) · [发行说明](../../RELEASE_NOTES.md) · [许可](../../LICENSE) · [第三方](../../THIRD_PARTY.md) · [隐私](privacy.md) · [维护手册](maintainers.md)
 
-## 允许准备的范围
+原仓库已公开。首次发行以主线验收通过的提交为准，附注标签为 `v0.1.0`。发行页记录提交、源码树、CI 运行和附件校验值。
 
-- 项目自有代码、文档、图示和合成样例使用 Apache-2.0。根目录 LICENSE 来自 [Apache 官方原文](https://www.apache.org/licenses/LICENSE-2.0.txt)，其文件摘要由文档测试校验。第三方材料保留原有条款。未发现本次纯源码范围需要另附的第三方 NOTICE。新增分发对象时重新核对。
-- 本次准备仓库源码、测试、合成样例、工程脚本、部署定义、说明和筛选过的实验资料。安装依赖单独获取。范围不包括依赖二进制、运行镜像、私有配置、真实对话、付费推理权限或原始日志包。
-- 原库转为公开会同时暴露历史记录，仅筛选最新目录不能缩小原库历史的可见范围。不能接受这一点时，保留原库私有并重新评估方案 B。
+## 下载与验收
 
-## 验收清单
+[ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
 
-- [x] 采用 Apache-2.0，更新 Python 元数据、双语页面、贡献守则和三项依赖来源说明。
-- [x] 分离个人候选文案与技术复盘，保留学习入口、原始实验和 AI 辅助开发说明。
-- [x] 提供问题与贡献表单、维护归属、分享封面、发行草案和回退说明。
-- [x] 核对私库历史基线，给出范围、限制和后续增量复核方法。见[记录](privacy.md)。
-- [x] 支持同一仓库的显式公开状态核验，保持发布禁用。真实公开状态须在获批切换后独立确认。
-- [ ] 权利人确认学校、合作与贡献归属、数据和历史内容允许对外展示。复核新增内容及缓存，确认私下反馈渠道。
-- [ ] 冻结候选提交和树，附独立复验、CI 运行链接与例外。核对所需仓库设置及外部贡献策略。
-- [ ] 仅在获得明确的可见性授权后切换。公开后检查匿名阅读、保护规则、私密报告、Fork PR 和最新主线。
-- [ ] 标签和 GitHub Release 单独批准。核对拟议 v0.1.0 尚未占用，归档发行文件名和 SHA-256。镜像留待独立审批。
+1. 选择具名附件，按[发行说明](../../RELEASE_NOTES.md)核对 SHA-256。GitHub 自动生成的归档不属于本清单。
+2. 两个附件均从标签指向的提交导出，包含源码、文档、合成样例、测试、部署定义及入库的实验材料。验证时逐个比对文件路径和 Git 内容标识。
+3. 解压后可运行本机 Mock 演示。检查 Git 历史的任务请克隆仓库并检出该标签。
+4. 本版只分发项目源码及随附资料，第三方材料保留各自条款。依赖需另行安装。未发布容器镜像、模型权重或托管 API。
 
-## 决策表
-
-| 对象 | 当前决策 | 放行依据 |
-| --- | --- | --- |
-| 私库源码准备 | 已授权 | 允许增加文档、配置和离线回归 |
-| 公开原库 | 等待确认 | 完成隐私及权利核对，明确批准可见性 |
-| Git 标签与 Release | 尚未授权 | 冻结最终提交、复验并确认实际发布对象 |
-| GHCR、Docker Hub 和付费调用 | 本轮不启用 | 各自独立授权、来源、费用和回退决策 |
-
-## 私库候选验收
+## 私库候选验收（历史记录）
 
 [本地验收摘要](../../experiments/phase-11/readiness.json)绑定实现提交及源码树。在全新克隆中复制 uv 下载缓存，重建两个独立环境，运行下列版本计划、回退计划、完整 Python 检查和离线演示。默认与增强套件存在重叠，专项测试计入相应集合。摘要仅说明该次实测，后续提交以 [PR 检查](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/33/checks)为准。未进行公开切换、外部推理、真实发行或新一轮集群压测。
 
