@@ -50,6 +50,8 @@ class CandidateBuild(Build):
         self.original.stage(root)
         for k, v in (self.overlay | self.extra).items():
             (root / k).write_bytes(v)
+        if self.overlay or self.extra:
+            self.normalize_stage(root)
 
     def verify_source(self):
         self.original.verify_source()

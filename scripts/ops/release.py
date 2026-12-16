@@ -276,7 +276,7 @@ def build_current(ctx):
     return compact(data, "BUILT")
 
 
-def compare(row, other):
+def compare(row, other, *, strict=False):
     fields = (
         "source_commit",
         "platform",
@@ -289,6 +289,9 @@ def compare(row, other):
     require(
         all(matches[k] for k in fields[:4]), "Source, platform, dependency or file mismatch", 6
     )
+    if strict:
+        require(matches["layers"], "Independent rebuild changed filesystem layers", 6)
+        require(matches["image_id"], "Independent rebuild changed image ID", 6)
     return matches
 
 
@@ -303,7 +306,7 @@ def exercise(ctx, release, rebuild):
 
             def validate_run(ref, lab=lab, row=row):
                 other = snapshot(lab, ref, row["source_commit"])
-                match = compare(row, other)
+                match = compare(row, other, strict=rebuild)
                 lab.validate(lab.image)
                 if lab.target == "evaluation":
                     lab.verify_results()

@@ -1,0 +1,209 @@
+{
+  "baseline": "54e7a3d8a943fb57aaa5005c6a009735c7c6d0a6",
+  "command": "python -B -m coverage run --branch --source=app,evaluation,scripts -m pytest -q -W error --tb=short",
+  "suites": {
+    "default": "tests",
+    "enhanced": "tests integration"
+  },
+  "coverage": {
+    "phase-8": {
+      "default": {
+        "coverage_version": "7.18.0",
+        "rows": {
+          "total": {
+            "statements": "5078/8789",
+            "branches": "987/2064",
+            "line_pct": 57.78,
+            "branch_pct": 47.82
+          },
+          "app/": {
+            "statements": "1072/1140",
+            "branches": "248/286",
+            "line_pct": 94.04,
+            "branch_pct": 86.71
+          },
+          "scripts/docker/": {
+            "statements": "942/1870",
+            "branches": "151/438",
+            "line_pct": 50.37,
+            "branch_pct": 34.47
+          },
+          "scripts/ops/": {
+            "statements": "2587/5197",
+            "branches": "452/1142",
+            "line_pct": 49.78,
+            "branch_pct": 39.58
+          }
+        },
+        "missing": {
+          "scripts/ops/workloads.py": 190,
+          "scripts/ops/delivery.py": 168,
+          "scripts/ops/reliability.py": 142,
+          "scripts/ops/kind_lab.py": 129,
+          "scripts/ops/observability.py": 116
+        }
+      },
+      "enhanced": {
+        "coverage_version": "7.18.0",
+        "rows": {
+          "total": {
+            "statements": "5184/8789",
+            "branches": "1034/2064",
+            "line_pct": 58.98,
+            "branch_pct": 50.1
+          },
+          "app/": {
+            "statements": "1108/1140",
+            "branches": "260/286",
+            "line_pct": 97.19,
+            "branch_pct": 90.91
+          },
+          "scripts/docker/": {
+            "statements": "942/1870",
+            "branches": "151/438",
+            "line_pct": 50.37,
+            "branch_pct": 34.47
+          },
+          "scripts/ops/": {
+            "statements": "2587/5197",
+            "branches": "452/1142",
+            "line_pct": 49.78,
+            "branch_pct": 39.58
+          }
+        },
+        "missing": {
+          "scripts/ops/workloads.py": 190,
+          "scripts/ops/delivery.py": 168,
+          "scripts/ops/reliability.py": 142,
+          "scripts/ops/kind_lab.py": 129,
+          "scripts/ops/observability.py": 116
+        }
+      }
+    },
+    "phase-8.1": {
+      "default": {
+        "coverage_version": "7.18.0",
+        "rows": {
+          "total": {
+            "statements": "5304/8811",
+            "branches": "1026/2072",
+            "line_pct": 60.2,
+            "branch_pct": 49.52
+          },
+          "app/": {
+            "statements": "1072/1140",
+            "branches": "248/286",
+            "line_pct": 94.04,
+            "branch_pct": 86.71
+          },
+          "scripts/docker/": {
+            "statements": "950/1879",
+            "branches": "153/440",
+            "line_pct": 50.56,
+            "branch_pct": 34.77
+          },
+          "scripts/ops/": {
+            "statements": "2805/5210",
+            "branches": "489/1148",
+            "line_pct": 53.84,
+            "branch_pct": 42.6
+          }
+        },
+        "missing": {
+          "scripts/ops/delivery.py": 129,
+          "scripts/ops/kind_lab.py": 118,
+          "scripts/ops/workloads.py": 107,
+          "scripts/ops/reliability.py": 102,
+          "scripts/ops/observability.py": 84
+        }
+      },
+      "enhanced": {
+        "coverage_version": "7.18.0",
+        "rows": {
+          "total": {
+            "statements": "5410/8811",
+            "branches": "1073/2072",
+            "line_pct": 61.4,
+            "branch_pct": 51.79
+          },
+          "app/": {
+            "statements": "1108/1140",
+            "branches": "260/286",
+            "line_pct": 97.19,
+            "branch_pct": 90.91
+          },
+          "scripts/docker/": {
+            "statements": "950/1879",
+            "branches": "153/440",
+            "line_pct": 50.56,
+            "branch_pct": 34.77
+          },
+          "scripts/ops/": {
+            "statements": "2805/5210",
+            "branches": "489/1148",
+            "line_pct": 53.84,
+            "branch_pct": 42.6
+          }
+        },
+        "missing": {
+          "scripts/ops/delivery.py": 129,
+          "scripts/ops/kind_lab.py": 118,
+          "scripts/ops/workloads.py": 107,
+          "scripts/ops/reliability.py": 102,
+          "scripts/ops/observability.py": 84
+        }
+      }
+    }
+  },
+  "tests": {
+    "default": 1437,
+    "enhanced": 1455
+  },
+  "contract": {
+    "mock": {
+      "health": 200,
+      "docs": 200,
+      "default": "mock",
+      "cases": [
+        [
+          false,
+          422
+        ],
+        [
+          true,
+          422
+        ]
+      ],
+      "reserved_or_settled_nanoyuan": 0
+    },
+    "fixture": {
+      "health": 200,
+      "docs": 200,
+      "default": "mock",
+      "cases": [
+        [
+          false,
+          200
+        ],
+        [
+          true,
+          200
+        ]
+      ],
+      "reserved_or_settled_nanoyuan": 96160
+    }
+  },
+  "source_sha256": {
+    "scripts/docker/images.py": "2b084d78cd80a2ea94eb6c2ddcac5cc1d69f4703e2f5d4e65ea0506e0c2dfe95",
+    "scripts/ops/ci_inventory.json": "0927439f779d327570a1a4483d03dd8f875c4da76039f24e60efe27752f60e8d",
+    "scripts/ops/ci_suite.py": "7ae6e3bab96cbff35182cf4cec08c59e6ad75724a472af8c133c2f6f28b85ac8",
+    "scripts/ops/delivery.py": "c0df15431f867b349bebba5edd5026acd2ea77db556219efe677466f1750cd8e",
+    "scripts/ops/image_ci.py": "ef5b9d6f7c4a54e84b5de0a2cfdaa94204ef3223918dca9d5cc799b597f14a2e",
+    "scripts/ops/kind_lab.py": "41dd1e546a4c4cc425eb315654a134c3bfb55b7e4da54be2024a9d354884178f",
+    "scripts/ops/release.py": "8783f959586fe8e23f254f4d7814b8827fc7ec985ac1fa5d4f58cb7226eebe40",
+    "tests/test_ci.py": "11f4d52d4eaae7418c7ad6854b82240d6fa3dc19091a1613779baec4d8cccfc0",
+    "tests/test_image_ci.py": "04c280de3ca4e6224df0749894af46913c2add77556bbab1a113ee65a265b578",
+    "tests/test_image_targets.py": "48682575ff60a9b8d8f57213dcc37e86517f3cf76d161d40ba00594a065cc365",
+    "tests/test_ops_recovery.py": "d051ea5f0851cd251b1930d5c3ab627ebc0f1599042b416c80e9c35dd1606b76"
+  }
+}

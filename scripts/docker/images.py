@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -101,6 +102,17 @@ class Build:
         for name, data in self.extra.items():
             (root / name).write_bytes(data)
 
+        self.normalize_stage(root)
+
+    def normalize_stage(self, root):
+        # All build inputs are regular data files read from Git or generated above.
+        epoch = int(self.epoch)
+        for item in root.rglob("*"):
+            require(not item.is_symlink(), "Indirect build input")
+            item.chmod(0o755 if item.is_dir() else 0o644)
+            os.utime(item, (epoch, epoch))
+        os.utime(root, (epoch, epoch))
+
     def verify_source(self):
         require(
             self.rev == git("rev-parse", "HEAD")
@@ -157,7 +169,7 @@ class Build:
             "linux/arm64",
             "--target",
             self.target,
-            "--load",
+            "--output=type=docker,rewrite-timestamp=true",
             "--progress=plain",
             "--build-arg",
             f"SOURCE_DATE_EPOCH={self.epoch}",

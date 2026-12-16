@@ -1,6 +1,8 @@
 # SecureLLM-Infra-Lab
 
-**大模型安全网关与云原生工程实验室** · Phase 7
+**大模型安全网关与云原生工程实验室** · Phase 8.1
+
+[工程整改与复验方法](docs/phase-8.1-report.md) · [测试清单](scripts/ops/ci_inventory.json) · [阶段路线](docs/roadmap.md)
 
 ## DeepSeek API 接入
 
@@ -58,7 +60,7 @@ Apple Silicon 上启动 Docker Desktop，准备 Python 3.12、uv 和 kubectl。�
 
 [缓存策略](docs/ci-cache-strategy.md) · [如何下载与验证](docs/ci-artifacts-and-evidence.md) · [实测与限制](docs/phase-4.5-report.md) · [学习 120 问](docs/learning-phase-4.5.md) · [面试](docs/interview-ci-evidence.md)
 
-A local FastAPI gateway for studying request controls, response filtering and reproducible evaluation with synthetic data and a mock backend.
+A FastAPI lab with a default Mock backend, optional DeepSeek inference, synthetic evaluation, local Kubernetes and observability.
 
 [快速开始](#quick-start) · [评测结果](#evaluation-results) · [容器环境验收](docs/phase-3.1-report.md) · [架构决策](docs/architecture.md) · [路线图](docs/roadmap.md)
 
@@ -71,8 +73,9 @@ A local FastAPI gateway for studying request controls, response filtering and re
 |已验证环境|Docker Desktop 4.102.0、Engine 29.10.1、Compose 5.8.1、Buildx 0.39.0、BuildKit 0.35.1|M5 上 Linux ARM64 两轮各 14 项，Compose 五服务按需编排|
 |已验证应用|Native 与 Hybrid 网关镜像、独立 Evaluation、真实 HTTP 与审计对照|ARM64，单 Worker，合成样本|
 |已验证运维|双环境、当前与历史镜像分离、双轮复建、五服务验收|本机共享引擎和缓存|
-|本地已验证|单节点 kind、Native 部署与恢复|仅临时集群、同镜像模板切换|
-|计划中|长期集群部署、监控、真实推理|见路线图|
+|本地已验证|单节点 kind、双模式开发集群、Helm、滚动恢复和 CPU HPA|本机实验，未验证多节点故障|
+|本地已验证|Prometheus、Grafana、告警演练与合成负载|数据和环境见[可观测性手册](docs/observability.md)|
+|小样本已验证|可选 DeepSeek Flash，JSON 与审核后 SSE|两次合成实测，日常集群与 CI 使用模拟后端|
 
 ## Docker 容器集成 · Phase 4.4
 
@@ -172,7 +175,7 @@ make down
 
 [全部目标](Makefile) · [实机手册](docs/operations-runbook.md) · [排障](docs/troubleshooting.md) · [验收记录](docs/phase-3.6-report.md) · [100 问](docs/learning-phase-3.6.md)
 
-下方保留独立入口。同一手动项目只使用创建它的入口管理。当前限本机单实例，不提供生产凭据管理或真实模型推理。
+下方保留独立入口。同一手动项目只使用创建它的入口管理。此处的历史容器入口仅用于本机 Mock 实验。当前云端适配器另见[接入手册](docs/deepseek.md)。
 
 ## Docker Compose · 单机多服务
 
@@ -385,7 +388,7 @@ curl --noproxy '*' -i -H 'Content-Type: application/json' \
 
 ## API Reference · 行为与错误
 
-只接受 `model=mock`、`stream=false`，两项均可省略。`messages` 允许 1–32 条，每条仅有 role 和 content，角色为 system、user 或 assistant，最后一条必须为 user。正文去掉首尾空白后为 1–4096 个字符。当前没有整个 HTTP 请求的字节数上限。
+默认实例只接受 `model=mock`、`stream=false`，两项均可省略。显式启用 [DeepSeek](docs/deepseek.md) 后还可请求已配置的模型。云端路径允许审核后 SSE，序列化上游请求限 16 KiB。`messages` 允许 1–32 条，每条仅有 role 和 content，角色为 system、user 或 assistant，最后一条必须为 user。正文去掉首尾空白后为 1–4096 个字符。当前没有整个 HTTP 请求的字节数上限。
 
 默认策略 1.0.0 先检查所有角色的 `[DEMO_BLOCK]`，对 example.com、example.org、example.net 模拟邮箱和两种五位演示编号执行替换。输出阶段独立处理模型新生成的字段，遇到 `[DEMO_OUTPUT_BLOCK]` 返回 403。替换示例为 `demo@example.com` → `[EMAIL]`、`DEMO-CUSTOMER-12345` → `[CUSTOMER_ID]` 和 `DEMO-PRIVATE-12345` → `[PRIVATE_ID]`。更改 [YAML](config/security.yaml) 后重启生效。
 
@@ -400,6 +403,7 @@ curl --noproxy '*' -i -H 'Content-Type: application/json' \
 |502 / 504|model_error / model_timeout|模型调用失败或超时|
 |503|authentication_unavailable / rate_limit_unavailable|认证或额度组件不可用，停止处理|
 |503|input_check_failed / output_check_failed|内容检查不可用，停止处理|
+|503|budget_exhausted / model_*|云端预算或服务暂不可用，详见[排查说明](docs/deepseek.md)|
 
 认证成功并完成额度判定后，`X-RateLimit-Limit`、`X-RateLimit-Remaining` 表示本项目的窗口上限和判定后余额。一次准入只扣一次，模型重试不另扣。429 示例响应体如下。
 
@@ -458,4 +462,4 @@ Phase 2.7 时，默认、增强、NeMo 专项测试分别通过 558、576、18 �
 
 ## 局限、安全与后续计划
 
-当前支持本机多容器，每个网关只用单进程、非流式 Mock、有限模拟数据规则和尽力审计。尚未提供生产密钥托管、完整身份生命周期、分布式额度、审计持久化或真实模型推理。不要直接对公网开放。 报告问题请遵循[安全说明](SECURITY.md)。下一步按 [Docker CI 准备评估](docs/docker-ci-readiness.md)规划镜像构建。
+网关默认使用 Mock。云端调用需显式选择，推理内容将发往服务商并可能按量计费。现有规则面向合成数据，审计采用尽力写入。尚未提供生产密钥托管、完整身份生命周期、分布式额度或持久化审计。请勿直接对公网开放。反馈见[安全说明](SECURITY.md)，后续计划见[路线图](docs/roadmap.md)。

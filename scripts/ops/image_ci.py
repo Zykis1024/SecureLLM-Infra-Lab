@@ -174,7 +174,7 @@ def arguments(build, host, root, tag):
         host["platform"],
         "--target",
         build.target,
-        "--load",
+        "--output=type=docker,rewrite-timestamp=true",
         "--tag",
         tag,
         "--build-arg",
@@ -478,7 +478,7 @@ def repeat(a, b):
         all(a[k] == b[k] for k in ("target", "config", "inputs", "lock")),
         "Configuration or build inputs changed",
     )
-    return compare(a, b)
+    return compare(a, b, strict=True)
 
 
 def identity():

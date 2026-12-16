@@ -103,7 +103,16 @@ class Collection:
         }
         default = {node for node in self.ids if node.startswith("tests/")}
         integration = self.ids - default
-        deficits = [path for path, minimum in expected.items() if counts[path] < minimum]
+        # An unreviewed surplus leaves room for silent deletions in the next PR.
+        # Keep the existing receipt field so archived evidence remains readable.
+        deficits = sorted(
+            path
+            for path in counts.keys() | expected.keys()
+            if path not in expected
+            or type(expected[path]) is not int
+            or expected[path] < 1
+            or counts[path] != expected[path]
+        )
         complete = (
             bool(expected)
             and not deficits
