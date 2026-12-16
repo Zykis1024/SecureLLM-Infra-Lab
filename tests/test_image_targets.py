@@ -186,6 +186,7 @@ def test_build_trace(batch_build, tmp_path):
     assert result["cached_steps"] == 1 and result["uv_step"] == "cached"
     assert (
         "--output=type=docker,rewrite-timestamp=true" in cmd
+        and "--provenance=false" in cmd
         and "--push" not in cmd
         and "linux/arm64" in cmd
     )

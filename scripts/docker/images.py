@@ -19,6 +19,8 @@ REV = "org.opencontainers.image.revision"
 VARIANT = "lab.securellm.variant"
 DIGEST = "lab.securellm.inputs"
 TARGETS = ("native", "hybrid", "evaluation")
+# Compare single-platform images. CI records the build evidence separately.
+LOCAL_EXPORT = ("--output=type=docker,rewrite-timestamp=true", "--provenance=false")
 INPUTS = ("Dockerfile", ".dockerignore", "uv.lock", "pyproject.toml")
 CONFIG = ("config/security.yaml", "config/nemo/markers.yaml")
 DATA = ("datasets/security/v1/cases.jsonl", "datasets/security/v1/manifest.json")
@@ -169,7 +171,7 @@ class Build:
             "linux/arm64",
             "--target",
             self.target,
-            "--output=type=docker,rewrite-timestamp=true",
+            *LOCAL_EXPORT,
             "--progress=plain",
             "--build-arg",
             f"SOURCE_DATE_EPOCH={self.epoch}",

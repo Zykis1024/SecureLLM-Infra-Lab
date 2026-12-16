@@ -16,6 +16,7 @@ from uuid import uuid4
 
 from scripts.docker.images import (
     DIGEST,
+    LOCAL_EXPORT,
     OWNER,
     REV,
     SOURCE,
@@ -174,7 +175,7 @@ def arguments(build, host, root, tag):
         host["platform"],
         "--target",
         build.target,
-        "--output=type=docker,rewrite-timestamp=true",
+        *LOCAL_EXPORT,
         "--tag",
         tag,
         "--build-arg",

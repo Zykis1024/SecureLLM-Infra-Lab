@@ -85,7 +85,7 @@
         "coverage_version": "7.18.0",
         "rows": {
           "total": {
-            "statements": "5304/8811",
+            "statements": "5305/8812",
             "branches": "1026/2072",
             "line_pct": 60.2,
             "branch_pct": 49.52
@@ -97,9 +97,9 @@
             "branch_pct": 86.71
           },
           "scripts/docker/": {
-            "statements": "950/1879",
+            "statements": "951/1880",
             "branches": "153/440",
-            "line_pct": 50.56,
+            "line_pct": 50.59,
             "branch_pct": 34.77
           },
           "scripts/ops/": {
@@ -121,7 +121,7 @@
         "coverage_version": "7.18.0",
         "rows": {
           "total": {
-            "statements": "5410/8811",
+            "statements": "5411/8812",
             "branches": "1073/2072",
             "line_pct": 61.4,
             "branch_pct": 51.79
@@ -133,9 +133,9 @@
             "branch_pct": 90.91
           },
           "scripts/docker/": {
-            "statements": "950/1879",
+            "statements": "951/1880",
             "branches": "153/440",
-            "line_pct": 50.56,
+            "line_pct": 50.59,
             "branch_pct": 34.77
           },
           "scripts/ops/": {
@@ -194,16 +194,16 @@
     }
   },
   "source_sha256": {
-    "scripts/docker/images.py": "2b084d78cd80a2ea94eb6c2ddcac5cc1d69f4703e2f5d4e65ea0506e0c2dfe95",
+    "scripts/docker/images.py": "2518811ad85664376cffe1876fe764599f99e54d46816212439cadecb93e2468",
     "scripts/ops/ci_inventory.json": "0927439f779d327570a1a4483d03dd8f875c4da76039f24e60efe27752f60e8d",
     "scripts/ops/ci_suite.py": "7ae6e3bab96cbff35182cf4cec08c59e6ad75724a472af8c133c2f6f28b85ac8",
     "scripts/ops/delivery.py": "c0df15431f867b349bebba5edd5026acd2ea77db556219efe677466f1750cd8e",
-    "scripts/ops/image_ci.py": "ef5b9d6f7c4a54e84b5de0a2cfdaa94204ef3223918dca9d5cc799b597f14a2e",
+    "scripts/ops/image_ci.py": "86b8b0af1f56b79ce3117c95ed55af6177343ba16a9ff759ec775218b789031c",
     "scripts/ops/kind_lab.py": "41dd1e546a4c4cc425eb315654a134c3bfb55b7e4da54be2024a9d354884178f",
     "scripts/ops/release.py": "8783f959586fe8e23f254f4d7814b8827fc7ec985ac1fa5d4f58cb7226eebe40",
     "tests/test_ci.py": "11f4d52d4eaae7418c7ad6854b82240d6fa3dc19091a1613779baec4d8cccfc0",
-    "tests/test_image_ci.py": "04c280de3ca4e6224df0749894af46913c2add77556bbab1a113ee65a265b578",
-    "tests/test_image_targets.py": "48682575ff60a9b8d8f57213dcc37e86517f3cf76d161d40ba00594a065cc365",
+    "tests/test_image_ci.py": "7d6c840df99d924f7f15b90d35343d17f340fd5d1208fb512a91120d333de9a1",
+    "tests/test_image_targets.py": "7c5ffab64019a9cf7587093f13e81e51606f165f6efda3100300ed4b2fabe42e",
     "tests/test_ops_recovery.py": "d051ea5f0851cd251b1930d5c3ab627ebc0f1599042b416c80e9c35dd1606b76"
   }
 }

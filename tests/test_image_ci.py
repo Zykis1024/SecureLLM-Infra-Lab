@@ -238,6 +238,7 @@ def test_arguments(target, tmp_path):
     assert (
         "SOURCE_DATE_EPOCH=100" in args
         and "--output=type=docker,rewrite-timestamp=true" in args
+        and "--provenance=false" in args
         and "--push" not in args
     )
     assert args[-1] == str(tmp_path) and "default" in args
