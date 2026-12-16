@@ -1,0 +1,185 @@
+{
+  "commit": "d8726454f5d94d7db309ade029c18587d2ded240",
+  "tree": "e02e06834908c6782ee5758f9aab699961acdea8",
+  "results": {
+    "kube-platform-verify": {
+      "summary": {
+        "scale": {
+          "requests": 18997,
+          "errors": 0,
+          "peak_ready": 3,
+          "peak_cpu_pct": 98,
+          "peak_aggregate_mcpu": 179.41,
+          "peak_pod_mib": 38.69,
+          "expanded_ms": 58011,
+          "settled_ms": 82452
+        },
+        "history": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "routes": {
+          "native": [
+            200,
+            200
+          ],
+          "hybrid": [
+            200,
+            403
+          ],
+          "unknown": 404
+        },
+        "samples": 316,
+        "failures": 0,
+        "max_gap_ms": 266
+      },
+      "sha256": "0f5224644b54ca1e77839fc2440e6d3d2ffa25867e4650129b8817478bd81a22",
+      "cleaned": true
+    },
+    "obs-verify": {
+      "summary": {
+        "requests": 1469,
+        "panels": 14,
+        "recovered": true,
+        "results": [
+          {
+            "mode": "native",
+            "workers": 1,
+            "count": 240,
+            "rps": 3626.34,
+            "p50_ms": 0.2488,
+            "p95_ms": 0.3586,
+            "p99_ms": 0.4511
+          },
+          {
+            "mode": "native",
+            "workers": 4,
+            "count": 240,
+            "rps": 4952.32,
+            "p50_ms": 0.7401,
+            "p95_ms": 1.0303,
+            "p99_ms": 1.2883
+          },
+          {
+            "mode": "native",
+            "workers": 8,
+            "count": 240,
+            "rps": 4784.35,
+            "p50_ms": 1.453,
+            "p95_ms": 2.2339,
+            "p99_ms": 3.1806
+          },
+          {
+            "mode": "hybrid",
+            "workers": 1,
+            "count": 240,
+            "rps": 2523.29,
+            "p50_ms": 0.367,
+            "p95_ms": 0.4986,
+            "p99_ms": 0.805
+          },
+          {
+            "mode": "hybrid",
+            "workers": 4,
+            "count": 240,
+            "rps": 3075.83,
+            "p50_ms": 1.2343,
+            "p95_ms": 1.4816,
+            "p99_ms": 1.9491
+          },
+          {
+            "mode": "hybrid",
+            "workers": 8,
+            "count": 240,
+            "rps": 2586.22,
+            "p50_ms": 2.4166,
+            "p95_ms": 4.6241,
+            "p99_ms": 16.9811
+          }
+        ]
+      },
+      "sha256": "d31a493d3589d2c5de662ffc20d6286bf3114e893b2bebd39dd68ce429e181a0",
+      "cleaned": true
+    },
+    "deepseek-verify": {
+      "summary": {
+        "requests": 28,
+        "provider_calls": 24,
+        "panels": 12,
+        "paid_calls": 0
+      },
+      "sha256": "f512084cda6f280880018cff0d658f4fd95fd5b252ebb1befe2456e0ceb090b2",
+      "cleaned": true
+    }
+  },
+  "scope": "Historical main after Phase 8.1. Summaries only, original receipts retained locally.",
+  "ci": {
+    "run": 49693527561,
+    "jobs": [
+      {
+        "name": "check / fast",
+        "conclusion": "success"
+      },
+      {
+        "name": "check / enhanced",
+        "conclusion": "success"
+      },
+      {
+        "name": "check / default",
+        "conclusion": "success"
+      },
+      {
+        "name": "check / Python Quality Gate",
+        "conclusion": "success"
+      },
+      {
+        "name": "Docker Build CI",
+        "conclusion": "success"
+      },
+      {
+        "name": "Evidence Verification",
+        "conclusion": "success"
+      },
+      {
+        "name": "CI Quality Gate",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "isolated_builds": {
+    "source": {
+      "schema": 1,
+      "checkout": "50ccbed32f574865070c865fa6a32143d7111574",
+      "tree": "e02e06834908c6782ee5758f9aab699961acdea8"
+    },
+    "matches": {
+      "native": {
+        "source_commit": true,
+        "platform": true,
+        "dependencies_sha256": true,
+        "files_sha256": true,
+        "layers": true,
+        "image_id": true
+      },
+      "hybrid": {
+        "source_commit": true,
+        "platform": true,
+        "dependencies_sha256": true,
+        "files_sha256": true,
+        "layers": true,
+        "image_id": true
+      },
+      "evaluation": {
+        "source_commit": true,
+        "platform": true,
+        "dependencies_sha256": true,
+        "files_sha256": true,
+        "layers": true,
+        "image_id": true
+      }
+    }
+  }
+}

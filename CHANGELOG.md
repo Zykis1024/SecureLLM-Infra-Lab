@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 9 · 2026-12-16 · 未发布
+
+增加中英文首页、[文档索引](docs/README.md)、[离线演示](docs/demo/README.md)、[第三方依赖清单](THIRD_PARTY.md)与 [v0.1.0 发行说明草案](RELEASE_NOTES.md)。保留[完整命令与 API 参考](REFERENCE.md)。软件版本未变。
+
 ## Phase 8.1 · 2026-12-16 · 未发布
 
 根据[独立复核](docs/phase-8.1-report.md)修订运行模式说明、逐文件收集数量门禁、运维恢复测试和 kind 下载路径。为三种镜像统一构建上下文元数据，独立复建与 CI 双轮比较增加层和镜像身份检查。保留历史实验的原始判定口径。

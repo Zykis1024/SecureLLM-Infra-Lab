@@ -31,6 +31,7 @@
   "tests/test_platform.py": 37,
   "tests/test_policy_config.py": 40,
   "tests/test_policy_integration.py": 9,
+  "tests/test_project_docs.py": 9,
   "tests/test_rate_limiter.py": 12,
   "tests/test_reliability.py": 65,
   "tests/test_runtime_hardening.py": 76,

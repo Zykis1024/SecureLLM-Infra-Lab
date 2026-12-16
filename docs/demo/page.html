@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · SecureLLM-Infra-Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101e30;color:#ebf1f8;font:18px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1280px;margin:auto;padding:3.1% 5% 2%}
+header,footer,.series,.group{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid #355067;padding-bottom:23px}
+header,footer,td,.series,.legend{font:16px Menlo,monospace}
+header{color:#74e2cd;letter-spacing:1px}
+header span{color:#d9e6f3}
+h1{font-size:clamp(32px,4vw,55px);font-weight:650;letter-spacing:-.04em;margin:36px 0 8px}
+p{color:#a6bdd4;margin:0 0 35px;font-size:20px}
+table,.graph{border-collapse:collapse;background:#172b40;width:100%;border-radius:14px;overflow:hidden}
+td,th{padding:25px 23px;white-space:nowrap;text-align:left;border-bottom:1px solid #30465e}
+th,.legend{color:#aac1d7;font-size:15px;font-weight:500}
+td{font-size:18px}tr:last-child td{border:0}
+b{font-size:15px;padding:6px 11px;border-radius:5px}
+.ALLOW{background:#163f42;color:#70ead2}.MASK{background:#263f65;color:#9cc7ff}.BLOCK{background:#51393d;color:#ffb9a7}
+footer{margin-top:32px;color:#9fb6cb;font-size:15px}
+.graph{padding:16px 28px}.legend{padding:2px 0 13px}
+.group{gap:22px;padding:11px 0;border-top:1px solid #395069}
+strong{width:6%;font-size:22px;text-align:center}section{flex:1}
+.series{gap:18px;height:27px;font-size:16px}
+i{display:block;height:11px;border-radius:2px;background:#65dfc2}
+.hybrid i{background:#91baff}
+@media(max-width:900px){.scroll{overflow:auto}td,th{padding:16px}header,footer,.series{font-size:12px}.series{gap:6px}.group{gap:6px}.graph{padding:12px}.series span{font-size:11px}}
+</style>
+<main>
+<header><span>SecureLLM-Infra-Lab &nbsp; / &nbsp; $step</span> $source</header>
+<h1>$title</h1><p>$lead</p><div class="scroll">$body</div><footer>$footer</footer>
+</main></html>
