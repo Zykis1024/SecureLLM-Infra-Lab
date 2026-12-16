@@ -1,5 +1,9 @@
 # 开发与验证
 
+[文档导航](docs/README.md) · [演示复现](docs/demo/README.md) · [发布检查](docs/release/README.md)
+
+面向公开发行的贡献流程和许可尚未确定。当前只接受已授权的私库协作。涉及依赖、服务默认值和截图的变更，分别复核第三方材料、双语说明与演示生成结果。
+
 从已同步的 main 创建短期分支。业务逻辑放在 app，策略放在 config，默认回归放在 tests，需真实 SDK 的检查放在 integration。evaluation 维护评分工具，datasets 保存版本化标签，experiments 只收录审查过的实验依据，docs 保存设计和验收。
 
 ## 环境和检查

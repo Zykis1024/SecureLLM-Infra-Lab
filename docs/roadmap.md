@@ -35,7 +35,8 @@
 |6|[可观测性与性能工程](observability.md)|[双模式实测与复算](phase-6-report.md)|工作区实测与提交后独立验收|
 |7|[DeepSeek 云端推理](deepseek.md)|[双协议实测与平台复核](phase-7-report.md)|Flash 小样本、离线集成与独立回归|
 |8|全项目独立验收|[复核结论](phase-8.1-report.md)及待办|54e7a3d|
-|8.1|[工程整改与复验](phase-8.1-report.md)|文档、测试清单、运维恢复、工具下载与镜像身份|见本阶段 PR 和 Checks|
+|8.1|[工程整改与复验](phase-8.1-report.md)|文档、测试清单、运维恢复、工具下载与镜像身份|[PR #29](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/29) → d872645|
+|9|[项目整理与开源准备](release/README.md)|双语入口、架构、演示、材料清点与发布草案|公开授权待定|
 
 [工程整理 PR #7](https://github.com/Zykis1024/SecureLLM-Infra-Lab/pull/7) 从 `chore/phase-2-integration` 提交到 main，最终状态和合并提交见该链接。详见[合并关系与 CI](git-integration-plan.md)、[开发流程](git-workflow.md)。
 
@@ -44,6 +45,6 @@
 
 |阶段|工作|验收方向|
 |---|---|---|
-|待规划|项目整理与开源准备|双语资料、复现、隐私、许可证和公开授权|
+|后续|公开决策与系统学习|完成授权和发布前复核，按架构、实验、故障演练顺序学习|
 
 [容器准备清单](docker-roadmap.md) · [架构与实验规划](architecture.md)。实验 B 与 C 尚未开展。

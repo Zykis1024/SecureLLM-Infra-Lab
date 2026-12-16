@@ -1,5 +1,7 @@
 # 安全维护说明
 
+[公开前隐私审查](docs/release/privacy.md) · [发布审批清单](docs/release/README.md)
+
 本项目目前用于本地工程实验。维护范围包括 main 的默认 Mock、两种检查模式、合成评测和可选 [DeepSeek 后端](docs/deepseek.md)。旧分支供历史复核，不承诺独立补丁周期。尚无生产支持、响应时限或奖励计划。
 
 ## 使用边界
