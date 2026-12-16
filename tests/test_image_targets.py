@@ -184,7 +184,12 @@ def test_build_trace(batch_build, tmp_path):
     lab.docker = fake
     result = batch_build.make(tmp_path, "trial", "warm")
     assert result["cached_steps"] == 1 and result["uv_step"] == "cached"
-    assert "--load" in cmd and "--push" not in cmd and "linux/arm64" in cmd
+    assert (
+        "--output=type=docker,rewrite-timestamp=true" in cmd
+        and "--provenance=false" in cmd
+        and "--push" not in cmd
+        and "linux/arm64" in cmd
+    )
 
 
 def test_cli_rejects_bad_target(tmp_path):

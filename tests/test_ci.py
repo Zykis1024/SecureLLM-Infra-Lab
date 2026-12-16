@@ -255,3 +255,25 @@ def test_compile_rechecks_same_timestamp_and_size(tmp_path):
         os.utime(source, (1600000000, 1600000000))
         result = subprocess.run([*command, source], capture_output=True, timeout=10)
         assert result.returncode == expected
+
+
+@pytest.mark.parametrize("size", [48, 49, 50, 51])
+def test_deepseek_collection_contract(size):
+    path = "tests/test_deepseek.py"
+    expected = json.loads(ci_suite.INVENTORY.read_text())[path]
+    assert expected >= 50
+    c = ci_suite.Collection()
+    c.ids = c.passed = {f"{path}::test_{i}" for i in range(size)}
+    c.counts.update(passed=size, collected=size)
+    report = c.report("default", {path: expected})
+    assert report["complete"] == (size == expected)
+    assert report["deficient_files"] == ([] if size == expected else [path])
+
+
+def test_inventory_requires_explicit_review_for_added_or_missing_modules():
+    c = ci_suite.Collection()
+    c.ids = c.passed = {"tests/test_one.py::test_ok", "tests/test_two.py::test_ok"}
+    c.counts.update(passed=2, collected=2)
+    report = c.report("default", {"tests/test_one.py": 1, "tests/test_old.py": 1})
+    assert not report["complete"]
+    assert report["deficient_files"] == ["tests/test_old.py", "tests/test_two.py"]

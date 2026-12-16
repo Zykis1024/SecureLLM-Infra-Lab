@@ -235,7 +235,12 @@ def test_arguments(target, tmp_path):
     args = ci.arguments(build(target), HOST, tmp_path, "temp")
     assert args[args.index("--target") + 1] == target
     assert "linux/amd64" in args and "CACHE_ID=securellm-uv-linux-amd64-py312" in args
-    assert "SOURCE_DATE_EPOCH=100" in args and "--load" in args and "--push" not in args
+    assert (
+        "SOURCE_DATE_EPOCH=100" in args
+        and "--output=type=docker,rewrite-timestamp=true" in args
+        and "--provenance=false" in args
+        and "--push" not in args
+    )
     assert args[-1] == str(tmp_path) and "default" in args
 
 
@@ -337,7 +342,8 @@ def test_wrong_image(key, value):
 
 
 @pytest.mark.parametrize(
-    "changed", ["files_sha256", "dependencies_sha256", "config", "lock", "target"]
+    "changed",
+    ["files_sha256", "dependencies_sha256", "config", "lock", "target", "layers", "image_id"],
 )
 def test_rebuild(changed):
     row = dict.fromkeys(
@@ -355,7 +361,7 @@ def test_rebuild(changed):
         ],
         "same",
     )
-    assert not ci.repeat(row, dict(row, image_id="new"))["image_id"]
+    assert all(ci.repeat(row, row.copy()).values())
     with pytest.raises(Failure):
         ci.repeat(row, row | {changed: "new"})
 

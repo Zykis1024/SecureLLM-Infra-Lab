@@ -139,37 +139,68 @@ def call(args, env, stage, timeout=40, data=None):
     return proc.stdout.strip()
 
 
-def setup(ctx, env):
-    path = safe(KIND)
+def ensure_kind(path, env):
+    """Install a verified release without replacing an existing file."""
     if not path.exists():
         with TemporaryDirectory(dir=path.parent) as td:
+            name = "kind-darwin-arm64"
+            url = f"https://github.com/kubernetes-sigs/kind/releases/download/{VERSION}/{name}"
             temp = Path(td) / "download"
-            url = f"https://github.com/kubernetes-sigs/kind/releases/download/{VERSION}/kind-darwin-arm64"
-            call(
-                [
-                    "curl",
-                    "--fail",
-                    "--location",
-                    "--proto",
-                    "=https",
-                    "--proto-redir",
-                    "=https",
-                    "--retry",
-                    "3",
-                    "--max-time",
-                    "240",
-                    "-o",
-                    str(temp),
-                    url,
-                ],
-                env,
-                "kind download",
-                1000,
-            )
+            try:
+                call(
+                    [
+                        "curl",
+                        "--disable",
+                        "--fail",
+                        "--location",
+                        "--proto",
+                        "=https",
+                        "--proto-redir",
+                        "=https",
+                        "--retry",
+                        "2",
+                        "--connect-timeout",
+                        "15",
+                        "--max-time",
+                        "120",
+                        "-o",
+                        str(temp),
+                        url,
+                    ],
+                    env,
+                    "kind download",
+                    400,
+                )
+            except Failure as err:
+                # Transport failures only. Do not retry local write or integrity failures.
+                if err.raw not in (None, 5, 6, 7, 18, 22, 28, 35, 52, 55, 56, 92):
+                    raise
+                temp = Path(td) / name
+                call(
+                    [
+                        "gh",
+                        "release",
+                        "download",
+                        VERSION,
+                        "--repo",
+                        "github.com/kubernetes-sigs/kind",
+                        "--pattern",
+                        name,
+                        "--dir",
+                        td,
+                    ],
+                    env | {"GH_PROMPT_DISABLED": "1", "GH_HOST": "github.com"},
+                    "kind release fallback (check gh and network)",
+                    240,
+                )
             check_binary(temp)
             temp.chmod(0o755)
             os.link(temp, path)
     check_binary(path)
+
+
+def setup(ctx, env):
+    ensure_kind(safe(KIND), env)
     call(
         ["docker", "--context", ctx, "pull", "--platform", "linux/arm64", NODE],
         env,

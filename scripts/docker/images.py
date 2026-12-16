@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -18,6 +19,8 @@ REV = "org.opencontainers.image.revision"
 VARIANT = "lab.securellm.variant"
 DIGEST = "lab.securellm.inputs"
 TARGETS = ("native", "hybrid", "evaluation")
+# Compare single-platform images. CI records the build evidence separately.
+LOCAL_EXPORT = ("--output=type=docker,rewrite-timestamp=true", "--provenance=false")
 INPUTS = ("Dockerfile", ".dockerignore", "uv.lock", "pyproject.toml")
 CONFIG = ("config/security.yaml", "config/nemo/markers.yaml")
 DATA = ("datasets/security/v1/cases.jsonl", "datasets/security/v1/manifest.json")
@@ -101,6 +104,17 @@ class Build:
         for name, data in self.extra.items():
             (root / name).write_bytes(data)
 
+        self.normalize_stage(root)
+
+    def normalize_stage(self, root):
+        # All build inputs are regular data files read from Git or generated above.
+        epoch = int(self.epoch)
+        for item in root.rglob("*"):
+            require(not item.is_symlink(), "Indirect build input")
+            item.chmod(0o755 if item.is_dir() else 0o644)
+            os.utime(item, (epoch, epoch))
+        os.utime(root, (epoch, epoch))
+
     def verify_source(self):
         require(
             self.rev == git("rev-parse", "HEAD")
@@ -157,7 +171,7 @@ class Build:
             "linux/arm64",
             "--target",
             self.target,
-            "--load",
+            *LOCAL_EXPORT,
             "--progress=plain",
             "--build-arg",
             f"SOURCE_DATE_EPOCH={self.epoch}",

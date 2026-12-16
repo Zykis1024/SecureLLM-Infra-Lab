@@ -16,6 +16,7 @@ from uuid import uuid4
 
 from scripts.docker.images import (
     DIGEST,
+    LOCAL_EXPORT,
     OWNER,
     REV,
     SOURCE,
@@ -174,7 +175,7 @@ def arguments(build, host, root, tag):
         host["platform"],
         "--target",
         build.target,
-        "--load",
+        *LOCAL_EXPORT,
         "--tag",
         tag,
         "--build-arg",
@@ -478,7 +479,7 @@ def repeat(a, b):
         all(a[k] == b[k] for k in ("target", "config", "inputs", "lock")),
         "Configuration or build inputs changed",
     )
-    return compare(a, b)
+    return compare(a, b, strict=True)
 
 
 def identity():

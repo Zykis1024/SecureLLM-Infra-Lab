@@ -44,6 +44,10 @@ make ci-docker-repro
 
 单轮与双轮独立，正常复现实验可直接选双轮。每个入口由 [任务表](../scripts/ops/tasks.py) 注册，调用 [image_ci.py](../scripts/ops/image_ci.py)。若需要本地机器可读记录，在准备好环境后运行 `.venv/bin/python -B -m scripts.ops ci-docker-repro --json`。输出放到忽略的 artifacts 下。不要重定向到检出根目录的新文件。
 
+## Phase 8.1 复建契约
+
+在同一平台、同一提交和同组输入内比较。构建前按 Git 提交时间和统一权限整理输入，生成的来源记录与交付覆盖文件也执行同样的处理。设置 `SOURCE_DATE_EPOCH`，通过 Docker 导出器的 `rewrite-timestamp=true` 处理新层时间戳，输出仍保留在本地引擎。参见 [BuildKit 可复现构建说明](https://github.com/moby/buildkit/blob/master/docs/build-repro.md)。仅对单平台本地加载的构建设置 `--provenance=false`，避免内嵌证明改变索引 ID。Git 来源、构建记录和独立 CI 制品仍需核验。此设置不适用于将来对外发布的供应链证明。不同提交会改变 revision 标签，不能直接比较镜像 ID。
+
 ## 运行边界
 
 |环境|支持范围|限制|
