@@ -2,7 +2,16 @@
 
 [文档导航](docs/README.md) · [演示复现](docs/demo/README.md) · [发布检查](docs/release/README.md)
 
-面向公开发行的贡献流程和许可尚未确定。当前只接受已授权的私库协作。涉及依赖、服务默认值和截图的变更，分别复核第三方材料、双语说明与演示生成结果。
+感谢你参与项目。私有准备期仅已有协作者能提交，公开后可从 Fork 向原库 main 发起 PR。请先阅读[社区准则](CODE_OF_CONDUCT.md)与[私下反馈说明](SECURITY.md)。提交前确认有权按 [Apache-2.0](LICENSE) 贡献，注明第三方来源、许可、AI 辅助范围和实际验证。请勿提交个人凭据、真实数据或未审阅的运行附件。
+
+## First contribution · 第一次贡献
+
+1. Reproduce with Mock using the [quick start](README.en.md). Use synthetic inputs only. Start from the current main branch.
+2. Describe the expected behavior and smallest reproducible example. Use a feature or bug form for ordinary issues. Follow [SECURITY.md](SECURITY.md) privately for sensitive reports.
+3. Include a regression test, update affected docs and run the checks below. Report any missing platform coverage and note third-party material or AI assistance.
+4. Open a focused PR to main. By intentionally submitting a contribution you agree to contribute under [Apache-2.0](LICENSE), subject to its terms. Follow the [code of conduct](CODE_OF_CONDUCT.md).
+
+外部提交以原库 PR 上的只读 CI 为准。个人 Fork 可本机复验，仓库绑定的制品和交付校验仅面向原库。测试无需供应商密钥，勿启用付费验证。依赖变更须同步核对锁文件、[第三方清单](THIRD_PARTY.md)和新增许可。
 
 从已同步的 main 创建短期分支。业务逻辑放在 app，策略放在 config，默认回归放在 tests，需真实 SDK 的检查放在 integration。evaluation 维护评分工具，datasets 保存版本化标签，experiments 只收录审查过的实验依据，docs 保存设计和验收。
 

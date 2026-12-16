@@ -28,3 +28,9 @@ stateDiagram-v2
 ## 平台依据
 
 参考 [GitHub 环境保护](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)区分能力与实际配置。参考 [GHCR](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)和[包权限管理](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility)检查命名、权限和关联。当前仅有只读预检结果，不能推断未来账户套餐或审核能力。
+
+## 原库可见性切换
+
+[只读证据核验](../scripts/ops/upstream.py)默认期望 `visibility="private"`。确认同一仓库已公开后，维护者才能在读取该次运行的可信上下文中显式传入 `visibility="public"`。两边的仓库名、数字 ID 和布尔状态须一致。API 若同时返回 visibility 字段也必须匹配。不可由待核验的 PR 选择期望值。
+
+两种情形都只接受原库 main 上新鲜、成功、来源一致的 push 证据，均返回 `publication="BLOCKED"`。Fork PR 可以参与原库测试，但不具备发布资格。私有包预案、真实发布权限、Git 标签和仓库可见性分别管理。相关回归见 [test_upstream](../tests/test_delivery.py)。

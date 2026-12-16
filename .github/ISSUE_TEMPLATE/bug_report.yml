@@ -1,0 +1,28 @@
+name: "Bug report · 问题反馈"
+description: "Reproduce an unexpected result with synthetic data only. 仅提供合成样本。"
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For sensitive reports, follow SECURITY.md privately. 请勿在此提交安全事件、凭据、原始日志或真实对话。"
+  - type: input
+    id: environment
+    attributes:
+      label: "Revision and runtime · 提交、系统、架构与运行方式"
+      placeholder: "commit / Linux amd64 / Python 3.12 / Native + Mock"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Minimal reproduction · 最小复现步骤"
+      description: "Use synthetic inputs and remove personal paths. 仅使用合成数据，隐去本地路径。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Expected and observed results · 预期与实际结果"
+      description: "Include only reviewed status codes or counts. 只附已审阅的状态码或统计。"
+    validations:
+      required: true

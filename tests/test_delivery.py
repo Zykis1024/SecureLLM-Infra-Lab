@@ -227,6 +227,16 @@ def test_failed_recovery(tmp_path):
         "mixed",
         "expired",
         "repo",
+        "public",
+        "fork",
+        "mixed_visibility",
+        "unexpected_private",
+        "missing_private",
+        "malformed",
+        "wrong_id",
+        "wrong_name",
+        "unknown",
+        "inconsistent",
     ],
 )
 def test_upstream(change):
@@ -260,6 +270,30 @@ def test_upstream(change):
     source = dict(checkout=G, tree=G, run="1", attempt="1")
     ci = dict(**source, manifest=H, event="push", repo=policy.REPO, repository_id=policy.RID)
     receipt = dict(source=source | dict(schema=1), evidence=H, digest=H)
+    public_cases = {
+        "public": {},
+        "fork": {"full_name": "other/fork", "id": 1},
+        "mixed_visibility": {"private": True, "visibility": "private"},
+        "malformed": {"private": 0},
+        "wrong_id": {"id": 1},
+        "wrong_name": {"full_name": "other/name"},
+        "inconsistent": {"visibility": "private"},
+        "missing_private": {},
+    }
+    if change in public_cases:
+        repo.update(private=False, visibility="public")
+        run["head_repository"] = repo | public_cases[change]
+        if change == "missing_private":
+            run["head_repository"].pop("private")
+    if change == "public":
+        result = upstream.admit(run, rows, G, G, ci, receipt, visibility="public")
+        assert result["publication"] == "BLOCKED"
+        return
+    if change in public_cases or change in {"unknown", "unexpected_private"}:
+        expected = "internal" if change == "unknown" else "public"
+        with pytest.raises(Failure):
+            upstream.admit(run, rows, G, G, ci, receipt, visibility=expected)
+        return
     if change == "none":
         assert upstream.admit(run, rows, G, G, ci, receipt)["publication"] == "BLOCKED"
         return

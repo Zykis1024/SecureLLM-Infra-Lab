@@ -1,36 +1,21 @@
-# 项目讲解、简历与面试素材
+# 从一条请求理解网关
 
 [演示流程](demo/README.md) · [实验索引](../experiments/README.md) · [开发记录](ai-development-log.md)
-
-## 简历候选文案
-
-**SecureLLM-Infra-Lab ｜个人工程实验项目 ｜Python、FastAPI、Docker、GitHub Actions、Kubernetes、Prometheus**
-
-- 在 AI 辅助开发流程中搭建 LLM 网关，串联身份校验、限流、双向规则、审计及可选 DeepSeek 后端。以进程内模拟和容器集成分别验证输入拒绝、输出检查与预算处理。
-- 建立 Native / Hybrid 配对评测，按 60 条预标注合成样本逐例分析差异。定位 10 条专用教学标记带来的分类变化，区分规则契约与真实语义能力。
-- 将三目标镜像构建、容器集成和回退演练接入 GitHub Actions，独立复核 CI 与交付制品。排查镜像时间戳及索引差异，在同平台两个隔离构建器中验证各目标层和镜像 ID 一致。
-- 用 kind 和 Helm 演练滚动回退与 CPU 弹性伸缩。一次单节点健康负载实验记录 18,997 次请求、0 次错误，峰值 3 个就绪副本。用 Prometheus、Grafana 和客户端原始样本复核延迟与告警恢复。
-
-按实际参与程度选用两到三条，保留个人项目、AI 辅助和实验条件。尚未亲自复现或不能解释的部分应先练习，不写成独立完成、团队管理或线上生产业绩。
-
-**English résumé option**
-
-Built an AI-assisted LLM gateway lab with FastAPI and optional NeMo checks. Compared two policy pipelines on 60 synthetic cases and verified three Docker targets across isolated same-platform builders. Rehearsed rollback and CPU scaling on a single-node kind cluster, with separate evidence for Mock traffic and provider protocol checks.
 
 ## 60 秒项目介绍
 
 > 我想验证一条模型请求从进入网关到部署交付的完整路径。演示里，我先发送普通消息、示例邮箱和拒绝标记，再用审计结果和 Mock 调用次数解释处理顺序。模型接入默认关闭外部调用，DeepSeek 走独立预算和协议检查。交付环节我会重点讲一次复建失败。两次应用文件相同，镜像 ID 却不同。对照实验把层时间和构建证明分开验证，最后在相同平台的隔离构建器上逐目标复核。项目验证了本机工程流程，生产容量和真实模型质量还要另外测。
 
-## 按岗位选择技术亮点
+## 按工程方向查看证据
 
-|岗位方向|讲解顺序|可展示证据|
+|技术方向|讲解顺序|可展示证据|
 |---|---|---|
 |AI Infra / 平台工程|多阶段构建 → 镜像身份 → 容器与集群恢复|[镜像复验](phase-8.1-report.md) · [Kubernetes](phase-5.7-report.md)|
 |Python 后端|ASGI 准入 → 配置与状态 → 外部调用失败和结算|[中间件](../app/observability/request_context.py) · [账本](../app/budget.py) · [后端](../app/deepseek.py)|
 |AI 安全工程|规则边界 → 双向审核 → 合成评测与误差分析|[检查管线](../app/security/pipeline.py) · [评测](phase-2.6-report.md)|
 |DevOps / SRE|同次运行证据 → 交付回退 → 伸缩和告警恢复|[联合验收](ci-cd-acceptance.md) · [基线摘要](../experiments/phase-9/baseline.json)|
 
-## 面试追问与答题要点
+## 十个设计问题
 
 1. **怎样证明被拒绝的输入没有调用模型？** 仅凭 403 无法区分输入和输出拒绝。对照输入阶段审计、适配器调用计数和响应错误码。输出拒绝可能已经产生上游费用。
 2. **为什么 Hybrid 多答对 10 条？** 标签集中安排了 NeMo 专属的教学标记。对照两种模式的样本 ID 与拒绝阶段才能解释差异。不能声称真实攻击检测率提升。

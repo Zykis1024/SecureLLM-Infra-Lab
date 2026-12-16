@@ -32,15 +32,3 @@
 |未知平台风险|防止误报|模拟未知系统、工具缺失|覆盖失败返回，未声称真实故障|
 |CI 失败恢复设计|不沿用旧提交结论|核对首个失败步骤并按来源重跑|设计讨论，本轮首轮检查未失败|
 |样本来源不同|使结论可审查|记录树、事件、作业、限制|174 个矩阵条目|
-
-## 简历候选
-
-均需保留“个人实验，AI 辅助开发 / AI-assisted personal lab”限定。
-
-|方向|中文|English|
-|---|---|---|
-|AI Infra|用双模式合成评测验证网关 SDK 路径|Validated gateway SDK execution with paired synthetic batches.|
-|DevOps|在 GitHub Actions 绑定实际检出和测试证据|Linked GitHub Actions test evidence to the actual checkout.|
-|Cloud Native|分开验证 Desktop ARM64 运行与 Linux 引擎可见性|Separated ARM64 container execution from Linux engine detection.|
-|Python Backend|在两个平台复用同一锁验证默认与增强环境|Validated two Python environments across platforms with one lock.|
-|AI Security|通过 18 项 NeMo 专项及事件统计验证策略执行|Verified policy execution through 18 NeMo tests and event counts.|

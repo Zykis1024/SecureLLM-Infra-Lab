@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 11 · 未发行 / Unreleased
+
+采用 [Apache-2.0](LICENSE)，增加中英文贡献与反馈流程、学习索引、分享封面和[公开前复核](docs/release/README.md)。交付核验可显式选择预期可见性，默认继续校验私库，未开启远端发布。
+
 ## Phase 9 · 2026-12-16 · 未发布
 
 增加中英文首页、[文档索引](docs/README.md)、[离线演示](docs/demo/README.md)、[第三方依赖清单](THIRD_PARTY.md)与 [v0.1.0 发行说明草案](RELEASE_NOTES.md)。保留[完整命令与 API 参考](REFERENCE.md)。软件版本未变。
