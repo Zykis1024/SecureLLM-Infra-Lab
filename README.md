@@ -1,66 +1,143 @@
-# SecureLLM-Infra-Lab
+![SecureLLM-Infra-Lab · 大模型安全网关与云原生工程实验室](docs/media/securellm.svg)
 
-**中文** · [English](README.en.md)　|　[文档导航](docs/README.md) · [架构与时序](docs/system-design.md) · [演示](docs/demo/README.md) · [实验索引](experiments/README.md)
+**中文** · [English](README.en.md) · [快速开始](#快速开始) · [架构](docs/system-design.md) · [实验](experiments/README.md) · [文档](docs/README.md)
 
-一个可以在单机上复验的 **LLM 网关与云原生工程实验室**。从一条聊天请求出发，追踪网关如何校验身份、处理输入、调用模型、审核输出，再通过镜像构建、集群演练和运行指标检查交付结果。
+**SecureLLM-Infra-Lab 是连接应用与大语言模型的安全网关。** 它通过一个聊天接口验证调用方身份、限制请求频率、处理敏感信息，并审核模型生成的回答。
 
-**Python 3.12 · FastAPI · NeMo Guardrails · Docker · Kubernetes · Prometheus · Grafana**
+假设你在开发一个客服助手。用户把邮箱写进对话，模型会看到原文吗？如果模型自己生成了一个邮箱，又由谁来处理？你可以在本机逐条验证，再用 Docker 和 Kubernetes 观察同一服务如何升级、扩容和恢复。
 
-当前软件版本 `0.1.0`，尚未发布。仓库保持私有，开源许可待定。见[发行说明草案](RELEASE_NOTES.md)和[使用边界](SECURITY.md)。
+## 模型到底看到了什么？
 
-## 先运行三条请求
+下面三条消息都发往 `POST /v1/chat/completions`。演示使用 **Mock 回显模型**，它会把收到的最后一条用户消息原样带回，让你直接看见输入检查改变了什么。
 
-准备 Python 3.12 和 [uv](https://docs.astral.sh/uv/)，在仓库根目录执行。首次安装需访问依赖源或使用完整缓存。演示本身无需 Docker、GPU、模型权重或 API 密钥。
+![本机演示结果。普通消息放行，邮箱替换为 [EMAIL]，教学标记触发 403 且模型调用为零](docs/media/gateway.png)
+
+- **放行**　`hello` 得到 `Mock: hello`。请求经过输入和输出检查，模型调用一次。
+- **脱敏**　`demo@example.com` 也返回 `200`，但模型收到的已经是 `[EMAIL]`。只看状态码会漏掉这个区别。
+- **拦截**　教学标记 `[DEMO_BLOCK]` 触发输入规则。客户端收到 `403`，模型调用次数为 **0**。
+
+[查看演示代码](docs/demo/report.py) · [跟着五分钟演示复现](docs/demo/README.md) · [查看逐步请求时序](docs/system-design.md)
+
+## 快速开始
+
+准备 **Python 3.12** 和 [uv](https://docs.astral.sh/uv/)，在仓库根目录运行以下两条命令。首次安装需要访问依赖源或已有完整缓存。演示可以离线运行，无需 Docker、GPU、模型权重或 API 密钥。
 
 ```bash
 uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 .venv/bin/python -B -m docs.demo.report
 ```
 
-打开本机生成的 `artifacts/demo/gateway.html`。演示在进程内向真实 FastAPI 路由发出合成请求，核对审计决策、响应和 Mock 调用次数。第二条消息中的示例邮箱被替换，第三条在调用模型前就被拒绝。
+脚本在进程内调用真实的 FastAPI 路由，核对响应、审计决策和模型调用次数。成功后用浏览器打开两份本地报告。
 
-![三条合成请求的实际演示结果，放行和脱敏均返回 200，拒绝返回 403 且模型调用为零](docs/media/gateway.png)
+| 文件 | 你能看到什么 |
+| --- | --- |
+| `artifacts/demo/gateway.html` | 刚刚执行的三条请求。对照输入、策略动作、调用次数和最终回复。 |
+| `artifacts/demo/latency.html` | 从归档样本重新计算的延迟对比。该命令不会启动新一轮压测。 |
 
-要验证真实回环端口，可在 macOS 上运行 `.venv/bin/python -m tests.live_access`。长期运行服务需要配置访问身份，空的 `.env.example` 无法直接启动。[API 与环境变量](REFERENCE.md) · [演示讲解与截图复现](docs/demo/README.md)
+<details>
+<summary><strong>想看实际请求体，或通过本机端口测试？</strong></summary>
 
-## 从一条请求到一次交付
+下面是第二条合成消息的请求体。演示脚本自动创建临时身份并在请求头中完成认证。
 
-```mermaid
-flowchart LR
-    A[客户端] --> B["FastAPI<br/>认证与限流"]
-    B --> C["输入检查<br/>Native / Hybrid"]
-    C --> D{后端}
-    D --> E[默认 Mock]
-    D --> F[可选 DeepSeek]
-    E --> G["输出检查<br/>Native / Hybrid"]
-    F --> G
-    G --> H["JSON<br/>审核后 SSE"]
+```json
+{
+  "messages": [
+    {"role": "user", "content": "demo@example.com"}
+  ]
+}
 ```
 
-- **检查引擎**　Native 使用配置化规则，Hybrid 叠加 NeMo 本地检查。两种模式都能使用 Mock。拒绝和检查故障会终止后续处理。
-- **模型后端**　默认 Mock 会回显已处理文本。显式启用并选择 [DeepSeek](docs/deepseek.md) 后，审核过的上下文会发送至第三方并可能按量计费。云端 SSE 在整段输出审核后重新分帧。
-- **交付与运行**　GitHub Actions 验证 Python、三种镜像和容器集成，独立下载并复核构建证据。Kubernetes、监控和模拟上游全链路另在兼容的本机运行。
+在响应的 `choices[0].message.content` 中可以读到 `Mock: [EMAIL]`。在 macOS 上运行 `.venv/bin/python -m tests.live_access` 可进一步验证真实回环端口。常驻服务需要有效的身份注册配置，空白的 `.env.example` 仅作模板。
 
-[完整架构与请求生命周期](docs/system-design.md) · [设计决策](docs/architecture.md) · [交付与回滚](docs/automated-delivery.md)
+[API 与环境变量](REFERENCE.md) · [身份配置](docs/authentication.md) · [本机排障](docs/troubleshooting.md)
 
-## 证据与边界
+</details>
 
-|问题|已记录的结果|复核入口|
-|---|---|---|
-|两种规则引擎差在哪里？|60 条合成样本，公共标签分类 Native 50/60，Hybrid 60/60。差异来自专用教学标记。|[样本与配对实验](experiments/phase-2.6/README.md)|
-|代码和镜像如何验收？|Phase 8.1 默认 1,437 项、增强 1,455 项通过。套件重叠。同平台同输入复建核对层和镜像 ID。|[测量记录](experiments/phase-8.1/measurements.json) · [验收方法](docs/phase-8.1-report.md)|
-|集群故障后能否恢复？|单节点 kind 验证滚动更新、回退和 CPU 自动伸缩，负载来自健康请求。|[集群记录](experiments/phase-5.7/README.md)|
-|检查链路的延迟是多少？|两种模式、三个并发档、1,440 条 Mock 计时样本。|[方法与数据](docs/phase-6-report.md)|
-|云端协议是否跑通过？|历史两次 Flash 小样本验证 JSON 与审核后 SSE，常规回归使用模拟服务。|[协议与用量记录](docs/phase-7-report.md)|
+## 一条请求经过哪些检查？
 
-合成规则命中率不能外推到真实内容风险，Mock 吞吐量不能用于估算模型容量。仅使用合成数据和本机回环地址。单进程限流、本地账本和尽力写入的审计都有适用范围。
+| 环节 | 网关做什么 | 实现入口 |
+| --- | --- | --- |
+| ① 识别调用方 | 为请求分配 ID，验证 Bearer 凭据，按调用方执行滑动窗口限流。认证失败返回 `401`，超额返回 `429`。 | [请求上下文](app/observability/request_context.py) · [限流器](app/access/rate_limiter.py) |
+| ② 检查对话 | 校验消息格式，对本次提交的整段对话执行输入策略，连同历史消息一起检查。只有处理后的内容才会进入生成步骤。 | [请求结构](app/schemas.py) · [输入规则](app/security/input_guard.py) |
+| ③ 调用模型 | 默认使用本地 Mock。启用并选中 DeepSeek 时，网关先预留预算，再调用云端，并依据返回的用量记账。 | [适配器](app/adapters.py) · [云端调用](app/deepseek.py) · [预算账本](app/budget.py) |
+| ④ 审核回答 | 检查模型新生成的内容，必要时替换或拒绝。检查服务异常时返回 `503`，不会交出未经审核的回答。 | [双向检查](app/security/pipeline.py) · [输出规则](app/security/output_guard.py) |
+| ⑤ 追踪结果 | 用请求 ID 关联策略版本、阶段、动作和耗时。审计记录省略聊天正文与凭据，汇总指标可供 Prometheus 采集。 | [审计事件](docs/audit-logging.md) · [指标实现](app/observability/metrics.py) |
 
-## 选择下一步
+### 同样是 403，模型费用可能不同
 
-|目标|入口|
-|---|---|
-|读代码|[应用工厂](app/factory.py) · [访问控制](app/access/) · [检查管线](app/security/pipeline.py) · [可观测性](app/observability/)|
-|运行测试|[贡献指南](CONTRIBUTING.md) · [Python 质量门](docs/python-quality-gates.md) · [CI 证据](docs/ci-artifacts-and-evidence.md)|
-|部署到本机|[Docker 操作](REFERENCE.md) · [Kubernetes](docs/kubernetes-platform.md) · [监控与压测](docs/observability.md)|
-|理解项目|[路线图](docs/roadmap.md) · [项目讲解与面试](docs/project-brief.md) · [AI 辅助开发记录](docs/ai-development-log.md)|
-|审查发布范围|[第三方材料](THIRD_PARTY.md) · [隐私](docs/release/privacy.md) · [发布前清单](docs/release/README.md) · [更新日志](CHANGELOG.md)|
+输入被拒绝时，网关返回 `input_policy_blocked`，生成尚未开始。若用户输入合规，但模型在回复里生成了受限内容，网关可能返回 `output_policy_blocked`。此时云端已经完成生成，**仍可能产生费用**。
+
+这也解释了为什么云端流式响应需要等待。网关先收齐回答，检查跨片段的内容，再通过 SSE 分帧发送。客户端要多等一段时间，换来的是在首段文字发出前审核完整回答的机会。[查看路由实现](app/factory.py) · [查看跨片段拦截实验](docs/phase-7-report.md)
+
+### 检查规则和模型后端可以分别选择
+
+| 选择 | 默认路径 | 可选路径 |
+| --- | --- | --- |
+| **谁检查内容** | **Native** 按[配置规则](config/security.yaml)执行放行、脱敏和拒绝。 | **Hybrid** 在原生处理后增加 NVIDIA NeMo Guardrails 本地检查，检查处理后的最后一条用户消息和最终回复，可追加拒绝。 |
+| **谁生成回复** | **Mock** 在本机回显处理过的消息，适合调试与回归。 | **DeepSeek** 通过外部 API 生成回答，支持 JSON 和审核后 SSE。 |
+
+可以先固定 Mock，只切换 Native 与 Hybrid，单独观察增加一层检查带来的变化。两种模式都不要求下载大模型。[NeMo 集成](docs/nemo-guardrails.md) · [策略配置](docs/policy-configuration.md)
+
+> **数据与费用**　显式启用并选择 [DeepSeek](docs/deepseek.md) 后，处理过的对话上下文会离开本机，可能按量计费。请仅使用允许外发的合成数据。规则脱敏可能遗漏内容。
+
+## 从本机运行到容器交付
+
+同一套网关还可以用来回答三个工程问题。打包后行为有没有变？升级失败能不能恢复？增加检查后请求慢了多少？
+
+| 要验证的能力 | 实验内容 | 操作手册 |
+| --- | --- | --- |
+| **Docker 与 Compose** | 多阶段构建 `native`、`hybrid`、`evaluation` 三个目标。并排启动双网关，比较容器和本机的业务响应，独立运行评测。 | [从干净检出构建](docs/docker-fresh-clone.md) · [容器权限](docs/docker-runtime-security.md) |
+| **GitHub Actions** | 检查锁文件、Ruff 和两套 Python 测试。三种镜像各构建两轮，执行容器集成测试，再由独立任务下载并核对制品来源、摘要和业务结果。 | [CI 工作流](.github/workflows/ci.yml) · [证据校验](docs/ci-artifacts-and-evidence.md) |
+| **发布与回退** | 在隔离的本机回环镜像仓库中演练版本审批、交付和回退。外部镜像发布仍关闭。 | [交付流程](docs/automated-delivery.md) · [回退手册](docs/rollback-runbook.md) |
+| **Kubernetes 与 Helm** | 在本机单节点 kind 集群部署双网关，验证 Service 路由、配置切换、探针、滚动更新、故障恢复和 CPU 自动伸缩。 | [部署配置](docs/kubernetes-workloads.md) · [集群演练](docs/kubernetes-platform.md) |
+| **Prometheus 与 Grafana** | 采集延迟、请求数、错误与策略动作，用客户端样本核对看板，并观察告警触发和恢复。 | [看板与采样](docs/observability.md) |
+
+托管 CI 验证代码、镜像、容器和交付证据。集群、监控和模拟上游的完整演练在兼容的本机单独运行。[完整架构图与请求时序](docs/system-design.md) · [设计取舍](docs/architecture.md)
+
+## 用实验回答三个问题
+
+### 1. 增加 NeMo 后，哪些决策变了？
+
+在同一组 **60 条合成样本**上，按统一标签评分，Native 为 **50/60**，Hybrid 为 **60/60**。逐条对照发现，变化恰好来自预设的 10 条 NeMo 教学标记，输入和输出各 5 条。其余 50 条动作一致。这个实验验证了规则覆盖范围，不能据此推断真实业务的检出率。
+
+[样本定义](datasets/security/v1/README.md) · [逐条对照](experiments/phase-2.6/comparison.csv) · [评测报告](docs/phase-2.6-report.md)
+
+### 2. 多一层检查，请求要多等多久？
+
+![历史 Mock 实验的客户端 P95 延迟对比，按并发 1、4、8 分组，单位为毫秒](docs/media/latency.png)
+
+在这次 Linux ARM64 短测中，客户端并发为 4 时，Native 的 P95 为 **1.0938 ms**，Hybrid 为 **1.6837 ms**，相差约 **0.59 ms**。P95 表示约 95% 的请求在该时长内完成。两种模式、三个并发档合计 1,440 条计时样本，均使用 Mock。这个差值描述本次观测，无法预测真实模型的推理速度。
+
+[实验方法与完整分位数](docs/phase-6-report.md) · [原始样本](experiments/phase-6/preview.json) · [统计代码](scripts/ops/obs_record.py)
+
+### 3. 扩容和回退时，客户端还能收到回复吗？
+
+在单节点 kind 实验中，健康请求推动 Native 副本数从 **1 → 2 → 3 → 2 → 1**。另一次可靠性采样覆盖升级、指定回退、未就绪候选、自动恢复和单 Pod 替换五个窗口。客户端发出 **303 次请求**，其中 45 次为聊天，未观察到失败。采样间隙仍可能发生中断，实验未覆盖多节点容灾。
+
+[集群实测](docs/phase-5.7-report.md) · [快照与复算](experiments/phase-5.7/README.md) · [滚动更新手册](docs/kubernetes-reliability.md)
+
+<details>
+<summary><strong>更多验证记录与本机复验命令</strong></summary>
+
+- [工程整改基线](docs/phase-8.1-report.md)记录了默认环境 1,437 项、增强环境 1,455 项测试通过。两套用例有重叠，数字对应[当次提交](experiments/phase-8.1/measurements.json)。
+- [云端协议记录](docs/phase-7-report.md)包含两次实际 Flash 请求，分别验证 JSON 与审核后 SSE。常规回归使用模拟上游，两次调用不足以比较性能。
+- 准备好 Python 3.12、uv 和项目依赖后，可以按需选择以下检查。完整容器与集群实验需要额外环境，详见[命令参考](REFERENCE.md)。
+
+```bash
+make setup-all           # 准备默认与 NeMo 环境
+make ci-evaluation       # 校验数据集并复跑配对评测
+make test-deepseek       # 使用模拟上游验证协议与预算
+make test-observability  # 从历史样本复核性能指标
+```
+
+</details>
+
+## 继续探索
+
+- **读代码**　[应用工厂](app/factory.py) · [检查管线](app/security/pipeline.py) · [评测工具](evaluation/) · [部署清单](deploy/)
+- **参与开发**　[贡献指南](CONTRIBUTING.md) · [质量门](docs/python-quality-gates.md) · [实验索引](experiments/README.md) · [更新日志](CHANGELOG.md)
+- **了解项目**　[开发路线](docs/roadmap.md) · [项目讲解](docs/project-brief.md) · [AI 辅助开发记录](docs/ai-development-log.md)
+
+**使用范围**　当前版本 `0.1.0`，私有仓库，尚未发布，开源许可待定。仅在本机回环地址使用合成数据。限流状态按进程维护，预算账本保存在本机，审计采用尽力写入。多副本全局配额、持久审计和生产可用性仍需另外设计与验证。
+
+[使用边界](SECURITY.md) · [发行说明草案](RELEASE_NOTES.md) · [第三方依赖](THIRD_PARTY.md) · [隐私审查](docs/release/privacy.md) · [发布清单](docs/release/README.md)

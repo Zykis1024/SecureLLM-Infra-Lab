@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-labelledby="title desc">
+  <title id="title">SecureLLM-Infra-Lab</title>
+  <desc id="desc">A chat request travels through a stack of three gateway layers under a shield.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".35">
+      <stop stop-color="#101e32"/><stop offset=".62" stop-color="#0c1b32"/><stop offset="1" stop-color="#102a40"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#248aa0" stop-opacity=".45"/><stop offset="1" stop-color="#14304f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".85" y2="1">
+      <stop stop-color="#24677d"/><stop offset=".54" stop-color="#18445f"/><stop offset="1" stop-color="#122e4d"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#3d809e"/><stop offset=".07" stop-color="#2a536e"/><stop offset=".47" stop-color="#193652"/>
+      <stop offset=".5" stop-color="#4b859e"/><stop offset=".53" stop-color="#214864"/><stop offset=".94" stop-color="#1b4565"/><stop offset="1" stop-color="#4d809a"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#76b8fd"/><stop offset=".53" stop-color="#bfffee"/><stop offset="1" stop-color="#3ce0d3"/>
+    </linearGradient>
+    <linearGradient id="shield" x2=".7" y2="1">
+      <stop stop-color="#adffeb"/><stop offset=".5" stop-color="#63ebd2"/><stop offset="1" stop-color="#21bcbb"/>
+    </linearGradient>
+    <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0 72 36M0 36 72 0" stroke="#6eadd9" stroke-opacity=".12" stroke-width="1"/>
+      <circle cx="36" cy="18" r="1.4" fill="#90cafa" opacity=".33"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".36" stop-color="white"/>
+    </linearGradient>
+    <mask id="right"><rect x="600" width="680" height="300" fill="url(#fade)"/></mask>
+    <g id="layer">
+      <path d="M-141 0v14q0 6 10 11l119 59q12 6 24 0l119-59q10-5 10-11V0" fill="url(#edge)" stroke="#537e9a" stroke-width="1.5"/>
+      <path d="M-131-10-12-69Q0-75 12-69L131-10Q151 0 131 10L12 69Q0 75-12 69L-131 10Q-151 0-131-10Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+      <path d="M-117-4-9-57Q0-61 9-57L117-4Q125 0 117 4L9 57Q0 61-9 57L-117 4Q-125 0-117-4Z" fill="none" stroke="#86c6e0" stroke-opacity=".32"/>
+      <path d="m-114 26 27 13" stroke="#80e8f4" stroke-width="3" stroke-linecap="round"/>
+      <path d="m84 41 3-1.5m6-3 3-1.5m6-3 3-1.5" stroke="#87ffdb" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="node">
+      <circle r="10" fill="#112d47" stroke="currentColor" stroke-opacity=".5"/>
+      <circle r="4.5" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="1280" height="300" rx="20" fill="url(#sky)"/>
+  <ellipse cx="984" cy="150" rx="332" ry="245" fill="url(#aura)"/>
+  <rect x="600" width="680" height="300" rx="20" fill="url(#grid)" mask="url(#right)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m690 180 72-36 72 36 72-36m-144-36 72 36 90-45M780 279l126-63 72 36 36-18m18-198 72 36 144-72m-108 180 72 36 68-34" stroke="#5789bc" stroke-width="1.5" opacity=".65"/>
+    <path d="m726 234 108-54 72 36m144-72 90-45 72 36 68-34" stroke="#77baff" stroke-width="2.5"/>
+    <path d="m798 54 108 54m144 72 90-45 140 70" stroke="#62ead1" stroke-width="2.5"/>
+  </g>
+  <g color="#85bbff">
+    <use href="#node" x="726" y="234"/><use href="#node" x="834" y="180"/><use href="#node" x="1212" y="135"/>
+  </g>
+  <g color="#67efd2">
+    <use href="#node" x="798" y="54"/><use href="#node" x="1140" y="135"/><use href="#node" x="1212" y="171"/>
+  </g>
+  <use href="#layer" x="984" y="187" opacity=".8"/>
+  <use href="#layer" x="984" y="150"/>
+  <use href="#layer" x="984" y="113"/>
+  <g transform="translate(984 97)">
+    <ellipse cy="34" rx="47" ry="13" fill="#062340" opacity=".54"/>
+    <path d="M0-58Q23-42 53-39V-5Q53 36 0 62Q-53 36-53-5V-39Q-23-42 0-58Z" fill="#106574" stroke="#193851" stroke-width="3"/>
+    <path d="M0-65Q23-49 53-46V-12Q53 29 0 55Q-53 29-53-12V-46Q-23-49 0-65Z" fill="url(#shield)" stroke="#b2ffef" stroke-width="2"/>
+    <path d="M0-53Q20-40 42-37V-12Q42 22 0 43Q-42 22-42-12V-37Q-20-40 0-53Z" fill="#103d54"/>
+    <path d="M0-53Q20-40 42-37V-12Q42 22 0 43Z" fill="#14536a"/>
+    <path d="m-21-6 15 15 28-31" fill="none" stroke="#85ffe0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(63 67)" stroke="#66ebcf" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M0 0 16-8 32 0 16 8ZM0 8l16 8 16-8"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace">
+    <text x="113" y="78" font-size="19" font-weight="bold" letter-spacing="3" fill="#74e7d4">AI SECURITY<tspan fill="#6c8ca9">  /  </tspan>CLOUD NATIVE</text>
+    <text x="61" y="233" font-size="24" fill="#65e9cd" font-weight="bold">POST<tspan dx="17" font-weight="normal" fill="#bbd2ec">/v1/chat/completions</tspan></text>
+  </g>
+  <text x="57" y="169" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="67" font-weight="bold" letter-spacing="-2.4" fill="#f5f9ff">SecureLLM<tspan fill="#accaff">-Infra-Lab</tspan></text>
+</svg>
