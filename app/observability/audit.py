@@ -28,6 +28,7 @@ OUTCOMES = {
     429: "RATE_LIMITED",
     403: "POLICY_BLOCKED",
     422: "INVALID_REQUEST",
+    499: "CLIENT_DISCONNECTED",
     502: "MODEL_ERROR",
     503: "CHECK_UNAVAILABLE",
     504: "MODEL_TIMEOUT",
@@ -46,7 +47,10 @@ class RequestAudit:
     sink: Sink
     identity: ClientIdentity | None = None
     rail_version: str | None = None
-    unavailable: Literal["AUTHENTICATION_UNAVAILABLE", "RATE_LIMIT_UNAVAILABLE"] | None = None
+    unavailable: (
+        Literal["AUTHENTICATION_UNAVAILABLE", "RATE_LIMIT_UNAVAILABLE", "MODEL_UNAVAILABLE"]
+        | None
+    ) = None
 
     metrics: Metrics | None = None
 
@@ -148,6 +152,20 @@ class RequestAudit:
 
     def failed(self, stage: Stage) -> None:
         self._emit("security_check_failed", stage, reason_code=f"{stage.lower()}_check_failed")
+
+    def local_call(self, version: str, outcome: str, elapsed: float) -> None:
+        if outcome in ("model_busy", "model_not_ready", "model_unavailable"):
+            self.unavailable = "MODEL_UNAVAILABLE"
+        if self.metrics is not None:
+            self.metrics.local_call(outcome)
+        self._emit(
+            "local_inference",
+            "MODEL",
+            model="modelshield-local",
+            model_version=version,
+            outcome=outcome,
+            duration_ms=round(elapsed * 1000, 3),
+        )
 
     def completed(self, status: int, duration_ms: float) -> None:
         self._emit(

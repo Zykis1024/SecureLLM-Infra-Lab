@@ -2,9 +2,12 @@
 
 import os
 
+from app import modelshield
 from app.deepseek import configured
 from app.factory import create_app
 
 app = create_app(
-    provider=configured(), metrics_enabled=os.environ.get("SECURELLM_METRICS") == "1"
+    local=modelshield.configured(),
+    provider=configured(),
+    metrics_enabled=os.environ.get("SECURELLM_METRICS") == "1",
 )

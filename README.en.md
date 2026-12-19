@@ -12,6 +12,8 @@ Consider a support assistant and an internal office assistant that both call a l
 
 **Start locally with Mock.** Its replies show what reached the model. Only when a server enables DeepSeek and a client selects it does the gateway send processed context to the external provider, where charges may apply. The assistants are example clients. This repository provides the backend, test tools and deployment environment.
 
+**[Optional local inference](docs/modelshield.md)** uses the existing input and output checks. The ModelShield route defaults to off and never falls back to a cloud service.
+
 ## Features
 
 | Question | What you can do | Key components |
