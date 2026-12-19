@@ -1,0 +1,37 @@
+# 可选的 ModelShield 本地推理路由
+
+仅对显式启用的实例增加 `modelshield-local`。默认关闭，省略 model 仍调用 Mock。模块使用已有 HTTPX 和 Python 3.12。离线回归只用合成服务，无需下载权重或配置云端。
+
+```sh
+.venv/bin/python -m pytest -q -W error tests/test_modelshield.py
+```
+
+## 运行方式
+
+在已有访问控制设置下，选择 `SECURELLM_MODELSHIELD=loopback` 连接本机 127.0.0.1 的 8080 端口，或选择 `compose` 连接隔离网络中的 modelshield 服务。其余值只有 off 合法。可用 `SECURELLM_MODELSHIELD_VERSION` 标注预期模型版本，缺省为 unknown。只填写公开版本号，日志记录的是配置值。
+
+使用[联合 Compose 覆盖文件](../deploy/modelshield/compose.yaml)前，另行准备兼容服务的 Compose 文件，服务名 modelshield，只接入 internal 的 backend 网络，不映射端口。服务须自行配置模型、公钥、密钥和版本校验。网关只挂入网络，不挂载这些文件。仅在可信单机部署，内部 HTTP 未提供传输加密和服务身份验证。
+
+```sh
+docker build --target native -t securellm-gateway:local-test .
+export GATEWAY_IMAGE=securellm-gateway:local-test
+# 预先设置 MODEL_COMPOSE、MS_MODEL_VERSION、服务配置和 SECURELLM_API_KEY_DIGESTS
+docker compose -p local-chat -f "$MODEL_COMPOSE" -f deploy/modelshield/compose.yaml up -d --wait
+docker compose -p local-chat -f "$MODEL_COMPOSE" -f deploy/modelshield/compose.yaml port gateway 8000
+```
+
+按查询到的本机端口访问 POST `/v1/chat/completions`，授权沿用原网关。示例请求如下。
+
+```json
+{"model":"modelshield-local","messages":[{"role":"user","content":"简述水循环。"}],"max_tokens":32,"stream":false}
+```
+
+消息计数与字符限制沿用网关规则。本地路径允许首条 system，随后 user 与 assistant 交替，最后为 user。max_tokens 为 1–128 的整数，默认 128。请求不接收路径、上游 URL 或版本参数。只支持非流式单候选，保留 stop 和 length。网关对输入和最终输出分别执行当前策略，拒绝后不再次生成。
+
+## 故障和审计
+
+- 每次本地调用只发送一次，不预留或结算云端费用。即使同时配置云端，本地故障也不会改走云端。网关重新生成 X-Request-ID，仅向后端传递该 ID、生成预算和必要的协议字段。上游必须回传同一 ID。
+- 生成预算 15 秒，网关总等待 16.5 秒，连接上限 1 秒。客户端断开时取消请求并等待传输任务退出。日志可见 499，已断开的客户端不会收到响应。网关存活探针不代表模型已经就绪。
+- 请求或上下文超限返回 422，策略拒绝返回 403，繁忙、未就绪或连接失败返回 503，超时返回 504，非法响应或关联 ID 错误返回 502。上游 JSON 需是单候选 assistant 文本，请求和响应分别限制在 128 KiB 内。
+- local_inference 事件记录配置版本、调用耗时及结果。启用指标时 securellm_local_inference_total 按固定结果分类。它反映输出审核前的模型调用，最终响应以 request_completed 为准。请求 ID、原始对话和凭据均不作为指标标签。
+- 关闭时使用相同的两个 Compose 文件和项目名执行 down。单进程部署可将开关置为 off 并重启，恢复原有请求契约。无需变更默认 compose.yaml。

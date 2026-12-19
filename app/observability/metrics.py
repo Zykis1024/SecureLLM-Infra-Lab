@@ -40,8 +40,27 @@ def resident_bytes():
 
 
 class Metrics:
-    def __init__(self, provider=None):
+    def __init__(self, provider=None, local=False):
         self.provider = provider
+        self.local = (
+            dict.fromkeys(
+                (
+                    "stop",
+                    "length",
+                    "model_not_ready",
+                    "model_busy",
+                    "model_unavailable",
+                    "invalid_request",
+                    "model_error",
+                    "model_timeout",
+                    "cancelled",
+                    "client_disconnected",
+                ),
+                0,
+            )
+            if local
+            else {}
+        )
         self.lock = Lock()
         self.active = 0
         self.responses = dict.fromkeys(("2xx", "3xx", "4xx", "5xx", "aborted"), 0)
@@ -62,6 +81,11 @@ class Metrics:
         if key in self.hits:
             with self.lock:
                 self.hits[key] += 1
+
+    def local_call(self, outcome: str) -> None:
+        with self.lock:
+            if outcome in self.local:
+                self.local[outcome] += 1
 
     def start(self) -> None:
         with self.lock:
@@ -84,6 +108,7 @@ class Metrics:
             buckets = self.buckets.copy()
             seconds = self.seconds
             hits = self.hits.copy()
+            local = self.local.copy()
         count = sum(responses.values())
         lines = []
 
@@ -115,6 +140,11 @@ class Metrics:
         if rss is not None:
             mem = family("process_resident_memory_bytes", "gauge", "Worker RSS on Linux.")
             lines.append(f"{mem} {rss}")
+        if local:
+            calls = family(
+                "local_inference_total", "counter", "Local calls before output checks."
+            )
+            lines.extend(f'{calls}{{outcome="{k}"}} {v}' for k, v in local.items())
         if self.provider is not None:
             lines.extend(self.provider.exposition())
         return Response(
