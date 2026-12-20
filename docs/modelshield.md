@@ -40,7 +40,7 @@ docker compose -p local-chat -f "$MODEL_COMPOSE" -f deploy/modelshield/compose.y
 
 启用本地路由与指标后，每次抓取 /metrics 会向固定后端请求 /runtimez。并发抓取合并，结果最多复用 500 毫秒。探测总预算 550 毫秒，响应上限 512 字节。旧后端缺少此接口、响应异常或超时均标记 unreachable，网关其他指标继续可用。模型服务独立执行准入与取消，隔离后网关返回 503 runtime_untrusted，保留审计关联，不回退到云端。指标仅用于观测，无法证明受损主机的可信性。
 
-可选监控叠加层使用与已有观测实验相同的镜像摘要。先按 monitoring.yaml 中的摘要拉取两个镜像，再在已配置联合环境的同一终端运行以下命令。第三个文件同时用于启动与清理。
+可选的 ARM64 监控叠加层使用与已有观测实验相同的镜像摘要。先按 monitoring.yaml 中的摘要拉取两个镜像，再在已配置联合环境的同一终端运行以下命令。第三个文件同时用于启动与清理。
 
 ```sh
 export RUNTIME_MONITOR_DIR="$PWD/deploy/modelshield" OBS_PORT=13000
