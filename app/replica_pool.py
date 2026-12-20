@@ -86,11 +86,11 @@ def parse_snapshot(raw, instance, model):
     return Floor(number(revision), number(high), manifest, frozenset(active), checksum)
 
 
-async def inspect_release(client, host):
+async def inspect_release(client, host, scheme="http"):
     try:
         async with (
             asyncio.timeout(0.65),
-            client.stream("GET", f"http://{host}:8080/releasez") as response,
+            client.stream("GET", f"{scheme}://{host}:8080/releasez") as response,
         ):
             require(response.status_code == 200)
             require(
@@ -103,16 +103,21 @@ async def inspect_release(client, host):
                 body.extend(block)
             data = json.loads(body.decode(), object_pairs_hook=unique)
             fields = {"model", "version", "key_id", "publisher", "manifest", "sequence", "busy"}
+            if scheme == "https":
+                fields.add("boot")
             require(isinstance(data, dict) and data.keys() == fields)
             require(type(data["sequence"]) is int and type(data["busy"]) is bool)
             require(all(isinstance(data[k], str) for k in fields - {"sequence", "busy"}))
             require(LABEL.fullmatch(data["version"]))
+            require(scheme != "https" or HEX.fullmatch(data["boot"]))
             return data
     except (ValueError, RecursionError, TimeoutError, httpx.HTTPError):
         return None
 
 
 class ReplicaPool:
+    secure = False
+
     def __init__(self, instance, model, *, path=Path("/authority/trust.state"), transport=None):
         require(HEX.fullmatch(instance) and LABEL.fullmatch(model))
         self.instance, self.model, self.path = instance, model, path
@@ -121,7 +126,8 @@ class ReplicaPool:
         self.cursor = 0
         self.active = set()
         self.probes = [
-            RuntimeProbe(ModelShield("compose", "probe", transport, slot=k)) for k in SLOTS
+            RuntimeProbe(ModelShield("compose", "probe", transport, slot=k, secure=self.secure))
+            for k in SLOTS
         ]
 
     def accept(self, new):
@@ -157,12 +163,23 @@ class ReplicaPool:
     async def uncertain(self, slot):
         await self.release(slot)
 
+    async def authorize(self, local, messages, max_tokens, audit):
+        return local
+
     async def reserve(self):
+        profile = self.probes[0].local
+        try:
+            verification = profile.verification()
+        except (ValueError, OSError):
+            raise LocalFailure("runtime_untrusted") from None
         async with httpx.AsyncClient(
-            trust_env=False, transport=self.transport, headers={"Accept-Encoding": "identity"}
+            verify=verification,
+            trust_env=False,
+            transport=self.transport,
+            headers={"Accept-Encoding": "identity"},
         ) as client:
             rows = await asyncio.gather(
-                *(inspect_release(client, host) for host in SLOTS.values())
+                *(inspect_release(client, host, profile.scheme) for host in SLOTS.values())
             )
         # Local claims do not yield. Distributed claims recheck the exact epoch
         # in the same etcd transaction that records the reservation.
@@ -184,7 +201,13 @@ class ReplicaPool:
                 busy = True
                 continue
             local = ModelShield(
-                "compose", data["version"], self.transport, slot=slot, manifest=floor.manifest
+                "compose",
+                data["version"],
+                self.transport,
+                slot=slot,
+                manifest=floor.manifest,
+                secure=self.secure,
+                boot=data.get("boot", ""),
             )
             if not await self.claim(epoch, slot):
                 busy = True
@@ -198,6 +221,12 @@ class ReplicaPool:
         started = monotonic()
         try:
             local = await self.reserve()
+            try:
+                local = await self.authorize(local, messages, max_tokens, audit)
+            except BaseException:
+                # No generation was dispatched. Retire the exact ticket.
+                await self.release(local.slot)
+                raise
         except LocalFailure as exc:
             audit.local_call("unassigned", exc.code, monotonic() - started)
             raise

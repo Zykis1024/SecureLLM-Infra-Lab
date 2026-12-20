@@ -10,7 +10,7 @@
 
 在已有访问控制设置下，选择 `SECURELLM_MODELSHIELD=loopback` 连接本机 127.0.0.1 的 8080 端口，或选择 `compose` 连接隔离网络中的 modelshield 服务。其余值只有 off 合法。可用 `SECURELLM_MODELSHIELD_VERSION` 标注预期模型版本，缺省为 unknown。只填写公开版本号，日志记录的是配置值。
 
-使用[联合 Compose 覆盖文件](../deploy/modelshield/compose.yaml)前，另行准备兼容服务的 Compose 文件，服务名 modelshield，只接入 internal 的 backend 网络，不映射端口。服务须自行配置模型、公钥、密钥和版本校验。网关只挂入网络，不挂载这些文件。仅在可信单机部署，内部 HTTP 未提供传输加密和服务身份验证。
+使用[联合 Compose 覆盖文件](../deploy/modelshield/compose.yaml)前，另行准备兼容服务的 Compose 文件，服务名 modelshield，只接入 internal 的 backend 网络，不映射端口。服务须自行配置模型、公钥、密钥和版本校验。网关只挂入网络，不挂载这些文件。该基线仅在可信单机部署，内部 HTTP 未提供传输加密和服务身份验证。
 
 ```sh
 docker build --target native -t securellm-gateway:local-test .
@@ -68,7 +68,7 @@ monitor down
 
 ## 多网关一致性实验
 
-[consensus.yaml](../deploy/modelshield/consensus.yaml) 与只读副本清单一起使用，替代单网关的两个覆盖文件。东、西两个网关分别使用 control-east 和 control-west 两个服务名，各自仅连接本侧准入网络。两个代理连接三个 etcd 3.6.8 成员。代理只公开 GET /current、POST /claim 和 POST /release。成员与代理均不映射宿主端口。默认路由、认证、内容审核和限流配置保持独立。这里的全局互斥只针对推理槽位。
+[consensus.yaml](../deploy/modelshield/consensus.yaml) 与只读副本清单一起使用，替代单网关的两个覆盖文件。东、西两个网关分别使用 control-east 和 control-west 两个服务名，各自仅连接本侧准入网络。两个代理连接三个 etcd 3.6.8 成员。代理只公开 GET /current、POST /claim、POST /permit 和 POST /release。成员与代理均不映射宿主端口。默认路由、认证、内容审核和限流配置保持独立。这里的全局互斥只针对推理槽位。
 
 部署前按摘要拉取清单中的 etcd 镜像。MS_KV 下预建 kv1、kv2、kv3 三个 0700 目录，属主为 MS_UID 和 MS_GID。独立发布进程的 /catalog 仅保存受信 ModelShield 控制端通过签名、发布者、版本及模型内容检查后导出的快照，按清单摘要分目录存放 0600 的 trust.state。网关不挂载这些目录。模型、密钥、原文和令牌不得写入 etcd。固定集群成员和实例标识，保留所有数据目录。
 
@@ -90,7 +90,7 @@ monitor down
 
 ### 控制面双向认证与密钥隔离
 
-启动顺序见 [ModelShield 集成驱动](https://github.com/Zykis1024/ModelShield-CPP/blob/codex/release-identity/integration/modelshield/identity.py)。仅启动三个成员，提取同一镜像内的 etcdctl，再使用一次性 root 身份配置 [etcd RBAC](https://etcd.io/docs/v3.6/op-guide/authentication/rbac/)。验证启用后销毁实验用管理员私钥，最后启动其余服务。不能单独用 compose up 跳过初始化。实验生成的临时 CA 不适用于持久生产集群。
+启动顺序见 [ModelShield 集成驱动](https://github.com/Zykis1024/ModelShield-CPP/blob/codex/release-dataplane/integration/modelshield/identity.py)。仅启动三个成员，提取同一镜像内的 etcdctl，再使用一次性 root 身份配置 [etcd RBAC](https://etcd.io/docs/v3.6/op-guide/authentication/rbac/)。验证启用后销毁实验用管理员私钥，最后启动其余服务。不能单独用 compose up 跳过初始化。实验生成的临时 CA 不适用于持久生产集群。
 
 | 身份 | 凭据与授权 |
 | --- | --- |
@@ -110,4 +110,14 @@ MS_PKI 下每个进程仅挂载对应的只读子目录。私钥属主与进程�
 3. 轮换服务端时，先在网关 ca.crt 中同时信任两代签发根。代理按同样的目录结构切换 server.crt、server.key 和 current。每次新握手独立读取版本。验证新叶证书后移除旧根并重新请求。缺失或损坏的代次会拒绝连接。切换中断时仅可回到仍有效且仍获准的版本。
 4. 检查 securellm_control_connection_denials_total 和 ModelShieldControlConnectionDenied。告警覆盖本地凭据读取失败、连接失败与 403。核对代理 admission_denied 事件与网络状态，不把每个连接失败都视为证书入侵。
 
-该单机实验信任宿主、签发流程和控制进程。控制面之外的本地推理网络仍使用 HTTP。网关证书通过指纹移除撤销，未部署通用 CRL 或 OCSP 服务。etcd 成员换根、跨主机容灾及完整存储回滚保护不在此次演练内。
+该单机实验信任宿主、签发流程和控制进程。传统单机与单网关基线仍使用 HTTP。网关证书通过指纹移除撤销，未部署通用 CRL 或 OCSP 服务。etcd 成员换根、跨主机容灾及完整存储回滚保护不在此次演练内。
+
+## 推理数据面与请求授权
+
+consensus 模式必须配合[推理端部署驱动](https://github.com/Zykis1024/ModelShield-CPP/blob/codex/release-dataplane/integration/modelshield/dataplane.py)。先移除旧的明文副本。副本使用固定服务名及对应 DNS SAN。网关的 /identity/data 仅含 client.crt、client.key、servers.crt。代理的同名目录仅含 client.pin 和各槽位独立的 a.key、b.key、c.key。两个方向的证书根与控制面分开。证书指纹为叶证书 DER 的 SHA-256 小写十六进制。密钥文件保存随机 32 字节的小写十六进制编码，直接使用 64 个 ASCII 字节作为 HMAC 密钥，文件都不带换行。
+
+1. 网关用 TLS 1.3 双向认证探测 /releasez，校验服务名、发布者、版本、清单和进程随机标识。运行时探针也必须走该通道。
+2. 占位成功后，向本侧代理 POST /permit。请求带原占位和 binding，后者只包含 boot、manifest、request_id、timeout、digest。digest 取最终发送的 UTF-8 正文字节的 SHA-256。代理核对发布状态，通过单个 etcd 条件事务再次检查发布修订号和占位所有权，并创建唯一签发标记。代理自行选择签发时间、随机数和绑定的网关证书指纹。
+3. 仅向选定副本发一次 POST。X-ModelShield-Grant 由内部生成，禁止采信外部同名头。副本校验身份和授权后才允许进入推理。签发被拒绝时释放未发送的占位。推理结果不确定时保留占位。条件释放同时删除签发标记。
+
+已签发授权在短有效期内可以完成。推理进程不逐次查询 etcd。可信宿主、代理和推理服务共享责任，宿主须保持时钟同步。用户级 API 鉴权、限流与审核仍由入口承担。数据面证书更新需重新部署并验证副本，控制面热轮换不会替换数据面证书。

@@ -13,6 +13,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import data_plane
 from app.control_kv import execute, transaction
 from app.control_tls import require_peer
 from app.modelshield import SLOTS
@@ -131,11 +132,29 @@ class Quorum:
             [put(key, self.node + "/" + nonce)],
         )
 
+    async def permit(self, epoch, slot, nonce, binding):
+        current, _, floor = await self.current()
+        if epoch != current or floor.manifest != binding.manifest or not floor.keys:
+            return None
+        key = self.slot(epoch, slot)
+        marker = key + "/issued"
+        committed = await self.txn(
+            [
+                compare(self.active, "MOD", epoch),
+                compare(key, "VALUE", encode(self.node + "/" + nonce)),
+                compare(marker, "CREATE", 0),
+            ],
+            [put(marker, "1")],
+        )
+        if not committed:
+            return None
+        return data_plane.issue(self.node, epoch, slot, binding)
+
     async def release(self, epoch, slot, nonce):
         key = self.slot(epoch, slot)
         return await self.txn(
             [compare(key, "VALUE", encode(self.node + "/" + nonce))],
-            [(key, None, None)],
+            [(key, None, None), (key + "/issued", None, None)],
         )
 
     async def drain(self, token, current, previous):
@@ -166,6 +185,10 @@ class Ticket(BaseModel):
     nonce: str = Field(pattern="^[0-9a-f]{64}$")
 
 
+class Permission(Ticket):
+    binding: data_plane.Binding
+
+
 def configured():
     return Quorum(
         os.environ["SECURELLM_TRUST_INSTANCE"],
@@ -194,6 +217,15 @@ def broker():
     @api.post("/claim")
     async def claim(ticket: Ticket):
         return {"ok": bool(await call(control.claim(**ticket.model_dump())))}
+
+    @api.post("/permit")
+    async def permit(ticket: Permission):
+        token = await call(
+            control.permit(ticket.epoch, ticket.slot, ticket.nonce, ticket.binding)
+        )
+        if not token:
+            raise HTTPException(status_code=403, detail="grant_refused")
+        return {"grant": token}
 
     @api.post("/release")
     async def release(ticket: Ticket):

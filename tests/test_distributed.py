@@ -1,11 +1,15 @@
 """Adversarial admission traces without Docker. Real quorum tests run with ModelShield."""
 
 import asyncio
+import hashlib
+import hmac
 import json
+from types import SimpleNamespace
 
 import httpx
 import pytest
 
+from app import data_plane
 from app.control_kv import transaction
 from app.control_tls import authorized, client, require_peer
 from app.coordination import Quorum, broker, encode
@@ -38,7 +42,7 @@ async def test_gateway_has_no_admin_rpc(monkeypatch):
         monkeypatch.setenv(key, value)
     assert isinstance(configured(config), DistributedPool)
     api = broker()
-    assert {route.path for route in api.routes} == {"/claim", "/release", "/current"}
+    assert {route.path for route in api.routes} == {"/permit", "/claim", "/release", "/current"}
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=api), base_url="http://broker"
     ) as c:
@@ -215,7 +219,7 @@ async def test_promotion_between_probe_and_claim(tmp_path):
 
     def serve(req):
         if req.url.path == "/releasez":
-            return httpx.Response(200, json=sample())
+            return httpx.Response(200, json=sample(boot=STORE))
         if req.url.path == "/current":
             return httpx.Response(200, json=dict(epoch=4, snapshot=encode(raw)))
         assert req.url.path == "/claim" and json.loads(req.content)["epoch"] == 4
@@ -254,9 +258,11 @@ async def test_cancelled_inference_does_not_release_slot(tmp_path, monkeypatch):
 
     def serve(req):
         if req.url.path == "/releasez":
-            return httpx.Response(200, json=sample())
+            return httpx.Response(200, json=sample(boot=STORE))
         if req.url.path == "/current":
             return httpx.Response(200, json=dict(epoch=4, snapshot=encode(raw)))
+        if req.url.path == "/permit":
+            return httpx.Response(200, json={"grant": f"ms1.east.4.1700000000.{STORE}.{STORE}"})
         assert req.url.path == "/claim"
         return httpx.Response(200, json={"ok": True})
 
@@ -266,5 +272,122 @@ async def test_cancelled_inference_does_not_release_slot(tmp_path, monkeypatch):
     monkeypatch.setattr(ModelShield, "complete", cancel)
     pool = DistributedPool(STORE, "demo", transport=httpx.MockTransport(serve))
     with pytest.raises(asyncio.CancelledError):
-        await pool.complete([], 1, None, None)
+        await pool.complete([], 1, SimpleNamespace(request_id="a"), None)
     assert pool.quarantined == {"a"} and pool.tickets["a"]["epoch"] == 4
+
+
+def binding(**overrides):
+    return data_plane.Binding(
+        **(
+            dict(
+                boot=STORE, manifest="1" * 64, request_id="test", timeout=15000, digest="2" * 64
+            )
+            | overrides
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        dict(boot=""),
+        dict(request_id="a\nb"),
+        dict(timeout=True),
+        dict(timeout=15001),
+        dict(timeout=0),
+        dict(manifest="f" * 65),
+        dict(digest="Z" * 64),
+        dict(pin=STORE),
+    ],
+)
+async def test_strict_permit(invalid):
+    with pytest.raises(ValueError):
+        binding(**invalid)
+
+
+async def test_permit_once(tmp_path, monkeypatch):
+    raw = snapshot(tmp_path)
+    txns = []
+
+    async def serve(node, args, body):
+        if args[0] == "get":
+            return dict(
+                kvs=[dict(key=encode(q.active), mod_revision=4, value=encode(encode(raw)))]
+            )
+        txns.append(body.decode())
+        return dict(header=dict(revision=5), succeeded=len(txns) == 1)
+
+    q = control(serve)
+    (tmp_path / "a.key").write_text("c" * 64)
+    (tmp_path / "client.pin").write_text("d" * 64)
+    issue = data_plane.issue
+    monkeypatch.setattr(data_plane, "issue", lambda *args: issue(*args, root=tmp_path))
+    assert not await q.permit(3, "a", STORE, binding())
+    assert not await q.permit(4, "a", STORE, binding(manifest=STORE))
+    assert not txns
+    token = await q.permit(4, "a", STORE, binding())
+    assert data_plane.TOKEN.fullmatch(token)
+    prefix, tag = token.rsplit(".", 1)
+    content = "\n".join(
+        (
+            prefix,
+            "POST",
+            "/v1/chat/completions",
+            "a",
+            STORE,
+            "1" * 64,
+            "d" * 64,
+            "test",
+            "15000",
+            "2" * 64,
+        )
+    )
+    assert tag == hmac.digest(b"c" * 64, content.encode(), "sha256").hex()
+    assert not await q.permit(4, "a", STORE, binding())
+    key = q.slot(4, "a")
+    assert f'mod("{q.active}") = "4"' in txns[0]
+    assert f'value("{key}") = "{encode("east/" + STORE)}"' in txns[0]
+    assert f'create("{key}/issued") = "0"' in txns[0]
+    assert f"put {key}/issued MQ==" in txns[0]
+    await q.release(4, "a", STORE)
+    assert f"del {key}/issued" in txns[-1]
+
+
+@pytest.mark.parametrize("invalid", ["deny", "issuer", "epoch", "extra", "short"])
+async def test_never_dispatch_without_bound_permit(tmp_path, invalid):
+    raw = snapshot(tmp_path)
+    paths = []
+    token = f"ms1.east.4.1700000000.{STORE}.{STORE}"
+
+    def serve(req):
+        assert req.url.scheme == "https"
+        paths.append(req.url.path)
+        if req.url.path == "/releasez":
+            return httpx.Response(200, json=sample(boot=STORE))
+        if req.url.path == "/current":
+            return httpx.Response(200, json=dict(epoch=4, snapshot=encode(raw)))
+        if req.url.path == "/permit":
+            payload = json.loads(req.content)
+            assert (
+                payload["binding"]
+                == binding(
+                    digest=hashlib.sha256(ModelShield.payload([], 1)).hexdigest()
+                ).model_dump()
+            )
+            replies = dict(
+                deny={},
+                issuer=dict(grant=token.replace("east", "west")),
+                epoch=dict(grant=token.replace(".4.", ".3.")),
+                extra=dict(grant=token, key=True),
+                short=dict(grant=token[:-1]),
+            )
+            return httpx.Response(403 if invalid == "deny" else 200, json=replies[invalid])
+        assert req.url.path in ("/claim", "/release")
+        return httpx.Response(200, json={"ok": True})
+
+    pool = DistributedPool(STORE, "demo", transport=httpx.MockTransport(serve))
+    audit = SimpleNamespace(request_id="test", local_call=lambda *a: None)
+    with pytest.raises(LocalFailure, match="runtime_untrusted"):
+        await pool.complete([], 1, audit, None)
+    assert paths[-3:] == ["/claim", "/permit", "/release"]
+    assert not pool.tickets and not pool.quarantined and not pool.active

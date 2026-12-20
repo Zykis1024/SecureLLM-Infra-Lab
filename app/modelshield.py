@@ -5,12 +5,13 @@ import json
 import os
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from time import monotonic
 
 import httpx
 from starlette.types import Receive
 
+from app import data_plane
 from app.observability.audit import RequestAudit
 from app.schemas import Message
 
@@ -20,6 +21,7 @@ SLOTS = {"a": "modelshield", "b": "modelshield-b", "c": "modelshield-c"}
 PIN = "X-ModelShield-Manifest"
 LIMIT = 128 * 1024
 ERRORS = {
+    (403, "runtime_untrusted"): "runtime_untrusted",
     (422, "invalid_input"): "invalid_request",
     (422, "invalid_request"): "invalid_request",
     (503, "model_not_ready"): "model_not_ready",
@@ -122,6 +124,29 @@ class ModelShield:
     grace_ms: int = 1500
     slot: str = ""
     manifest: str = ""
+    secure: bool = False
+    boot: str = ""
+    grant: str = field(default="", repr=False)
+
+    @staticmethod
+    def payload(messages, max_tokens):
+        return json.dumps(
+            dict(
+                model=MODEL,
+                messages=[m.model_dump() for m in messages],
+                max_tokens=max_tokens,
+                stream=False,
+            ),
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ).encode()
+
+    @property
+    def scheme(self):
+        return "https" if self.secure else "http"
+
+    def verification(self):
+        return data_plane.client() if self.secure and self.transport is None else True
 
     @property
     def host(self) -> str:
@@ -154,9 +179,14 @@ class ModelShield:
         }
         if self.manifest:
             headers[PIN] = self.manifest
-        url = f"http://{self.host}:8080/v1/chat/completions"
+        if self.secure:
+            if not data_plane.TOKEN.fullmatch(self.grant):
+                raise LocalFailure("runtime_untrusted")
+            headers["X-ModelShield-Grant"] = self.grant
+        url = f"{self.scheme}://{self.host}:8080/v1/chat/completions"
         async with httpx.AsyncClient(
             transport=self.transport,
+            verify=self.verification(),
             trust_env=False,
             follow_redirects=False,
             timeout=httpx.Timeout(None, connect=1),
@@ -188,16 +218,7 @@ class ModelShield:
     ) -> tuple[str, str]:
         started = monotonic()
         outcome = "cancelled"
-        payload = json.dumps(
-            dict(
-                model=MODEL,
-                messages=[m.model_dump() for m in messages],
-                max_tokens=max_tokens,
-                stream=False,
-            ),
-            ensure_ascii=False,
-            separators=(",", ":"),
-        ).encode()
+        payload = self.payload(messages, max_tokens)
         call = asyncio.create_task(self.exchange(payload, str(audit.request_id)))
         watch = asyncio.create_task(disconnected(receive))
         try:

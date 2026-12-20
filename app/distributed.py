@@ -2,17 +2,21 @@
 
 import asyncio
 import base64
+import hashlib
 import json
 import secrets
+from dataclasses import replace
 
 import httpx
 
-from app import control_tls
+from app import control_tls, data_plane
 from app.modelshield import LocalFailure, unique
 from app.replica_pool import ReplicaPool, parse_snapshot, require
 
 
 class DistributedPool(ReplicaPool):
+    secure = True
+
     def __init__(self, instance, model, *, node="east", transport=None):
         super().__init__(instance, model, transport=transport)
         self.node = control_tls.side(node)
@@ -65,6 +69,12 @@ class DistributedPool(ReplicaPool):
                     self.accept(floor)
                     self.epoch = revision
                     return floor, revision
+                if path == "permit":
+                    require(
+                        row.keys() == {"grant"} and data_plane.TOKEN.fullmatch(row["grant"])
+                    )
+                    require(row["grant"].startswith(f"ms1.{self.node}.{data['epoch']}."))
+                    return row["grant"]
                 require(row.keys() == {"ok"} and type(row["ok"]) is bool)
                 return row["ok"]
         except (ValueError, RecursionError, TypeError, OSError, httpx.HTTPError) as exc:
@@ -92,6 +102,17 @@ class DistributedPool(ReplicaPool):
         finally:
             if not admitted:
                 self.tickets.pop(slot)
+
+    async def authorize(self, local, messages, max_tokens, audit):
+        binding = dict(
+            boot=local.boot,
+            manifest=local.manifest,
+            request_id=str(audit.request_id),
+            timeout=local.generation_ms,
+            digest=hashlib.sha256(local.payload(messages, max_tokens)).hexdigest(),
+        )
+        grant = await self.request("permit", self.tickets[local.slot] | {"binding": binding})
+        return replace(local, grant=grant)
 
     async def uncertain(self, slot):
         # Cancellation or a broken stream is not proof that generation ended.

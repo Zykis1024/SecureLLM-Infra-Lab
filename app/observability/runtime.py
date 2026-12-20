@@ -41,10 +41,13 @@ class RuntimeProbe:
         async with (
             asyncio.timeout(0.55),
             httpx.AsyncClient(
-                transport=self.local.transport, trust_env=False, follow_redirects=False
+                transport=self.local.transport,
+                verify=self.local.verification(),
+                trust_env=False,
+                follow_redirects=False,
             ) as client,
         ):
-            url = f"http://{self.local.host}:8080/runtimez"
+            url = f"{self.local.scheme}://{self.local.host}:8080/runtimez"
             async with client.stream("GET", url, headers={"Accept-Encoding": "identity"}) as r:
                 if (
                     r.status_code != 200
@@ -65,7 +68,7 @@ class RuntimeProbe:
                 return self.cached
             try:
                 state, checks = await self.fetch()
-            except (httpx.HTTPError, TimeoutError, ValueError, RecursionError):
+            except (httpx.HTTPError, OSError, ValueError, RecursionError):
                 state, checks = "unreachable", 0
             name = "securellm_runtime"
             slot = self.local.slot
