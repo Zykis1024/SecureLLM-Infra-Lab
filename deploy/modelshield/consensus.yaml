@@ -1,0 +1,108 @@
+# Single-host lab. Overlay the frozen replica layout only.
+x-runtime: &runtime
+  image: "${GATEWAY_IMAGE:?native image id}"
+  pull_policy: never
+  user: "${MS_UID:?non-root uid}:${MS_GID:?non-root gid}"
+  read_only: true
+  tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges=true"]
+  mem_limit: 512m
+  pids_limit: 96
+  stop_grace_period: 25s
+
+x-identity: &identity
+  SECURELLM_TRUST_INSTANCE: "${MS_TRUST_INSTANCE:?deployment instance}"
+  SECURELLM_MODEL_ID: "${MS_MODEL_ID:?model}"
+
+x-edge: &gateway
+  <<: *runtime
+  user: "65532:65532"
+  ports: ["127.0.0.1::8000"]
+  environment:
+    <<: *identity
+    SECURELLM_PROVIDER: mock
+    SECURELLM_MODELSHIELD: consensus
+    SECURELLM_API_KEY_DIGESTS: "${SECURELLM_API_KEY_DIGESTS:?test identity digests}"
+    SECURELLM_RATE_LIMIT_REQUESTS: "120"
+    SECURELLM_RATE_LIMIT_WINDOW_SECONDS: "60"
+    SECURELLM_METRICS: "1"
+
+x-broker: &broker
+  <<: *runtime
+  healthcheck: {disable: true}
+  command: [python, -m, uvicorn, app.coordination:broker, --factory, --host, 0.0.0.0, --port, "8090", --no-access-log]
+  volumes:
+    - type: bind
+      source: "${MS_CATALOG:?approved trust snapshots}"
+      target: /catalog
+      read_only: true
+      bind: {create_host_path: false}
+
+x-member: &member
+  <<: *runtime
+  image: gcr.io/etcd-development/etcd@sha256:397189418d1a00e500c0605ad18d1baf3b541a1004d768448c367e48071622e5
+  networks: [quorum]
+  restart: "on-failure:3"
+  environment:
+    ETCD_DATA_DIR: /data
+    ETCD_LISTEN_PEER_URLS: http://0.0.0.0:2380
+    ETCD_LISTEN_CLIENT_URLS: http://0.0.0.0:2379
+    ETCD_INITIAL_CLUSTER: kv1=http://kv1:2380,kv2=http://kv2:2380,kv3=http://kv3:2380
+    ETCD_INITIAL_CLUSTER_TOKEN: "${MS_TRUST_INSTANCE:?deployment instance}"
+    ETCD_LOG_LEVEL: warn
+
+services:
+  gateway:
+    <<: *gateway
+    networks: [edge, backend, east]
+  gateway-west:
+    <<: *gateway
+    networks: [edge, backend, west]
+  control-east:
+    <<: *broker
+    environment:
+      <<: *identity
+      CONTROL_NODE: east
+    networks:
+      east: {aliases: [admission]}
+      quorum: {}
+  control-west:
+    <<: *broker
+    environment:
+      <<: *identity
+      CONTROL_NODE: west
+    networks:
+      west: {aliases: [admission]}
+      quorum: {}
+  kv1:
+    <<: *member
+    command: [/usr/local/bin/etcd, --name=kv1, --initial-advertise-peer-urls=http://kv1:2380, --advertise-client-urls=http://kv1:2379]
+    volumes:
+      - type: bind
+        source: "${MS_KV:?private data root}/kv1"
+        target: /data
+        bind: {create_host_path: false}
+  kv2:
+    <<: *member
+    command: [/usr/local/bin/etcd, --name=kv2, --initial-advertise-peer-urls=http://kv2:2380, --advertise-client-urls=http://kv2:2379]
+    volumes:
+      - type: bind
+        source: "${MS_KV:?private data root}/kv2"
+        target: /data
+        bind: {create_host_path: false}
+  kv3:
+    <<: *member
+    command: [/usr/local/bin/etcd, --name=kv3, --initial-advertise-peer-urls=http://kv3:2380, --advertise-client-urls=http://kv3:2379]
+    volumes:
+      - type: bind
+        source: "${MS_KV:?private data root}/kv3"
+        target: /data
+        bind: {create_host_path: false}
+
+networks:
+  edge: {}
+  backend: {internal: true}
+  east: {internal: true}
+  west: {internal: true}
+  quorum: {internal: true}

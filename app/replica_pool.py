@@ -40,7 +40,7 @@ class Floor:
     checksum: str
 
 
-def snapshot(path: Path, instance: str, model: str) -> Floor:
+def read_snapshot(path: Path) -> bytes:
     # Pin the inode across a concurrent rename. The directory is a trusted RO bind.
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(fd, "rb") as stream:
@@ -49,6 +49,15 @@ def snapshot(path: Path, instance: str, model: str) -> Floor:
         require(stat.S_IMODE(info.st_mode) == 0o600 and 0 < info.st_size <= 32768)
         raw = stream.read(32769)
     require(len(raw) == info.st_size)
+    return raw
+
+
+def snapshot(path: Path, instance: str, model: str) -> Floor:
+    return parse_snapshot(read_snapshot(path), instance, model)
+
+
+def parse_snapshot(raw, instance, model):
+    require(0 < len(raw) <= 32768)
     body, separator, trailer = raw.rpartition(b"checksum ")
     checksum = hashlib.sha256(body).hexdigest()
     require(separator and trailer == checksum.encode() + b"\n" and body.endswith(b"\n"))
@@ -115,9 +124,8 @@ class ReplicaPool:
             RuntimeProbe(ModelShield("compose", "probe", transport, slot=k)) for k in SLOTS
         ]
 
-    def floor(self):
+    def accept(self, new):
         try:
-            new = snapshot(self.path, self.instance, self.model)
             if self.last:
                 require(
                     new.sequence >= self.last.sequence and new.revision >= self.last.revision
@@ -131,6 +139,24 @@ class ReplicaPool:
         self.last = new
         return new
 
+    def floor(self):
+        try:
+            return self.accept(snapshot(self.path, self.instance, self.model))
+        except (OSError, ValueError):
+            raise LocalFailure("runtime_untrusted") from None
+
+    async def observe(self):
+        return self.floor(), None
+
+    async def claim(self, epoch, slot):
+        return True
+
+    async def release(self, slot):
+        self.active.discard(slot)
+
+    async def uncertain(self, slot):
+        await self.release(slot)
+
     async def reserve(self):
         async with httpx.AsyncClient(
             trust_env=False, transport=self.transport, headers={"Accept-Encoding": "identity"}
@@ -138,9 +164,9 @@ class ReplicaPool:
             rows = await asyncio.gather(
                 *(inspect_release(client, host) for host in SLOTS.values())
             )
-        # No await between reading the deployment floor and acquiring the slot.
-        # An upgrade during probes invalidates observations from the old release.
-        floor = self.floor()
+        # Local claims do not yield. Distributed claims recheck the exact epoch
+        # in the same etcd transaction that records the reservation.
+        floor, epoch = await self.observe()
         busy = False
         for step in range(len(rows)):
             index = (self.cursor + step) % len(rows)
@@ -160,6 +186,9 @@ class ReplicaPool:
             local = ModelShield(
                 "compose", data["version"], self.transport, slot=slot, manifest=floor.manifest
             )
+            if not await self.claim(epoch, slot):
+                busy = True
+                continue
             self.active.add(slot)
             self.cursor = (index + 1) % len(rows)
             return local
@@ -174,17 +203,25 @@ class ReplicaPool:
             raise
         try:
             # Exactly one POST, even on timeouts and ambiguous transport failures.
-            return await local.complete(messages, max_tokens, audit, receive)
-        finally:
-            self.active.discard(local.slot)
+            result = await local.complete(messages, max_tokens, audit, receive)
+        except BaseException:
+            await self.uncertain(local.slot)
+            raise
+        await self.release(local.slot)
+        return result
+
+    async def validity(self):
+        try:
+            async with asyncio.timeout(0.85):
+                await self.observe()
+            return 1
+        except (LocalFailure, TimeoutError):
+            return 0
 
     async def read(self):
-        rows = list(await asyncio.gather(*(probe.read() for probe in self.probes)))
-        try:
-            self.floor()
-            valid = 1
-        except LocalFailure:
-            valid = 0
+        valid, *rows = await asyncio.gather(
+            self.validity(), *(probe.read() for probe in self.probes)
+        )
         rows.append(f"securellm_pool_authority_valid {valid}")
         rows.extend(
             f'securellm_pool_active{{slot="{k}"}} {int(k in self.active)}' for k in SLOTS

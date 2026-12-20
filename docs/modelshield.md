@@ -65,3 +65,27 @@ monitor down
 提升版本必须通过受信控制端的 promote 命令完成。在提交后检查 /metrics 中 securellm_pool_active 每个旧槽位降为零，再检查服务 /readyz 的 busy 为 false，方可替换。securellm_pool_authority_valid 降为零触发告警。每个槽位沿用运行时探针与告警，升级过程中暂时离线也会产生告警。对照测试见 [副本路由测试](../tests/test_replica_pool.py)。
 
 此协议依赖私有网络、可信宿主和原子文件系统。清单回显用于检测错路由，未提供传输身份认证。进程会拒绝已经观察过的状态倒退。重启后需要信任持久化目录，无法防御管理员回滚完整磁盘。两个工作进程不会共享占用计数。所有副本不可用时本地路由返回 503，默认 Mock 请求不受影响。
+
+## 多网关一致性实验
+
+[consensus.yaml](../deploy/modelshield/consensus.yaml) 与只读副本清单一起使用，替代单网关的两个覆盖文件。东、西两个网关使用独立的 admission 别名，只可访问本侧代理。两个代理连接三个 etcd 3.6.8 成员。代理只公开 GET /current、POST /claim 和 POST /release。成员与代理均不映射宿主端口。默认路由、认证、内容审核和限流配置保持独立。这里的全局互斥只针对推理槽位。
+
+部署前按摘要拉取清单中的 etcd 镜像。MS_KV 下预建 kv1、kv2、kv3 三个 0700 目录，属主为 MS_UID 和 MS_GID。MS_CATALOG 仅保存受信 ModelShield 控制端通过签名、发布者、版本及模型内容检查后导出的快照，按清单摘要分目录存放 0600 的 trust.state。网关不挂载这些目录。模型、密钥、原文和令牌不得写入 etcd。固定集群成员和实例标识，保留所有数据目录。
+
+在控制容器内运行 `python -m app.coordination` 并附加以下参数。成功写入返回正修订号，条件不满足返回 0。通信不确定时先读取状态，禁止盲重发。
+
+| 操作 | 用法与约束 |
+| --- | --- |
+| elect TTL | 3 至 180 秒的单次租约，返回控制键的创建修订号作为令牌。到期后由运维端重新竞争 |
+| publish TOKEN 0 - MANIFEST | 只允许初始化一次 |
+| current | 线性一致读取当前发布键的修改修订号 E |
+| publish TOKEN E BASE MANIFEST | BASE 是准备候选时旧状态的校验和。检查控制键的创建修订号和节点名、旧版本、候选序号、未排空标志后提交 |
+| drain TOKEN NEW OLD | 检查新旧修订号及全部旧占位，原子清除待排空标志。还要独立确认旧副本空闲再替换 |
+
+每次准入先并发探测，再读取当前状态。占位事务再次核对 E。已获准的旧请求可以完成。旧读者无法在切换后补领旧名额。每个占位绑定修订号、槽位、节点与随机数。释放需要完整匹配。丢失确认时仅重试条件删除，绝不重发推理。读取可切换到其他成员，失去多数派时拒绝本地请求。详见 [etcd 事务与租约](https://etcd.io/docs/v3.6/learning/api/) 和 [gRPC 网关](https://etcd.io/docs/v3.6/dev-guide/api_grpc_gateway/)。
+
+将两个网关的 /metrics 都加入名为 modelshield 的抓取任务。分别检查 securellm_control_revision、securellm_control_failures_total、securellm_control_pending_releases 和 securellm_control_quarantined。空闲网关在下次抓取或请求时刷新修订号。ModelShieldTicketStalled 告警持续 6 秒触发。进程退出会丢失本地计数，排空以 etcd 事务为准。
+
+**无法确认推理已结束时保留占位。** 代理重启或租约过期均不会解除。先停止相关入口，隔离旧进程与副本，核对版本、占位和生成审计，在受信环境确认无在途请求后按原所有者和随机数条件释放，再次执行排空。无法证明时保持阻断。禁止按时间或批量删除占位。
+
+此模式用于可信单机 Docker 网络的故障演练。使用明文 HTTP，成员间无 mTLS、RBAC 或跨机防篡改保证。控制容器与宿主均在信任边界内。整组数据目录回滚、恶意代理、跨集群恢复及长期租约续约不在本实验范围内。

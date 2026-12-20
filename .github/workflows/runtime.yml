@@ -3,7 +3,7 @@ name: Runtime alerts
 on:
   pull_request:
   push:
-    branches: [main, codex/modelshield-runtime, codex/modelshield-recovery]
+    branches: [main, codex/modelshield-runtime, codex/modelshield-recovery, codex/modelshield-consensus]
 
 permissions:
   contents: read

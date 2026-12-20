@@ -65,3 +65,18 @@ tests:
       - eval_time: 4s
         alertname: ModelShieldAuthorityInvalid
         exp_alerts: []
+  - interval: 2s
+    input_series:
+      - series: 'securellm_control_quarantined{job="modelshield",instance="east"}'
+        values: '0 1x4 0'
+      - series: 'securellm_control_pending_releases{job="modelshield",instance="west"}'
+        values: '1 0x6'
+    alert_rule_test:
+      - eval_time: 8s
+        alertname: ModelShieldTicketStalled
+        exp_alerts:
+          - exp_labels: {job: modelshield, instance: east, severity: critical}
+            exp_annotations: {summary: "Check durable reservations before completing drain."}
+      - eval_time: 12s
+        alertname: ModelShieldTicketStalled
+        exp_alerts: []

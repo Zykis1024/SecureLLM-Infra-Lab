@@ -30,3 +30,8 @@ groups:
         expr: securellm_pool_authority_valid{job="modelshield"} == 0
         labels: {severity: critical}
         annotations: {summary: "Check the deployment trust snapshot before replacing replicas."}
+      - alert: ModelShieldTicketStalled
+        expr: securellm_control_quarantined{job="modelshield"} > 0 or securellm_control_pending_releases{job="modelshield"} > 0
+        for: 6s
+        labels: {severity: critical}
+        annotations: {summary: "Check durable reservations before completing drain."}

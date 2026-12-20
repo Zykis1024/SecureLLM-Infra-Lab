@@ -51,6 +51,12 @@ def configured(env: Mapping[str, str] = os.environ):
     mode = env.get("SECURELLM_MODELSHIELD", "off")
     if mode == "off":
         return None
+    if mode == "consensus":
+        from app.distributed import DistributedPool
+
+        return DistributedPool(
+            env.get("SECURELLM_TRUST_INSTANCE", ""), env.get("SECURELLM_MODEL_ID", "")
+        )
     if mode == "pool":
         from app.replica_pool import ReplicaPool
 
