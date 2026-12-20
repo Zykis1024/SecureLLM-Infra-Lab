@@ -16,6 +16,8 @@ from app.schemas import Message
 
 MODEL = "modelshield-local"
 HOSTS = {"compose": "modelshield", "loopback": "127.0.0.1"}
+SLOTS = {"a": "modelshield", "b": "modelshield-b", "c": "modelshield-c"}
+PIN = "X-ModelShield-Manifest"
 LIMIT = 128 * 1024
 ERRORS = {
     (422, "invalid_input"): "invalid_request",
@@ -49,6 +51,12 @@ def configured(env: Mapping[str, str] = os.environ):
     mode = env.get("SECURELLM_MODELSHIELD", "off")
     if mode == "off":
         return None
+    if mode == "pool":
+        from app.replica_pool import ReplicaPool
+
+        return ReplicaPool(
+            env.get("SECURELLM_TRUST_INSTANCE", ""), env.get("SECURELLM_MODEL_ID", "")
+        )
     return ModelShield(mode, env.get("SECURELLM_MODELSHIELD_VERSION", "unknown"))
 
 
@@ -104,11 +112,24 @@ class ModelShield:
     transport: httpx.AsyncBaseTransport | None = None
     generation_ms: int = 15000
     grace_ms: int = 1500
+    slot: str = ""
+    manifest: str = ""
+
+    @property
+    def host(self) -> str:
+        return SLOTS[self.slot] if self.slot else HOSTS[self.mode]
 
     def __post_init__(self):
         if (
             self.mode not in HOSTS
-            or not re.fullmatch(r"[A-Za-z0-9_.-]{1,48}", self.version)
+            or (self.slot and (self.slot not in SLOTS or self.mode != "compose"))
+            or (
+                self.manifest
+                and (not self.slot or not re.fullmatch("[0-9a-f]{64}", self.manifest))
+            )
+            or not re.fullmatch(
+                r"[A-Za-z0-9_.-]{1,64}" if self.slot else r"[A-Za-z0-9_.-]{1,48}", self.version
+            )
             or not 1 <= self.generation_ms <= 15000
             or not 1 <= self.grace_ms <= 5000
         ):
@@ -123,7 +144,9 @@ class ModelShield:
             "Content-Type": "application/json",
             "Accept-Encoding": "identity",
         }
-        url = f"http://{HOSTS[self.mode]}:8080/v1/chat/completions"
+        if self.manifest:
+            headers[PIN] = self.manifest
+        url = f"http://{self.host}:8080/v1/chat/completions"
         async with httpx.AsyncClient(
             transport=self.transport,
             trust_env=False,
@@ -143,7 +166,10 @@ class ModelShield:
                     if len(body) + len(block) > LIMIT:
                         raise ValueError("response too large")
                     body.extend(block)
-                return parse(r.status_code, body)
+                parsed = parse(r.status_code, body)
+                if self.manifest and r.headers.get(PIN) != self.manifest:
+                    raise LocalFailure("runtime_untrusted")
+                return parsed
 
     async def complete(
         self,

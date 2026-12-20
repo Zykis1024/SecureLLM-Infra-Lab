@@ -52,3 +52,16 @@ tests:
         exp_alerts:
           - exp_labels: {job: modelshield, instance: gateway, severity: critical}
             exp_annotations: {summary: "Check the gateway scrape and private runtime probe."}
+  - interval: 2s
+    input_series:
+      - series: 'securellm_pool_authority_valid{job="modelshield"}'
+        values: '1 0 1'
+    alert_rule_test:
+      - eval_time: 2s
+        alertname: ModelShieldAuthorityInvalid
+        exp_alerts:
+          - exp_labels: {job: modelshield, severity: critical}
+            exp_annotations: {summary: "Check the deployment trust snapshot before replacing replicas."}
+      - eval_time: 4s
+        alertname: ModelShieldAuthorityInvalid
+        exp_alerts: []

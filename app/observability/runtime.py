@@ -6,7 +6,7 @@ from time import monotonic
 
 import httpx
 
-from app.modelshield import HOSTS, ModelShield, unique
+from app.modelshield import ModelShield, unique
 
 DRIFT = ("cpu", "memory", "swap", "pids", "capabilities", "seccomp")
 FAULTS = (*DRIFT, "pressure", "monitor", "stale")
@@ -44,7 +44,7 @@ class RuntimeProbe:
                 transport=self.local.transport, trust_env=False, follow_redirects=False
             ) as client,
         ):
-            url = f"http://{HOSTS[self.local.mode]}:8080/runtimez"
+            url = f"http://{self.local.host}:8080/runtimez"
             async with client.stream("GET", url, headers={"Accept-Encoding": "identity"}) as r:
                 if (
                     r.status_code != 200
@@ -75,6 +75,14 @@ class RuntimeProbe:
             ]
             for key in ("starting", "verified", "unreachable", *FAULTS):
                 lines.append(f'{name}_state{{reason="{key}"}} {int(key == state)}')
+            if self.local.slot:
+                label = 'slot="' + self.local.slot + '"'
+                lines[1] = f"{name}_checks_total{{{label}}} {checks}"
+                lines[3:] = [
+                    line.replace("{reason=", "{" + label + ",reason=") for line in lines[3:]
+                ]
+                if self.local.slot != "a":
+                    lines = [line for line in lines if not line.startswith("#")]
             self.cached = "\n".join(lines)
             self.until = monotonic() + 0.5
             return self.cached

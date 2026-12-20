@@ -21,8 +21,12 @@ groups:
       - alert: ModelShieldVerificationStalled
         expr: |
           (changes(securellm_runtime_checks_total{job="modelshield"}[12s]) == 0
-          and on(job, instance) securellm_runtime_state{job="modelshield",reason="verified"} == 1)
+          and on(job, instance, slot) securellm_runtime_state{job="modelshield",reason="verified"} == 1)
           or securellm_runtime_state{job="modelshield",reason="starting"} == 1
         for: 30s
         labels: {severity: warning}
         annotations: {summary: "Runtime verification is not advancing."}
+      - alert: ModelShieldAuthorityInvalid
+        expr: securellm_pool_authority_valid{job="modelshield"} == 0
+        labels: {severity: critical}
+        annotations: {summary: "Check the deployment trust snapshot before replacing replicas."}

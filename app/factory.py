@@ -22,6 +22,7 @@ from app.observability.audit import RequestAudit, Sink, stdout_line
 from app.observability.metrics import Metrics
 from app.observability.request_context import CHAT, ChatContext
 from app.observability.runtime import RuntimeProbe
+from app.replica_pool import ReplicaPool
 from app.schemas import (
     ChatRequest,
     ChatResponse,
@@ -77,7 +78,7 @@ def create_app(
     limiter: RateLimiter | None = None,
     rail: Rail | None = None,
     provider: Provider | None = None,
-    local: ModelShield | None = None,
+    local: ModelShield | ReplicaPool | None = None,
     metrics_enabled: bool = False,
     nemo_path: Path = MARKERS,
 ) -> FastAPI:
@@ -88,7 +89,9 @@ def create_app(
     api = FastAPI(title="SecureLLM-Infra-Lab", version="0.1.0", lifespan=pipeline.lifespan)
     metrics = Metrics(provider, local is not None) if metrics_enabled else None
     if metrics is not None:
-        probe = RuntimeProbe(local) if local else None
+        probe = (
+            local if isinstance(local, ReplicaPool) else RuntimeProbe(local) if local else None
+        )
 
         async def scrape():
             return metrics.scrape(await probe.read() if probe else "")
