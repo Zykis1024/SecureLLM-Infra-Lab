@@ -54,7 +54,7 @@ services:
       - ./verify.py:/app/quota_probe.py:ro
   prometheus:
     <<: *common
-    image: docker.io/prom/prometheus@sha256:d1934055e9c30c9a1bc811adf08651805b9939ab782faee312988f6fe8e327bd
+    image: docker.io/prom/prometheus@sha256:38c3b05c3bc744ff1b0b7b4eb82196026442845e62a1e2073795565da506d7a2
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
@@ -67,7 +67,7 @@ services:
       - /tmp:rw,nosuid,nodev,size=32m,mode=1777
   grafana:
     <<: *common
-    image: docker.io/grafana/grafana@sha256:62c1a430ef163ae4a8b3713874dbd1fc1d0e179168f236946e5420df5597207c
+    image: docker.io/grafana/grafana@sha256:2175aaa91c96733d86d31cf270d5310b278654b03f5718c59de12a865380a31f
     environment:
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
