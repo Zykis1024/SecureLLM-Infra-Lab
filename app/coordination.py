@@ -6,16 +6,16 @@ acquire leadership or publish a preverified trust snapshot.
 
 import asyncio
 import base64
-import json
 import os
 import sys
 from pathlib import Path
 
-import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.modelshield import SLOTS, unique
+from app.control_kv import execute, transaction
+from app.control_tls import require_peer
+from app.modelshield import SLOTS
 from app.replica_pool import HEX, LABEL, number, parse_snapshot, read_snapshot, require
 
 
@@ -24,15 +24,11 @@ def encode(value):
 
 
 def compare(key, target, value):
-    field = {"MOD": "mod_revision", "CREATE": "create_revision", "VALUE": "value"}[target]
-    return {"key": key, "target": target, "result": "EQUAL", field: str(value)}
+    return key, target.lower(), value
 
 
 def put(key, value, lease=None):
-    fields = {"key": key, "value": encode(value)}
-    if lease:
-        fields["lease"] = str(lease)
-    return {"request_put": fields}
+    return key, encode(value), lease
 
 
 class Quorum:
@@ -46,52 +42,45 @@ class Quorum:
         self.pending = self.key("pending")
 
     def key(self, name):
-        return encode(f"/modelshield/v1/{self.instance}/{self.model}/{name}")
+        return f"/modelshield/v1/{self.instance}/{self.model}/{name}"
 
-    async def rpc(self, name, payload):
-        # Only a read may move to another member after an ambiguous response.
-        reading = name == "kv/range"
-        async with (
-            asyncio.timeout(2.5),
-            httpx.AsyncClient(transport=self.transport, trust_env=False, timeout=1.7) as client,
-        ):
+    async def rpc(self, *args, stdin=None):
+        # An ambiguous mutation must never be replayed.
+        reading = args[0] == "get"
+        async with asyncio.timeout(2.6):
             for node in self.nodes:
                 try:
-                    response = await client.post(
-                        f"http://{node}:2379/v3/{name}",
-                        json=payload,
-                        timeout=0.65 if reading else 1.7,
-                    )
-                    response.raise_for_status()
-                except (httpx.ConnectError, httpx.ConnectTimeout):
-                    continue
-                except httpx.HTTPError:
+                    async with asyncio.timeout(0.72 if reading else 2):
+                        result = await (self.transport or execute)(node, args, stdin)
+                except (OSError, TimeoutError, ValueError):
                     if reading:
                         continue
                     raise
-                data = json.loads(response.content, object_pairs_hook=unique)
-                require("error" not in data and isinstance(data.get("header"), dict))
                 if reading:
                     self.nodes = (node, *(n for n in self.nodes if n != node))
-                return data
+                return result
         raise ValueError("no_quorum")
 
     async def txn(self, conditions, operations):
-        data = await self.rpc("kv/txn", {"compare": conditions, "success": operations})
+        data = await self.rpc("txn", stdin=transaction(conditions, operations))
         if data.get("succeeded") is not True:
             return 0
-        return number(data["header"]["revision"])
+        return number(str(data["header"]["revision"]))
 
     async def current(self):
-        result = await self.rpc("kv/range", {"key": self.active, "serializable": False})
+        result = await self.rpc("get", self.active, "--consistency=l")
         (row,) = result.get("kvs", [])
-        require(row["key"] == self.active)
-        raw = base64.b64decode(row["value"], validate=True)
-        return number(row["mod_revision"]), raw, parse_snapshot(raw, self.instance, self.model)
+        require(row["key"] == encode(self.active))
+        raw = base64.b64decode(base64.b64decode(row["value"], validate=True), validate=True)
+        return (
+            number(str(row["mod_revision"])),
+            raw,
+            parse_snapshot(raw, self.instance, self.model),
+        )
 
     async def elect(self, ttl):
         require(3 <= ttl <= 180)
-        lease = await self.rpc("lease/grant", {"TTL": str(ttl)})
+        lease = await self.rpc("lease", "grant", str(ttl))
         require(int(lease["ID"]) != 0 and int(lease["TTL"]) >= ttl)
         return await self.txn(
             [compare(self.leader, "CREATE", 0)],
@@ -125,14 +114,20 @@ class Quorum:
             changes.append(put(self.pending, str(epoch)))
         return await self.txn(checks, changes)
 
-    def slot(self, epoch, slot):
+    def slot(self, epoch, slot, owner=None):
         require(type(epoch) is int and epoch > 0 and slot in SLOTS)
-        return self.key(f"held/{epoch}/{slot}")
+        return self.key(f"held/{owner or self.node}/{epoch}/{slot}")
 
     async def claim(self, epoch, slot, nonce):
         key = self.slot(epoch, slot)
         return await self.txn(
-            [compare(self.active, "MOD", epoch), compare(key, "CREATE", 0)],
+            [
+                compare(self.active, "MOD", epoch),
+                *(
+                    compare(self.slot(epoch, slot, side), "CREATE", 0)
+                    for side in ("east", "west")
+                ),
+            ],
             [put(key, self.node + "/" + nonce)],
         )
 
@@ -140,7 +135,7 @@ class Quorum:
         key = self.slot(epoch, slot)
         return await self.txn(
             [compare(key, "VALUE", encode(self.node + "/" + nonce))],
-            [{"request_delete_range": {"key": key}}],
+            [(key, None, None)],
         )
 
     async def drain(self, token, current, previous):
@@ -149,12 +144,16 @@ class Quorum:
             *self.fence(token),
             compare(self.active, "MOD", current),
             compare(self.pending, "VALUE", encode(str(previous))),
-            *(compare(self.slot(previous, s), "CREATE", 0) for s in SLOTS),
+            *(
+                compare(self.slot(previous, s, owner), "CREATE", 0)
+                for s in SLOTS
+                for owner in ("east", "west")
+            ),
         ]
         return await self.txn(
             checks,
             [
-                {"request_delete_range": {"key": self.pending}},
+                (self.pending, None, None),
                 put(self.key("drained"), str(previous)),
             ],
         )
@@ -177,12 +176,14 @@ def configured():
 
 def broker():
     control = configured()
-    api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    api = FastAPI(
+        dependencies=[Depends(require_peer)], docs_url=None, redoc_url=None, openapi_url=None
+    )
 
     async def call(operation):
         try:
             return await operation
-        except (KeyError, TypeError, ValueError, TimeoutError, httpx.HTTPError):
+        except (KeyError, TypeError, ValueError, TimeoutError, OSError):
             raise HTTPException(status_code=503, detail="control_unavailable") from None
 
     @api.get("/current")
@@ -228,5 +229,5 @@ async def operator(args):
 if __name__ == "__main__":
     try:
         print(asyncio.run(operator(sys.argv[1:])))
-    except (ValueError, OSError, KeyError, TimeoutError, httpx.HTTPError):
+    except (ValueError, OSError, KeyError, TimeoutError):
         sys.exit("control_unavailable")

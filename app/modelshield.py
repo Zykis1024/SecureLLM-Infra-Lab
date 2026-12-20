@@ -55,7 +55,9 @@ def configured(env: Mapping[str, str] = os.environ):
         from app.distributed import DistributedPool
 
         return DistributedPool(
-            env.get("SECURELLM_TRUST_INSTANCE", ""), env.get("SECURELLM_MODEL_ID", "")
+            env.get("SECURELLM_TRUST_INSTANCE", ""),
+            env.get("SECURELLM_MODEL_ID", ""),
+            node=env.get("CONTROL_NODE", ""),
         )
     if mode == "pool":
         from app.replica_pool import ReplicaPool

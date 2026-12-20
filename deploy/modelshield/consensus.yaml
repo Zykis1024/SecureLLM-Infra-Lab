@@ -17,9 +17,8 @@ x-identity: &identity
 
 x-edge: &gateway
   <<: *runtime
-  user: "65532:65532"
   ports: ["127.0.0.1::8000"]
-  environment:
+  environment: &gateway-env
     <<: *identity
     SECURELLM_PROVIDER: mock
     SECURELLM_MODELSHIELD: consensus
@@ -31,13 +30,20 @@ x-edge: &gateway
 x-broker: &broker
   <<: *runtime
   healthcheck: {disable: true}
-  command: [python, -m, uvicorn, app.coordination:broker, --factory, --host, 0.0.0.0, --port, "8090", --no-access-log]
-  volumes:
-    - type: bind
-      source: "${MS_CATALOG:?approved trust snapshots}"
-      target: /catalog
-      read_only: true
-      bind: {create_host_path: false}
+  command: [python, -m, app.control_tls]
+
+x-client: &client
+  type: bind
+  source: "${MS_PKI:?private credentials root}/etcdctl"
+  target: /usr/local/bin/etcdctl
+  read_only: true
+  bind: {create_host_path: false}
+
+x-credentials: &credentials
+  type: bind
+  target: /identity
+  read_only: true
+  bind: {create_host_path: false}
 
 x-member: &member
   <<: *runtime
@@ -45,56 +51,92 @@ x-member: &member
   networks: [quorum]
   restart: "on-failure:3"
   environment:
+    ETCD_ENABLE_GRPC_GATEWAY: "false"
+    ETCD_CLIENT_CERT_AUTH: "true"
+    ETCD_TRUSTED_CA_FILE: /identity/kv-ca.crt
+    ETCD_CERT_FILE: /identity/kv.crt
+    ETCD_KEY_FILE: /identity/kv.key
+    ETCD_PEER_CLIENT_CERT_AUTH: "true"
+    ETCD_PEER_TRUSTED_CA_FILE: /identity/peer-ca.crt
+    ETCD_PEER_CERT_FILE: /identity/peer.crt
+    ETCD_PEER_KEY_FILE: /identity/peer.key
+    ETCD_TLS_MIN_VERSION: TLS1.3
     ETCD_DATA_DIR: /data
-    ETCD_LISTEN_PEER_URLS: http://0.0.0.0:2380
-    ETCD_LISTEN_CLIENT_URLS: http://0.0.0.0:2379
-    ETCD_INITIAL_CLUSTER: kv1=http://kv1:2380,kv2=http://kv2:2380,kv3=http://kv3:2380
+    ETCD_LISTEN_PEER_URLS: https://0.0.0.0:2380
+    ETCD_LISTEN_CLIENT_URLS: https://0.0.0.0:2379
+    ETCD_INITIAL_CLUSTER: kv1=https://kv1:2380,kv2=https://kv2:2380,kv3=https://kv3:2380
     ETCD_INITIAL_CLUSTER_TOKEN: "${MS_TRUST_INSTANCE:?deployment instance}"
     ETCD_LOG_LEVEL: warn
 
 services:
   gateway:
     <<: *gateway
+    environment:
+      <<: *gateway-env
+      CONTROL_NODE: east
+    volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/gateway-east"
     networks: [edge, backend, east]
   gateway-west:
     <<: *gateway
+    environment:
+      <<: *gateway-env
+      CONTROL_NODE: west
+    volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/gateway-west"
     networks: [edge, backend, west]
   control-east:
     <<: *broker
     environment:
       <<: *identity
       CONTROL_NODE: east
+    volumes:
+      - *client
+      - <<: *credentials
+        source: "${MS_PKI}/broker-east"
     networks:
-      east: {aliases: [admission]}
+      east: {}
       quorum: {}
   control-west:
     <<: *broker
     environment:
       <<: *identity
       CONTROL_NODE: west
+    volumes:
+      - *client
+      - <<: *credentials
+        source: "${MS_PKI}/broker-west"
     networks:
-      west: {aliases: [admission]}
+      west: {}
       quorum: {}
   kv1:
     <<: *member
-    command: [/usr/local/bin/etcd, --name=kv1, --initial-advertise-peer-urls=http://kv1:2380, --advertise-client-urls=http://kv1:2379]
+    command: [/usr/local/bin/etcd, --name=kv1, --initial-advertise-peer-urls=https://kv1:2380, --advertise-client-urls=https://kv1:2379]
     volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/kv1"
       - type: bind
         source: "${MS_KV:?private data root}/kv1"
         target: /data
         bind: {create_host_path: false}
   kv2:
     <<: *member
-    command: [/usr/local/bin/etcd, --name=kv2, --initial-advertise-peer-urls=http://kv2:2380, --advertise-client-urls=http://kv2:2379]
+    command: [/usr/local/bin/etcd, --name=kv2, --initial-advertise-peer-urls=https://kv2:2380, --advertise-client-urls=https://kv2:2379]
     volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/kv2"
       - type: bind
         source: "${MS_KV:?private data root}/kv2"
         target: /data
         bind: {create_host_path: false}
   kv3:
     <<: *member
-    command: [/usr/local/bin/etcd, --name=kv3, --initial-advertise-peer-urls=http://kv3:2380, --advertise-client-urls=http://kv3:2379]
+    command: [/usr/local/bin/etcd, --name=kv3, --initial-advertise-peer-urls=https://kv3:2380, --advertise-client-urls=https://kv3:2379]
     volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/kv3"
       - type: bind
         source: "${MS_KV:?private data root}/kv3"
         target: /data

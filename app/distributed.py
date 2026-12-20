@@ -7,13 +7,16 @@ import secrets
 
 import httpx
 
+from app import control_tls
 from app.modelshield import LocalFailure, unique
 from app.replica_pool import ReplicaPool, parse_snapshot, require
 
 
 class DistributedPool(ReplicaPool):
-    def __init__(self, instance, model, *, transport=None):
+    def __init__(self, instance, model, *, node="east", transport=None):
         super().__init__(instance, model, transport=transport)
+        self.node = control_tls.side(node)
+        self.identity_errors = 0
         self.epoch = 0
         self.tickets = {}
         self.pending = {}
@@ -24,14 +27,20 @@ class DistributedPool(ReplicaPool):
         try:
             async with (
                 asyncio.timeout(2.9),
-                httpx.AsyncClient(transport=self.transport, trust_env=False) as client,
+                httpx.AsyncClient(
+                    transport=self.transport,
+                    trust_env=False,
+                    verify=control_tls.client() if self.transport is None else True,
+                ) as client,
                 client.stream(
                     "GET" if data is None else "POST",
-                    "http://admission:8090/" + path,
+                    f"https://control-{self.node}:8090/" + path,
                     json=data,
                     headers={"Accept-Encoding": "identity"},
                 ) as response,
             ):
+                if response.status_code == 403:
+                    self.identity_errors += 1
                 require(response.status_code == 200)
                 require(response.headers.get("content-encoding", "identity") == "identity")
                 raw = bytearray()
@@ -58,7 +67,9 @@ class DistributedPool(ReplicaPool):
                     return floor, revision
                 require(row.keys() == {"ok"} and type(row["ok"]) is bool)
                 return row["ok"]
-        except (ValueError, RecursionError, TypeError, TimeoutError, httpx.HTTPError):
+        except (ValueError, RecursionError, TypeError, OSError, httpx.HTTPError) as exc:
+            if isinstance(exc, (OSError, httpx.ConnectError)):
+                self.identity_errors += 1
             self.failures += 1
             raise LocalFailure("runtime_untrusted") from None
 
@@ -112,6 +123,7 @@ class DistributedPool(ReplicaPool):
             [
                 await super().read(),
                 f"securellm_control_quarantined {len(self.quarantined)}",
+                f"securellm_control_connection_denials_total {self.identity_errors}",
                 f"securellm_control_revision {self.epoch}",
                 f"securellm_control_failures_total {self.failures}",
                 f"securellm_control_pending_releases {len(self.pending)}",

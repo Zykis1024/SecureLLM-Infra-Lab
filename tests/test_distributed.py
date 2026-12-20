@@ -6,7 +6,9 @@ import json
 import httpx
 import pytest
 
-from app.coordination import Quorum, broker, compare, encode
+from app.control_kv import transaction
+from app.control_tls import authorized, client, require_peer
+from app.coordination import Quorum, broker, encode
 from app.distributed import DistributedPool
 from app.modelshield import LocalFailure, ModelShield, configured
 from app.replica_pool import parse_snapshot
@@ -16,7 +18,7 @@ pytestmark = pytest.mark.anyio
 
 
 def control(serve):
-    return Quorum(STORE, "demo", "east", httpx.MockTransport(serve))
+    return Quorum(STORE, "demo", "east", serve)
 
 
 def snapshot(tmp_path, n=1):
@@ -40,6 +42,8 @@ async def test_gateway_has_no_admin_rpc(monkeypatch):
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=api), base_url="http://broker"
     ) as c:
+        assert (await c.get("/current", headers={"X-Client-Cert": STORE})).status_code == 403
+        api.dependency_overrides[require_peer] = lambda: None
         for invalid in (dict(epoch=True), dict(slot="d"), dict(nonce=""), dict(token=3)):
             payload = dict(epoch=1, slot="a", nonce=STORE) | invalid
             assert (await c.post("/claim", json=payload)).status_code == 422
@@ -49,19 +53,16 @@ async def test_read_rotates_member_but_never_replays_an_ambiguous_write(tmp_path
     raw = snapshot(tmp_path)
     calls = []
 
-    def serve(req):
-        calls.append(req.url.host)
+    async def serve(node, args, body):
+        calls.append(node)
         if len(calls) != 2:
-            raise httpx.ReadTimeout("lost")
-        assert json.loads(req.content) == {"key": q.active, "serializable": False}
-        return httpx.Response(
-            200,
-            json=dict(header={}, kvs=[dict(key=q.active, mod_revision="4", value=encode(raw))]),
-        )
+            raise TimeoutError
+        assert args == ("get", q.active, "--consistency=l")
+        return dict(kvs=[dict(key=encode(q.active), mod_revision=4, value=encode(encode(raw)))])
 
     q = control(serve)
     assert (await q.current())[0] == 4
-    with pytest.raises(httpx.ReadTimeout):
+    with pytest.raises(TimeoutError):
         await q.claim(4, "a", STORE)
     assert calls == ["kv1", "kv2", "kv2"]
 
@@ -73,27 +74,25 @@ async def test_invalid_lease(ttl):
 
 
 async def test_election_and_global_barrier():
-    def serve(req):
-        payload = json.loads(req.content)
-        if req.url.path.endswith("/grant"):
-            assert payload == {"TTL": "5"}
-            return httpx.Response(200, json=dict(header={}, ID="66", TTL="5"))
-        txn.append(payload)
-        return httpx.Response(200, json=dict(header={"revision": "19"}, succeeded=True))
+    async def serve(node, args, body):
+        if args == ("lease", "grant", "5"):
+            return dict(ID=66, TTL=5)
+        txn.append(body.decode())
+        return dict(header=dict(revision=19), succeeded=True)
 
     txn = []
     q = control(serve)
     assert await q.elect(5) == 19
-    assert txn[0]["compare"] == [compare(q.leader, "CREATE", 0)]
-    assert txn[0]["success"][0]["request_put"]["lease"] == "66"
+    assert txn[0].startswith(f'create("{q.leader}") = "0"')
+    assert "--lease=42" in txn[0]
     await q.drain(19, 20, 12)
-    assert txn[1]["compare"] == [
-        compare(q.leader, "CREATE", 19),
-        compare(q.leader, "VALUE", encode("east")),
-        compare(q.active, "MOD", 20),
-        compare(q.pending, "VALUE", encode("12")),
-        *(compare(q.slot(12, slot), "CREATE", 0) for slot in "abc"),
-    ]
+    assert f'create("{q.leader}") = "19"' in txn[1]
+    assert f'value("{q.leader}") = "{encode("east")}"' in txn[1]
+    assert f'mod("{q.active}") = "20"' in txn[1]
+    assert f'value("{q.pending}") = "{encode("12")}"' in txn[1]
+    for slot in "abc":
+        for actor in ("east", "west"):
+            assert f'create("{q.slot(12, slot, actor)}") = "0"' in txn[1]
 
 
 async def test_publication_is_one_conditional_write(tmp_path):
@@ -102,16 +101,13 @@ async def test_publication_is_one_conditional_write(tmp_path):
     new = snapshot(tmp_path, 2)
     txns = []
 
-    def serve(req):
-        if req.url.path.endswith("/range"):
-            return httpx.Response(
-                200,
-                json=dict(
-                    header={}, kvs=[dict(key=q.active, mod_revision="8", value=encode(raw))]
-                ),
+    async def serve(node, args, body):
+        if args[0] == "get":
+            return dict(
+                kvs=[dict(key=encode(q.active), mod_revision=8, value=encode(encode(raw)))]
             )
-        txns.append(json.loads(req.content))
-        return httpx.Response(200, json={"header": {"revision": "12"}})
+        txns.append(body.decode())
+        return dict(header=dict(revision=12))
 
     q = control(serve)
     assert not await q.publish(10, 7, new, old.checksum, "2" * 64)
@@ -121,14 +117,71 @@ async def test_publication_is_one_conditional_write(tmp_path):
         await q.publish(10, 8, new, old.checksum, STORE)
     assert not await q.publish(10, 8, new, old.checksum, "2" * 64)
     (txn,) = txns
-    assert txn["compare"] == [
-        *q.fence(10),
-        compare(q.pending, "CREATE", 0),
-        compare(q.active, "MOD", 8),
-    ]
-    release, barrier = txn["success"]
-    assert release["request_put"]["value"] == encode(new)
-    assert barrier["request_put"] == dict(key=q.pending, value=encode("8"))
+    assert f'create("{q.pending}") = "0"' in txn
+    assert f'mod("{q.active}") = "8"' in txn
+    assert f"put {q.active} {encode(new)}" in txn
+    assert f"put {q.pending} {encode('8')}" in txn
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        "wrong",
+        "expired",
+        "early",
+        "missing",
+        "extra",
+        "revoked",
+        "duplicate",
+        "malformed",
+        "overflow",
+        "rotated",
+    ],
+)
+async def test_identity_is_rechecked_for_every_request(tmp_path, kind):
+    uri = "urn:modelshield:" + STORE + ":gateway:east"
+    names = (("URI", uri),)
+    current = (names, STORE, 10, 50)
+    path = tmp_path / "accepted"
+    path.write_text(STORE)
+    assert authorized(current, STORE, "east", 20, tmp_path)
+    pin = "c" * 64
+    if kind == "wrong":
+        current = ((("URI", uri.replace("east", "west")),), STORE, 10, 50)
+    elif kind == "extra":
+        current = (names * 2, STORE, 10, 50)
+    elif kind == "expired":
+        current = (names, STORE, 10, 20)
+    elif kind == "early":
+        current = (names, STORE, 21, 50)
+    elif kind == "missing":
+        path.unlink()
+    else:
+        path.write_text(
+            dict(
+                revoked=pin,
+                duplicate=STORE + "\n" + STORE,
+                malformed=STORE + "\n?",
+                overflow=STORE + "\n" + pin + "\n" + "d" * 64,
+                rotated=pin + "\n" + STORE,
+            )[kind]
+        )
+    assert authorized(current, STORE, "east", 20, tmp_path) == (kind == "rotated")
+
+
+@pytest.mark.parametrize("selection", ["../x", "", STORE + "\n", "g" * 64])
+async def test_selector_rejects_invalid_generations(tmp_path, selection):
+    (tmp_path / "current").write_text(selection)
+    with pytest.raises(ValueError):
+        client(tmp_path)
+
+
+@pytest.mark.parametrize("invalid", ["x\nput bad", "a b", '"bad"', "-bad"])
+async def test_transaction_boundary(invalid):
+    with pytest.raises(ValueError):
+        transaction([(invalid, "mod", 1)], [])
+    with pytest.raises(ValueError):
+        transaction([], [("/path", invalid, None)])
 
 
 @pytest.mark.parametrize(

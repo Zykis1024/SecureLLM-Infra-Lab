@@ -80,3 +80,16 @@ tests:
       - eval_time: 12s
         alertname: ModelShieldTicketStalled
         exp_alerts: []
+  - interval: 2s
+    input_series:
+      - series: 'securellm_control_connection_denials_total{job="modelshield",instance="east"}'
+        values: '0x3 1x20'
+    alert_rule_test:
+      - eval_time: 10s
+        alertname: ModelShieldControlConnectionDenied
+        exp_alerts:
+          - exp_labels: {job: modelshield, instance: east, severity: critical}
+            exp_annotations: {summary: "Inspect broker reachability, client credentials and the rotation allowlist."}
+      - eval_time: 44s
+        alertname: ModelShieldControlConnectionDenied
+        exp_alerts: []

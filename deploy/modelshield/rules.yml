@@ -35,3 +35,7 @@ groups:
         for: 6s
         labels: {severity: critical}
         annotations: {summary: "Check durable reservations before completing drain."}
+      - alert: ModelShieldControlConnectionDenied
+        expr: increase(securellm_control_connection_denials_total{job="modelshield"}[30s]) > 0
+        labels: {severity: critical}
+        annotations: {summary: "Inspect broker reachability, client credentials and the rotation allowlist."}

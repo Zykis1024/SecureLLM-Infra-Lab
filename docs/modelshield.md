@@ -68,11 +68,11 @@ monitor down
 
 ## 多网关一致性实验
 
-[consensus.yaml](../deploy/modelshield/consensus.yaml) 与只读副本清单一起使用，替代单网关的两个覆盖文件。东、西两个网关使用独立的 admission 别名，只可访问本侧代理。两个代理连接三个 etcd 3.6.8 成员。代理只公开 GET /current、POST /claim 和 POST /release。成员与代理均不映射宿主端口。默认路由、认证、内容审核和限流配置保持独立。这里的全局互斥只针对推理槽位。
+[consensus.yaml](../deploy/modelshield/consensus.yaml) 与只读副本清单一起使用，替代单网关的两个覆盖文件。东、西两个网关分别使用 control-east 和 control-west 两个服务名，各自仅连接本侧准入网络。两个代理连接三个 etcd 3.6.8 成员。代理只公开 GET /current、POST /claim 和 POST /release。成员与代理均不映射宿主端口。默认路由、认证、内容审核和限流配置保持独立。这里的全局互斥只针对推理槽位。
 
-部署前按摘要拉取清单中的 etcd 镜像。MS_KV 下预建 kv1、kv2、kv3 三个 0700 目录，属主为 MS_UID 和 MS_GID。MS_CATALOG 仅保存受信 ModelShield 控制端通过签名、发布者、版本及模型内容检查后导出的快照，按清单摘要分目录存放 0600 的 trust.state。网关不挂载这些目录。模型、密钥、原文和令牌不得写入 etcd。固定集群成员和实例标识，保留所有数据目录。
+部署前按摘要拉取清单中的 etcd 镜像。MS_KV 下预建 kv1、kv2、kv3 三个 0700 目录，属主为 MS_UID 和 MS_GID。独立发布进程的 /catalog 仅保存受信 ModelShield 控制端通过签名、发布者、版本及模型内容检查后导出的快照，按清单摘要分目录存放 0600 的 trust.state。网关不挂载这些目录。模型、密钥、原文和令牌不得写入 etcd。固定集群成员和实例标识，保留所有数据目录。
 
-在控制容器内运行 `python -m app.coordination` 并附加以下参数。成功写入返回正修订号，条件不满足返回 0。通信不确定时先读取状态，禁止盲重发。
+在临时 operator 容器内运行 `python -m app.coordination` 并附加以下参数。成功写入返回正修订号，条件不满足返回 0。通信不确定时先读取状态，禁止盲重发。
 
 | 操作 | 用法与约束 |
 | --- | --- |
@@ -82,10 +82,32 @@ monitor down
 | publish TOKEN E BASE MANIFEST | BASE 是准备候选时旧状态的校验和。检查控制键的创建修订号和节点名、旧版本、候选序号、未排空标志后提交 |
 | drain TOKEN NEW OLD | 检查新旧修订号及全部旧占位，原子清除待排空标志。还要独立确认旧副本空闲再替换 |
 
-每次准入先并发探测，再读取当前状态。占位事务再次核对 E。已获准的旧请求可以完成。旧读者无法在切换后补领旧名额。每个占位绑定修订号、槽位、节点与随机数。释放需要完整匹配。丢失确认时仅重试条件删除，绝不重发推理。读取可切换到其他成员，失去多数派时拒绝本地请求。详见 [etcd 事务与租约](https://etcd.io/docs/v3.6/learning/api/) 和 [gRPC 网关](https://etcd.io/docs/v3.6/dev-guide/api_grpc_gateway/)。
+每次准入先并发探测，再读取当前状态。占位事务再次核对 E。已获准的旧请求可以完成。旧读者无法在切换后补领旧名额。每个占位绑定修订号、槽位、节点与随机数。释放需要完整匹配。丢失确认时仅重试条件删除，绝不重发推理。读取可切换到其他成员，失去多数派时拒绝本地请求。详见 [etcd 事务与租约](https://etcd.io/docs/v3.6/learning/api/) 和 [etcd 证书认证](https://etcd.io/docs/v3.6/op-guide/security/)。
 
 将两个网关的 /metrics 都加入名为 modelshield 的抓取任务。分别检查 securellm_control_revision、securellm_control_failures_total、securellm_control_pending_releases 和 securellm_control_quarantined。空闲网关在下次抓取或请求时刷新修订号。ModelShieldTicketStalled 告警持续 6 秒触发。进程退出会丢失本地计数，排空以 etcd 事务为准。
 
 **无法确认推理已结束时保留占位。** 代理重启或租约过期均不会解除。先停止相关入口，隔离旧进程与副本，核对版本、占位和生成审计，在受信环境确认无在途请求后按原所有者和随机数条件释放，再次执行排空。无法证明时保持阻断。禁止按时间或批量删除占位。
 
-此模式用于可信单机 Docker 网络的故障演练。使用明文 HTTP，成员间无 mTLS、RBAC 或跨机防篡改保证。控制容器与宿主均在信任边界内。整组数据目录回滚、恶意代理、跨集群恢复及长期租约续约不在本实验范围内。
+### 控制面双向认证与密钥隔离
+
+启动顺序见 [ModelShield 集成驱动](https://github.com/Zykis1024/ModelShield-CPP/blob/codex/release-identity/integration/modelshield/identity.py)。仅启动三个成员，提取同一镜像内的 etcdctl，再使用一次性 root 身份配置 [etcd RBAC](https://etcd.io/docs/v3.6/op-guide/authentication/rbac/)。验证启用后销毁实验用管理员私钥，最后启动其余服务。不能单独用 compose up 跳过初始化。实验生成的临时 CA 不适用于持久生产集群。
+
+| 身份 | 凭据与授权 |
+| --- | --- |
+| gateway-east / west | 本侧客户端证书、代理签发根。无 etcd 凭据、发布目录和成员网络 |
+| broker-east / west | 独立的服务证书和 etcd 客户端证书。读本模型的 release 与两侧占位，仅可写本侧 held 目录 |
+| operator-east / west | 独立临时容器，可读全部占位。仅可读写本模型的 release、controller、initialized、pending 和 drained |
+| kv1 / kv2 / kv3 | 每成员单独持有服务证书和对等证书。对等网络使用独立签发根 |
+
+MS_PKI 下每个进程仅挂载对应的只读子目录。私钥属主与进程一致，权限为 0600。成员关闭 HTTP 网关。服务通过固定的 etcdctl 二进制和原生 gRPC 使用证书通用名登录。条件事务需要同时检查两侧占位。不得把发布证书或可访问 Docker 的套接字挂给代理。
+
+[TLS 入口](../app/control_tls.py) 要求 TLS 1.3，客户端验证服务端 DNS SAN。代理从 TLS 握手提取唯一 URI SAN，格式为 `urn:modelshield:<instance>:gateway:<side>`。每次请求校验有效期和 DER 证书的 SHA-256 指纹。客户端传入的身份请求头无效。占位绑定稳定的侧别和随机数，允许合法的新证书接续释放。
+
+### 在线轮换
+
+1. 受信宿主先准备按证书指纹命名的只读目录，放入 client.crt 与 client.key。用同目录原子重命名更新代理 accepted 文件，每行一个小写指纹，最多保留两个。验证新旧客户端均获准。
+2. 原子替换客户端 current 文件，内容为新指纹且无换行。确认端到端推理和旧占位释放，再从 accepted 移除旧指纹。旧连接在下次请求被拒绝，已进入推理的请求按原有协议排空。
+3. 轮换服务端时，先在网关 ca.crt 中同时信任两代签发根。代理按同样的目录结构切换 server.crt、server.key 和 current。每次新握手独立读取版本。验证新叶证书后移除旧根并重新请求。缺失或损坏的代次会拒绝连接。切换中断时仅可回到仍有效且仍获准的版本。
+4. 检查 securellm_control_connection_denials_total 和 ModelShieldControlConnectionDenied。告警覆盖本地凭据读取失败、连接失败与 403。核对代理 admission_denied 事件与网络状态，不把每个连接失败都视为证书入侵。
+
+该单机实验信任宿主、签发流程和控制进程。控制面之外的本地推理网络仍使用 HTTP。网关证书通过指纹移除撤销，未部署通用 CRL 或 OCSP 服务。etcd 成员换根、跨主机容灾及完整存储回滚保护不在此次演练内。
