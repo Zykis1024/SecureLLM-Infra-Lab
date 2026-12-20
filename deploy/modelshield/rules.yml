@@ -1,0 +1,28 @@
+groups:
+  - name: modelshield-runtime
+    rules:
+      - alert: ModelShieldPolicyDrift
+        expr: securellm_runtime_state{job="modelshield",reason=~"cpu|memory|swap|pids|capabilities|seccomp"} == 1
+        labels: {severity: critical}
+        annotations: {summary: "Keep the replica isolated and compare its kernel policy."}
+      - alert: ModelShieldPressure
+        expr: securellm_runtime_state{job="modelshield",reason="pressure"} == 1
+        labels: {severity: critical}
+        annotations: {summary: "Inspect memory and task usage before replacing the replica."}
+      - alert: ModelShieldMonitorLost
+        expr: |
+          securellm_runtime_state{job="modelshield",reason=~"monitor|stale|unreachable"} == 1
+          or up{job="modelshield"} == 0
+          or absent(up{job="modelshield"})
+          or (up{job="modelshield"} == 1 unless on(job, instance) securellm_runtime_state{job="modelshield",reason="verified"})
+        for: 6s
+        labels: {severity: critical}
+        annotations: {summary: "Check the gateway scrape and private runtime probe."}
+      - alert: ModelShieldVerificationStalled
+        expr: |
+          (changes(securellm_runtime_checks_total{job="modelshield"}[12s]) == 0
+          and on(job, instance) securellm_runtime_state{job="modelshield",reason="verified"} == 1)
+          or securellm_runtime_state{job="modelshield",reason="starting"} == 1
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "Runtime verification is not advancing."}

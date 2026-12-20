@@ -154,7 +154,12 @@ class RequestAudit:
         self._emit("security_check_failed", stage, reason_code=f"{stage.lower()}_check_failed")
 
     def local_call(self, version: str, outcome: str, elapsed: float) -> None:
-        if outcome in ("model_busy", "model_not_ready", "model_unavailable"):
+        if outcome in (
+            "model_busy",
+            "model_not_ready",
+            "model_unavailable",
+            "runtime_untrusted",
+        ):
             self.unavailable = "MODEL_UNAVAILABLE"
         if self.metrics is not None:
             self.metrics.local_call(outcome)

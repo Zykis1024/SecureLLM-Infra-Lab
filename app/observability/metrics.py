@@ -48,6 +48,7 @@ class Metrics:
                     "stop",
                     "length",
                     "model_not_ready",
+                    "runtime_untrusted",
                     "model_busy",
                     "model_unavailable",
                     "invalid_request",
@@ -101,7 +102,7 @@ class Metrics:
                 if elapsed <= bound:
                     self.buckets[bound] += 1
 
-    def scrape(self) -> Response:
+    def scrape(self, runtime: str = "") -> Response:
         with self.lock:
             responses = self.responses.copy()
             active = self.active
@@ -145,6 +146,8 @@ class Metrics:
                 "local_inference_total", "counter", "Local calls before output checks."
             )
             lines.extend(f'{calls}{{outcome="{k}"}} {v}' for k, v in local.items())
+        if runtime:
+            lines.append(runtime)
         if self.provider is not None:
             lines.extend(self.provider.exposition())
         return Response(

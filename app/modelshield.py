@@ -21,6 +21,7 @@ ERRORS = {
     (422, "invalid_input"): "invalid_request",
     (422, "invalid_request"): "invalid_request",
     (503, "model_not_ready"): "model_not_ready",
+    (503, "runtime_untrusted"): "runtime_untrusted",
     (503, "model_busy"): "model_busy",
     (503, "generation_cancelled"): "model_unavailable",
     (504, "generation_timeout"): "model_timeout",
@@ -28,6 +29,7 @@ ERRORS = {
 STATUS = {
     "invalid_request": 422,
     "model_not_ready": 503,
+    "runtime_untrusted": 503,
     "model_busy": 503,
     "model_unavailable": 503,
     "model_timeout": 504,

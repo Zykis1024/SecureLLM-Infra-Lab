@@ -99,6 +99,8 @@ async def test_double_check_and_request_boundary(content, finish, code, expected
     seen, audit = [], []
 
     def respond(req):
+        if req.method == "GET":
+            return httpx.Response(200, json=dict(status="verified", reason="none", checks=8))
         seen.append(req)
         return reply(req, answer(content, finish))
 
@@ -180,6 +182,7 @@ async def test_rejected_before_upstream(data, code, cloud):
     ("status", "reason", "expected", "public"),
     [
         (503, "model_not_ready", 503, "model_not_ready"),
+        (503, "runtime_untrusted", 503, "runtime_untrusted"),
         (503, "model_busy", 503, "model_busy"),
         (503, "generation_cancelled", 503, "model_unavailable"),
         (504, "generation_timeout", 504, "model_timeout"),
@@ -314,3 +317,42 @@ async def test_explicit_three_way_routing(tmp_path, model):
         assert res.status_code == 200 and res.json()["usage"]
         assert provider.totals["calls"] == 1 and ledger.snapshot()[0] > 0
     assert handler.call_count == 1
+
+
+@pytest.mark.parametrize(
+    ("body", "reason"),
+    [
+        (b'{"status":"starting","reason":"none","checks":0}', "starting"),
+        (b'{"status":"verified","reason":"none","checks":5}', "verified"),
+        (b'{"status":"quarantined","reason":"cpu","checks":5}', "cpu"),
+        (b'{"status":"quarantined","reason":"pressure","checks":5}', "pressure"),
+        (b'{"status":"verified","reason":"none","checks":true}', "unreachable"),
+        (b'{"status":"verified","reason":"none","checks":1,"checks":1}', "unreachable"),
+        (b'{"status":"quarantined","reason":"PRIVATE","checks":2}', "unreachable"),
+        (b'{"status":"verified","reason":"cpu","checks":5}', "unreachable"),
+        (b"PRIVATE" * 100, "unreachable"),
+        (None, "unreachable"),
+    ],
+)
+async def test_runtime_metrics(body, reason):
+    seen = []
+
+    async def respond(req):
+        seen.append(req)
+        if body is None:
+            await asyncio.sleep(2)
+        return httpx.Response(200, content=body, headers={"content-type": "application/json"})
+
+    async with client(gateway(respond)) as c, asyncio.timeout(1.5):
+        responses = await asyncio.gather(*(c.get("/metrics") for _ in range(6)))
+    (req,) = seen
+    assert str(req.url) == "http://modelshield:8080/runtimez"
+    assert not {"authorization", "cookie", "x-request-id"}.intersection(req.headers)
+    for response in responses:
+        assert response.status_code == 200 and "PRIVATE" not in response.text
+        active = [
+            line
+            for line in response.text.splitlines()
+            if line.startswith("securellm_runtime_state{") and line.endswith(" 1")
+        ]
+        assert active == [f'securellm_runtime_state{{reason="{reason}"}} 1']

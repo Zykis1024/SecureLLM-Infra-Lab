@@ -1,0 +1,54 @@
+rule_files: [/etc/prometheus/rules.yml]
+evaluation_interval: 2s
+tests:
+  - interval: 2s
+    input_series:
+      - series: 'up{job="modelshield"}'
+        values: '1x30'
+      - series: 'securellm_runtime_state{job="modelshield",reason="verified"}'
+        values: '1 0x8 1x21'
+      - series: 'securellm_runtime_state{job="modelshield",reason="cpu"}'
+        values: '0 1 0x28'
+      - series: 'securellm_runtime_state{job="modelshield",reason="pressure"}'
+        values: '0 0 1 0x27'
+      - series: 'securellm_runtime_state{job="modelshield",reason="unreachable"}'
+        values: '0x2 1x5 0x21'
+      - series: 'securellm_runtime_checks_total{job="modelshield"}'
+        values: '9x30'
+    alert_rule_test:
+      - eval_time: 2s
+        alertname: ModelShieldPolicyDrift
+        exp_alerts:
+          - exp_labels: {job: modelshield, reason: cpu, severity: critical}
+            exp_annotations: {summary: "Keep the replica isolated and compare its kernel policy."}
+      - eval_time: 4s
+        alertname: ModelShieldPressure
+        exp_alerts:
+          - exp_labels: {job: modelshield, reason: pressure, severity: critical}
+            exp_annotations: {summary: "Inspect memory and task usage before replacing the replica."}
+      - eval_time: 10s
+        alertname: ModelShieldMonitorLost
+        exp_alerts: []
+      - eval_time: 12s
+        alertname: ModelShieldMonitorLost
+        exp_alerts:
+          - exp_labels: {job: modelshield, reason: unreachable, severity: critical}
+            exp_annotations: {summary: "Check the gateway scrape and private runtime probe."}
+      - eval_time: 18s
+        alertname: ModelShieldMonitorLost
+        exp_alerts: []
+      - eval_time: 50s
+        alertname: ModelShieldVerificationStalled
+        exp_alerts:
+          - exp_labels: {job: modelshield, severity: warning}
+            exp_annotations: {summary: "Runtime verification is not advancing."}
+  - interval: 2s
+    input_series:
+      - series: 'up{job="modelshield",instance="gateway"}'
+        values: '1x6'
+    alert_rule_test:
+      - eval_time: 8s
+        alertname: ModelShieldMonitorLost
+        exp_alerts:
+          - exp_labels: {job: modelshield, instance: gateway, severity: critical}
+            exp_annotations: {summary: "Check the gateway scrape and private runtime probe."}

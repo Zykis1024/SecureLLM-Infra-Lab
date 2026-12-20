@@ -1,0 +1,28 @@
+name: Runtime alerts
+
+on:
+  pull_request:
+  push:
+    branches: [main, codex/modelshield-runtime]
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate configuration and exercise firing and recovery
+        run: |
+          tool() {
+            docker run --rm --network=none --read-only --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m \
+              --cap-drop=ALL --security-opt=no-new-privileges \
+              -v "$PWD/deploy/modelshield:/etc/prometheus:ro" --entrypoint /bin/promtool \
+              docker.io/prom/prometheus@sha256:d1934055e9c30c9a1bc811adf08651805b9939ab782faee312988f6fe8e327bd "$@"
+          }
+          tool check config /etc/prometheus/prometheus.yml
+          tool test rules /etc/prometheus/rules.test.yml

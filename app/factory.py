@@ -21,6 +21,7 @@ from app.modelshield import LocalFailure, ModelShield
 from app.observability.audit import RequestAudit, Sink, stdout_line
 from app.observability.metrics import Metrics
 from app.observability.request_context import CHAT, ChatContext
+from app.observability.runtime import RuntimeProbe
 from app.schemas import (
     ChatRequest,
     ChatResponse,
@@ -87,7 +88,12 @@ def create_app(
     api = FastAPI(title="SecureLLM-Infra-Lab", version="0.1.0", lifespan=pipeline.lifespan)
     metrics = Metrics(provider, local is not None) if metrics_enabled else None
     if metrics is not None:
-        api.add_api_route("/metrics", metrics.scrape, methods=["GET"], include_in_schema=False)
+        probe = RuntimeProbe(local) if local else None
+
+        async def scrape():
+            return metrics.scrape(await probe.read() if probe else "")
+
+        api.add_api_route("/metrics", scrape, methods=["GET"], include_in_schema=False)
     api.add_middleware(
         ChatContext,
         metrics=metrics,

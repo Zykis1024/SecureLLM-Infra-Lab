@@ -35,3 +35,23 @@ docker compose -p local-chat -f "$MODEL_COMPOSE" -f deploy/modelshield/compose.y
 - 请求或上下文超限返回 422，策略拒绝返回 403，繁忙、未就绪或连接失败返回 503，超时返回 504，非法响应或关联 ID 错误返回 502。上游 JSON 需是单候选 assistant 文本，请求和响应分别限制在 128 KiB 内。
 - local_inference 事件记录配置版本、调用耗时及结果。启用指标时 securellm_local_inference_total 按固定结果分类。它反映输出审核前的模型调用，最终响应以 request_completed 为准。请求 ID、原始对话和凭据均不作为指标标签。
 - 关闭时使用相同的两个 Compose 文件和项目名执行 down。单进程部署可将开关置为 off 并重启，恢复原有请求契约。无需变更默认 compose.yaml。
+
+## 运行时隔离监控
+
+启用本地路由与指标后，每次抓取 /metrics 会向固定后端请求 /runtimez。并发抓取合并，结果最多复用 500 毫秒。探测总预算 550 毫秒，响应上限 512 字节。旧后端缺少此接口、响应异常或超时均标记 unreachable，网关其他指标继续可用。模型服务独立执行准入与取消，隔离后网关返回 503 runtime_untrusted，保留审计关联，不回退到云端。指标仅用于观测，无法证明受损主机的可信性。
+
+可选监控叠加层使用与已有观测实验相同的镜像摘要。先按 monitoring.yaml 中的摘要拉取两个镜像，再在已配置联合环境的同一终端运行以下命令。第三个文件同时用于启动与清理。
+
+```sh
+export RUNTIME_MONITOR_DIR="$PWD/deploy/modelshield" OBS_PORT=13000
+monitor() {
+  docker compose -p local-chat -f "$MODEL_COMPOSE" -f deploy/modelshield/compose.yaml \
+    -f deploy/modelshield/monitoring.yaml "$@"
+}
+monitor up -d
+monitor exec prometheus promtool test rules /etc/prometheus/rules.test.yml
+# 查看 http://127.0.0.1:13000 后回收本次实验
+monitor down
+```
+
+[告警规则](../deploy/modelshield/rules.yml)每 2 秒评估一次。策略漂移和持续压力触发隔离后立即告警，监控缺失持续 6 秒告警，计数停滞或启动过久持续 30 秒预警。按原因检查内核配置、内存和任务数或抓取链路。确认后替换实例，再核对 verified、检查计数递增和就绪状态。仅在可信本机使用匿名只读面板，时序数据保存在临时卷。未配置外部通知，Prometheus 自身停机需独立监控。
