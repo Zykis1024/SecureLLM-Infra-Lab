@@ -10,7 +10,8 @@ from time import monotonic
 
 import httpx
 
-from app.budget import MAX_OUTPUT, RATES, YUAN, Exhausted, Ledger, Usage
+from app.access.shared import QuotaUnavailable, SharedQuota
+from app.budget import MAX_OUTPUT, RATES, YUAN, Ledger, Usage
 from app.deepseek_protocol import read
 
 ENDPOINT = "https://api.deepseek.com/chat/completions"
@@ -26,27 +27,33 @@ def configured(env=os.environ):
     mode = env.get("SECURELLM_PROVIDER", "mock")
     if mode == "mock":
         return None
+    shared = env.get("SECURELLM_QUOTA_BACKEND") == "redis"
     if mode == "fixture":
-        return Provider(Ledger(Path("/tmp/fixture-budget.sqlite")))
+        return Provider(None if shared else Ledger(Path("/tmp/fixture-budget.sqlite")))
     if mode != "deepseek" or env.get("CI") or env.get("GITHUB_ACTIONS"):
         raise ValueError("provider_disabled")
     path = Path(env["DEEPSEEK_API_KEY_FILE"])
-    ledger = Path(env["SECURELLM_BUDGET_DB"])
+    ledger = None if shared else Path(env["SECURELLM_BUDGET_DB"])
     model = env.get("SECURELLM_DEEPSEEK_MODEL", "deepseek-flash")
     if (
         not path.is_absolute()
         or not path.is_file()
         or path.stat().st_size > 256
-        or not ledger.is_absolute()
-        or ledger.is_symlink()
-        or ledger.resolve() == path.resolve()
+        or (
+            ledger is not None
+            and (
+                not ledger.is_absolute()
+                or ledger.is_symlink()
+                or ledger.resolve() == path.resolve()
+            )
+        )
         or model not in RATES
     ):
         raise ValueError("provider_configuration")
     key = path.read_text().strip()
     if not re.fullmatch(r"[a-zA-Z0-9_-]{16,200}", key):
         raise ValueError("provider_key")
-    return Provider(Ledger(ledger), model=model, key=key)
+    return Provider(Ledger(ledger) if ledger else None, model=model, key=key)
 
 
 class Provider:
@@ -84,17 +91,19 @@ class Provider:
             for k, v in deltas.items():
                 self.totals[k] += v
 
-    def exposition(self):
+    def exposition(self, balances=None):
         with self.lock:
             counters = self.totals.copy()
-        used, left, remaining = self.ledger.snapshot()
-        gauges = dict(
-            daily_committed_yuan=used / YUAN,
-            daily_remaining_yuan=left / YUAN,
-            remaining_yuan=remaining / YUAN,
-            in_flight=self.active,
-            circuit_open=int(self.until > monotonic()),
-        )
+        gauges = dict(in_flight=self.active, circuit_open=int(self.until > monotonic()))
+        if not isinstance(self.ledger, SharedQuota):
+            balances = self.ledger.snapshot()
+        if balances is not None:
+            used, left, remaining = balances
+            gauges.update(
+                daily_committed_yuan=used / YUAN,
+                daily_remaining_yuan=left / YUAN,
+                remaining_yuan=remaining / YUAN,
+            )
         backend = "deepseek" if self._key else "fixture"
         lines = []
         for kind, values in (("counter", counters), ("gauge", gauges)):
@@ -136,6 +145,28 @@ class Provider:
                     await asyncio.sleep(0.15)
         raise Unavailable("upstream")
 
+    async def _reserve(self, amount):
+        if not isinstance(self.ledger, SharedQuota):
+            return self.ledger.reserve(amount)
+        ticket = await self.ledger.reserve(amount)
+        try:
+            await self.ledger.dispatch(ticket)
+        except (QuotaUnavailable, asyncio.CancelledError):
+            # A lost dispatch reply may already have marked this ticket sent.
+            # Only an undispatched hold can be cancelled. Otherwise fail closed.
+            try:
+                await self.ledger.cancel(ticket)
+            except QuotaUnavailable:
+                pass
+            raise
+        return ticket
+
+    async def _settle(self, ticket, amount):
+        if isinstance(self.ledger, SharedQuota):
+            await self.ledger.settle(ticket, amount)
+        else:
+            self.ledger.settle(ticket, amount)
+
     async def complete(self, messages, stream):
         if self.until > monotonic() or self.active >= (1 if self.until else 2):
             self.add(rejected=1)
@@ -155,19 +186,21 @@ class Provider:
             raise Unavailable("size")
         # Conservative headroom for the server's chat template and tokenization.
         reserve = Usage(size + 2048, MAX_OUTPUT).cost(self.model)
+        # Claim the local concurrency slot before the first Redis await.
+        self.active += 1
         try:
-            ticket = self.ledger.reserve(reserve)
-        except Exhausted:
+            ticket = await self._reserve(reserve)
+        except (Exception, asyncio.CancelledError):
+            self.active -= 1
             self.add(rejected=1)
             raise
-        self.active += 1
         self.add(calls=1)
         try:
             async with asyncio.timeout(45):
                 reply = await self.exchange(payload, monotonic())
             u = reply.usage
             cost = u.cost(self.model)
-            self.ledger.settle(ticket, cost)
+            await self._settle(ticket, cost)
             self.add(
                 success=1,
                 input_tokens=u.prompt_tokens,
@@ -189,7 +222,7 @@ class Provider:
                 isinstance(exc, Unavailable)
                 and exc.reason in ("balance", "credentials", "throttled")
             ):
-                self.ledger.settle(ticket, 0)
+                await self._settle(ticket, 0)
             if isinstance(exc, httpx.TimeoutException):
                 raise TimeoutError from None
             raise

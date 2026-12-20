@@ -77,7 +77,7 @@ class Metrics:
                 if elapsed <= bound:
                     self.buckets[bound] += 1
 
-    def scrape(self) -> Response:
+    def scrape(self, shared=None, balances=None) -> Response:
         with self.lock:
             responses = self.responses.copy()
             active = self.active
@@ -109,6 +109,25 @@ class Metrics:
         for (stage, engine, action), n in hits.items():
             labels = f'stage="{stage}",engine="{engine}",action="{action}"'
             lines.append(f"{policy}{{{labels}}} {n}")
+        if shared is not None:
+            name = family("shared_quota_up", "gauge", "Redis quota snapshot available.")
+            lines.append(f"{name} {int(balances is not None)}")
+            name = family("shared_quota_events_total", "counter", "Worker quota transitions.")
+            for outcome in (
+                "admitted",
+                "limited",
+                "duplicate",
+                "unavailable",
+                "reserve",
+                "dispatch",
+                "settle",
+                "cancel",
+                "replayed",
+                "conflict",
+                "exhausted",
+                "expired",
+            ):
+                lines.append(f'{name}{{outcome="{outcome}"}} {shared.events[outcome]}')
         cpu = family("process_cpu_seconds_total", "counter", "Worker CPU seconds.")
         lines.append(f"{cpu} {process_time()}")
         rss = resident_bytes()
@@ -116,7 +135,7 @@ class Metrics:
             mem = family("process_resident_memory_bytes", "gauge", "Worker RSS on Linux.")
             lines.append(f"{mem} {rss}")
         if self.provider is not None:
-            lines.extend(self.provider.exposition())
+            lines.extend(self.provider.exposition(balances))
         return Response(
             "\n".join(lines) + "\n", media_type="text/plain; version=0.0.4; charset=utf-8"
         )

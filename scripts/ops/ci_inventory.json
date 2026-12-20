@@ -36,5 +36,6 @@
   "tests/test_reliability.py": 65,
   "tests/test_runtime_hardening.py": 76,
   "tests/test_security_pipeline.py": 14,
+  "tests/test_shared_quota.py": 31,
   "tests/test_workloads.py": 48
 }

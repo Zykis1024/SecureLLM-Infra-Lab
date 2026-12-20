@@ -11,6 +11,7 @@
 |自动化交付|[4.7 归档](phase-4.7/README.md) · [联合记录](phase-4.7/joint.json) · [验收方法](../docs/ci-cd-acceptance.md)|关联运行、树、镜像和制品。回环交付不代表对外发布|
 |Kubernetes|[5.3 恢复](phase-5.3/README.md) · [5.7 平台](phase-5.7/README.md)|单节点 kind 与 CPU 伸缩。健康负载不代表模型业务流量|
 |性能|[Phase 6 样本](phase-6/preview.json) · [复算定义](../docs/phase-6-report.md)|工作区预验收，1,440 条计时样本另加 16 次预热和 13 次策略请求|
+|共享配额|[实测数据](distributed-quota/acceptance.json) · [复验方法](../docs/distributed-quota.md)|同机 1、2、4 副本的滑动窗口、幂等记账和 Redis 停机恢复，仅使用模拟上游|
 |模型协议|[模拟上游](phase-7/preview.json) · [历史 Flash](phase-7/flash.json) · [方法](../docs/phase-7-report.md)|模拟协议回归和两次真实小样本分开报告，不评估通用回答质量|
 |工程整改|[8.1 测量](phase-8.1/measurements.json) · [方法](../docs/phase-8.1-report.md)|按 pytest 进程统计语句与分支，宿主之外的实际运行单独验收|
 |整理前基线|[精选摘要](phase-9/baseline.json) · [原 CI](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/49693527561)|主线 `d872645` 与独立构建提交 `50ccbed` 共用源码树。原始收据在本机，摘要不能独立证明原始运行|

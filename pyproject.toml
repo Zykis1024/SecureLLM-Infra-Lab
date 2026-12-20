@@ -12,6 +12,7 @@ dependencies = [
     "pydantic>=2.12,<2.15",
     "pyyaml>=6.0.2,<7",
     "uvicorn>=0.41,<1",
+    "redis>=6.4,<8",
 ]
 
 [project.optional-dependencies]

@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | [应用怎样接入模型？](#模型服务) | 统一聊天接口、可替换的模型后端、云端调用、审核后流式响应 | FastAPI、HTTPX、DeepSeek |
 | [谁能调用，哪些内容能通过？](#访问控制与内容安全) | 身份认证、滑动窗口限流、输入与输出检查、增强规则 | API Key、Native、NeMo Guardrails |
-| [如何控制费用和资源占用？](#用量与资源管理) | Token 分类统计、预算预留与结算、CPU 和内存配额 | SQLite、Kubernetes |
+| [如何控制费用和资源占用？](#用量与资源管理) | Token 分类统计、预算预留与结算、CPU 和内存配额 | SQLite、Redis、Kubernetes |
 | [如何部署、扩容和回退？](#构建与部署) | 三种镜像、多服务编排、持续集成、集群部署和恢复 | Docker、GitHub Actions、Helm、HPA |
 | [怎么定位拦截或响应变慢？](#审计与监控) | 按请求追踪决策、聚合指标、可视化看板、告警与性能采样 | JSON Lines、Prometheus、Grafana |
 | [怎样证明新规则有效？](#自动化评测) | 同一数据集对照两种模式，逐条核对动作、返回内容和模型调用 | pytest、评测程序、版本化样本 |
@@ -141,13 +141,15 @@ uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 
 ## 用量与资源管理
 
+[多副本实验](experiments/distributed-quota/acceptance.json)在 1、2、4 个副本上分别发起 400 次 Mock 请求。每组共享 100 次额度，均放行 100 次，另外 300 次返回 429。运行 `python3 deploy/quota/run.py` 可复验并测试 Redis 停机恢复。
+
 如果两个调用方都发送了十条请求，一个每次只问一句，另一个每次都带着长对话，那么它们占用的请求额度可能相同，费用却不同。项目分别管理调用频率、模型用量和计算资源。
 
 | 管什么 | 如何处理 | 适用范围 |
 | --- | --- | --- |
-| 请求数 | 滑动窗口按身份记录准入时间。请求一旦准入，即使后续被策略拒绝，也不退还这次额度。 | 状态保存在进程内，多个副本不共享全局窗口。 |
+| 请求数 | 滑动窗口按身份记录准入时间。请求一旦准入，即使后续被策略拒绝，也不退还这次额度。 | 默认在进程内计数。启用 [Redis 共享配额](docs/distributed-quota.md) 后多个副本共用同一个窗口。 |
 | Token 与费用 | 按缓存命中输入、未命中输入和输出区分用量，使用项目记录的费率估算金额。 | 真实计费以供应商账单为准。本地估计不能保证实际扣费上限。 |
-| 并发预算 | 发往云端前在 SQLite 写事务中预留额度，收到有效用量后结算。明确未发出或被拒绝时释放，结果不明时保留待核对。 | 同一账本可协调预留。独立数据库、其他设备和其他客户端的消费不在其中。 |
+| 并发预算 | 发往云端前在 SQLite 或共享 Redis 账本中预留额度，收到有效用量后结算。明确未发出或被拒绝时释放，结果不明时保留待核对。 | 同一账本可协调预留。独立数据库、其他设备和其他客户端的消费不在其中。 |
 | CPU 与内存 | Pod 声明资源请求和上限，命名空间设置默认值与总配额。HPA 按 CPU 利用率调整副本数。 | 本地集群参数用于观察控制过程，不能直接作为生产容量规划依据。 |
 
 [预算实现](app/budget.py) · [预算与异常处理](docs/deepseek.md) · [资源配额](deploy/kubernetes/autoscaling/budget.yaml) · [伸缩策略](deploy/helm/securellm/templates/hpa.yaml)
@@ -203,7 +205,7 @@ uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 | --- | --- | --- |
 | 服务与数据 | Python 3.12、FastAPI、Uvicorn、Pydantic、HTTPX | 运行异步 HTTP 服务，校验 JSON，通过进程内客户端或真实网络验证接口。 |
 | AI 安全与推理 | 原生规则、NVIDIA NeMo Guardrails、Mock、DeepSeek、SSE | 分别选择内容检查引擎与生成后端，审核完整回答后交付。 |
-| 配置与状态 | YAML、JSON Lines、SQLite | 保存规则与部署配置、结构化审计事件和本地预算记录。 |
+| 配置与状态 | YAML、JSON Lines、SQLite、Redis | 保存规则与部署配置、结构化审计事件和本地预算记录。 |
 | 开发与测试 | uv、Ruff、pytest、GNU Make、Bash | 锁定依赖、静态检查、运行用例，提供一致的工程命令。 |
 | 镜像与交付 | Docker、Buildx、BuildKit、Compose、Git、GitHub Actions、SHA-256 | 构建镜像、复用缓存、验证多服务行为，关联源码、制品与校验摘要。 |
 | 集群与路由 | Kubernetes、kind、Kustomize、Helm、Traefik、Metrics Server、HPA | 管理本地节点、分层配置、版本、内部路由与副本数。 |

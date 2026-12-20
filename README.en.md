@@ -18,7 +18,7 @@ Consider a support assistant and an internal office assistant that both call a l
 | --- | --- | --- |
 | [How do clients connect?](#model-serving) | Use a single chat API, switch backends, call a cloud model and deliver reviewed responses in chunks. | FastAPI, HTTPX, DeepSeek |
 | [Who can call the model and what gets through?](#access-and-content-controls) | Authenticate callers, limit requests per client and check both messages and replies. | API keys, Native, NeMo Guardrails |
-| [What keeps usage in check?](#usage-and-resources) | Track tokens by category, reserve and settle costs, and set CPU and memory budgets. | SQLite, Kubernetes |
+| [What keeps usage in check?](#usage-and-resources) | Track tokens by category, reserve and settle costs, and set CPU and memory budgets. | SQLite, Redis, Kubernetes |
 | [How do you deploy and recover?](#build-and-deployment) | Build three images, run services together, verify changes in CI and rehearse cluster recovery. | Docker, GitHub Actions, Helm, HPA |
 | [What explains a rejection or slowdown?](#audit-and-monitoring) | Trace decisions per request, monitor trends, check alerts and compare measured latency. | JSON Lines, Prometheus, Grafana |
 | [Did a new rule help?](#automated-evaluation) | Compare two modes on the same cases and verify decisions, returned text and model calls. | pytest, evaluation runner, versioned cases |
@@ -141,13 +141,15 @@ A request can stop before the model runs or after it generates an answer. Follow
 
 ## Usage and resources
 
+The [replica test](experiments/distributed-quota/acceptance.json) sent 400 Mock requests per run with 1, 2 and 4 replicas. Each run admitted exactly 100 and rejected 300 with HTTP 429. Run `python3 deploy/quota/run.py` to repeat the experiment and verify recovery after a Redis restart.
+
 Two clients can send ten requests each and incur very different costs if one includes long conversations. The lab handles request frequency, model usage and compute resources separately.
 
 | Resource | Mechanism | Scope |
 | --- | --- | --- |
-| Requests | Record admission times per identity. A later policy rejection still consumes a slot in the window. | State lives in one process. Replicas do not share a global window. |
+| Requests | Record admission times per identity. A later policy rejection still consumes a slot in the window. | Per process by default. [Redis mode](docs/distributed-quota.md) shares a window across replicas. |
 | Tokens and cost | Separate cached input, uncached input and output. Estimate cost using the project's recorded rates. | The provider's bill determines actual charges. Local estimates cannot guarantee a hard cap on the bill. |
-| Concurrent spending | Reserve funds in a SQLite write transaction before calling the provider. Settle reported usage, release known unsent or rejected calls and retain uncertain reservations for review. | Reservations coordinate within the same ledger. Other databases, devices and clients have independent spending. |
+| Concurrent spending | Reserve funds in SQLite or the shared Redis ledger before calling the provider. Settle reported usage, release known unsent or rejected calls and retain uncertain reservations for review. | Reservations coordinate within the same ledger. Other databases, devices and clients have independent spending. |
 | CPU and memory | Set Pod requests and limits, namespace defaults and quotas. Scale replicas by CPU utilization using HPA. | Local settings demonstrate control behavior. Production capacity needs separate measurement. |
 
 [Budget code](app/budget.py) · [Accounting and failures](docs/deepseek.md) · [Resource quotas](deploy/kubernetes/autoscaling/budget.yaml) · [Scaling policy](deploy/helm/securellm/templates/hpa.yaml)
@@ -203,7 +205,7 @@ Before adopting a new rule, how can you tell whether it catches the intended cas
 | --- | --- | --- |
 | HTTP service | Python 3.12, FastAPI, Uvicorn, Pydantic, HTTPX | Serve asynchronous requests, validate JSON and exercise the API in process or over a network. |
 | AI safety and inference | Native rules, NVIDIA NeMo Guardrails, Mock, DeepSeek, SSE | Choose checking and generation independently, then deliver reviewed text. |
-| Configuration and state | YAML, JSON Lines, SQLite | Store policies and manifests, structured audit events and the local budget ledger. |
+| Configuration and state | YAML, JSON Lines, SQLite, Redis | Store policies and manifests, structured audit events and the local budget ledger. |
 | Development | uv, Ruff, pytest, GNU Make, Bash | Lock dependencies, lint, run tests and expose repeatable commands. |
 | Images and delivery | Docker, Buildx, BuildKit, Compose, Git, GitHub Actions, SHA-256 | Build images, reuse caches, test services and link source revisions to artifact digests. |
 | Cluster and routing | Kubernetes, kind, Kustomize, Helm, Traefik, Metrics Server, HPA | Manage nodes, layered configuration, releases, internal routing and replica counts. |

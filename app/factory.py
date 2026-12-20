@@ -13,6 +13,7 @@ from starlette.exceptions import HTTPException
 from app.access.authentication import Authenticator
 from app.access.config import AccessConfig, load_access
 from app.access.rate_limiter import RateLimiter, SlidingWindow
+from app.access.shared import QuotaUnavailable, SharedQuota, configured, idempotency
 from app.adapters import MockModel, ModelAdapter, complete_with_timeout
 from app.budget import Exhausted
 from app.deepseek import Provider, Unavailable
@@ -78,10 +79,25 @@ def create_app(
     settings = load_access() if access is None else access
     backend = MockModel() if adapter is None else adapter
     pipeline = Pipeline(policy, rail=rail, path=nemo_path)
+    if limiter is None:
+        limiter = configured(settings) or SlidingWindow(settings)
+    shared = limiter if isinstance(limiter, SharedQuota) else None
+    if shared and provider is not None:
+        provider.ledger = shared
+
     api = FastAPI(title="SecureLLM-Infra-Lab", version="0.1.0", lifespan=pipeline.lifespan)
     metrics = Metrics(provider) if metrics_enabled else None
     if metrics is not None:
-        api.add_api_route("/metrics", metrics.scrape, methods=["GET"], include_in_schema=False)
+
+        async def scrape():
+            try:
+                balances = await shared.snapshot()
+            except QuotaUnavailable:
+                balances = None
+            return metrics.scrape(shared, balances)
+
+        handler = scrape if shared else metrics.scrape
+        api.add_api_route("/metrics", handler, methods=["GET"], include_in_schema=False)
     api.add_middleware(
         ChatContext,
         metrics=metrics,
@@ -89,7 +105,7 @@ def create_app(
         rail_version=pipeline.rail.version if pipeline.rail is not None else None,
         sink=audit_sink,
         authenticator=Authenticator(settings),
-        limiter=SlidingWindow(settings) if limiter is None else limiter,
+        limiter=limiter,
     )
     api.add_exception_handler(RequestValidationError, invalid_request)
 
@@ -149,6 +165,22 @@ def create_app(
         504: "Backend timeout: model_timeout.",
     }
 
+    operation = {"security": [{"BearerAuth": []}]}
+    if shared:
+        response_headers[409] = headers
+        operation["parameters"] = [
+            {
+                "name": "Idempotency-Key",
+                "in": "header",
+                "required": False,
+                "description": "Required for provider calls. Duplicate keys return 409.",
+                "schema": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}$"},
+            }
+        ]
+        errors[409] = "Duplicate Idempotency-Key within the retention interval."
+        errors[400] += " Invalid or missing required Idempotency-Key."
+        errors[503] += " Shared quota unavailable or budget exhausted."
+
     # Advertise only the contract available on this instance.
     api.state.cloud = provider is not None
     request_schema = ChatRequest
@@ -165,7 +197,7 @@ def create_app(
         CHAT,
         response_model=response_schema,
         response_model_exclude_none=True,
-        openapi_extra={"security": [{"BearerAuth": []}]},
+        openapi_extra=operation,
         responses={
             200: success,
             **{
@@ -195,6 +227,9 @@ def create_app(
         if clean is None:
             return error(403, "input_policy_blocked", "Request blocked by input policy.")
 
+        if shared and external and idempotency(request.scope["headers"]) is None:
+            audit.invalid_key = True
+            return error(400, "idempotency_key_required", "Idempotency key required.")
         usage = None
         finish = "stop"
         try:
@@ -206,7 +241,9 @@ def create_app(
             else:
                 text = await complete_with_timeout(backend, clean, timeout_seconds)
         except Exhausted:
-            return error(503, "budget_exhausted", "Request exceeds the local budget.")
+            return error(503, "budget_exhausted", "Request exceeds the configured budget.")
+        except QuotaUnavailable:
+            return error(503, "budget_unavailable", "Budget service unavailable.")
         except Unavailable as exc:
             if exc.reason == "size":
                 return error(422, "invalid_request", "Model input too large.")
