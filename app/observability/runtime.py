@@ -68,21 +68,18 @@ class RuntimeProbe:
             except (httpx.HTTPError, TimeoutError, ValueError, RecursionError):
                 state, checks = "unreachable", 0
             name = "securellm_runtime"
-            lines = [
-                f"# TYPE {name}_checks_total counter",
-                f"{name}_checks_total {checks}",
-                f"# TYPE {name}_state gauge",
-            ]
+            slot = self.local.slot
+            label = f'slot="{slot}"' if slot else ""
+            lines = []
+            if slot in ("", "a"):
+                lines.append(f"# TYPE {name}_checks_total counter")
+            suffix = "{" + label + "}" if slot else ""
+            lines.append(f"{name}_checks_total{suffix} {checks}")
+            if slot in ("", "a"):
+                lines.append(f"# TYPE {name}_state gauge")
+            prefix = label + "," if slot else ""
             for key in ("starting", "verified", "unreachable", *FAULTS):
-                lines.append(f'{name}_state{{reason="{key}"}} {int(key == state)}')
-            if self.local.slot:
-                label = 'slot="' + self.local.slot + '"'
-                lines[1] = f"{name}_checks_total{{{label}}} {checks}"
-                lines[3:] = [
-                    line.replace("{reason=", "{" + label + ",reason=") for line in lines[3:]
-                ]
-                if self.local.slot != "a":
-                    lines = [line for line in lines if not line.startswith("#")]
+                lines.append(f'{name}_state{{{prefix}reason="{key}"}} {int(key == state)}')
             self.cached = "\n".join(lines)
             self.until = monotonic() + 0.5
             return self.cached

@@ -35,7 +35,7 @@
   "tests/test_project_docs.py": 15,
   "tests/test_rate_limiter.py": 12,
   "tests/test_reliability.py": 65,
-  "tests/test_replica_pool.py": 22,
+  "tests/test_replica_pool.py": 23,
   "tests/test_runtime_hardening.py": 76,
   "tests/test_security_pipeline.py": 14,
   "tests/test_workloads.py": 48

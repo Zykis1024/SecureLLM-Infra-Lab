@@ -178,3 +178,38 @@ async def test_fixed_configuration():
         }
     )
     assert isinstance(local, ReplicaPool)
+
+
+async def test_active_lease_survives_promotion(tmp_path):
+    path = tmp_path / "active"
+    write(path)
+    admitted, finish = asyncio.Event(), asyncio.Event()
+
+    async def serve(req):
+        candidate = req.url.host == "modelshield-c"
+        if req.url.path == "/releasez":
+            return httpx.Response(200, json=sample(2 if candidate else 1))
+        if req.url.path == "/runtimez":
+            return httpx.Response(200, json=dict(status="verified", reason="none", checks=5))
+        if not candidate:
+            admitted.set()
+            await finish.wait()
+        result = reply(req, answer("new" if candidate else "old"))
+        result.headers[PIN] = ("2" if candidate else "1") * 64
+        return result
+
+    local = pool(path, serve)
+    app = regression_app(local=local, metrics_enabled=True, audit_sink=lambda _: None)
+    async with client(app) as c, asyncio.timeout(3):
+        old = asyncio.create_task(c.post(CHAT, json=prompt()))
+        try:
+            await admitted.wait()
+            write(path, 2, 2, "2")
+            new = await c.post(CHAT, json=prompt())
+            assert new.json()["choices"][0]["message"]["content"] == "new"
+            assert not old.done() and local.active == {"a"}
+            assert 'securellm_pool_active{slot="a"} 1' in (await c.get("/metrics")).text
+        finally:
+            finish.set()
+        assert (await old).json()["choices"][0]["message"]["content"] == "old"
+        assert not local.active
