@@ -25,6 +25,7 @@ OUTCOMES = {
     200: "SUCCESS",
     400: "INVALID_JSON",
     401: "UNAUTHENTICATED",
+    409: "DUPLICATE_REQUEST",
     429: "RATE_LIMITED",
     403: "POLICY_BLOCKED",
     422: "INVALID_REQUEST",
@@ -53,6 +54,7 @@ class RequestAudit:
     ) = None
 
     metrics: Metrics | None = None
+    invalid_key: bool = False
 
     def _emit(self, event_type: str, stage: str, **metadata: object) -> None:
         if self.metrics is not None and event_type == "security_decision":
@@ -89,6 +91,15 @@ class RequestAudit:
             "AUTHENTICATION",
             outcome="SUCCESS" if identity else "REJECTED",
             reason_code="authentication_succeeded" if identity else "authentication_rejected",
+        )
+
+    def idempotency(self, duplicate: bool) -> None:
+        self.invalid_key = not duplicate
+        self._emit(
+            "rate_limit_decision",
+            "RATE_LIMIT",
+            outcome="REJECTED",
+            reason_code="duplicate_request" if duplicate else "invalid_idempotency_key",
         )
 
     def admission(self, decision: RateLimitDecision) -> None:
@@ -180,5 +191,7 @@ class RequestAudit:
             duration_ms=round(duration_ms, 3),
             outcome=self.unavailable
             if status == 503 and self.unavailable
+            else "INVALID_IDEMPOTENCY_KEY"
+            if status == 400 and self.invalid_key
             else OUTCOMES.get(status, "INTERNAL_ERROR"),
         )

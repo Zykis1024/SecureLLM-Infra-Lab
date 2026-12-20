@@ -1,0 +1,106 @@
+x-common: &common
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 160
+  mem_limit: 512m
+  cpus: 1
+  networks: [quota]
+  tmpfs: ["/tmp:rw,nosuid,nodev,size=64m,mode=1777"]
+  logging:
+    driver: json-file
+    options: {max-size: 4m, max-file: "2"}
+
+x-settings: &settings
+  SECURELLM_QUOTA_BACKEND: redis
+  SECURELLM_QUOTA_NAMESPACE: lab
+  SECURELLM_REDIS_URL: redis://redis:6379
+  SECURELLM_API_KEY_DIGESTS: ${QUOTA_DIGESTS:?run through run.py}
+  SECURELLM_RATE_LIMIT_REQUESTS: "100"
+  SECURELLM_RATE_LIMIT_WINDOW_SECONDS: "60"
+
+services:
+  redis:
+    <<: *common
+    image: redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    user: "999:1000"
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "always",
+              "--maxmemory", "192mb", "--maxmemory-policy", "noeviction", "--save", "",
+              "--protected-mode", "no"]
+    volumes: ["state:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 2s
+      retries: 15
+  gateway:
+    <<: *common
+    image: ${QUOTA_IMAGE:?missing image}
+    pull_policy: never
+    environment:
+      <<: *settings
+      SECURELLM_METRICS: "1"
+      SECURELLM_PROVIDER: fixture
+  probe:
+    <<: *common
+    image: ${QUOTA_IMAGE:?missing image}
+    pull_policy: never
+    environment: *settings
+    command: ["python", "-m", "uvicorn", "deepseek_fixture:app", "--host", "0.0.0.0",
+              "--port", "18080", "--no-access-log"]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import http.client,sys;
+          c=http.client.HTTPConnection('127.0.0.1',18080,timeout=2);
+          c.request('GET','/health');
+          sys.exit(c.getresponse().status!=200)
+      interval: 1s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - ../../scripts/ops/deepseek_fixture.py:/app/deepseek_fixture.py:ro
+      - ./verify.py:/app/quota_probe.py:ro
+  prometheus:
+    <<: *common
+    image: docker.io/prom/prometheus@sha256:38c3b05c3bc744ff1b0b7b4eb82196026442845e62a1e2073795565da506d7a2
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=6h
+      - --storage.tsdb.retention.size=96MB
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    tmpfs:
+      - /prometheus:rw,nosuid,nodev,size=256m,uid=65534,gid=65534
+      - /tmp:rw,nosuid,nodev,size=32m,mode=1777
+  grafana:
+    <<: *common
+    image: docker.io/grafana/grafana@sha256:2175aaa91c96733d86d31cf270d5310b278654b03f5718c59de12a865380a31f
+    environment:
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /boards/gateway.json
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=32m,mode=1777
+      - /var/lib/grafana:rw,nosuid,nodev,size=96m,uid=472,gid=0
+    volumes:
+      - ../observability/datasource.yaml:/etc/grafana/provisioning/datasources/gateway.yaml:ro
+      - ../observability/provider.yaml:/etc/grafana/provisioning/dashboards/gateway.yaml:ro
+      - ./dashboard.json:/boards/gateway.json:ro
+networks:
+  quota:
+    internal: true
+volumes:
+  state: {}

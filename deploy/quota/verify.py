@@ -1,0 +1,240 @@
+"""In-network probe. Exercise every replica directly, independent of load balancer affinity."""
+
+import asyncio
+import json
+import math
+import socket
+import sys
+import time
+from collections import Counter
+from dataclasses import replace
+
+import httpx
+
+from app.access.config import load_access
+from app.access.shared import Duplicate, QuotaUnavailable, SharedQuota, configured
+from app.budget import Exhausted
+
+
+async def expect(error, operation):
+    try:
+        await operation
+    except error:
+        return
+    raise AssertionError(error.__name__)
+
+
+async def transactions(client):
+    settings = replace(load_access(), limit=1, window=1)
+    q = SharedQuota(client, settings, "edge", daily=100, total=150, lease_ms=800)
+    await expect(QuotaUnavailable, q.admit("one"))
+    await q.initialize()
+    await q.initialize()
+    other = SharedQuota(client, settings, "edge")
+    await expect(QuotaUnavailable, other.initialize())
+    await expect(QuotaUnavailable, other.admit("one"))
+    drift = SharedQuota(
+        client,
+        replace(settings, registry=settings.registry[:1]),
+        "edge",
+        daily=100,
+        total=150,
+        lease_ms=800,
+    )
+    await expect(QuotaUnavailable, drift.admit("one"))
+    assert (await q.admit("one", b"first")).allowed
+    assert not (await q.admit("one")).allowed
+    assert (await q.admit("two", b"first")).allowed
+    offers = await asyncio.gather(*(q.reserve(20) for _ in range(16)), return_exceptions=True)
+    assert sum(isinstance(x, Exhausted) for x in offers) == 11
+    a, b, c, d, e = [x for x in offers if isinstance(x, str)]
+    assert await q.snapshot() == (100, 0, 50)
+    await asyncio.gather(q.cancel(a), q.cancel(a))
+    await q.dispatch(b)
+    await expect(QuotaUnavailable, q.dispatch(b))
+    await expect(QuotaUnavailable, q.cancel(b))
+    await asyncio.gather(q.settle(b, 7), q.settle(b, 7))
+    await expect(QuotaUnavailable, q.settle(b, 8))
+    await q.dispatch(c)
+    await q.dispatch(d)
+    await q.settle(d, 0)
+    await asyncio.sleep(1.05)
+    await expect(QuotaUnavailable, q.dispatch(e))
+    assert await q.snapshot() == (27, 73, 123)
+    # Fast-forward receipt expiry in this disposable namespace, including sent c.
+    await client.zadd(q.prefix + "deadlines", {"t:" + c: 1, "t:" + b: 1})
+    assert await q.snapshot() == (27, 73, 123)
+    await expect(QuotaUnavailable, q.settle(c, 0))
+    await expect(QuotaUnavailable, q.settle(b, 7))
+    assert q.events["expired"] == 1 and q.events["replayed"] == 2
+    assert (await q.admit("one", b"second")).allowed
+    await expect(Duplicate, q.admit("one", b"first"))
+    # Simulate UTC+8 midnight by moving the isolated test ledger to yesterday.
+    book = q.prefix + "book"
+    yesterday = int(await client.hget(book, "day")) - 1
+    await client.hset(book, "day", yesterday)
+    assert await q.snapshot() == (0, 100, 123)
+    t = await q.reserve(100)
+    await q.dispatch(t)
+    await q.settle(t, 100)
+    await client.hset(book, "day", yesterday)
+    await expect(Exhausted, q.reserve(24))
+    assert await q.snapshot() == (0, 100, 23)
+    # Losing state must never initialize a fresh quota during a live request.
+    await client.delete(book)
+    await expect(QuotaUnavailable, q.admit("one"))
+    await expect(QuotaUnavailable, q.reserve(1))
+    return {
+        "holds": 5,
+        "exhausted": 11,
+        "unissued_expired": q.events["expired"],
+        "duplicate_transitions": q.events["replayed"],
+        "lifetime_left": 23,
+    }
+
+
+async def observe(http, count):
+    for _ in range(25):
+        try:
+            board = (
+                await http.get("http://grafana:3000/api/dashboards/uid/shared-quota")
+            ).json()["dashboard"]
+            series = []
+            for panel in board["panels"]:
+                result = (
+                    await http.get(
+                        "http://prometheus:9090/api/v1/query",
+                        params={"query": panel["targets"][0]["expr"]},
+                    )
+                ).json()["data"]["result"]
+                series.append([float(x["value"][1]) for x in result])
+            if (
+                len(series) == 4
+                and series[0] == [1.0] * count
+                and series[1]
+                and series[2] == [0.00004808]
+                and series[3] == [9.99995192]
+            ):
+                return {"workers": count, "verified_panels": len(series)}
+        except (KeyError, httpx.HTTPError, ValueError):
+            pass
+        await asyncio.sleep(1)
+    raise AssertionError("Dashboard or shared balances not ready")
+
+
+async def verify(http, keys, mode, n):
+    hosts = sorted({x[4][0] for x in socket.getaddrinfo("gateway", 8000, socket.AF_INET)})
+    assert len(hosts) == n
+    roots = [f"http://{host}:8000" for host in hosts]
+    concurrency = 96 if mode == "burst" else 24
+    gate = asyncio.Semaphore(concurrency)
+
+    async def post(i, actor, key, model="mock"):
+        headers = {"Authorization": "Bearer " + keys[actor], "Idempotency-Key": key}
+        payload = {"model": model, "messages": [{"role": "user", "content": "hello"}]}
+        async with gate:
+            start = time.perf_counter()
+            r = await http.post(
+                roots[i % n] + "/v1/chat/completions", json=payload, headers=headers
+            )
+            return r, (time.perf_counter() - start) * 1000
+
+    if mode in ("one", "two", "four", "burst"):
+        requests = 1200 if mode == "burst" else 400
+        q = configured(load_access())
+        try:
+            before = await q.client.time()
+            start = time.perf_counter()
+            batch = await asyncio.gather(*(post(i, mode, f"run-{i}") for i in range(requests)))
+            elapsed = time.perf_counter() - start
+            after = await q.client.time()
+        finally:
+            await q.close()
+        begin = before[0] * 10**6 + before[1]
+        end = after[0] * 10**6 + after[1]
+        assert 0 < end - begin < 60_000_000
+        statuses = Counter(r.status_code for r, _ in batch)
+        assert statuses == {200: 100, 429: requests - 100} and elapsed < 60, statuses
+        remaining = [
+            int(r.headers["x-ratelimit-remaining"]) for r, _ in batch if r.status_code == 200
+        ]
+        assert sorted(remaining) == list(range(100))
+        assert all(
+            1 <= int(r.headers["retry-after"]) <= 60
+            and r.headers["x-ratelimit-remaining"] == "0"
+            for r, _ in batch
+            if r.status_code == 429
+        )
+        ms = sorted(t for _, t in batch)
+        return {
+            "replicas": n,
+            "concurrency": concurrency,
+            "redis_start_us": begin,
+            "redis_end_us": end,
+            "accepted_per_worker": [
+                sum(r.status_code == 200 for r, _ in batch[i::n]) for i in range(n)
+            ],
+            "statuses": dict(sorted(statuses.items())),
+            "over_admitted": max(0, statuses[200] - 100),
+            "requests_per_second": round(requests / elapsed, 2),
+            **{
+                f"p{p}_ms": round(ms[math.ceil(p * len(ms) / 100) - 1], 2) for p in (50, 95, 99)
+            },
+        }
+    if mode == "down":
+        for i, root in enumerate(roots):
+            r, _ = await post(i, "new", "after")
+            assert r.status_code == 503 and "rate_limit_unavailable" in r.text
+            assert (await http.get(root + "/health")).status_code == 200
+            metrics = (await http.get(root + "/metrics")).text
+            assert "securellm_shared_quota_up 0" in metrics
+            assert "securellm_llm_daily_committed_yuan" not in metrics
+        return {"closed_503": n, "live_200": n}
+    if mode == "observe":
+        return await observe(http, n)
+    q = configured(load_access())
+    try:
+        if mode == "accounting":
+            race = await asyncio.gather(
+                *(post(i, "bill", "once", "deepseek-flash") for i in range(24))
+            )
+            codes = Counter(r.status_code for r, _ in race)
+            assert codes == {200: 1, 409: 23}, codes
+            result = {
+                "race": dict(sorted(codes.items())),
+                "ledger": await transactions(q.client),
+            }
+        elif mode == "recovered":
+            assert (await post(0, "four", "overflow"))[0].status_code == 429
+            assert (await post(1, "bill", "once", "deepseek-flash"))[0].status_code == 409
+            assert (await post(2, "new", "after"))[0].status_code == 200
+            result = {"saturated": 429, "duplicate": 409, "fresh": 200}
+        else:
+            raise ValueError("mode")
+        calls = 0
+        for root in roots:
+            metrics = (await http.get(root + "/metrics")).text
+            calls += sum(
+                int(x.split()[-1])
+                for x in metrics.splitlines()
+                if x.startswith("securellm_llm_calls_total{")
+            )
+        assert calls == 1, calls
+        used, _, left = await q.snapshot()
+        assert used == 48080 and left == 10**10 - 48080, (used, left)
+        return {**result, "provider_calls": calls, "nanoyuan": used}
+    finally:
+        await q.close()
+
+
+async def main():
+    if not __debug__:
+        raise RuntimeError("acceptance requires assertions")
+    async with httpx.AsyncClient(trust_env=False, timeout=8) as http:
+        print(
+            json.dumps(await verify(http, json.load(sys.stdin), sys.argv[1], int(sys.argv[2])))
+        )
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

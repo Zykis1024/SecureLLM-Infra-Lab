@@ -1,0 +1,96 @@
+{
+  "uid": "shared-quota",
+  "title": "SecureLLM shared quota",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Redis snapshot per worker",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "securellm-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "securellm_shared_quota_up"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "id": 2,
+      "title": "Quota events per second",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "securellm-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (outcome) (rate(securellm_shared_quota_events_total[30s]))"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "id": 3,
+      "title": "Shared committed today (CNY)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "securellm-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max(securellm_llm_daily_committed_yuan)"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "id": 4,
+      "title": "Shared lifetime balance (CNY)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "securellm-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "min(securellm_llm_remaining_yuan)"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      }
+    }
+  ]
+}

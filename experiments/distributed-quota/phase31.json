@@ -1,0 +1,119 @@
+{
+  "concurrency": 24,
+  "limit": 100,
+  "window_seconds": 60,
+  "runs": [
+    {
+      "replicas": 1,
+      "concurrency": 24,
+      "redis_start_us": 1797785662625290,
+      "redis_end_us": 1797785663096148,
+      "accepted_per_worker": [
+        100
+      ],
+      "statuses": {
+        "200": 100,
+        "429": 300
+      },
+      "over_admitted": 0,
+      "requests_per_second": 849.79,
+      "p50_ms": 17.51,
+      "p95_ms": 77.86,
+      "p99_ms": 89.12
+    },
+    {
+      "replicas": 2,
+      "concurrency": 24,
+      "redis_start_us": 1797785665434208,
+      "redis_end_us": 1797785665675798,
+      "accepted_per_worker": [
+        50,
+        50
+      ],
+      "statuses": {
+        "200": 100,
+        "429": 300
+      },
+      "over_admitted": 0,
+      "requests_per_second": 1656.43,
+      "p50_ms": 11.89,
+      "p95_ms": 17.95,
+      "p99_ms": 23.52
+    },
+    {
+      "replicas": 4,
+      "concurrency": 24,
+      "redis_start_us": 1797785667903115,
+      "redis_end_us": 1797785668156663,
+      "accepted_per_worker": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "statuses": {
+        "200": 100,
+        "429": 300
+      },
+      "over_admitted": 0,
+      "requests_per_second": 1578.33,
+      "p50_ms": 12.18,
+      "p95_ms": 18.43,
+      "p99_ms": 26.61
+    }
+  ],
+  "burst": {
+    "replicas": 4,
+    "concurrency": 96,
+    "redis_start_us": 1797785668713594,
+    "redis_end_us": 1797785669296840,
+    "accepted_per_worker": [
+      25,
+      26,
+      25,
+      24
+    ],
+    "statuses": {
+      "200": 100,
+      "429": 1100
+    },
+    "over_admitted": 0,
+    "requests_per_second": 2057.98,
+    "p50_ms": 36.56,
+    "p95_ms": 53.39,
+    "p99_ms": 56.65
+  },
+  "accounting": {
+    "race": {
+      "200": 1,
+      "409": 23
+    },
+    "ledger": {
+      "holds": 5,
+      "exhausted": 11,
+      "unissued_expired": 1,
+      "duplicate_transitions": 2,
+      "lifetime_left": 23
+    },
+    "provider_calls": 1,
+    "nanoyuan": 48080
+  },
+  "outage": {
+    "closed_503": 4,
+    "live_200": 4
+  },
+  "recovered": {
+    "saturated": 429,
+    "duplicate": 409,
+    "fresh": 200,
+    "provider_calls": 1,
+    "nanoyuan": 48080
+  },
+  "restart_and_check_seconds": 1.683,
+  "observability": {
+    "workers": 4,
+    "verified_panels": 4
+  },
+  "source_sha256": "729cdba5bb6410ee0374000982fd62d88f77d992f057b1312a7a1f94a1256e65",
+  "host": "Darwin-arm64"
+}
