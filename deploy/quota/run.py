@@ -92,7 +92,7 @@ def main():
         run(*compose, "stop", "-t", "3", "redis")
         results["outage"] = verify("down")
         start = time.monotonic()
-        run(*compose, "start", "--wait", "redis")
+        run(*compose, "up", "-d", "--wait", "redis")
         results["recovered"] = verify("recovered")
         results["restart_and_check_seconds"] = round(time.monotonic() - start, 3)
         results["observability"] = verify("observe")

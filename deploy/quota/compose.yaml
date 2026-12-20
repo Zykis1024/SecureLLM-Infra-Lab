@@ -48,7 +48,19 @@ services:
     environment: *settings
     command: ["python", "-m", "uvicorn", "deepseek_fixture:app", "--host", "0.0.0.0",
               "--port", "18080", "--no-access-log"]
-    healthcheck: {disable: true}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import http.client,sys;
+          c=http.client.HTTPConnection('127.0.0.1',18080,timeout=2);
+          c.request('GET','/health');
+          sys.exit(c.getresponse().status!=200)
+      interval: 1s
+      timeout: 3s
+      retries: 20
     volumes:
       - ../../scripts/ops/deepseek_fixture.py:/app/deepseek_fixture.py:ro
       - ./verify.py:/app/quota_probe.py:ro

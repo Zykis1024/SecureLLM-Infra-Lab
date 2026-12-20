@@ -1,0 +1,95 @@
+{
+  "concurrency": 24,
+  "limit": 100,
+  "window_seconds": 60,
+  "runs": [
+    {
+      "replicas": 1,
+      "redis_start_us": 1797730002717219,
+      "redis_end_us": 1797730003208661,
+      "accepted_per_worker": [
+        100
+      ],
+      "statuses": {
+        "200": 100,
+        "429": 300
+      },
+      "over_admitted": 0,
+      "requests_per_second": 814.22,
+      "p50_ms": 18.83,
+      "p95_ms": 80.61,
+      "p99_ms": 110.3
+    },
+    {
+      "replicas": 2,
+      "redis_start_us": 1797730005580675,
+      "redis_end_us": 1797730005898895,
+      "accepted_per_worker": [
+        49,
+        51
+      ],
+      "statuses": {
+        "200": 100,
+        "429": 300
+      },
+      "over_admitted": 0,
+      "requests_per_second": 1257.66,
+      "p50_ms": 13.56,
+      "p95_ms": 42.16,
+      "p99_ms": 52.11
+    },
+    {
+      "replicas": 4,
+      "redis_start_us": 1797730008226219,
+      "redis_end_us": 1797730008629340,
+      "accepted_per_worker": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "statuses": {
+        "200": 100,
+        "429": 300
+      },
+      "over_admitted": 0,
+      "requests_per_second": 992.59,
+      "p50_ms": 14.79,
+      "p95_ms": 70.36,
+      "p99_ms": 72.36
+    }
+  ],
+  "accounting": {
+    "race": {
+      "200": 1,
+      "409": 23
+    },
+    "ledger": {
+      "holds": 5,
+      "exhausted": 11,
+      "unissued_expired": 1,
+      "duplicate_transitions": 2,
+      "lifetime_left": 23
+    },
+    "provider_calls": 1,
+    "nanoyuan": 48080
+  },
+  "outage": {
+    "closed_503": 4,
+    "live_200": 4
+  },
+  "recovered": {
+    "saturated": 429,
+    "duplicate": 409,
+    "fresh": 200,
+    "provider_calls": 1,
+    "nanoyuan": 48080
+  },
+  "restart_and_check_seconds": 1.906,
+  "observability": {
+    "workers": 4,
+    "verified_panels": 4
+  },
+  "source_sha256": "bd004999227665e7fdbd3f77b2ffd66dadc90b7508c58b237b4b230efb65c037",
+  "host": "Darwin-arm64"
+}
