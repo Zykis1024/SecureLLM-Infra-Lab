@@ -21,6 +21,7 @@ class DistributedPool(ReplicaPool):
         super().__init__(instance, model, transport=transport)
         self.node = control_tls.side(node)
         self.identity_errors = 0
+        self.permit_failures = 0
         self.epoch = 0
         self.tickets = {}
         self.pending = {}
@@ -104,15 +105,28 @@ class DistributedPool(ReplicaPool):
                 self.tickets.pop(slot)
 
     async def authorize(self, local, messages, max_tokens, audit):
+        # Capture the exact identity used for the POST before requesting its grant.
+        try:
+            pin, context = data_plane.snapshot()
+        except (OSError, ValueError):
+            self.identity_errors += 1
+            raise LocalFailure("runtime_untrusted") from None
         binding = dict(
+            credential=pin,
             boot=local.boot,
             manifest=local.manifest,
             request_id=str(audit.request_id),
             timeout=local.generation_ms,
             digest=hashlib.sha256(local.payload(messages, max_tokens)).hexdigest(),
         )
-        grant = await self.request("permit", self.tickets[local.slot] | {"binding": binding})
-        return replace(local, grant=grant)
+        try:
+            grant = await self.request(
+                "permit", self.tickets[local.slot] | {"binding": binding}
+            )
+        except LocalFailure:
+            self.permit_failures += 1
+            raise
+        return replace(local, grant=grant, tls=context)
 
     async def uncertain(self, slot):
         # Cancellation or a broken stream is not proof that generation ended.
@@ -143,6 +157,8 @@ class DistributedPool(ReplicaPool):
         return "\n".join(
             [
                 await super().read(),
+                data_plane.metrics(),
+                f"securellm_workload_permit_failures_total {self.permit_failures}",
                 f"securellm_control_quarantined {len(self.quarantined)}",
                 f"securellm_control_connection_denials_total {self.identity_errors}",
                 f"securellm_control_revision {self.epoch}",

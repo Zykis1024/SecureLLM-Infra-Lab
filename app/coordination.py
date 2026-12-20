@@ -148,7 +148,7 @@ class Quorum:
         )
         if not committed:
             return None
-        return data_plane.issue(self.node, epoch, slot, binding)
+        return await data_plane.issue(self.node, epoch, slot, binding)
 
     async def release(self, epoch, slot, nonce):
         key = self.slot(epoch, slot)

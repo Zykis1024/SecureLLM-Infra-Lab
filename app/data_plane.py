@@ -1,14 +1,14 @@
 """TLS client and the broker's fixed-format, one-use inference grants."""
 
-import hashlib
-import hmac
+import asyncio
 import re
-import secrets
 import ssl
-import time
 from pathlib import Path
 
+import httpx
 from pydantic import BaseModel, ConfigDict, Field
+
+from app.control_tls import generation, side
 
 ROOT = Path("/identity/data")
 HEX = r"^[0-9a-f]{64}$"
@@ -19,6 +19,7 @@ TOKEN = re.compile(
 
 class Binding(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
+    credential: str = Field(pattern=HEX)
     boot: str = Field(pattern=HEX)
     manifest: str = Field(pattern=HEX)
     digest: str = Field(pattern=HEX)
@@ -26,41 +27,55 @@ class Binding(BaseModel):
     timeout: int = Field(gt=0, le=15000)
 
 
-def client(root=ROOT):
+def context(root, cert, key):
     ctx = ssl.create_default_context(cafile=str(root / "servers.crt"))
     ctx.minimum_version = ssl.TLSVersion.TLSv1_3
     ctx.hostname_checks_common_name = False
-    ctx.load_cert_chain(root / "client.crt", root / "client.key")
+    ctx.load_cert_chain(cert, key)
     return ctx
 
 
-def issue(node, epoch, slot, binding, root=ROOT):
-    # Each broker has only its own signing keys. Never accept a caller-supplied
-    # certificate fingerprint, nonce, issuer name or clock.
-    if (
-        node not in ("east", "west")
-        or slot not in ("a", "b", "c")
-        or type(epoch) is not int
-        or not 0 < epoch < 2**63
-    ):
-        raise ValueError("invalid_grant")
-    key = (root / (slot + ".key")).read_bytes()
-    pin = (root / "client.pin").read_text("ascii")
-    if not re.fullmatch(HEX, pin) or not re.fullmatch(HEX.encode(), key):
-        raise ValueError("invalid_grant_material")
-    prefix = f"ms1.{node}.{epoch}.{int(time.time())}.{secrets.token_hex(32)}"
-    transcript = "\n".join(
-        (
-            prefix,
-            "POST",
-            "/v1/chat/completions",
-            slot,
-            binding.boot,
-            binding.manifest,
-            pin,
-            binding.request_id,
-            str(binding.timeout),
-            binding.digest,
-        )
+def snapshot(root=ROOT):
+    cert, key = generation(root, "client")
+    return cert.parent.name, context(root, cert, key)
+
+
+def client(root=ROOT):
+    return snapshot(root)[1]
+
+
+def metrics(root=ROOT):
+    try:
+        cert, _ = generation(root, "client")
+        expiry = int((cert.parent / "expires").read_text("ascii"))
+        failures = int((root / "renewal_failures").read_text("ascii"))
+        if not 0 < expiry < 2**53 or not 0 <= failures < 2**53:
+            raise ValueError
+    except (OSError, ValueError):
+        expiry, failures = 0, 0
+    return (
+        f"securellm_workload_expiry_seconds {expiry}\n"
+        f"securellm_workload_renewal_failures_total {failures}"
     )
-    return prefix + "." + hmac.new(key, transcript.encode("ascii"), hashlib.sha256).hexdigest()
+
+
+async def issue(node, epoch, slot, binding, root=ROOT):
+    """The broker never reads a grant key. One attempt after the etcd commit."""
+    host = "vault-" + side(node)
+    try:
+        ctx = context(root, root / "client.crt", root / "client.key")
+        async with (
+            asyncio.timeout(1.2),
+            httpx.AsyncClient(verify=ctx, trust_env=False, follow_redirects=False) as http,
+        ):
+            reply = await http.post(
+                f"https://{host}:8091/sign",
+                json=dict(epoch=epoch, slot=slot, binding=binding.model_dump()),
+            )
+            if reply.status_code == 200 and len(reply.content) < 256:
+                token = reply.json()["grant"]
+                if TOKEN.fullmatch(token) and token.startswith(f"ms1.{node}.{epoch}."):
+                    return token
+    except (httpx.HTTPError, KeyError, TypeError, ValueError, OSError):
+        pass
+    raise ValueError("signer_unavailable")

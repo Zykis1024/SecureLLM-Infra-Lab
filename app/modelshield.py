@@ -4,6 +4,7 @@ import asyncio
 import json
 import os
 import re
+import ssl
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from time import monotonic
@@ -126,6 +127,7 @@ class ModelShield:
     manifest: str = ""
     secure: bool = False
     boot: str = ""
+    tls: ssl.SSLContext | None = field(default=None, repr=False, compare=False)
     grant: str = field(default="", repr=False)
 
     @staticmethod
@@ -146,6 +148,8 @@ class ModelShield:
         return "https" if self.secure else "http"
 
     def verification(self):
+        if self.secure and self.tls is not None:
+            return self.tls
         return data_plane.client() if self.secure and self.transport is None else True
 
     @property

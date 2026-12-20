@@ -90,7 +90,7 @@ monitor down
 
 ### 控制面双向认证与密钥隔离
 
-启动顺序见 [ModelShield 集成驱动](https://github.com/Zykis1024/ModelShield-CPP/blob/codex/release-dataplane/integration/modelshield/identity.py)。仅启动三个成员，提取同一镜像内的 etcdctl，再使用一次性 root 身份配置 [etcd RBAC](https://etcd.io/docs/v3.6/op-guide/authentication/rbac/)。验证启用后销毁实验用管理员私钥，最后启动其余服务。不能单独用 compose up 跳过初始化。实验生成的临时 CA 不适用于持久生产集群。
+启动顺序见 [ModelShield 集成驱动](https://github.com/Zykis1024/ModelShield-CPP/blob/codex/release-workload/integration/modelshield/identity.py)。仅启动三个成员，提取同一镜像内的 etcdctl，再使用一次性 root 身份配置 [etcd RBAC](https://etcd.io/docs/v3.6/op-guide/authentication/rbac/)。验证启用后销毁实验用管理员私钥，最后启动其余服务。不能单独用 compose up 跳过初始化。实验生成的临时 CA 不适用于持久生产集群。
 
 | 身份 | 凭据与授权 |
 | --- | --- |
@@ -114,10 +114,23 @@ MS_PKI 下每个进程仅挂载对应的只读子目录。私钥属主与进程�
 
 ## 推理数据面与请求授权
 
-consensus 模式必须配合[推理端部署驱动](https://github.com/Zykis1024/ModelShield-CPP/blob/codex/release-dataplane/integration/modelshield/dataplane.py)。先移除旧的明文副本。副本使用固定服务名及对应 DNS SAN。网关的 /identity/data 仅含 client.crt、client.key、servers.crt。代理的同名目录仅含 client.pin 和各槽位独立的 a.key、b.key、c.key。两个方向的证书根与控制面分开。证书指纹为叶证书 DER 的 SHA-256 小写十六进制。密钥文件保存随机 32 字节的小写十六进制编码，直接使用 64 个 ASCII 字节作为 HMAC 密钥，文件都不带换行。
+consensus 模式必须配合[推理端部署驱动](https://github.com/Zykis1024/ModelShield-CPP/blob/codex/release-workload/integration/modelshield/dataplane.py)。先移除旧的明文副本。副本使用固定服务名及对应 DNS SAN。网关的 /identity/data 保存独立信任根、当前选择器、续签计数及按证书指纹命名的代次目录。代理的同名目录只含连接本侧签发服务的 client.crt、client.key 和 servers.crt。两个方向的证书根与控制面分开。证书指纹为叶证书 DER 的 SHA-256 小写十六进制。密钥文件保存随机 32 字节的小写十六进制编码，直接使用 64 个 ASCII 字节作为 HMAC 密钥，文件都不带换行。
 
 1. 网关用 TLS 1.3 双向认证探测 /releasez，校验服务名、发布者、版本、清单和进程随机标识。运行时探针也必须走该通道。
-2. 占位成功后，向本侧代理 POST /permit。请求带原占位和 binding，后者只包含 boot、manifest、request_id、timeout、digest。digest 取最终发送的 UTF-8 正文字节的 SHA-256。代理核对发布状态，通过单个 etcd 条件事务再次检查发布修订号和占位所有权，并创建唯一签发标记。代理自行选择签发时间、随机数和绑定的网关证书指纹。
+2. 占位成功后，向本侧代理 POST /permit。请求带原占位和 binding，后者只包含 credential、boot、manifest、request_id、timeout、digest。digest 取最终发送的 UTF-8 正文字节的 SHA-256。代理核对发布状态，通过单个 etcd 条件事务再次检查发布修订号和占位所有权，并创建唯一签发标记。网关在申请前加载一次证书和密钥，以叶证书指纹作为 credential，发送时复用这份 TLS 上下文。签发服务校验该指纹仍在本侧有效代次内，自行选择时间和随机数。
 3. 仅向选定副本发一次 POST。X-ModelShield-Grant 由内部生成，禁止采信外部同名头。副本校验身份和授权后才允许进入推理。签发被拒绝时释放未发送的占位。推理结果不确定时保留占位。条件释放同时删除签发标记。
 
-已签发授权在短有效期内可以完成。推理进程不逐次查询 etcd。可信宿主、代理和推理服务共享责任，宿主须保持时钟同步。用户级 API 鉴权、限流与审核仍由入口承担。数据面证书更新需重新部署并验证副本，控制面热轮换不会替换数据面证书。
+已签发授权在短有效期内可以完成。推理进程不逐次查询 etcd。可信宿主、代理和推理服务共享责任，宿主须保持时钟同步。用户级 API 鉴权、限流与审核仍由入口承担。控制面与推理数据面的更新相互独立。
+
+## 自动续签和密钥托管
+
+[宿主签发器](https://github.com/Zykis1024/ModelShield-CPP/blob/codex/release-workload/integration/modelshield/workload.py)根据固定的两个网关、三个副本生成短期叶证书。有效期为 15 分钟，提前 5 分钟续期。三个副本均确认已加载新身份后，控制器才会切换网关。旧代次保留至少 12 秒。代次目录只读，禁止原地改写客户端私钥或用软链接切换证书。退役后即使持有旧 TLS 长连接也无法再次获准推理。
+
+| 边界 | 验收要求 |
+| --- | --- |
+| 代理到签发服务 | 每侧独立内网和 CA，仅允许本侧代理的 URI SAN 和固定叶证书指纹。禁用代理环境变量和重定向 |
+| 签发服务 | 仅公开 POST /sign。单个只读密钥文件原子更新，最多两代。按代次及槽位选择密钥，没有密钥导出或任意字节签名接口 |
+| 授权失败 | 关闭本次准入，按原随机数释放尚未发出的占位，不重试签发，不向另一侧转发请求 |
+| 监控 | 检查 securellm_workload_expiry_seconds、securellm_workload_renewal_failures_total、securellm_workload_permit_failures_total。距到期不足 180 秒、轮换失败和授权失败分别触发告警 |
+
+签发服务离线时检查本侧容器、只读凭据和网络，恢复后通过新请求验证。副本确认不齐时保留仍有效的一代并重试，不得手工提前切换网关。签发服务是隔离的软件进程，宿主和推理副本也接触各自所需的密钥。控制面、探针及签发服务自身的引导凭据有独立生命周期。跨主机高可用、硬件托管和自动换根不在本实验范围内。

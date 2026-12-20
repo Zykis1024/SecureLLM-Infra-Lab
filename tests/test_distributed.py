@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
-from app import data_plane
+from app import data_plane, grant_vault
 from app.control_kv import transaction
 from app.control_tls import authorized, client, require_peer
 from app.coordination import Quorum, broker, encode
@@ -269,6 +269,7 @@ async def test_cancelled_inference_does_not_release_slot(tmp_path, monkeypatch):
     async def cancel(*args):
         raise asyncio.CancelledError
 
+    monkeypatch.setattr(data_plane, "snapshot", lambda: ("d" * 64, None))
     monkeypatch.setattr(ModelShield, "complete", cancel)
     pool = DistributedPool(STORE, "demo", transport=httpx.MockTransport(serve))
     with pytest.raises(asyncio.CancelledError):
@@ -280,7 +281,12 @@ def binding(**overrides):
     return data_plane.Binding(
         **(
             dict(
-                boot=STORE, manifest="1" * 64, request_id="test", timeout=15000, digest="2" * 64
+                credential="d" * 64,
+                boot=STORE,
+                manifest="1" * 64,
+                request_id="test",
+                timeout=15000,
+                digest="2" * 64,
             )
             | overrides
         )
@@ -318,10 +324,16 @@ async def test_permit_once(tmp_path, monkeypatch):
         return dict(header=dict(revision=5), succeeded=len(txns) == 1)
 
     q = control(serve)
-    (tmp_path / "a.key").write_text("c" * 64)
-    (tmp_path / "client.pin").write_text("d" * 64)
-    issue = data_plane.issue
-    monkeypatch.setattr(data_plane, "issue", lambda *args: issue(*args, root=tmp_path))
+    (tmp_path / "ring").write_text(
+        json.dumps({"d" * 64: dict(side="east", start=1, expires=2**40, keys={"a": "c" * 64})})
+    )
+
+    async def issue(side, epoch, slot, binding):
+        return grant_vault.sign(
+            side, grant_vault.Grant(epoch=epoch, slot=slot, binding=binding), tmp_path
+        )
+
+    monkeypatch.setattr(data_plane, "issue", issue)
     assert not await q.permit(3, "a", STORE, binding())
     assert not await q.permit(4, "a", STORE, binding(manifest=STORE))
     assert not txns
@@ -354,7 +366,8 @@ async def test_permit_once(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("invalid", ["deny", "issuer", "epoch", "extra", "short"])
-async def test_never_dispatch_without_bound_permit(tmp_path, invalid):
+async def test_never_dispatch_without_bound_permit(tmp_path, invalid, monkeypatch):
+    monkeypatch.setattr(data_plane, "snapshot", lambda: ("d" * 64, None))
     raw = snapshot(tmp_path)
     paths = []
     token = f"ms1.east.4.1700000000.{STORE}.{STORE}"
@@ -391,3 +404,66 @@ async def test_never_dispatch_without_bound_permit(tmp_path, invalid):
         await pool.complete([], 1, audit, None)
     assert paths[-3:] == ["/claim", "/permit", "/release"]
     assert not pool.tickets and not pool.quarantined and not pool.active
+
+
+@pytest.mark.parametrize("kind", ["expired", "wrong_side", "pin", "extra", "missing", "early"])
+async def test_vault_authentication(kind):
+    pin = STORE
+    uri = (("URI", "urn:broker:east"),)
+    assert grant_vault.authorized((uri, pin, 10, 20), "east", pin, 10)
+    peer = {
+        "expired": (uri, pin, 10, 15),
+        "wrong_side": ((("URI", "urn:broker:west"),), pin, 10, 20),
+        "pin": (uri, "c" * 64, 10, 20),
+        "extra": (uri * 2, pin, 10, 20),
+        "missing": None,
+        "early": (uri, pin, 16, 20),
+    }[kind]
+    assert not grant_vault.authorized(peer, "east", pin, 15)
+
+
+@pytest.mark.parametrize(
+    "kind", ["expired", "other", "retired", "truncated", "third", "bad_key"]
+)
+async def test_vault_rotation_window(tmp_path, kind):
+    grant = grant_vault.Grant(epoch=4, slot="a", binding=binding())
+    pin = grant.binding.credential
+    ring = tmp_path / "ring"
+    entry = dict(side="east", start=1, expires=2**40, keys=dict(a=STORE))
+    ring.write_text(json.dumps({pin: entry, "e" * 64: entry}))
+    assert data_plane.TOKEN.fullmatch(grant_vault.sign("east", grant, tmp_path))
+    invalid = {
+        "expired": {pin: entry | {"expires": 1}},
+        "other": {pin: entry | {"side": "west"}},
+        "retired": {"e" * 64: entry},
+        "truncated": {},
+        "third": {pin: entry, "e" * 64: entry, "f" * 64: entry},
+        "bad_key": {pin: entry | {"keys": dict(a="short")}},
+    }
+    ring.write_text(json.dumps(invalid[kind]))
+    with pytest.raises(ValueError):
+        grant_vault.sign("east", grant, tmp_path)
+
+
+async def test_no_local_signing_fallback(tmp_path):
+    (tmp_path / "a.key").write_text(STORE)
+    with pytest.raises(ValueError, match="signer_unavailable"):
+        await data_plane.issue("east", 1, "a", binding(), tmp_path)
+    assert "expiry_seconds 0" in data_plane.metrics(tmp_path)
+
+
+async def test_freeze_tls_context_across_rotation(monkeypatch):
+    ctx = object()
+    monkeypatch.setattr(data_plane, "snapshot", lambda: ("d" * 64, ctx))
+
+    async def serve(req):
+        assert json.loads(req.content)["binding"]["credential"] == "d" * 64
+        monkeypatch.setattr(data_plane, "snapshot", lambda: ("e" * 64, object()))
+        return httpx.Response(200, json={"grant": f"ms1.east.4.1700000000.{STORE}.{STORE}"})
+
+    pool = DistributedPool(STORE, "demo", transport=httpx.MockTransport(serve))
+    pool.tickets["a"] = dict(slot="a", epoch=4, nonce=STORE)
+    original = ModelShield("compose", "v1", secure=True, boot=STORE, manifest=STORE, slot="a")
+    selected = await pool.authorize(original, [], 1, SimpleNamespace(request_id="a"))
+    assert selected.verification() is ctx
+    assert selected.grant not in repr(selected)

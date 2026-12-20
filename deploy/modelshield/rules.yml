@@ -39,3 +39,15 @@ groups:
         expr: increase(securellm_control_connection_denials_total{job="modelshield"}[30s]) > 0
         labels: {severity: critical}
         annotations: {summary: "Inspect broker reachability, client credentials and the rotation allowlist."}
+      - alert: ModelShieldWorkloadExpiry
+        expr: securellm_workload_expiry_seconds{job="modelshield"} - time() < 180
+        labels: {severity: critical}
+        annotations: {summary: "Check workload issuance and readiness before the leaf expires."}
+      - alert: ModelShieldWorkloadRenewalFailed
+        expr: increase(securellm_workload_renewal_failures_total{job="modelshield"}[60s]) > 0
+        labels: {severity: warning}
+        annotations: {summary: "Inspect the issuer and replica acknowledgements."}
+      - alert: ModelShieldPermitUnavailable
+        expr: increase(securellm_workload_permit_failures_total{job="modelshield"}[30s]) > 0
+        labels: {severity: critical}
+        annotations: {summary: "Inspect grant custody and active workload identities."}

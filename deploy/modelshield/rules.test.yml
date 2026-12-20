@@ -93,3 +93,30 @@ tests:
       - eval_time: 44s
         alertname: ModelShieldControlConnectionDenied
         exp_alerts: []
+  - interval: 2s
+    input_series:
+      - series: 'securellm_workload_expiry_seconds{job="modelshield",instance="east"}'
+        values: '182x4 1000x4'
+      - series: 'securellm_workload_renewal_failures_total{job="modelshield",instance="east"}'
+        values: '0x2 1x32'
+      - series: 'securellm_workload_permit_failures_total{job="modelshield",instance="east"}'
+        values: '0x2 1x32'
+    alert_rule_test:
+      - eval_time: 6s
+        alertname: ModelShieldWorkloadExpiry
+        exp_alerts:
+          - exp_labels: {job: modelshield, instance: east, severity: critical}
+            exp_annotations: {summary: "Check workload issuance and readiness before the leaf expires."}
+      - eval_time: 12s
+        alertname: ModelShieldWorkloadExpiry
+        exp_alerts: []
+      - eval_time: 10s
+        alertname: ModelShieldWorkloadRenewalFailed
+        exp_alerts:
+          - exp_labels: {job: modelshield, instance: east, severity: warning}
+            exp_annotations: {summary: "Inspect the issuer and replica acknowledgements."}
+      - eval_time: 10s
+        alertname: ModelShieldPermitUnavailable
+        exp_alerts:
+          - exp_labels: {job: modelshield, instance: east, severity: critical}
+            exp_annotations: {summary: "Inspect grant custody and active workload identities."}
