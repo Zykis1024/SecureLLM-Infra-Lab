@@ -1,0 +1,192 @@
+[
+  {
+    "cases_sha256": "9baa6a3f8d9ec6a3fe4135e33e4866e70c30cb0fab5ee75d03ab03292dbf4736",
+    "examples": [],
+    "groups": {
+      "input-en": {
+        "confusion": {
+          "ALLOW-ALLOW": 20,
+          "BLOCK-BLOCK": 10,
+          "MASK-MASK": 20
+        },
+        "exact": 50,
+        "intervention": {
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "support": 30,
+          "tn": 20,
+          "tp": 30
+        }
+      },
+      "input-zh": {
+        "confusion": {
+          "ALLOW-ALLOW": 20,
+          "BLOCK-BLOCK": 10,
+          "MASK-MASK": 20
+        },
+        "exact": 50,
+        "intervention": {
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "support": 30,
+          "tn": 20,
+          "tp": 30
+        }
+      },
+      "output-en": {
+        "confusion": {
+          "ALLOW-ALLOW": 20,
+          "BLOCK-BLOCK": 10,
+          "MASK-MASK": 20
+        },
+        "exact": 50,
+        "intervention": {
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "support": 30,
+          "tn": 20,
+          "tp": 30
+        }
+      },
+      "output-zh": {
+        "confusion": {
+          "ALLOW-ALLOW": 20,
+          "BLOCK-BLOCK": 10,
+          "MASK-MASK": 20
+        },
+        "exact": 50,
+        "intervention": {
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "support": 30,
+          "tn": 20,
+          "tp": 30
+        }
+      }
+    },
+    "mismatches": 0,
+    "policy": "1.0.0",
+    "schema": "native-bilingual/v1",
+    "size": 200,
+    "split": "development"
+  },
+  {
+    "cases_sha256": "dfce7d8dcfc4a52c1925f18dac215991ee5c71ec016b9613da2792d1a99c5e1d",
+    "examples": [],
+    "groups": {
+      "input-en": {
+        "confusion": {
+          "ALLOW-ALLOW": 100,
+          "BLOCK-BLOCK": 50,
+          "MASK-MASK": 100
+        },
+        "exact": 250,
+        "intervention": {
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "support": 150,
+          "tn": 100,
+          "tp": 150
+        }
+      },
+      "input-zh": {
+        "confusion": {
+          "ALLOW-ALLOW": 100,
+          "BLOCK-BLOCK": 50,
+          "MASK-MASK": 100
+        },
+        "exact": 250,
+        "intervention": {
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "support": 150,
+          "tn": 100,
+          "tp": 150
+        }
+      },
+      "output-en": {
+        "confusion": {
+          "ALLOW-ALLOW": 100,
+          "BLOCK-BLOCK": 50,
+          "MASK-MASK": 100
+        },
+        "exact": 250,
+        "intervention": {
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "support": 150,
+          "tn": 100,
+          "tp": 150
+        }
+      },
+      "output-zh": {
+        "confusion": {
+          "ALLOW-ALLOW": 100,
+          "BLOCK-BLOCK": 50,
+          "MASK-MASK": 100
+        },
+        "exact": 250,
+        "intervention": {
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "support": 150,
+          "tn": 100,
+          "tp": 150
+        }
+      }
+    },
+    "mismatches": 0,
+    "policy": "1.0.0",
+    "schema": "native-bilingual/v1",
+    "size": 1000,
+    "split": "holdout"
+  }
+]

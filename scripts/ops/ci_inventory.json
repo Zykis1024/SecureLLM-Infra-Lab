@@ -7,6 +7,7 @@
   "tests/test_api.py": 27,
   "tests/test_audit.py": 27,
   "tests/test_auth_config.py": 43,
+  "tests/test_bilingual.py": 4,
   "tests/test_ci.py": 53,
   "tests/test_compose.py": 97,
   "tests/test_container_ci.py": 54,
