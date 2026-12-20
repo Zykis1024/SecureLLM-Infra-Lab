@@ -14,7 +14,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from app import data_plane
-from app.control_kv import execute, transaction
+from app.control_kv import execute, positive_int, transaction, txn_revision
 from app.control_tls import require_peer
 from app.modelshield import SLOTS
 from app.replica_pool import HEX, LABEL, number, parse_snapshot, read_snapshot, require
@@ -64,25 +64,26 @@ class Quorum:
 
     async def txn(self, conditions, operations):
         data = await self.rpc("txn", stdin=transaction(conditions, operations))
-        if data.get("succeeded") is not True:
-            return 0
-        return number(str(data["header"]["revision"]))
+        return txn_revision(data)
 
     async def current(self):
         result = await self.rpc("get", self.active, "--consistency=l")
-        (row,) = result.get("kvs", [])
-        require(row["key"] == encode(self.active))
+        rows = result.get("kvs")
+        require(isinstance(rows, list) and len(rows) == 1)
+        row = rows[0]
+        require(isinstance(row, dict) and row.get("key") == encode(self.active))
         raw = base64.b64decode(base64.b64decode(row["value"], validate=True), validate=True)
         return (
-            number(str(row["mod_revision"])),
+            positive_int(row["mod_revision"]),
             raw,
             parse_snapshot(raw, self.instance, self.model),
         )
 
     async def elect(self, ttl):
-        require(3 <= ttl <= 180)
+        require(type(ttl) is int and 3 <= ttl <= 180)
         lease = await self.rpc("lease", "grant", str(ttl))
-        require(int(lease["ID"]) != 0 and int(lease["TTL"]) >= ttl)
+        positive_int(lease["ID"])
+        require(positive_int(lease["TTL"]) >= ttl)
         return await self.txn(
             [compare(self.leader, "CREATE", 0)],
             [put(self.leader, self.node, lease["ID"])],

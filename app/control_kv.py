@@ -40,6 +40,61 @@ def transaction(checks, changes):
     return ("\n".join(lines) + "\n\n\n").encode()
 
 
+# One 32 KiB trust snapshot, double base64 encoding and the etcd header.
+MAX_RECEIPT = 96 * 1024
+
+
+def positive_int(value):
+    if type(value) is not int or not 0 < value < 2**63:
+        raise ValueError("invalid_receipt")
+    return value
+
+
+def txn_revision(receipt):
+    # protobuf JSON omits false. Only a well-formed negative receipt permits
+    # the gateway to forget an uncertain release, never a corrupt response.
+    if not isinstance(receipt, dict) or "error" in receipt:
+        raise ValueError("invalid_receipt")
+    header = receipt.get("header")
+    success = receipt.get("succeeded", False)
+    if not isinstance(header, dict) or type(success) is not bool:
+        raise ValueError("invalid_receipt")
+    revision = positive_int(header.get("revision"))
+    return revision if success else 0
+
+
+async def exchange(proc, stdin):
+    try:
+        if stdin:
+            proc.stdin.write(stdin)
+            await proc.stdin.drain()
+        proc.stdin.close()
+        out = bytearray()
+        while block := await proc.stdout.read(16384):
+            if len(out) + len(block) > MAX_RECEIPT:
+                raise ValueError("receipt_limit")
+            out.extend(block)
+        if await proc.wait():
+            raise ValueError("kv_failure")
+    finally:
+        if proc.returncode is None:
+            try:
+                proc.kill()
+            except ProcessLookupError:
+                pass
+            # A paused pipe can otherwise keep wait() blocked after kill().
+            while await proc.stdout.read(16384):
+                pass
+            await proc.wait()
+    try:
+        row = json.loads(out.decode("utf-8"), object_pairs_hook=unique)
+    except RecursionError:
+        raise ValueError("invalid_receipt") from None
+    if not isinstance(row, dict) or "error" in row:
+        raise ValueError("invalid_receipt")
+    return row
+
+
 async def execute(host, args, stdin):
     proc = await asyncio.create_subprocess_exec(
         "/usr/local/bin/etcdctl",
@@ -57,18 +112,4 @@ async def execute(host, args, stdin):
         stderr=asyncio.subprocess.DEVNULL,
         env={"HOME": "/tmp", "GOMAXPROCS": "2"},
     )
-    try:
-        out, _ = await proc.communicate(stdin or b"")
-    finally:
-        if proc.returncode is None:
-            try:
-                proc.kill()
-            except ProcessLookupError:
-                pass
-            await proc.wait()
-    if proc.returncode:
-        raise ValueError("kv_failure")
-    row = json.loads(out, object_pairs_hook=unique)
-    if not isinstance(row, dict) or "error" in row:
-        raise ValueError("invalid_receipt")
-    return row
+    return await exchange(proc, stdin)

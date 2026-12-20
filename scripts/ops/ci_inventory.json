@@ -10,6 +10,7 @@
   "tests/test_ci.py": 53,
   "tests/test_compose.py": 97,
   "tests/test_container_ci.py": 54,
+  "tests/test_control_receipts.py": 11,
   "tests/test_current_images.py": 24,
   "tests/test_deepseek.py": 50,
   "tests/test_delivery.py": 96,
