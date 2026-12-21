@@ -28,6 +28,7 @@
   "tests/test_kind_lab.py": 24,
   "tests/test_kube_platform.py": 76,
   "tests/test_ledger.py": 3,
+  "tests/test_local_intent.py": 3,
   "tests/test_modelshield.py": 55,
   "tests/test_native_docker.py": 17,
   "tests/test_observability.py": 39,
