@@ -100,6 +100,13 @@ def main():
         results["recovered"] = verify("recovered")
         results["restart_and_check_seconds"] = round(time.monotonic() - start, 3)
         results["observability"] = verify("observe")
+        # Stop all ordinary writers before obtaining the final replication watermark.
+        run(*compose, "stop", "-t", "3", "gateway")
+        run(*compose, "up", "-d", "--wait", "standby")
+        checkpoint = verify("checkpoint")
+        run(*compose, "stop", "-t", "3", "redis")
+        keys.update(checkpoint)
+        results["promotion"] = verify("promote")
         if source_digest() != source:
             raise RuntimeError("Experiment inputs changed during the run")
         results.update(source_sha256=source, host=f"{platform.system()}-{platform.machine()}")

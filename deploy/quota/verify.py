@@ -3,6 +3,7 @@
 import asyncio
 import json
 import math
+import secrets
 import socket
 import sys
 import time
@@ -10,6 +11,7 @@ from collections import Counter
 from dataclasses import replace
 
 import httpx
+from redis.asyncio import Redis
 
 from app.access.config import load_access
 from app.access.shared import Duplicate, QuotaUnavailable, SharedQuota, configured
@@ -80,6 +82,11 @@ async def transactions(client):
     await client.hset(book, "day", yesterday)
     await expect(Exhausted, q.reserve(24))
     assert await q.snapshot() == (0, 100, 23)
+    # Inject the outstanding cap without creating thousands of real reservations.
+    held = await q.reserve(1)
+    await client.hset(book, "outstanding", 4096)
+    await expect(QuotaUnavailable, q.dispatch(held))
+    await q.cancel(held)
     # Losing state must never initialize a fresh quota during a live request.
     await client.delete(book)
     await expect(QuotaUnavailable, q.admit("one"))
@@ -122,7 +129,67 @@ async def observe(http, count):
     raise AssertionError("Dashboard or shared balances not ready")
 
 
+async def cutover(mode, keys):
+    standby = Redis(host="standby", socket_timeout=5)
+    settings = load_access()
+    quota = SharedQuota(standby, settings, "promotion", daily=100, total=150)
+    try:
+        if mode == "checkpoint":
+            async with Redis(host="redis", socket_timeout=8) as primary:
+                q = SharedQuota(primary, settings, "promotion", daily=100, total=150)
+                await q.initialize()
+                assert (await q.admit("one", b"fixed")).allowed
+                ticket = await q.reserve(80)
+                await q.dispatch(ticket)
+                await primary.zadd(q.prefix + "deadlines", {"t:" + ticket: 1})
+                assert await q.snapshot() == (80, 20, 70)
+                await expect(QuotaUnavailable, q.reconcile(ticket, 75, 11, "a" * 64))
+                for _ in range(200):
+                    if (await standby.info("replication"))["master_link_status"] == "up":
+                        break
+                    await asyncio.sleep(0.1)
+                else:
+                    raise RuntimeError("replication timeout")
+                marker = secrets.token_hex(32)
+                async with primary.client() as conn:
+                    await conn.set(q.prefix + "checkpoint", marker)
+                    offset = (await conn.info("replication"))["master_repl_offset"]
+                    await conn.set(q.prefix + "barrier", marker)
+                    assert await conn.wait(1, 4000) == 1
+                return dict(ticket=ticket, marker=marker, offset=offset)
+
+        async def promote(marker, offset):
+            state = await standby.info("replication")
+            if (
+                state["role"] != "slave"
+                or state["master_link_status"] != "down"
+                or state["slave_repl_offset"] < offset
+                or await standby.get(quota.prefix + "checkpoint") != marker.encode()
+            ):
+                raise QuotaUnavailable
+            await standby.execute_command("REPLICAOF", "NO", "ONE")
+
+        await expect(QuotaUnavailable, promote("wrong", keys["offset"]))
+        await expect(QuotaUnavailable, promote(keys["marker"], 2**62))
+        await promote(keys["marker"], keys["offset"])
+        ticket = keys["ticket"]
+        assert await quota.snapshot() == (80, 20, 70)
+        await expect(Duplicate, quota.admit("one", b"fixed"))
+        await expect(QuotaUnavailable, quota.dispatch(ticket))
+        await asyncio.gather(*(quota.reconcile(ticket, 80, 11, "a" * 64) for _ in range(8)))
+        await expect(QuotaUnavailable, quota.reconcile(ticket, 80, 11, "b" * 64))
+        await expect(QuotaUnavailable, quota.reconcile(ticket, 80, 10, "a" * 64))
+        assert await quota.snapshot() == (11, 89, 139)
+        assert quota.events["replayed"] == 7
+        assert await standby.hget(quota.prefix + "book", "outstanding") == b"0"
+        return dict(preserved=True, stale_rejected=2, reconciled=1, replays=7, charged=11)
+    finally:
+        await standby.aclose()
+
+
 async def verify(http, keys, mode, n):
+    if mode in {"checkpoint", "promote"}:
+        return await cutover(mode, keys)
     hosts = sorted({x[4][0] for x in socket.getaddrinfo("gateway", 8000, socket.AF_INET)})
     assert len(hosts) == n
     roots = [f"http://{host}:8000" for host in hosts]

@@ -33,6 +33,19 @@ services:
       interval: 1s
       timeout: 2s
       retries: 15
+  standby:
+    <<: *common
+    image: redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    user: "999:1000"
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "always",
+              "--maxmemory", "192mb", "--maxmemory-policy", "noeviction", "--save", "",
+              "--protected-mode", "no", "--replicaof", "redis", "6379"]
+    volumes: ["mirror:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 2s
+      retries: 15
   gateway:
     <<: *common
     image: ${QUOTA_IMAGE:?missing image}
@@ -104,3 +117,4 @@ networks:
     internal: true
 volumes:
   state: {}
+  mirror: {}

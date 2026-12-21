@@ -42,7 +42,7 @@
   "tests/test_replica_pool.py": 23,
   "tests/test_runtime_hardening.py": 76,
   "tests/test_security_pipeline.py": 14,
-  "tests/test_shared_quota.py": 43,
+  "tests/test_shared_quota.py": 44,
   "tests/test_wire_json.py": 10,
   "tests/test_workloads.py": 48
 }

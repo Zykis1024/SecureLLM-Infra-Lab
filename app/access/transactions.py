@@ -6,7 +6,8 @@ if redis.call('EXISTS', KEYS[1]) == 1 then
     if redis.call('HGET', KEYS[1], 'config') == ARGV[1] then return 0 end
     return -1
 end
-redis.call('HSET', KEYS[1], 'config', ARGV[1], 'day', 0, 'daily', 0, 'total', 0)
+redis.call('HSET', KEYS[1], 'config', ARGV[1], 'day', 0, 'daily', 0, 'total', 0,
+           'outstanding', 0)
 return 1
 """
 
@@ -43,8 +44,7 @@ return {1,limit-count-1}
 )
 
 # One authoritative ledger for all clients of the same provider account.
-# Expiry only refunds unissued holds. Sent and settled receipts expire without
-# changing balances. Every write to the balances includes the ticket transition.
+# Expiry refunds unissued holds and retains unresolved sent tickets for review.
 BUDGET = (
     CLOCK
     + """
@@ -61,6 +61,10 @@ if day > last then
     daily = 0
     redis.call('HSET', book, 'daily', 0, 'day', day)
 end
+local outstanding = tonumber(redis.call('HGET', book, 'outstanding'))
+if not outstanding or outstanding < 0 or outstanding > 4096 then
+    return redis.error_reply('outstanding_state')
+end
 local function adjust(delta, origin)
     total = total + delta
     if origin == day then daily = daily + delta end
@@ -76,7 +80,7 @@ end
 local function store(phase, amount, origin, duration)
     redis.call('ZADD', expiry, now+duration, ticket)
     redis.call('HSET', book, 'daily', daily, 'total', total,
-               ticket, phase .. ':' .. amount .. ':' .. origin)
+               'outstanding', outstanding, ticket, phase .. ':' .. amount .. ':' .. origin)
 end
 local expired = redis.call('ZRANGEBYSCORE', expiry, '-inf', now, 'LIMIT', 0, 128)
 local refunded = 0
@@ -86,7 +90,11 @@ for _, id in ipairs(expired) do
         adjust(-amount, origin)
         refunded = refunded + 1
     end
-    redis.call('HDEL', book, id)
+    if phase == 'sent' then
+        redis.call('HSET', book, id, 'review:' .. amount .. ':' .. origin)
+    else
+        redis.call('HDEL', book, id, 'proof:' .. id)
+    end
     redis.call('ZREM', expiry, id)
 end
 if refunded > 0 then redis.call('HSET', book, 'daily', daily, 'total', total) end
@@ -101,15 +109,34 @@ if action == 'reserve' then
     return reply(1)
 end
 if not phase then return reply(-1) end
+if action == 'reconcile' then
+    local proof = ARGV[8]
+    local key = 'proof:' .. ticket
+    if phase == 'resolved' and value == amount and redis.call('HGET', book, key) == proof then
+        return reply(2)
+    end
+    if phase ~= 'review' or outstanding < 1 or amount ~= tonumber(ARGV[9]) then
+        return reply(-1)
+    end
+    adjust(value-amount, origin)
+    outstanding = outstanding - 1
+    redis.call('HSET', book, key, proof)
+    store('resolved', value, origin, 180000000)
+    return reply(1)
+end
 local deadline = tonumber(redis.call('ZSCORE', expiry, ticket))
 if not deadline or deadline <= now then return reply(-1) end
 local lifetime = 180000000
 if action == 'dispatch' and phase == 'held' then
+    if outstanding >= 4096 then return reply(-1) end
+    outstanding = outstanding + 1
     store('sent', amount, origin, lifetime)
 elseif action == 'cancel' and phase == 'held' then
     adjust(-amount, origin)
     store('cancelled', 0, origin, lifetime)
 elseif action == 'settle' and phase == 'sent' then
+    if outstanding < 1 then return reply(-1) end
+    outstanding = outstanding - 1
     adjust(value-amount, origin)
     store('paid', value, origin, lifetime)
 elseif (action == 'settle' and phase == 'paid' and value == amount)

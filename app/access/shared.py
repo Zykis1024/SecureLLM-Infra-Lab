@@ -100,7 +100,7 @@ class SharedQuota:
         # secret for an existing identity must preserve its window.
         names = sorted(name for name, _ in settings.registry)
         registry = hashlib.sha256("\n".join(names).encode()).hexdigest()
-        self.config = f"v1:{self.limit}:{self.window}:{daily}:{total}:{self.lease}:{registry}"
+        self.config = f"v2:{self.limit}:{self.window}:{daily}:{total}:{self.lease}:{registry}"
         self.events = Counter()
 
     async def _eval(self, script, keys, *args):
@@ -149,7 +149,7 @@ class SharedQuota:
         self.events["admitted"] += 1
         return RateLimitDecision(True, self.limit, n, self.window)
 
-    async def _change(self, action, ticket="", amount=0):
+    async def _change(self, action, ticket="", amount=0, *evidence):
         reply = await self._eval(
             tx.BUDGET,
             [self.prefix + "book", self.prefix + "deadlines"],
@@ -159,12 +159,13 @@ class SharedQuota:
             self.daily,
             self.total,
             self.lease,
+            *evidence,
         )
         code, day, total, expired = self._receipt(reply, 4)
         if (
             not 0 <= day <= total
             or not 0 <= expired <= 128
-            or (code == 2 and action not in ("cancel", "settle"))
+            or (code == 2 and action not in ("cancel", "settle", "reconcile"))
             or (action == "reserve" and code == 1 and (day > self.daily or total > self.total))
         ):
             self.events["unavailable"] += 1
@@ -197,6 +198,22 @@ class SharedQuota:
         if type(amount) is not int or not 0 <= amount <= 10**12:
             raise ValueError("invalid_settlement")
         await self._change("settle", ticket, amount)
+
+    async def reconcile(self, ticket: str, reserved: int, actual: int, receipt_sha256: str):
+        """Operator only. Verify provider evidence outside the gateway before calling."""
+        if (
+            not isinstance(ticket, str)
+            or not re.fullmatch("[0-9a-f]{32}", ticket)
+            or type(reserved) is not int
+            or not 0 < reserved <= 10**12
+            or type(actual) is not int
+            or not 0 <= actual <= 10**12
+            or not isinstance(receipt_sha256, str)
+            or not re.fullmatch("[0-9a-f]{64}", receipt_sha256)
+        ):
+            raise ValueError("invalid_reconciliation")
+        proof = hashlib.sha256(f"{ticket}:{reserved}:{actual}:{receipt_sha256}".encode())
+        return await self._change("reconcile", ticket, actual, proof.hexdigest(), reserved)
 
     async def snapshot(self):
         return await self._change("snapshot")

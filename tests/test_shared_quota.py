@@ -222,3 +222,19 @@ async def test_runtime_probe_survives_ledger_failure(quota):
             assert result.status_code == 200
             assert 'securellm_runtime_state{reason="unreachable"} 1' in result.text
             assert f"securellm_shared_quota_up {expected}" in result.text
+
+
+async def test_operator_reconciliation(quota):
+    ticket, digest = "a" * 32, "b" * 64
+    for args in [
+        ("bad", 1, 0, digest),
+        (ticket, 0, 0, digest),
+        (ticket, 1, True, digest),
+        (ticket, 1, 0, "bad"),
+    ]:
+        with pytest.raises(ValueError):
+            await quota.reconcile(*args)
+    quota.client.eval.assert_not_awaited()
+    quota.client.eval.return_value = [2, 11, 11, 0]
+    assert (await quota.reconcile(ticket, 80, 11, digest))[0] == 11
+    assert quota.events["replayed"] == 1
