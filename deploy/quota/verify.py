@@ -1,6 +1,7 @@
 """In-network probe. Exercise every replica directly, independent of load balancer affinity."""
 
 import asyncio
+import hashlib
 import json
 import math
 import secrets
@@ -231,9 +232,45 @@ async def cutover(mode, keys):
         await standby.aclose()
 
 
+def member(node, i):
+    return hashlib.sha256(f"{node}-{i}".encode()).hexdigest()
+
+
 async def verify(http, keys, mode, n):
     if mode in {"checkpoint", "promote"}:
         return await cutover(mode, keys)
+    if mode == "import":
+        q = configured(load_access())
+        try:
+            receipt = keys["restore"]
+            if receipt is None:
+                return {}
+            seconds, usec = await q.client.time()
+            now = seconds * 10**6 + usec
+            day = (seconds + 28800) // 86400
+            assert receipt["day"] == day and receipt["total"] == 72 * 48080
+            scores = receipt["scores"]
+            assert len(scores) == 72 and all(
+                type(t) is int and now - 3600 * 10**6 < t <= now for t in scores
+            )
+            assert scores == sorted(scores)
+            book = q.prefix + "book"
+            log = q.prefix + "log:" + hashlib.sha256(b"bill").hexdigest()
+            async with q.client.pipeline(transaction=True) as pipe:
+                await pipe.watch(book, log)
+                assert await pipe.hget(book, "total") == b"0" and not await pipe.exists(log)
+                pipe.multi()
+                pipe.hset(
+                    book,
+                    mapping={"day": day, "daily": receipt["total"], "total": receipt["total"]},
+                )
+                pipe.zadd(log, {member(keys["node"], i): t for i, t in enumerate(scores)})
+                pipe.expire(log, 3601)
+                await pipe.execute()
+            assert (await review(q))["total"] == receipt["total"]
+            return {"restored": 72}
+        finally:
+            await q.close()
     hosts = sorted({x[4][0] for x in socket.getaddrinfo("gateway", 8000, socket.AF_INET)})
     assert len(hosts) == n
     roots = [f"http://{host}:8000" for host in hosts]
@@ -250,6 +287,33 @@ async def verify(http, keys, mode, n):
             )
             return r, (time.perf_counter() - start) * 1000
 
+    if mode in ("active", "survivor"):
+        node = keys["node"]
+        start = (72 if keys["restore"] else 0) + 24 * keys["cycle"]
+        start += 12 if mode == "survivor" else 0
+        if start:
+            for i in range(n):
+                for index in (0, start - 1):
+                    response, _ = await post(i, "bill", f"{node}-{index}", "deepseek-flash")
+                    assert response.status_code == 409
+        for i in range(start, start + 12):
+            response, _ = await post(i, "bill", f"{node}-{i}", "deepseek-flash")
+            assert response.status_code == 200
+            await asyncio.sleep(0.25)
+        q = configured(load_access())
+        try:
+            state = await review(q)
+            assert (
+                state["outstanding"] == 0
+                and state["daily"] == state["total"] == (start + 12) * 48080
+            )
+            log = q.prefix + "log:" + hashlib.sha256(b"bill").hexdigest()
+            entries = dict(await q.client.zrange(log, 0, -1, withscores=True))
+            assert len(entries) == start + 12
+            scores = [int(entries[member(node, i).encode()]) for i in range(start + 12)]
+            return dict(day=state["day"], total=state["total"], scores=scores)
+        finally:
+            await q.close()
     if mode in ("one", "two", "four", "burst"):
         requests = 1200 if mode == "burst" else 400
         q = configured(load_access())

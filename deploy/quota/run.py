@@ -40,7 +40,7 @@ def source_digest():
     return digest.hexdigest()
 
 
-def main():
+def experiment(node=None, restore=None):
     project = "quota-" + secrets.token_hex(6)
     keys = {
         name: secrets.token_urlsafe(32)
@@ -49,6 +49,7 @@ def main():
     env = dict(
         os.environ,
         QUOTA_WRITER="redis",
+        QUOTA_WINDOW="3600" if node else "60",
         QUOTA_IMAGE=f"securellm-gateway:{project}",
         QUOTA_DIGESTS=json.dumps(
             {k: hashlib.sha256(v.encode()).hexdigest() for k, v in keys.items()}
@@ -114,6 +115,24 @@ def main():
     run("docker", "build", "--target", "native", "-t", env["QUOTA_IMAGE"], ".")
     results = {"concurrency": 24, "limit": 100, "window_seconds": 60, "runs": []}
     try:
+        if node:
+            keys.update(node=node, restore=restore)
+            run(*compose, "up", "-d", "--wait", "redis", "probe")
+            run(*compose, "exec", "-T", "probe", "python", "-m", "app.access.shared", "init")
+            results = verify("import", 0)
+            for cycle in range(1 if restore else 3):
+                run(*compose, "up", "-d", "--wait", "--scale", "gateway=2", "gateway")
+                keys["cycle"] = cycle
+                verify("active", 2)
+                victim = output(*compose, "ps", "-q", "gateway").splitlines()
+                if len(victim) != 2:
+                    raise RuntimeError("missing gateway")
+                run("docker", "kill", "--signal", "KILL", victim[0])
+                results = verify("survivor", 1)
+            run(*compose, "stop", "-t", "3", "gateway")
+            if source_digest() != source:
+                raise RuntimeError("node input drift")
+            return dict(results, node=node, source=source)
         run(*compose, "up", "-d", "--wait", "redis", "probe", "prometheus", "grafana")
         run(*compose, "exec", "-T", "probe", "python", "-m", "app.access.shared", "init")
         for n, name in [(1, "one"), (2, "two"), (4, "four")]:
@@ -149,4 +168,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    experiment()
