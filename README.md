@@ -1,47 +1,29 @@
 ![SecureLLM-Infra-Lab · 大模型安全网关与云原生工程实验室](docs/media/securellm.svg)
 
-**中文** · [English](README.en.md) · [功能一览](#功能一览) · [快速开始](#快速开始) · [技术组件](#技术组件) · [实验结果](#实验结果) · [源码地图](#源码地图)
+<div align="center">
 
-[学习中心](docs/learning-center.md) · [参与贡献](CONTRIBUTING.md) · [社区准则](CODE_OF_CONDUCT.md) · [Apache-2.0](LICENSE)
+**中文**　[English](README.en.md)　 · 　**[快速开始](#快速开始)**　 · 　[功能一览](#功能一览)　 · 　[实验结果](#实验结果)　 · 　[文档](docs/README.md)　 [![CI](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/workflows/ci.yml)
 
-**SecureLLM-Infra-Lab** 是一个用 FastAPI 构建的大模型安全网关。应用发出一条对话请求后，网关依次处理身份、额度、输入脱敏、模型调用和输出审核。你可以用合成数据观察每一步，再把同一条请求送往本地推理服务。
+</div>
 
-**第一次运行**，从 [Mock 演示](#快速开始) 开始。它会回显模型实际收到的内容，不需要 GPU、云端密钥或模型文件。只有显式启用并选中 DeepSeek，处理后的上下文才会发往外部服务并可能产生费用。
-
-| 要验证什么 | 实验入口 | 看什么结果 |
-| --- | --- | --- |
-| 邮箱会被发送给模型吗？ | [三条请求](#模型到底看到了什么) | 比较状态码、模型输入与调用次数。 |
-| 24 次并发重试会重复扣费吗？ | [Redis 共享账本](docs/distributed-quota.md) | 在四个副本上核对一次成功、23 次重复拒绝和一笔费用。 |
-| 网关与本地推理服务如何互信？ | [ModelShield 接入](docs/modelshield.md) | 在双网关模式下检查双向 TLS、指定副本和绑定请求正文的一次性授权。 |
-
-[三仓学习路线](docs/three-projects.md) · [共享额度演练](.github/workflows/shared-quota.yml) · [跨主机恢复](.github/workflows/node-recovery.yml)
-
-**[v0.1.0 · 首个公开版归档](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)** · [ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
-
-## 功能一览
-
-| 想解决的问题 | 项目提供的能力 | 关键组件 |
-| --- | --- | --- |
-| [应用怎样接入模型？](#模型服务) | 统一聊天接口、可替换的模型后端、云端调用、审核后流式响应 | FastAPI、HTTPX、DeepSeek |
-| [谁能调用，哪些内容能通过？](#访问控制与内容安全) | 身份认证、滑动窗口限流、输入与输出检查、增强规则 | API Key、Native、NeMo Guardrails |
-| [如何控制费用和资源占用？](#用量与资源管理) | Token 分类统计、预算预留与结算、CPU 和内存配额 | SQLite、Redis、Kubernetes |
-| [如何部署、扩容和回退？](#构建与部署) | 三种镜像、多服务编排、持续集成、集群部署和恢复 | Docker、GitHub Actions、Helm、HPA |
-| [怎么定位拦截或响应变慢？](#审计与监控) | 按请求追踪决策、聚合指标、可视化看板、告警与性能采样 | JSON Lines、Prometheus、Grafana |
-| [怎样证明新规则有效？](#自动化评测) | 同一数据集对照两种模式，逐条核对动作、返回内容和模型调用 | pytest、评测程序、版本化样本 |
-
-[五分钟演示](docs/demo/README.md) · [架构与请求时序](docs/system-design.md) · [API 与命令参考](REFERENCE.md) · [实验索引](experiments/README.md) · [文档中心](docs/README.md)
+**SecureLLM-Infra-Lab** 是一个用 FastAPI 构建的大模型安全网关。它在请求发出前核验身份、检查额度并处理敏感信息，在回复返回前再次审核内容。
 
 ## 模型到底看到了什么？
 
-下面三条消息都发往 `POST /v1/chat/completions`。演示使用 **Mock 回显模型**，它会把收到的最后一条用户消息原样带回，让你直接看见输入检查改变了什么。
+两条请求都返回了 `200`，但只有一条原样到达模型。试试本地 Mock 回显，直接对照 `POST /v1/chat/completions` 的输入和模型收到的消息。
 
-![本机演示结果。普通消息放行，邮箱替换为 [EMAIL]，教学标记触发 403 且模型调用为零](docs/media/gateway.png)
+![本机演示结果。普通消息放行，邮箱替换为 EMAIL，教学标记触发 403 且模型调用为零](docs/media/gateway.png)
+
+<details>
+<summary><strong>逐条查看放行、脱敏与拦截结果</strong></summary>
 
 - **放行**　`hello` 得到 `Mock: hello`。请求经过输入和输出检查，模型调用一次。
 - **脱敏**　`demo@example.com` 也返回 `200`，但模型收到的已经是 `[EMAIL]`。只看状态码会漏掉这个区别。
 - **拦截**　教学标记 `[DEMO_BLOCK]` 触发输入规则。客户端收到 `403`，模型调用次数为 **0**。
 
 [查看演示代码](docs/demo/report.py) · [跟着五分钟演示复现](docs/demo/README.md) · [查看逐步请求时序](docs/system-design.md)
+
+</details>
 
 ## 快速开始
 
@@ -77,6 +59,32 @@ uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 [API 与环境变量](REFERENCE.md) · [身份配置](docs/authentication.md) · [本机排障](docs/troubleshooting.md)
 
 </details>
+
+## 功能一览
+
+| 想解决的问题 | 项目提供的能力 | 关键组件 |
+| --- | --- | --- |
+| [应用怎样接入模型？](#模型服务) | 统一聊天接口、可替换的模型后端、云端调用、审核后流式响应 | FastAPI、HTTPX、DeepSeek |
+| [谁能调用，哪些内容能通过？](#访问控制与内容安全) | 身份认证、滑动窗口限流、输入与输出检查、增强规则 | API Key、Native、NeMo Guardrails |
+| [如何控制费用和资源占用？](#用量与资源管理) | Token 分类统计、预算预留与结算、CPU 和内存配额 | SQLite、Redis、Kubernetes |
+| [如何部署、扩容和回退？](#构建与部署) | 三种镜像、多服务编排、持续集成、集群部署和恢复 | Docker、GitHub Actions、Helm、HPA |
+| [怎么定位拦截或响应变慢？](#审计与监控) | 按请求追踪决策、聚合指标、可视化看板、告警与性能采样 | JSON Lines、Prometheus、Grafana |
+| [怎样证明新规则有效？](#自动化评测) | 同一数据集对照两种模式，逐条核对动作、返回内容和模型调用 | pytest、评测程序、版本化样本 |
+
+[五分钟演示](docs/demo/README.md) · [架构与请求时序](docs/system-design.md) · [API 与命令参考](REFERENCE.md) · [实验索引](experiments/README.md) · [文档中心](docs/README.md)
+
+| 要验证什么 | 实验入口 | 看什么结果 |
+| --- | --- | --- |
+| 邮箱会被发送给模型吗？ | [三条请求](#模型到底看到了什么) | 比较状态码、模型输入与调用次数。 |
+| 24 次并发重试会重复扣费吗？ | [Redis 共享账本](docs/distributed-quota.md) | 在四个副本上核对一次成功、23 次重复拒绝和一笔费用。 |
+| 网关与本地推理服务如何互信？ | [ModelShield 接入](docs/modelshield.md) | 在双网关模式下检查双向 TLS、指定副本和绑定请求正文的一次性授权。 |
+
+[三仓学习路线](docs/three-projects.md) · [共享额度演练](.github/workflows/shared-quota.yml) · [跨主机恢复](.github/workflows/node-recovery.yml)
+
+
+
+<details>
+<summary><strong>深入了解模型接口、内容策略与共享预算</strong></summary>
 
 ## 模型服务
 
@@ -159,6 +167,11 @@ uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 
 [预算实现](app/budget.py) · [预算与异常处理](docs/deepseek.md) · [资源配额](deploy/kubernetes/autoscaling/budget.yaml) · [伸缩策略](deploy/helm/securellm/templates/hpa.yaml)
 
+</details>
+
+<details>
+<summary><strong>查看部署、监控与自动化评测</strong></summary>
+
 ## 构建与部署
 
 从改动一条规则到验证新版本，项目分开检查应用行为、镜像内容和运行中的服务。
@@ -203,6 +216,8 @@ uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 2. **用同一批样本跑两套规则。** [评测执行器](evaluation/runner.py)通过应用接口记录 HTTP 状态、检查动作和模型调用情况。脱敏样本还核对完整文本，防止替换时丢掉周围信息。
 3. **分开回答两个问题。** 实现契约检查“程序有没有按本模式的设计执行”，公共标签评分检查“同一业务要求下谁做对了”。两套规则都符合各自设计，也可能得到不同的公共标签分数。
 4. **逐条复核。** [统计模块](evaluation/metrics.py)计算混淆矩阵、准确率、精确率、召回率、F1 与脱敏文本完全匹配率。按样本 ID 打开[差异清单](experiments/phase-2.6/discrepancies.csv)，能追溯分数变化来自哪些请求。
+
+</details>
 
 ## 技术组件
 
@@ -303,3 +318,15 @@ make test-observability  # 从历史样本复核性能指标
 [贡献指南](CONTRIBUTING.md) · [质量门](docs/python-quality-gates.md) · [开发路线](docs/roadmap.md) · [项目讲解](docs/project-brief.md) · [AI 辅助开发记录](docs/ai-development-log.md) · [更新日志](CHANGELOG.md)
 
 [使用边界](SECURITY.md) · [发行说明](RELEASE_NOTES.md) · [第三方依赖](THIRD_PARTY.md) · [隐私审查](docs/release/privacy.md) · [发布清单](docs/release/README.md)
+
+[学习中心](docs/learning-center.md) · [社区准则](CODE_OF_CONDUCT.md) · [三仓学习路线](docs/three-projects.md)
+
+**[v0.1.0 · 首个公开版归档](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)** · [ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
+
+---
+
+<div align="center">
+
+**01 安全网关**　 / 　[02 模型加载](https://github.com/Zykis1024/ModelShield-CPP/blob/main/README.zh-CN.md)　 / 　[03 制品审计](https://github.com/Zykis1024/BinaryGuard/blob/main/README.zh-CN.md)
+
+</div>
