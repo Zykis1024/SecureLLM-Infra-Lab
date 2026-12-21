@@ -1,47 +1,29 @@
 ![SecureLLM-Infra-Lab · LLM security gateway and cloud-native engineering lab](docs/media/securellm.svg)
 
-[中文](README.md) · **English** · [Features](#features) · [Quick start](#quick-start) · [Technology](#technology) · [Results](#results) · [Source map](#source-map)
+<div align="center">
 
-[Learning center](docs/learning-center.md) · [Contribute](CONTRIBUTING.md) · [Community conduct](CODE_OF_CONDUCT.md) · [Apache-2.0](LICENSE)
+[简体中文](README.md)　**English**　 · 　**[Quick start](#quick-start)**　 · 　[Features](#features)　 · 　[Results](#results)　 · 　[Docs](docs/README.md)　 [![CI](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/workflows/ci.yml)
 
-**SecureLLM-Infra-Lab** is a FastAPI gateway for language models. Follow a chat request through authentication, quota admission, input masking, generation and output review. Start with synthetic traffic, then use the same API for local inference.
+</div>
 
-**First run** · The [Mock demo](#quick-start) echoes the input the model actually received. No GPU, cloud key or weights are required. Only explicitly enabling and selecting DeepSeek sends processed context to an external service and can incur charges.
-
-| Question | Experiment | What to verify |
-| --- | --- | --- |
-| Does the model receive the email address? | [Three chat requests](#what-reaches-the-model) | Compare status, model input and call count. |
-| Do 24 concurrent retries lead to duplicate charges? | [Redis accounting](docs/distributed-quota.md) | Across four replicas, check for one success, 23 duplicate denials and one charge. |
-| How do gateways and local inference replicas authenticate? | [ModelShield integration](docs/modelshield.md) | In consensus mode, inspect mutual TLS and a one-use grant bound to the selected replica and request body. |
-
-[Study the three projects](docs/three-projects.md) · [Shared quota drill](.github/workflows/shared-quota.yml) · [Cross-host recovery](.github/workflows/node-recovery.yml)
-
-**[v0.1.0 · Initial public release archive](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)** · [ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
-
-## Features
-
-| Question | What you can do | Key components |
-| --- | --- | --- |
-| [How do clients connect?](#model-serving) | Use a single chat API, switch backends, call a cloud model and deliver reviewed responses in chunks. | FastAPI, HTTPX, DeepSeek |
-| [Who can call the model and what gets through?](#access-and-content-controls) | Authenticate callers, limit requests per client and check both messages and replies. | API keys, Native, NeMo Guardrails |
-| [What keeps usage in check?](#usage-and-resources) | Track tokens by category, reserve and settle costs, and set CPU and memory budgets. | SQLite, Redis, Kubernetes |
-| [How do you deploy and recover?](#build-and-deployment) | Build three images, run services together, verify changes in CI and rehearse cluster recovery. | Docker, GitHub Actions, Helm, HPA |
-| [What explains a rejection or slowdown?](#audit-and-monitoring) | Trace decisions per request, monitor trends, check alerts and compare measured latency. | JSON Lines, Prometheus, Grafana |
-| [Did a new rule help?](#automated-evaluation) | Compare two modes on the same cases and verify decisions, returned text and model calls. | pytest, evaluation runner, versioned cases |
-
-[Five-minute walkthrough](docs/demo/README.md) · [Architecture and request sequence](docs/system-design.md) · [API and commands](REFERENCE.md) · [Experiments](experiments/README.md) · [Docs](docs/README.md)
+**SecureLLM-Infra-Lab** is a FastAPI gateway for LLM applications. It checks identity and budgets, masks sensitive input and reviews the reply before it reaches the client.
 
 ## What reaches the model?
 
-All three requests below use `POST /v1/chat/completions`. The **Mock backend** echoes the last user message it receives, making the effect of input checks visible in the reply.
+Two requests return `200`. Only one reaches the model unchanged. Send three messages to `POST /v1/chat/completions` and compare the inputs with the local Mock backend’s replies.
 
 ![Local run showing an unchanged greeting, a masked email address and a 403 with zero model calls](docs/media/gateway.png)
+
+<details>
+<summary><strong>Read the three outcomes in plain text</strong></summary>
 
 - **Allow** · `hello` comes back as `Mock: hello`. Both checks run and the gateway calls the model once.
 - **Mask** · `demo@example.com` also returns `200`, but the model receives `[EMAIL]`. The status code alone hides that distinction.
 - **Block** · The teaching marker `[DEMO_BLOCK]` triggers an input rule. The client gets `403` and the model receives **zero calls**.
 
 [Demo source](docs/demo/report.py) · [Five-minute walkthrough](docs/demo/README.md) · [Request sequence](docs/system-design.md)
+
+</details>
 
 ## Quick start
 
@@ -77,6 +59,32 @@ Look for `Mock: [EMAIL]` in `choices[0].message.content`. To test a real loopbac
 [API and environment variables](REFERENCE.md) · [Authentication](docs/authentication.md) · [Troubleshooting](docs/troubleshooting.md)
 
 </details>
+
+## Features
+
+| Question | What you can do | Key components |
+| --- | --- | --- |
+| [How do clients connect?](#model-serving) | Use a single chat API, switch backends, call a cloud model and deliver reviewed responses in chunks. | FastAPI, HTTPX, DeepSeek |
+| [Who can call the model and what gets through?](#access-and-content-controls) | Authenticate callers, limit requests per client and check both messages and replies. | API keys, Native, NeMo Guardrails |
+| [What keeps usage in check?](#usage-and-resources) | Track tokens by category, reserve and settle costs, and set CPU and memory budgets. | SQLite, Redis, Kubernetes |
+| [How do you deploy and recover?](#build-and-deployment) | Build three images, run services together, verify changes in CI and rehearse cluster recovery. | Docker, GitHub Actions, Helm, HPA |
+| [What explains a rejection or slowdown?](#audit-and-monitoring) | Trace decisions per request, monitor trends, check alerts and compare measured latency. | JSON Lines, Prometheus, Grafana |
+| [Did a new rule help?](#automated-evaluation) | Compare two modes on the same cases and verify decisions, returned text and model calls. | pytest, evaluation runner, versioned cases |
+
+[Five-minute walkthrough](docs/demo/README.md) · [Architecture and request sequence](docs/system-design.md) · [API and commands](REFERENCE.md) · [Experiments](experiments/README.md) · [Docs](docs/README.md)
+
+| Question | Experiment | What to verify |
+| --- | --- | --- |
+| Does the model receive the email address? | [Three chat requests](#what-reaches-the-model) | Compare status, model input and call count. |
+| Do 24 concurrent retries lead to duplicate charges? | [Redis accounting](docs/distributed-quota.md) | Across four replicas, check for one success, 23 duplicate denials and one charge. |
+| How do gateways and local inference replicas authenticate? | [ModelShield integration](docs/modelshield.md) | In consensus mode, inspect mutual TLS and a one-use grant bound to the selected replica and request body. |
+
+[Study the three projects](docs/three-projects.md) · [Shared quota drill](.github/workflows/shared-quota.yml) · [Cross-host recovery](.github/workflows/node-recovery.yml)
+
+Only enabling and selecting DeepSeek sends processed context to an external provider and may incur charges.
+
+<details>
+<summary><strong>Model APIs, content controls and shared budgets</strong></summary>
 
 ## Model serving
 
@@ -159,6 +167,11 @@ Two clients can send ten requests each and incur very different costs if one inc
 
 [Budget code](app/budget.py) · [Accounting and failures](docs/deepseek.md) · [Resource quotas](deploy/kubernetes/autoscaling/budget.yaml) · [Scaling policy](deploy/helm/securellm/templates/hpa.yaml)
 
+</details>
+
+<details>
+<summary><strong>Deployment, monitoring and automated evaluation</strong></summary>
+
 ## Build and deployment
 
 After a rule change, the lab checks application behavior, image contents and running services separately.
@@ -203,6 +216,8 @@ Before adopting a new rule, how can you tell whether it catches the intended cas
 2. **Run both modes on the same cases.** The [runner](evaluation/runner.py) records HTTP status, decisions and model calls through the application interface. Masking tests also check the complete text to catch unintended changes to surrounding content.
 3. **Score two separate questions.** A contract check asks whether each mode follows its own specification. Shared labels ask how both modes perform against the same requirement. Both modes can pass their contracts yet score differently.
 4. **Inspect the differences.** The [scoring module](evaluation/metrics.py) computes confusion matrices, accuracy, precision, recall, F1 and exact text matches for masking. Follow a case ID into the [discrepancy list](experiments/phase-2.6/discrepancies.csv) to see which requests changed the score.
+
+</details>
 
 ## Technology
 
@@ -305,3 +320,15 @@ Source version `v0.1.0`. Project-authored code, documentation, illustrations and
 [Contributing](CONTRIBUTING.md) · [Quality gates](docs/python-quality-gates.md) · [Roadmap](docs/roadmap.md) · [Walkthrough](docs/project-brief.md) · [AI-assisted development log](docs/ai-development-log.md) · [Changelog](CHANGELOG.md)
 
 [Usage boundaries](SECURITY.md) · [Release notes](RELEASE_NOTES.md) · [Third-party inventory](THIRD_PARTY.md) · [Privacy](docs/release/privacy.md) · [Release checklist](docs/release/README.md)
+
+[Learning center](docs/learning-center.md) · [Community conduct](CODE_OF_CONDUCT.md) · [Study the three projects](docs/three-projects.md)
+
+**[v0.1.0 · Initial public release archive](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)** · [ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
+
+---
+
+<div align="center">
+
+**01 Gateway**　 / 　[02 Model runtime](https://github.com/Zykis1024/ModelShield-CPP)　 / 　[03 Build audit](https://github.com/Zykis1024/BinaryGuard)
+
+</div>
