@@ -4,15 +4,19 @@
 
 [Learning center](docs/learning-center.md) · [Contribute](CONTRIBUTING.md) · [Community conduct](CODE_OF_CONDUCT.md) · [Apache-2.0](LICENSE)
 
-**[v0.1.0 · Initial Public Release](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)** · [ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
+**SecureLLM-Infra-Lab** is a FastAPI gateway for language models. Follow a chat request through authentication, quota admission, input masking, generation and output review. Start with synthetic traffic, then use the same API for local inference.
 
-**SecureLLM-Infra-Lab is a security gateway for language models and a cloud-native lab that runs on one machine.** It sits between applications and a model provider, checking client identity, limiting traffic, masking sensitive text, tracking cost and reviewing generated replies.
+**First run** · The [Mock demo](#quick-start) echoes the input the model actually received. No GPU, cloud key or weights are required. Only explicitly enabling and selecting DeepSeek sends processed context to an external service and can incur charges.
 
-Consider a support assistant and an internal office assistant that both call a language model. Support wants to remove customer IDs before sending messages. Finance wants to limit spending. Operations wants to find out why replies are slow. Both clients can use one chat endpoint, while engineers replay synthetic requests to check policies, measure latency and rehearse rollouts and recovery.
+| Question | Experiment | What to verify |
+| --- | --- | --- |
+| Does the model receive the email address? | [Three chat requests](#what-reaches-the-model) | Compare status, model input and call count. |
+| Do 24 concurrent retries lead to duplicate charges? | [Redis accounting](docs/distributed-quota.md) | Across four replicas, check for one success, 23 duplicate denials and one charge. |
+| How do gateways and local inference replicas authenticate? | [ModelShield integration](docs/modelshield.md) | In consensus mode, inspect mutual TLS and a one-use grant bound to the selected replica and request body. |
 
-**Start locally with Mock.** Its replies show what reached the model. Only when a server enables DeepSeek and a client selects it does the gateway send processed context to the external provider, where charges may apply. The assistants are example clients. This repository provides the backend, test tools and deployment environment.
+[Study the three projects](docs/three-projects.md) · [Shared quota drill](.github/workflows/shared-quota.yml) · [Cross-host recovery](.github/workflows/node-recovery.yml)
 
-**[Optional local inference](docs/modelshield.md)** uses the existing input and output checks. The ModelShield route defaults to off and never falls back to a cloud service. The optional consensus lab adds fenced publication, shared admission and cross-gateway drain. The control plane uses mutual TLS, scoped etcd roles and live certificate rotation. In consensus mode each generation requires a broker grant bound to the exact payload and replica over mutually authenticated TLS 1.3. Isolated signers hold grant keys for each side. Gateway and replica certificates rotate during inference.
+**[v0.1.0 · Initial public release archive](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)** · [ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
 
 ## Features
 
@@ -20,7 +24,7 @@ Consider a support assistant and an internal office assistant that both call a l
 | --- | --- | --- |
 | [How do clients connect?](#model-serving) | Use a single chat API, switch backends, call a cloud model and deliver reviewed responses in chunks. | FastAPI, HTTPX, DeepSeek |
 | [Who can call the model and what gets through?](#access-and-content-controls) | Authenticate callers, limit requests per client and check both messages and replies. | API keys, Native, NeMo Guardrails |
-| [What keeps usage in check?](#usage-and-resources) | Track tokens by category, reserve and settle costs, and set CPU and memory budgets. | SQLite, Kubernetes |
+| [What keeps usage in check?](#usage-and-resources) | Track tokens by category, reserve and settle costs, and set CPU and memory budgets. | SQLite, Redis, Kubernetes |
 | [How do you deploy and recover?](#build-and-deployment) | Build three images, run services together, verify changes in CI and rehearse cluster recovery. | Docker, GitHub Actions, Helm, HPA |
 | [What explains a rejection or slowdown?](#audit-and-monitoring) | Trace decisions per request, monitor trends, check alerts and compare measured latency. | JSON Lines, Prometheus, Grafana |
 | [Did a new rule help?](#automated-evaluation) | Compare two modes on the same cases and verify decisions, returned text and model calls. | pytest, evaluation runner, versioned cases |
@@ -92,6 +96,7 @@ Clients need one chat endpoint. FastAPI accepts the request and Pydantic validat
 | --- | --- | --- |
 | **Mock** | First run, policy debugging and regression tests. The default when no model is specified. | Echoes the last processed user message as JSON. No provider calls. |
 | **Provider fixture** | Reproduce upstream rate limits, response chunks and usage accounting in Compose or kind. | An isolated service simulates the protocol without real credentials. |
+| **[ModelShield](docs/modelshield.md)** | Enable the local adapter and select `modelshield-local` for verified GGUF inference. | Non-streaming JSON. Local failures never trigger cloud fallback. |
 | **DeepSeek** | The server configures one cloud model and the client selects it explicitly. The recorded live tests used Flash. | JSON or reviewed SSE. Context leaves the machine and calls can incur charges. |
 
 **What if the provider stops responding?** The gateway limits concurrent upstream requests, enforces timeouts and pauses new calls after repeated failures. The regular service retries once only if connection establishment fails. A read timeout after sending leaves the result uncertain. Replaying the request could incur a second charge. [Failure and recovery tests](tests/test_deepseek.py)
@@ -147,9 +152,9 @@ Two clients can send ten requests each and incur very different costs if one inc
 
 | Resource | Mechanism | Scope |
 | --- | --- | --- |
-| Requests | Record admission times per identity. A later policy rejection still consumes a slot in the window. | State lives in one process. Replicas do not share a global window. |
+| Requests | Record admission times per identity. A later policy rejection still consumes a slot in the window. | The default is per process. Redis mode shares one window across replicas. |
 | Tokens and cost | Separate cached input, uncached input and output. Estimate cost using the project's recorded rates. | The provider's bill determines actual charges. Local estimates cannot guarantee a hard cap on the bill. |
-| Concurrent spending | Reserve funds in a SQLite write transaction before calling the provider. Settle reported usage, release known unsent or rejected calls and retain uncertain reservations for review. | Reservations coordinate within the same ledger. Other databases, devices and clients have independent spending. |
+| Concurrent spending | Reserve funds using local SQLite or shared Redis before calling the provider. Settle reported usage, release known unsent or rejected calls and retain uncertain reservations for review. | Reservations coordinate within the same ledger. Other databases, devices and clients have independent spending. |
 | CPU and memory | Set Pod requests and limits, namespace defaults and quotas. Scale replicas by CPU utilization using HPA. | Local settings demonstrate control behavior. Production capacity needs separate measurement. |
 
 [Budget code](app/budget.py) · [Accounting and failures](docs/deepseek.md) · [Resource quotas](deploy/kubernetes/autoscaling/budget.yaml) · [Scaling policy](deploy/helm/securellm/templates/hpa.yaml)
@@ -204,8 +209,8 @@ Before adopting a new rule, how can you tell whether it catches the intended cas
 | Layer | Components | Role in this repository |
 | --- | --- | --- |
 | HTTP service | Python 3.12, FastAPI, Uvicorn, Pydantic, HTTPX | Serve asynchronous requests, validate JSON and exercise the API in process or over a network. |
-| AI safety and inference | Native rules, NVIDIA NeMo Guardrails, Mock, DeepSeek, SSE | Choose checking and generation independently, then deliver reviewed text. |
-| Configuration and state | YAML, JSON Lines, SQLite | Store policies and manifests, structured audit events and the local budget ledger. |
+| AI safety and inference | Native rules, NVIDIA NeMo Guardrails, Mock, ModelShield, DeepSeek, SSE | Choose checking and generation independently, then deliver reviewed text. |
+| Configuration and state | YAML, JSON Lines, SQLite, Redis, etcd | Track policies, audit events and budgets. Optional etcd coordinates release state across gateways. |
 | Development | uv, Ruff, pytest, GNU Make, Bash | Lock dependencies, lint, run tests and expose repeatable commands. |
 | Images and delivery | Docker, Buildx, BuildKit, Compose, Git, GitHub Actions, SHA-256 | Build images, reuse caches, test services and link source revisions to artifact digests. |
 | Cluster and routing | Kubernetes, kind, Kustomize, Helm, Traefik, Metrics Server, HPA | Manage nodes, layered configuration, releases, internal routing and replica counts. |
@@ -223,6 +228,17 @@ Before adopting a new rule, how can you tell whether it catches the intended cas
 </details>
 
 ## Results
+
+### Sharing a ledger across four gateways
+
+The default uses per-process rate limits and local SQLite budgets. In [Redis mode](docs/distributed-quota.md), replicas share windows by identity and budgets by provider account. Billable calls require an `Idempotency-Key`. If Redis becomes unavailable, the gateway rejects requests while liveness checks remain available.
+
+- The [four-replica drill](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/50728328158) terminates the primary after replication confirmation and a write pause. The controller fences the old instance, checks replica progress and switches routing. Dispatched requests with unknown outcomes remain pending for reconciliation.
+- In the [cross-host drill](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/50728328244), AMD64 and ARM64 runners each handle a separate synthetic account. A third host restores 72 admissions per account and completes 24 more. This tests cold recovery. Live multi-writer replication and partition arbitration remain outside its scope.
+
+### Pickup secret or ordinary reference number
+
+An [offline classifier](evaluation/local_intent.py) uses the previous turn and current message to classify a six-digit field. On [14 synthetic bilingual holdout pairs](experiments/intent/metrics.json), keyword rules produced three misses and two false positives. The classifier produced zero misses and one false positive. The sample is small and has no independent blind evaluation. The classifier stays outside the live request path. [Replay and limitations](docs/local-intent.md)
 
 ### 1. Which decisions changed with NeMo?
 
@@ -267,6 +283,8 @@ Most detailed guides are in Chinese.
 | Start here | What to follow |
 | --- | --- |
 | [`app/main.py`](app/main.py) → [`app/factory.py`](app/factory.py) | Follow the Uvicorn entry point to the app factory, middleware, chat route and error responses. |
+| [Quotas](app/access/shared.py) · [Transactions](app/access/transactions.py) · [Ledger review](app/access/ledger.py) | Trace a reservation through dispatch, settlement, expiry and reconciliation. |
+| [Adapter](app/modelshield.py) · [Replica pool](app/replica_pool.py) · [Coordination](app/distributed.py) | Follow a grant to [ModelShield-CPP](https://github.com/Zykis1024/ModelShield-CPP), then see which executables [BinaryGuard](https://github.com/Zykis1024/BinaryGuard) checks before release. |
 | [`app/access/`](app/access/) · [`app/security/`](app/security/) · [`config/`](config/) | Use the [policy guide](docs/policy-configuration.md) to trace identity, admission windows and content rules. |
 | [`app/observability/`](app/observability/) · [`deploy/observability/`](deploy/observability/) | Follow a Python counter through collection, alerting and dashboard queries. |
 | [`datasets/`](datasets/) · [`evaluation/`](evaluation/) · [`experiments/`](experiments/) | Trace labels into scoring code, then inspect the recorded revision, observations and report. |
@@ -279,7 +297,7 @@ Most detailed guides are in Chinese.
 | Demonstrated here | Requires further work or validation |
 | --- | --- |
 | A text chat API, local Mock, simulated provider and DeepSeek Flash protocol checks | End-user chat application, local GPU inference, model training and optimization |
-| Bidirectional checks on synthetic cases, per-process rate limits, local spending estimates and best-effort audit events | Performance on real traffic, shared quotas across replicas and durable audit storage |
+| Synthetic policy checks, shared Redis limits and budgets, cold recovery of independent accounts | Real-traffic performance, live cross-host replication, partition arbitration and durable audit storage |
 | Container integration, isolated delivery rehearsals, single-node scaling and recovery | External publication, automatic production deployment, multi-node failover and production availability commitments |
 
 Source version `v0.1.0`. Project-authored code, documentation, illustrations and synthetic examples use [Apache-2.0](LICENSE). [Third-party materials](THIRD_PARTY.md) retain their own terms. Use synthetic data on loopback only. Keep credentials, real conversations and unreviewed logs out of this repository.
