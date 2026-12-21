@@ -52,6 +52,7 @@ services:
     pull_policy: never
     environment:
       <<: *settings
+      SECURELLM_REDIS_URL: redis://${QUOTA_WRITER:-redis}:6379
       SECURELLM_METRICS: "1"
       SECURELLM_PROVIDER: fixture
   probe:

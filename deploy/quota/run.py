@@ -8,6 +8,7 @@ import secrets
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -47,6 +48,7 @@ def main():
     }
     env = dict(
         os.environ,
+        QUOTA_WRITER="redis",
         QUOTA_IMAGE=f"securellm-gateway:{project}",
         QUOTA_DIGESTS=json.dumps(
             {k: hashlib.sha256(v.encode()).hexdigest() for k, v in keys.items()}
@@ -82,6 +84,32 @@ def main():
             probe=True,
         )
 
+    def output(*args):
+        return subprocess.check_output(args, env=env, cwd=ROOT, text=True, timeout=30).strip()
+
+    def supervise(container):
+        # The Docker daemon is the exclusive fence in this disposable Compose project.
+        if output("docker", "wait", container) != "137":
+            raise RuntimeError("unexpected writer exit")
+        info = json.loads(output("docker", "inspect", container))[0]
+        labels = info["Config"]["Labels"]
+        if (
+            info["Id"] != container
+            or labels["com.docker.compose.project"] != project
+            or labels["com.docker.compose.service"] != "redis"
+            or info["State"]["Status"] != "exited"
+            or info["HostConfig"]["RestartPolicy"]["Name"] not in ("", "no")
+        ):
+            raise RuntimeError("writer not fenced")
+        run("docker", "rm", container)
+        if output(*compose, "ps", "-aq", "redis"):
+            raise RuntimeError("unexpected replacement")
+        results["closed"] = verify("down")
+        results["promotion"] = verify("promote")
+        env["QUOTA_WRITER"] = "standby"
+        run(*compose, "up", "-d", "--wait", "--no-deps", "--scale", "gateway=4", "gateway")
+        results["rerouted"] = verify("rerouted")
+
     source = source_digest()
     run("docker", "build", "--target", "native", "-t", env["QUOTA_IMAGE"], ".")
     results = {"concurrency": 24, "limit": 100, "window_seconds": 60, "runs": []}
@@ -100,13 +128,17 @@ def main():
         results["recovered"] = verify("recovered")
         results["restart_and_check_seconds"] = round(time.monotonic() - start, 3)
         results["observability"] = verify("observe")
-        # Stop all ordinary writers before obtaining the final replication watermark.
-        run(*compose, "stop", "-t", "3", "gateway")
         run(*compose, "up", "-d", "--wait", "standby")
-        checkpoint = verify("checkpoint")
-        run(*compose, "stop", "-t", "3", "redis")
-        keys.update(checkpoint)
-        results["promotion"] = verify("promote")
+        container = output(*compose, "ps", "-q", "redis")
+        if len(container) != 64 or not container.isalnum():
+            raise RuntimeError("expected one primary")
+        keys.update(verify("checkpoint"))
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            monitor = pool.submit(supervise, container)
+            started = time.monotonic()
+            run("docker", "kill", "--signal", "KILL", container)
+            monitor.result(timeout=180)
+            results["failover_seconds"] = round(time.monotonic() - started, 3)
         if source_digest() != source:
             raise RuntimeError("Experiment inputs changed during the run")
         results.update(source_sha256=source, host=f"{platform.system()}-{platform.machine()}")

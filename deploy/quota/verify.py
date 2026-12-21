@@ -153,25 +153,41 @@ async def cutover(mode, keys):
                 marker = secrets.token_hex(32)
                 async with primary.client() as conn:
                     await conn.set(q.prefix + "checkpoint", marker)
-                    offset = (await conn.info("replication"))["master_repl_offset"]
                     await conn.set(q.prefix + "barrier", marker)
                     assert await conn.wait(1, 4000) == 1
-                return dict(ticket=ticket, marker=marker, offset=offset)
+                    await conn.execute_command("CLIENT", "PAUSE", 60000, "WRITE")
+                    state = await conn.info("replication")
+                    offset = state["master_repl_offset"]
+                    for _ in range(50):
+                        replica = await standby.info("replication")
+                        if replica["slave_repl_offset"] >= offset:
+                            break
+                        await asyncio.sleep(0.05)
+                    else:
+                        raise RuntimeError("replica behind")
+                return dict(
+                    ticket=ticket, marker=marker, offset=offset, lineage=state["master_replid"]
+                )
 
-        async def promote(marker, offset):
+        async def promote(marker, offset, lineage):
             state = await standby.info("replication")
             if (
                 state["role"] != "slave"
                 or state["master_link_status"] != "down"
+                or state["master_replid"] != lineage
                 or state["slave_repl_offset"] < offset
+                or await standby.get(quota.prefix + "barrier") != marker.encode()
                 or await standby.get(quota.prefix + "checkpoint") != marker.encode()
             ):
                 raise QuotaUnavailable
             await standby.execute_command("REPLICAOF", "NO", "ONE")
 
-        await expect(QuotaUnavailable, promote("wrong", keys["offset"]))
-        await expect(QuotaUnavailable, promote(keys["marker"], 2**62))
-        await promote(keys["marker"], keys["offset"])
+        lineage = keys["lineage"]
+        await expect(QuotaUnavailable, promote("wrong", keys["offset"], lineage))
+        await expect(QuotaUnavailable, promote(keys["marker"], 2**62, lineage))
+        await expect(QuotaUnavailable, promote(keys["marker"], keys["offset"], "wrong"))
+        await promote(keys["marker"], keys["offset"], lineage)
+        assert (await standby.info("replication"))["role"] == "master"
         ticket = keys["ticket"]
         assert await quota.snapshot() == (80, 20, 70)
         await expect(Duplicate, quota.admit("one", b"fixed"))
@@ -182,7 +198,7 @@ async def cutover(mode, keys):
         assert await quota.snapshot() == (11, 89, 139)
         assert quota.events["replayed"] == 7
         assert await standby.hget(quota.prefix + "book", "outstanding") == b"0"
-        return dict(preserved=True, stale_rejected=2, reconciled=1, replays=7, charged=11)
+        return dict(preserved=True, stale_rejected=3, reconciled=1, replays=7, charged=11)
     finally:
         await standby.aclose()
 
@@ -257,6 +273,22 @@ async def verify(http, keys, mode, n):
             assert "securellm_shared_quota_up 0" in metrics
             assert "securellm_llm_daily_committed_yuan" not in metrics
         return {"closed_503": n, "live_200": n}
+    if mode == "rerouted":
+        async with Redis(host="standby", socket_timeout=5) as writer:
+            q = SharedQuota(writer, load_access(), "lab")
+            before = await q.snapshot()
+            duplicates = await asyncio.gather(
+                *(post(i, "bill", "once", "deepseek-flash") for i in range(n))
+            )
+            assert all(r.status_code == 409 for r, _ in duplicates)
+            assert await q.snapshot() == before
+            race = await asyncio.gather(
+                *(post(i, "bill", "post-promotion", "deepseek-flash") for i in range(24))
+            )
+            codes = Counter(r.status_code for r, _ in race)
+            assert codes == {200: 1, 409: 23}, codes
+            assert (await q.snapshot())[0] == before[0] + 48080
+            return dict(replicas=n, duplicates=n, new_charges=1, nanoyuan=48080)
     if mode == "observe":
         return await observe(http, n)
     q = configured(load_access())
