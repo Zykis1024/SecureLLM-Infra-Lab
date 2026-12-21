@@ -213,7 +213,7 @@ async def test_runtime_probe_survives_ledger_failure(quota):
 
     local = ModelShield("compose", "v1", httpx.MockTransport(lambda _: httpx.Response(503)))
     api = regression_app(local=local, limiter=quota, metrics_enabled=True)
-    quota.client.eval.side_effect = [RedisError(), [1, 0, 0, 0]]
+    quota.client.eval.side_effect = [RedisError(), [1, 0, 0, 0], 3]
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=api), base_url="http://test"
     ) as client:
@@ -222,6 +222,7 @@ async def test_runtime_probe_survives_ledger_failure(quota):
             assert result.status_code == 200
             assert 'securellm_runtime_state{reason="unreachable"} 1' in result.text
             assert f"securellm_shared_quota_up {expected}" in result.text
+            assert ("securellm_shared_quota_outstanding 3" in result.text) == bool(expected)
 
 
 async def test_operator_reconciliation(quota):

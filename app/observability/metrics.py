@@ -102,7 +102,9 @@ class Metrics:
                 if elapsed <= bound:
                     self.buckets[bound] += 1
 
-    def scrape(self, runtime: str = "", *, shared=None, balances=None) -> Response:
+    def scrape(
+        self, runtime: str = "", *, shared=None, balances=None, backlog=None
+    ) -> Response:
         with self.lock:
             responses = self.responses.copy()
             active = self.active
@@ -138,6 +140,9 @@ class Metrics:
         if shared is not None:
             name = family("shared_quota_up", "gauge", "Redis quota snapshot available.")
             lines.append(f"{name} {int(balances is not None)}")
+            if backlog is not None:
+                name = family("shared_quota_outstanding", "gauge", "Sent and review tickets.")
+                lines.append(f"{name} {backlog}")
             name = family("shared_quota_events_total", "counter", "Worker quota transitions.")
             for outcome in (
                 "admitted",

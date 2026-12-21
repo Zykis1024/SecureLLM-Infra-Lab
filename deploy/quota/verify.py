@@ -14,6 +14,7 @@ import httpx
 from redis.asyncio import Redis
 
 from app.access.config import load_access
+from app.access.ledger import review
 from app.access.shared import Duplicate, QuotaUnavailable, SharedQuota, configured
 from app.budget import Exhausted
 
@@ -27,6 +28,26 @@ async def expect(error, operation):
 
 
 async def transactions(client):
+    legacy = SharedQuota(client, load_access(), "migration")
+    await legacy.initialize()
+    assert (await legacy.admit("one", b"persist")).allowed
+    ticket = await legacy.reserve(77)
+    await legacy.dispatch(ticket)
+    book = legacy.prefix + "book"
+    assert await legacy.outstanding() == 1
+    await legacy.settle(ticket, 11)
+    await client.hset(book, "config", "v1:" + legacy.config[3:])
+    await client.hdel(book, "outstanding")
+    plan = await review(legacy)
+    assert plan["migratable"] and plan["counts"] == {"paid": 1}
+    await expect(ValueError, review(legacy, "0" * 64))
+    await client.hincrby(book, "total", 1)
+    await expect(ValueError, review(legacy, plan["sha256"]))
+    await client.hincrby(book, "total", -1)
+    assert (await review(legacy, plan["sha256"]))["applied"]
+    assert (await review(legacy))["total"] == 11
+    await expect(ValueError, review(legacy, plan["sha256"]))
+    await expect(Duplicate, legacy.admit("one", b"persist"))
     settings = replace(load_access(), limit=1, window=1)
     q = SharedQuota(client, settings, "edge", daily=100, total=150, lease_ms=800)
     await expect(QuotaUnavailable, q.admit("one"))
@@ -106,6 +127,10 @@ async def observe(http, count):
             board = (
                 await http.get("http://grafana:3000/api/dashboards/uid/shared-quota")
             ).json()["dashboard"]
+            rules = (await http.get("http://prometheus:9090/api/v1/rules")).json()
+            names = {
+                rule["name"] for group in rules["data"]["groups"] for rule in group["rules"]
+            }
             series = []
             for panel in board["panels"]:
                 result = (
@@ -116,7 +141,8 @@ async def observe(http, count):
                 ).json()["data"]["result"]
                 series.append([float(x["value"][1]) for x in result])
             if (
-                len(series) == 4
+                {"SharedLedgerBacklog", "SharedLedgerCapacity"} <= names
+                and len(series) == 4
                 and series[0] == [1.0] * count
                 and series[1]
                 and series[2] == [0.00004808]
@@ -190,6 +216,7 @@ async def cutover(mode, keys):
         assert (await standby.info("replication"))["role"] == "master"
         ticket = keys["ticket"]
         assert await quota.snapshot() == (80, 20, 70)
+        assert (await review(quota))["counts"]["review"] == 1
         await expect(Duplicate, quota.admit("one", b"fixed"))
         await expect(QuotaUnavailable, quota.dispatch(ticket))
         await asyncio.gather(*(quota.reconcile(ticket, 80, 11, "a" * 64) for _ in range(8)))
@@ -197,6 +224,7 @@ async def cutover(mode, keys):
         await expect(QuotaUnavailable, quota.reconcile(ticket, 80, 10, "a" * 64))
         assert await quota.snapshot() == (11, 89, 139)
         assert quota.events["replayed"] == 7
+        assert (await review(quota))["counts"]["resolved"] == 1
         assert await standby.hget(quota.prefix + "book", "outstanding") == b"0"
         return dict(preserved=True, stale_rejected=3, reconciled=1, replays=7, charged=11)
     finally:

@@ -1,6 +1,7 @@
 global:
   scrape_interval: 2s
   scrape_timeout: 1500ms
+rule_files: ["/etc/prometheus/alerts.yml"]
 scrape_configs:
   - job_name: quota
     dns_sd_configs:

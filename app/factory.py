@@ -101,14 +101,15 @@ def create_app(
         )
 
         async def scrape():
-            balances = None
+            balances = backlog = None
             if shared is not None:
                 try:
                     balances = await shared.snapshot()
+                    backlog = await shared.outstanding()
                 except QuotaUnavailable:
                     pass
             runtime = await probe.read() if probe else ""
-            return metrics.scrape(runtime, shared=shared, balances=balances)
+            return metrics.scrape(runtime, shared=shared, balances=balances, backlog=backlog)
 
         api.add_api_route("/metrics", scrape, methods=["GET"], include_in_schema=False)
     api.add_middleware(

@@ -26,3 +26,7 @@ jobs:
           }
           tool check config /etc/prometheus/prometheus.yml
           tool test rules /etc/prometheus/rules.test.yml
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,noexec,size=64m --cap-drop ALL \
+            -v "$PWD/deploy/quota:/rules:ro" --entrypoint /bin/promtool \
+            docker.io/prom/prometheus@sha256:38c3b05c3bc744ff1b0b7b4eb82196026442845e62a1e2073795565da506d7a2 \
+            test rules /rules/alerts.test.yml

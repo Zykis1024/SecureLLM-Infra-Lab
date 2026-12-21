@@ -87,6 +87,7 @@ services:
       - --storage.tsdb.retention.time=6h
       - --storage.tsdb.retention.size=96MB
     volumes:
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
     tmpfs:
       - /prometheus:rw,nosuid,nodev,size=256m,uid=65534,gid=65534

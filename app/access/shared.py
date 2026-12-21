@@ -218,6 +218,15 @@ class SharedQuota:
     async def snapshot(self):
         return await self._change("snapshot")
 
+    async def outstanding(self):
+        result = await self._eval(
+            tx.CLOCK + "return tonumber(redis.call('HGET', KEYS[1], 'outstanding'))",
+            [self.prefix + "book"],
+        )
+        if type(result) is not int or not 0 <= result <= 4096:
+            raise QuotaUnavailable
+        return result
+
     async def close(self):
         await self.client.aclose()
 

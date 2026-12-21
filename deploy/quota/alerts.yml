@@ -1,0 +1,18 @@
+groups:
+  - name: shared_ledger
+    interval: 5s
+    rules:
+      - alert: SharedLedgerBacklog
+        expr: max(securellm_shared_quota_outstanding{job="quota"}) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Check sent and unresolved reservations against provider receipts
+      - alert: SharedLedgerCapacity
+        expr: max(securellm_shared_quota_outstanding{job="quota"}) >= 3686
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: Dispatch backlog is near the shared 4096 ticket limit
