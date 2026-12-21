@@ -4,13 +4,14 @@
 
 ## Python 依赖
 
-[锁文件](uv.lock)排除项目自身后有 **73 个第三方包**。完整列表见 [CSV](docs/release/python-packages.csv)。下表列出直接依赖，许可栏抄录本机元数据的短字段。
+[锁文件](uv.lock)排除项目自身后有 **74 个第三方包**。完整列表见 [CSV](docs/release/python-packages.csv)。下表列出直接依赖，许可栏抄录本机元数据的短字段。
 
 |用途|包及锁定版本|元数据声明|
 |---|---|---|
 |HTTP 框架与校验|FastAPI 0.165.2、Pydantic 2.14.4|MIT|
 |配置|PyYAML 6.0.4|MIT|
 |调用、评测、测试|HTTPX 0.29.0|BSD-3-Clause|
+|共享配额客户端|redis 7.4.1|MIT|
 |服务进程|Uvicorn 0.56.0|BSD-3-Clause|
 |可选 Hybrid|NeMo Guardrails 0.25.0|Apache-2.0|
 |开发|AnyIO 4.16.0、pytest 9.2.0、Ruff 0.17.7|MIT|

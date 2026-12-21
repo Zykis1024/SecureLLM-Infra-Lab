@@ -9,6 +9,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.access.authentication import Authenticator
 from app.access.rate_limiter import RateLimitDecision, RateLimiter
+from app.access.shared import Duplicate, SharedQuota, idempotency
 from app.observability.audit import RequestAudit, Sink
 from app.observability.metrics import Metrics
 
@@ -56,7 +57,18 @@ class ChatContext:
             return response
 
         try:
-            decision = await self.limiter.admit(identity.client_id)
+            if isinstance(self.limiter, SharedQuota):
+                try:
+                    key = idempotency(scope["headers"])
+                except ValueError:
+                    audit.idempotency(False)
+                    return rejected(400, "invalid_idempotency_key", "Invalid idempotency key.")
+                decision = await self.limiter.admit(identity.client_id, key)
+            else:
+                decision = await self.limiter.admit(identity.client_id)
+        except Duplicate:
+            audit.idempotency(True)
+            return rejected(409, "duplicate_request", "Request already admitted.")
         except Exception:
             audit.access_failed("RATE_LIMIT")
             return rejected(503, "rate_limit_unavailable", "Rate limiting service unavailable.")
@@ -64,6 +76,11 @@ class ChatContext:
         return decision
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "lifespan" and isinstance(self.limiter, SharedQuota):
+            try:
+                return await self.app(scope, receive, send)
+            finally:
+                await self.limiter.close()
         if (
             scope["type"] != "http"
             or scope["method"].upper() != "POST"

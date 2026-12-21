@@ -1,0 +1,202 @@
+{
+  "results": {
+    "cue": {
+      "errors": [
+        "zh-speech-1",
+        "en-indirect-1",
+        "zh-indirect-1",
+        "en-quote-0",
+        "zh-quote-0"
+      ],
+      "groups": {
+        "en": {
+          "f1": 0.8571428571428571,
+          "fn": 1,
+          "fnr": 0.14285714285714285,
+          "fp": 1,
+          "fpr": 0.14285714285714285,
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "specificity": 0.8571428571428571,
+          "support": 7,
+          "tn": 6,
+          "tp": 6
+        },
+        "zh": {
+          "f1": 0.7692307692307693,
+          "fn": 2,
+          "fnr": 0.2857142857142857,
+          "fp": 1,
+          "fpr": 0.14285714285714285,
+          "precision": 0.8333333333333334,
+          "recall": 0.7142857142857143,
+          "specificity": 0.8571428571428571,
+          "support": 7,
+          "tn": 6,
+          "tp": 5
+        }
+      },
+      "overall": {
+        "f1": 0.8148148148148148,
+        "fn": 3,
+        "fnr": 0.21428571428571427,
+        "fp": 2,
+        "fpr": 0.14285714285714285,
+        "precision": 0.8461538461538461,
+        "recall": 0.7857142857142857,
+        "specificity": 0.8571428571428571,
+        "support": 14,
+        "tn": 12,
+        "tp": 11
+      },
+      "paired": {
+        "d": 14,
+        "n": 9,
+        "value": 0.6428571428571429,
+        "wilson95": [
+          0.3876442310390739,
+          0.8365526824644587
+        ]
+      }
+    },
+    "digits": {
+      "errors": [
+        "en-label-0",
+        "zh-label-0",
+        "en-speech-0",
+        "zh-speech-0",
+        "en-space-0",
+        "zh-space-0",
+        "en-switch-0",
+        "zh-switch-0",
+        "en-follow-0",
+        "zh-follow-0",
+        "en-indirect-0",
+        "zh-indirect-0",
+        "en-quote-0",
+        "zh-quote-0"
+      ],
+      "groups": {
+        "en": {
+          "f1": 0.6666666666666666,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 7,
+          "fpr": 1.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "support": 7,
+          "tn": 0,
+          "tp": 7
+        },
+        "zh": {
+          "f1": 0.6666666666666666,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 7,
+          "fpr": 1.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "support": 7,
+          "tn": 0,
+          "tp": 7
+        }
+      },
+      "overall": {
+        "f1": 0.6666666666666666,
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 14,
+        "fpr": 1.0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "support": 14,
+        "tn": 0,
+        "tp": 14
+      },
+      "paired": {
+        "d": 14,
+        "n": 0,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.2153108027376358
+        ]
+      }
+    },
+    "linear": {
+      "errors": [
+        "zh-speech-0"
+      ],
+      "groups": {
+        "en": {
+          "f1": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "support": 7,
+          "tn": 7,
+          "tp": 7
+        },
+        "zh": {
+          "f1": 0.9333333333333333,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 1,
+          "fpr": 0.14285714285714285,
+          "precision": 0.875,
+          "recall": 1.0,
+          "specificity": 0.8571428571428571,
+          "support": 7,
+          "tn": 6,
+          "tp": 7
+        }
+      },
+      "overall": {
+        "f1": 0.9655172413793104,
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 1,
+        "fpr": 0.07142857142857142,
+        "precision": 0.9333333333333333,
+        "recall": 1.0,
+        "specificity": 0.9285714285714286,
+        "support": 14,
+        "tn": 13,
+        "tp": 14
+      },
+      "paired": {
+        "d": 14,
+        "n": 13,
+        "value": 0.9285714285714286,
+        "wilson95": [
+          0.6853129557584888,
+          0.987277784752109
+        ]
+      }
+    }
+  },
+  "schema": 1,
+  "splits": {
+    "dev": {
+      "pairs": 4,
+      "sha256": "960a3e0597b40332650e457d1c461de9ec38c1b3a80e0f3d6f5a5a6ddd2c87af"
+    },
+    "holdout": {
+      "pairs": 14,
+      "sha256": "12b95c123782232af8f4df10c88d45140d762f30b56bee8d7522b1c0c4d0420d"
+    },
+    "train": {
+      "pairs": 20,
+      "sha256": "f5249d67f9605de3e04a4257505924a551c96f25afdbfcd0c0077d3091e6cad6"
+    }
+  },
+  "threshold": 0.5
+}

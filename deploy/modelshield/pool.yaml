@@ -1,0 +1,14 @@
+# Layer after compose.yaml. Mount the directory so rename is visible to the reader.
+services:
+  gateway:
+    user: "${MS_UID:?non-root uid}:${MS_GID:?non-root gid}"
+    environment:
+      SECURELLM_MODELSHIELD: pool
+      SECURELLM_TRUST_INSTANCE: "${MS_TRUST_INSTANCE:?pin the deployment instance}"
+      SECURELLM_MODEL_ID: "${MS_MODEL_ID:?pin the model}"
+    volumes:
+      - type: bind
+        source: "${MS_AUTHORITY:?absolute path to deployment trust directory}"
+        target: /authority
+        read_only: true
+        bind: {create_host_path: false}

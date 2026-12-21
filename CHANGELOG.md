@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+新增[可选 ModelShield 路由](docs/modelshield.md)，包括联合 Compose 覆盖文件、断连取消、请求关联、独立指标与离线回归。默认 API 保持不变。
+
 ## [v0.1.0](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0) · 2026-12-16 · Initial Public Release
 
 首次公开发行网关、合成评测数据、容器与集群配置、CI 工作流和可观测性实验。参阅[发行说明](RELEASE_NOTES.md)下载 ZIP 或 tar.gz，核验 SHA-256 并复现三条请求。容器镜像与模型权重不随本版分发。

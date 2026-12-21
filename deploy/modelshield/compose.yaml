@@ -1,0 +1,27 @@
+# Overlay a compatible service's Compose file. Only the gateway publishes a port.
+services:
+  gateway:
+    image: "${GATEWAY_IMAGE:?choose a locally built native gateway image}"
+    pull_policy: never
+    user: "65532:65532"
+    networks: [edge, backend]
+    ports: ["127.0.0.1::8000"]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges=true"]
+    mem_limit: 512m
+    pids_limit: 96
+    stop_grace_period: 25s
+    environment:
+      SECURELLM_PROVIDER: mock
+      SECURELLM_MODELSHIELD: compose
+      SECURELLM_MODELSHIELD_VERSION: "${MS_MODEL_VERSION:?supply the model version}"
+      SECURELLM_API_KEY_DIGESTS: "${SECURELLM_API_KEY_DIGESTS:?supply test identity digests}"
+      SECURELLM_RATE_LIMIT_REQUESTS: "120"
+      SECURELLM_RATE_LIMIT_WINDOW_SECONDS: "60"
+      SECURELLM_METRICS: "1"
+networks:
+  edge: {}
+  backend:
+    internal: true

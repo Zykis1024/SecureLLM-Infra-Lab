@@ -54,6 +54,7 @@ pygments,2.21.0,transitive,License-Expression,BSD-2-Clause,1,verify-terms
 pytest,9.2.0,dev,License-Expression,MIT,1,verify-terms
 pyyaml,6.0.4,runtime,License,MIT,1,verify-terms
 referencing,0.37.0,transitive,License-Expression,MIT,1,verify-terms
+redis,7.4.1,runtime,License-Expression,MIT,1,verify-terms
 requests,2.34.2,transitive,License,Apache-2.0,2,verify-terms
 rich,15.0.0,transitive,License,MIT,1,verify-terms
 rpds-py,2026.9.1,transitive,License-Expression,MIT,1,verify-terms

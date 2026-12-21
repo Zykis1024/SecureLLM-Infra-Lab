@@ -1,0 +1,28 @@
+rule_files: [alerts.yml]
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'securellm_shared_quota_outstanding{job="quota",instance="a"}'
+        values: '1x61 0x5'
+      - series: 'securellm_shared_quota_outstanding{job="quota",instance="b"}'
+        values: '3700x7 0x60'
+    alert_rule_test:
+      - eval_time: 25s
+        alertname: SharedLedgerCapacity
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: SharedLedgerCapacity
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations:
+              summary: Dispatch backlog is near the shared 4096 ticket limit
+      - eval_time: 5m
+        alertname: SharedLedgerBacklog
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: Check sent and unresolved reservations against provider receipts
+      - eval_time: 5m15s
+        alertname: SharedLedgerBacklog
+        exp_alerts: []

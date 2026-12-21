@@ -25,9 +25,11 @@ OUTCOMES = {
     200: "SUCCESS",
     400: "INVALID_JSON",
     401: "UNAUTHENTICATED",
+    409: "DUPLICATE_REQUEST",
     429: "RATE_LIMITED",
     403: "POLICY_BLOCKED",
     422: "INVALID_REQUEST",
+    499: "CLIENT_DISCONNECTED",
     502: "MODEL_ERROR",
     503: "CHECK_UNAVAILABLE",
     504: "MODEL_TIMEOUT",
@@ -46,9 +48,13 @@ class RequestAudit:
     sink: Sink
     identity: ClientIdentity | None = None
     rail_version: str | None = None
-    unavailable: Literal["AUTHENTICATION_UNAVAILABLE", "RATE_LIMIT_UNAVAILABLE"] | None = None
+    unavailable: (
+        Literal["AUTHENTICATION_UNAVAILABLE", "RATE_LIMIT_UNAVAILABLE", "MODEL_UNAVAILABLE"]
+        | None
+    ) = None
 
     metrics: Metrics | None = None
+    invalid_key: bool = False
 
     def _emit(self, event_type: str, stage: str, **metadata: object) -> None:
         if self.metrics is not None and event_type == "security_decision":
@@ -85,6 +91,15 @@ class RequestAudit:
             "AUTHENTICATION",
             outcome="SUCCESS" if identity else "REJECTED",
             reason_code="authentication_succeeded" if identity else "authentication_rejected",
+        )
+
+    def idempotency(self, duplicate: bool) -> None:
+        self.invalid_key = not duplicate
+        self._emit(
+            "rate_limit_decision",
+            "RATE_LIMIT",
+            outcome="REJECTED",
+            reason_code="duplicate_request" if duplicate else "invalid_idempotency_key",
         )
 
     def admission(self, decision: RateLimitDecision) -> None:
@@ -149,6 +164,25 @@ class RequestAudit:
     def failed(self, stage: Stage) -> None:
         self._emit("security_check_failed", stage, reason_code=f"{stage.lower()}_check_failed")
 
+    def local_call(self, version: str, outcome: str, elapsed: float) -> None:
+        if outcome in (
+            "model_busy",
+            "model_not_ready",
+            "model_unavailable",
+            "runtime_untrusted",
+        ):
+            self.unavailable = "MODEL_UNAVAILABLE"
+        if self.metrics is not None:
+            self.metrics.local_call(outcome)
+        self._emit(
+            "local_inference",
+            "MODEL",
+            model="modelshield-local",
+            model_version=version,
+            outcome=outcome,
+            duration_ms=round(elapsed * 1000, 3),
+        )
+
     def completed(self, status: int, duration_ms: float) -> None:
         self._emit(
             "request_completed",
@@ -157,5 +191,7 @@ class RequestAudit:
             duration_ms=round(duration_ms, 3),
             outcome=self.unavailable
             if status == 503 and self.unavailable
+            else "INVALID_IDEMPOTENCY_KEY"
+            if status == 400 and self.invalid_key
             else OUTCOMES.get(status, "INTERNAL_ERROR"),
         )

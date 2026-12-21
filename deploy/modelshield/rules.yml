@@ -1,0 +1,53 @@
+groups:
+  - name: modelshield-runtime
+    rules:
+      - alert: ModelShieldPolicyDrift
+        expr: securellm_runtime_state{job="modelshield",reason=~"cpu|memory|swap|pids|capabilities|seccomp"} == 1
+        labels: {severity: critical}
+        annotations: {summary: "Keep the replica isolated and compare its kernel policy."}
+      - alert: ModelShieldPressure
+        expr: securellm_runtime_state{job="modelshield",reason="pressure"} == 1
+        labels: {severity: critical}
+        annotations: {summary: "Inspect memory and task usage before replacing the replica."}
+      - alert: ModelShieldMonitorLost
+        expr: |
+          securellm_runtime_state{job="modelshield",reason=~"monitor|stale|unreachable"} == 1
+          or up{job="modelshield"} == 0
+          or absent(up{job="modelshield"})
+          or (up{job="modelshield"} == 1 unless on(job, instance) securellm_runtime_state{job="modelshield",reason="verified"})
+        for: 6s
+        labels: {severity: critical}
+        annotations: {summary: "Check the gateway scrape and private runtime probe."}
+      - alert: ModelShieldVerificationStalled
+        expr: |
+          (changes(securellm_runtime_checks_total{job="modelshield"}[12s]) == 0
+          and on(job, instance, slot) securellm_runtime_state{job="modelshield",reason="verified"} == 1)
+          or securellm_runtime_state{job="modelshield",reason="starting"} == 1
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "Runtime verification is not advancing."}
+      - alert: ModelShieldAuthorityInvalid
+        expr: securellm_pool_authority_valid{job="modelshield"} == 0
+        labels: {severity: critical}
+        annotations: {summary: "Check the deployment trust snapshot before replacing replicas."}
+      - alert: ModelShieldTicketStalled
+        expr: securellm_control_quarantined{job="modelshield"} > 0 or securellm_control_pending_releases{job="modelshield"} > 0
+        for: 6s
+        labels: {severity: critical}
+        annotations: {summary: "Check durable reservations before completing drain."}
+      - alert: ModelShieldControlConnectionDenied
+        expr: increase(securellm_control_connection_denials_total{job="modelshield"}[30s]) > 0
+        labels: {severity: critical}
+        annotations: {summary: "Inspect broker reachability, client credentials and the rotation allowlist."}
+      - alert: ModelShieldWorkloadExpiry
+        expr: securellm_workload_expiry_seconds{job="modelshield"} - time() < 180
+        labels: {severity: critical}
+        annotations: {summary: "Check workload issuance and readiness before the leaf expires."}
+      - alert: ModelShieldWorkloadRenewalFailed
+        expr: increase(securellm_workload_renewal_failures_total{job="modelshield"}[60s]) > 0
+        labels: {severity: warning}
+        annotations: {summary: "Inspect the issuer and replica acknowledgements."}
+      - alert: ModelShieldPermitUnavailable
+        expr: increase(securellm_workload_permit_failures_total{job="modelshield"}[30s]) > 0
+        labels: {severity: critical}
+        annotations: {summary: "Inspect grant custody and active workload identities."}

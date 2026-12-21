@@ -88,3 +88,22 @@ class ErrorDetail(BaseModel):
 
 class ErrorResponse(BaseModel):
     error: ErrorDetail
+
+
+class LocalRequest(ChatRequest):
+    model: Literal["modelshield-local"]
+    max_tokens: int = Field(default=128, strict=True, ge=1, le=128)
+
+    @field_validator("messages")
+    @classmethod
+    def alternating_turns(cls, messages: list[Message]) -> list[Message]:
+        turns = messages[1:] if messages[0].role == "system" else messages
+        if any("\0" in m.content for m in messages) or any(
+            m.role != ("user" if i % 2 == 0 else "assistant") for i, m in enumerate(turns)
+        ):
+            raise ValueError("Invalid local conversation.")
+        return messages
+
+
+class LocalResponse(ChatResponse):
+    choices: list[ProviderChoice]

@@ -12,6 +12,8 @@ Consider a support assistant and an internal office assistant that both call a l
 
 **Start locally with Mock.** Its replies show what reached the model. Only when a server enables DeepSeek and a client selects it does the gateway send processed context to the external provider, where charges may apply. The assistants are example clients. This repository provides the backend, test tools and deployment environment.
 
+**[Optional local inference](docs/modelshield.md)** uses the existing input and output checks. The ModelShield route defaults to off and never falls back to a cloud service. The optional consensus lab adds fenced publication, shared admission and cross-gateway drain. The control plane uses mutual TLS, scoped etcd roles and live certificate rotation. In consensus mode each generation requires a broker grant bound to the exact payload and replica over mutually authenticated TLS 1.3. Isolated signers hold grant keys for each side. Gateway and replica certificates rotate during inference.
+
 ## Features
 
 | Question | What you can do | Key components |

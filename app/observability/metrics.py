@@ -40,8 +40,28 @@ def resident_bytes():
 
 
 class Metrics:
-    def __init__(self, provider=None):
+    def __init__(self, provider=None, local=False):
         self.provider = provider
+        self.local = (
+            dict.fromkeys(
+                (
+                    "stop",
+                    "length",
+                    "model_not_ready",
+                    "runtime_untrusted",
+                    "model_busy",
+                    "model_unavailable",
+                    "invalid_request",
+                    "model_error",
+                    "model_timeout",
+                    "cancelled",
+                    "client_disconnected",
+                ),
+                0,
+            )
+            if local
+            else {}
+        )
         self.lock = Lock()
         self.active = 0
         self.responses = dict.fromkeys(("2xx", "3xx", "4xx", "5xx", "aborted"), 0)
@@ -63,6 +83,11 @@ class Metrics:
             with self.lock:
                 self.hits[key] += 1
 
+    def local_call(self, outcome: str) -> None:
+        with self.lock:
+            if outcome in self.local:
+                self.local[outcome] += 1
+
     def start(self) -> None:
         with self.lock:
             self.active += 1
@@ -77,13 +102,16 @@ class Metrics:
                 if elapsed <= bound:
                     self.buckets[bound] += 1
 
-    def scrape(self) -> Response:
+    def scrape(
+        self, runtime: str = "", *, shared=None, balances=None, backlog=None
+    ) -> Response:
         with self.lock:
             responses = self.responses.copy()
             active = self.active
             buckets = self.buckets.copy()
             seconds = self.seconds
             hits = self.hits.copy()
+            local = self.local.copy()
         count = sum(responses.values())
         lines = []
 
@@ -109,14 +137,43 @@ class Metrics:
         for (stage, engine, action), n in hits.items():
             labels = f'stage="{stage}",engine="{engine}",action="{action}"'
             lines.append(f"{policy}{{{labels}}} {n}")
+        if shared is not None:
+            name = family("shared_quota_up", "gauge", "Redis quota snapshot available.")
+            lines.append(f"{name} {int(balances is not None)}")
+            if backlog is not None:
+                name = family("shared_quota_outstanding", "gauge", "Sent and review tickets.")
+                lines.append(f"{name} {backlog}")
+            name = family("shared_quota_events_total", "counter", "Worker quota transitions.")
+            for outcome in (
+                "admitted",
+                "limited",
+                "duplicate",
+                "unavailable",
+                "reserve",
+                "dispatch",
+                "settle",
+                "cancel",
+                "replayed",
+                "conflict",
+                "exhausted",
+                "expired",
+            ):
+                lines.append(f'{name}{{outcome="{outcome}"}} {shared.events[outcome]}')
         cpu = family("process_cpu_seconds_total", "counter", "Worker CPU seconds.")
         lines.append(f"{cpu} {process_time()}")
         rss = resident_bytes()
         if rss is not None:
             mem = family("process_resident_memory_bytes", "gauge", "Worker RSS on Linux.")
             lines.append(f"{mem} {rss}")
+        if local:
+            calls = family(
+                "local_inference_total", "counter", "Local calls before output checks."
+            )
+            lines.extend(f'{calls}{{outcome="{k}"}} {v}' for k, v in local.items())
+        if runtime:
+            lines.append(runtime)
         if self.provider is not None:
-            lines.extend(self.provider.exposition())
+            lines.extend(self.provider.exposition(balances))
         return Response(
             "\n".join(lines) + "\n", media_type="text/plain; version=0.0.4; charset=utf-8"
         )

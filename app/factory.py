@@ -13,13 +13,17 @@ from starlette.exceptions import HTTPException
 from app.access.authentication import Authenticator
 from app.access.config import AccessConfig, load_access
 from app.access.rate_limiter import RateLimiter, SlidingWindow
+from app.access.shared import QuotaUnavailable, SharedQuota, configured, idempotency
 from app.adapters import MockModel, ModelAdapter, complete_with_timeout
 from app.budget import Exhausted
 from app.deepseek import Provider, Unavailable
 from app.deepseek_protocol import buffered_sse
+from app.modelshield import LocalFailure, ModelShield
 from app.observability.audit import RequestAudit, Sink, stdout_line
 from app.observability.metrics import Metrics
 from app.observability.request_context import CHAT, ChatContext
+from app.observability.runtime import RuntimeProbe
+from app.replica_pool import ReplicaPool
 from app.schemas import (
     ChatRequest,
     ChatResponse,
@@ -27,6 +31,8 @@ from app.schemas import (
     ErrorDetail,
     ErrorResponse,
     FlashRequest,
+    LocalRequest,
+    LocalResponse,
     ProRequest,
     ProviderChoice,
     ProviderResponse,
@@ -51,7 +57,9 @@ def invalid_request(request: Request, exc: RequestValidationError) -> JSONRespon
         return error(422, "invalid_request", "Unsupported field in request.")
     cloud = request.app.state.cloud
     hints = {
-        "model": "Unsupported text model." if cloud else "Only model 'mock' is supported.",
+        "model": "Unsupported text model."
+        if cloud or request.app.state.local
+        else "Only model 'mock' is supported.",
         "stream": "Invalid stream option." if cloud else "Only stream=false is supported.",
         "messages": "Send 1 to 32 messages ending with a user message.",
         "role": "Role must be system, user or assistant.",
@@ -71,6 +79,7 @@ def create_app(
     limiter: RateLimiter | None = None,
     rail: Rail | None = None,
     provider: Provider | None = None,
+    local: ModelShield | ReplicaPool | None = None,
     metrics_enabled: bool = False,
     nemo_path: Path = MARKERS,
 ) -> FastAPI:
@@ -78,10 +87,31 @@ def create_app(
     settings = load_access() if access is None else access
     backend = MockModel() if adapter is None else adapter
     pipeline = Pipeline(policy, rail=rail, path=nemo_path)
+    if limiter is None:
+        limiter = configured(settings) or SlidingWindow(settings)
+    shared = limiter if isinstance(limiter, SharedQuota) else None
+    if shared and provider is not None:
+        provider.ledger = shared
+
     api = FastAPI(title="SecureLLM-Infra-Lab", version="0.1.0", lifespan=pipeline.lifespan)
-    metrics = Metrics(provider) if metrics_enabled else None
+    metrics = Metrics(provider, local is not None) if metrics_enabled else None
     if metrics is not None:
-        api.add_api_route("/metrics", metrics.scrape, methods=["GET"], include_in_schema=False)
+        probe = (
+            local if isinstance(local, ReplicaPool) else RuntimeProbe(local) if local else None
+        )
+
+        async def scrape():
+            balances = backlog = None
+            if shared is not None:
+                try:
+                    balances = await shared.snapshot()
+                    backlog = await shared.outstanding()
+                except QuotaUnavailable:
+                    pass
+            runtime = await probe.read() if probe else ""
+            return metrics.scrape(runtime, shared=shared, balances=balances, backlog=backlog)
+
+        api.add_api_route("/metrics", scrape, methods=["GET"], include_in_schema=False)
     api.add_middleware(
         ChatContext,
         metrics=metrics,
@@ -89,7 +119,7 @@ def create_app(
         rail_version=pipeline.rail.version if pipeline.rail is not None else None,
         sink=audit_sink,
         authenticator=Authenticator(settings),
-        limiter=SlidingWindow(settings) if limiter is None else limiter,
+        limiter=limiter,
     )
     api.add_exception_handler(RequestValidationError, invalid_request)
 
@@ -149,8 +179,25 @@ def create_app(
         504: "Backend timeout: model_timeout.",
     }
 
+    operation = {"security": [{"BearerAuth": []}]}
+    if shared:
+        response_headers[409] = headers
+        operation["parameters"] = [
+            {
+                "name": "Idempotency-Key",
+                "in": "header",
+                "required": False,
+                "description": "Required for provider calls. Duplicate keys return 409.",
+                "schema": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}$"},
+            }
+        ]
+        errors[409] = "Duplicate Idempotency-Key within the retention interval."
+        errors[400] += " Invalid or missing required Idempotency-Key."
+        errors[503] += " Shared quota unavailable or budget exhausted."
+
     # Advertise only the contract available on this instance.
     api.state.cloud = provider is not None
+    api.state.local = local is not None
     request_schema = ChatRequest
     response_schema = ChatResponse
     success = {"headers": quota_headers}
@@ -161,11 +208,17 @@ def create_app(
         response_schema = ProviderResponse
         success["content"] = {"text/event-stream": {}}
 
+    if local is not None:
+        request_schema = request_schema | LocalRequest
+        if provider is None:
+            response_schema = LocalResponse
+        errors[503] += " Local inference may be busy, not ready or unreachable."
+
     @api.post(
         CHAT,
         response_model=response_schema,
         response_model_exclude_none=True,
-        openapi_extra={"security": [{"BearerAuth": []}]},
+        openapi_extra=operation,
         responses={
             200: success,
             **{
@@ -183,8 +236,9 @@ def create_app(
     ) -> ChatResponse | JSONResponse | StreamingResponse:
         """Check all input messages before generation and mask or block the final reply."""
         audit: RequestAudit = request.state.audit
-        external = payload.model != "mock"
-        if external and (provider is None or payload.model != provider.model):
+        is_local = isinstance(payload, LocalRequest)
+        external = provider is not None and payload.model == provider.model
+        if payload.model != "mock" and not (is_local or external):
             return error(422, "invalid_request", "Model is not enabled.")
         try:
             clean = await pipeline.input(payload.messages, audit)
@@ -195,18 +249,29 @@ def create_app(
         if clean is None:
             return error(403, "input_policy_blocked", "Request blocked by input policy.")
 
+        if shared and external and idempotency(request.scope["headers"]) is None:
+            audit.invalid_key = True
+            return error(400, "idempotency_key_required", "Idempotency key required.")
         usage = None
         finish = "stop"
         try:
-            if external:
+            if is_local:
+                text, finish = await local.complete(
+                    clean, payload.max_tokens, audit, request.receive
+                )
+            elif external:
                 result = await provider.complete(clean, payload.stream)
                 text = result.content
                 finish = result.finish
                 usage = result.usage.public()
             else:
                 text = await complete_with_timeout(backend, clean, timeout_seconds)
+        except LocalFailure as exc:
+            return error(exc.status, exc.code, "Local inference request failed.")
         except Exhausted:
-            return error(503, "budget_exhausted", "Request exceeds the local budget.")
+            return error(503, "budget_exhausted", "Request exceeds the configured budget.")
+        except QuotaUnavailable:
+            return error(503, "budget_unavailable", "Budget service unavailable.")
         except Unavailable as exc:
             if exc.reason == "size":
                 return error(422, "invalid_request", "Model input too large.")
@@ -228,6 +293,11 @@ def create_app(
         meta = dict(id=f"chatcmpl-{uuid4().hex}", created=int(time()), model=payload.model)
         if payload.stream:
             return buffered_sse(meta, checked, finish, usage)
+        if is_local:
+            return LocalResponse(
+                **meta,
+                choices=[ProviderChoice(message=Reply(content=checked), finish_reason=finish)],
+            )
         if not external:
             return ChatResponse(**meta, choices=[Choice(message=Reply(content=checked))])
         return ProviderResponse(

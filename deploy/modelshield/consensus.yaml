@@ -1,0 +1,174 @@
+# Single-host lab. Overlay the frozen replica layout only.
+x-runtime: &runtime
+  image: "${GATEWAY_IMAGE:?native image id}"
+  pull_policy: never
+  user: "${MS_UID:?non-root uid}:${MS_GID:?non-root gid}"
+  read_only: true
+  tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges=true"]
+  mem_limit: 512m
+  pids_limit: 96
+  stop_grace_period: 25s
+
+x-identity: &identity
+  SECURELLM_TRUST_INSTANCE: "${MS_TRUST_INSTANCE:?deployment instance}"
+  SECURELLM_MODEL_ID: "${MS_MODEL_ID:?model}"
+
+x-edge: &gateway
+  <<: *runtime
+  ports: ["127.0.0.1::8000"]
+  environment: &gateway-env
+    <<: *identity
+    SECURELLM_PROVIDER: mock
+    SECURELLM_MODELSHIELD: consensus
+    SECURELLM_API_KEY_DIGESTS: "${SECURELLM_API_KEY_DIGESTS:?test identity digests}"
+    SECURELLM_RATE_LIMIT_REQUESTS: "120"
+    SECURELLM_RATE_LIMIT_WINDOW_SECONDS: "60"
+    SECURELLM_METRICS: "1"
+
+x-broker: &broker
+  <<: *runtime
+  healthcheck: {disable: true}
+  command: [python, -m, app.control_tls]
+
+x-client: &client
+  type: bind
+  source: "${MS_PKI:?private credentials root}/etcdctl"
+  target: /usr/local/bin/etcdctl
+  read_only: true
+  bind: {create_host_path: false}
+
+x-credentials: &credentials
+  type: bind
+  target: /identity
+  read_only: true
+  bind: {create_host_path: false}
+
+x-member: &member
+  <<: *runtime
+  image: gcr.io/etcd-development/etcd@sha256:397189418d1a00e500c0605ad18d1baf3b541a1004d768448c367e48071622e5
+  networks: [quorum]
+  restart: "on-failure:3"
+  environment:
+    ETCD_ENABLE_GRPC_GATEWAY: "false"
+    ETCD_CLIENT_CERT_AUTH: "true"
+    ETCD_TRUSTED_CA_FILE: /identity/kv-ca.crt
+    ETCD_CERT_FILE: /identity/kv.crt
+    ETCD_KEY_FILE: /identity/kv.key
+    ETCD_PEER_CLIENT_CERT_AUTH: "true"
+    ETCD_PEER_TRUSTED_CA_FILE: /identity/peer-ca.crt
+    ETCD_PEER_CERT_FILE: /identity/peer.crt
+    ETCD_PEER_KEY_FILE: /identity/peer.key
+    ETCD_TLS_MIN_VERSION: TLS1.3
+    ETCD_DATA_DIR: /data
+    ETCD_LISTEN_PEER_URLS: https://0.0.0.0:2380
+    ETCD_LISTEN_CLIENT_URLS: https://0.0.0.0:2379
+    ETCD_INITIAL_CLUSTER: kv1=https://kv1:2380,kv2=https://kv2:2380,kv3=https://kv3:2380
+    ETCD_INITIAL_CLUSTER_TOKEN: "${MS_TRUST_INSTANCE:?deployment instance}"
+    ETCD_LOG_LEVEL: warn
+
+services:
+  gateway:
+    <<: *gateway
+    environment:
+      <<: *gateway-env
+      CONTROL_NODE: east
+    volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/gateway-east"
+    networks: [edge, backend, east]
+  gateway-west:
+    <<: *gateway
+    environment:
+      <<: *gateway-env
+      CONTROL_NODE: west
+    volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/gateway-west"
+    networks: [edge, backend, west]
+  control-east:
+    <<: *broker
+    environment:
+      <<: *identity
+      CONTROL_NODE: east
+    volumes:
+      - *client
+      - <<: *credentials
+        source: "${MS_PKI}/broker-east"
+    networks:
+      east: {}
+      keys-east: {}
+      quorum: {}
+  vault-east:
+    <<: *runtime
+    healthcheck: {disable: true}
+    command: [python, -m, app.grant_vault]
+    environment:
+      CONTROL_NODE: east
+    volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/vault-east"
+    networks: [keys-east]
+  control-west:
+    <<: *broker
+    environment:
+      <<: *identity
+      CONTROL_NODE: west
+    volumes:
+      - *client
+      - <<: *credentials
+        source: "${MS_PKI}/broker-west"
+    networks:
+      west: {}
+      keys-west: {}
+      quorum: {}
+  vault-west:
+    <<: *runtime
+    healthcheck: {disable: true}
+    command: [python, -m, app.grant_vault]
+    environment:
+      CONTROL_NODE: west
+    volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/vault-west"
+    networks: [keys-west]
+  kv1:
+    <<: *member
+    command: [/usr/local/bin/etcd, --name=kv1, --initial-advertise-peer-urls=https://kv1:2380, --advertise-client-urls=https://kv1:2379]
+    volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/kv1"
+      - type: bind
+        source: "${MS_KV:?private data root}/kv1"
+        target: /data
+        bind: {create_host_path: false}
+  kv2:
+    <<: *member
+    command: [/usr/local/bin/etcd, --name=kv2, --initial-advertise-peer-urls=https://kv2:2380, --advertise-client-urls=https://kv2:2379]
+    volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/kv2"
+      - type: bind
+        source: "${MS_KV:?private data root}/kv2"
+        target: /data
+        bind: {create_host_path: false}
+  kv3:
+    <<: *member
+    command: [/usr/local/bin/etcd, --name=kv3, --initial-advertise-peer-urls=https://kv3:2380, --advertise-client-urls=https://kv3:2379]
+    volumes:
+      - <<: *credentials
+        source: "${MS_PKI}/kv3"
+      - type: bind
+        source: "${MS_KV:?private data root}/kv3"
+        target: /data
+        bind: {create_host_path: false}
+
+networks:
+  edge: {}
+  backend: {internal: true}
+  east: {internal: true}
+  west: {internal: true}
+  quorum: {internal: true}
+  keys-east: {internal: true}
+  keys-west: {internal: true}
