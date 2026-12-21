@@ -1,19 +1,19 @@
 """Private ModelShield probe. No model input, client headers or authentication forwarded."""
 
 import asyncio
-import json
 from time import monotonic
 
 import httpx
 
-from app.modelshield import ModelShield, unique
+from app.modelshield import ModelShield
+from app.wire_json import decode_response
 
 DRIFT = ("cpu", "memory", "swap", "pids", "capabilities", "seccomp")
 FAULTS = (*DRIFT, "pressure", "monitor", "stale")
 
 
 def decode(body: bytes) -> tuple[str, int]:
-    data = json.loads(body.decode("utf-8"), object_pairs_hook=unique)
+    data = decode_response(body)
     if not isinstance(data, dict) or data.keys() != {"status", "reason", "checks"}:
         raise ValueError
     status, reason, checks = data["status"], data["reason"], data["checks"]

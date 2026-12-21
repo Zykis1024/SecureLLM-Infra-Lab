@@ -15,6 +15,7 @@ from starlette.types import Receive
 from app import data_plane
 from app.observability.audit import RequestAudit
 from app.schemas import Message
+from app.wire_json import decode_response
 
 MODEL = "modelshield-local"
 HOSTS = {"compose": "modelshield", "loopback": "127.0.0.1"}
@@ -71,15 +72,8 @@ def configured(env: Mapping[str, str] = os.environ):
     return ModelShield(mode, env.get("SECURELLM_MODELSHIELD_VERSION", "unknown"))
 
 
-def unique(pairs):
-    result = dict(pairs)
-    if len(result) != len(pairs):
-        raise ValueError("duplicate response field")
-    return result
-
-
 def parse(status: int, body: bytearray) -> tuple[str, str]:
-    data = json.loads(body.decode("utf-8"), object_pairs_hook=unique)
+    data = decode_response(body)
     if status != 200:
         err = data["error"]
         if (

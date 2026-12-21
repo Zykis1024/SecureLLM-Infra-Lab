@@ -5,10 +5,9 @@ grammar. No shell, inherited ETCDCTL_* variables, passwords or HTTP gateway.
 """
 
 import asyncio
-import json
 import re
 
-from app.modelshield import unique
+from app.wire_json import decode_response
 
 
 def key(name):
@@ -86,11 +85,8 @@ async def exchange(proc, stdin):
             while await proc.stdout.read(16384):
                 pass
             await proc.wait()
-    try:
-        row = json.loads(out.decode("utf-8"), object_pairs_hook=unique)
-    except RecursionError:
-        raise ValueError("invalid_receipt") from None
-    if not isinstance(row, dict) or "error" in row:
+    row = decode_response(out)
+    if "error" in row:
         raise ValueError("invalid_receipt")
     return row
 

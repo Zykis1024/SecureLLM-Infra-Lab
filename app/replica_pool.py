@@ -2,7 +2,6 @@
 
 import asyncio
 import hashlib
-import json
 import os
 import re
 import stat
@@ -12,8 +11,9 @@ from time import monotonic
 
 import httpx
 
-from app.modelshield import SLOTS, LocalFailure, ModelShield, unique
+from app.modelshield import SLOTS, LocalFailure, ModelShield
 from app.observability.runtime import RuntimeProbe
+from app.wire_json import decode_response
 
 HEX = re.compile("[a-f0-9]{64}")
 LABEL = re.compile("[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}")
@@ -101,7 +101,7 @@ async def inspect_release(client, host, scheme="http"):
             async for block in response.aiter_bytes():
                 require(len(body) + len(block) <= 1024)
                 body.extend(block)
-            data = json.loads(body.decode(), object_pairs_hook=unique)
+            data = decode_response(body)
             fields = {"model", "version", "key_id", "publisher", "manifest", "sequence", "busy"}
             if scheme == "https":
                 fields.add("boot")

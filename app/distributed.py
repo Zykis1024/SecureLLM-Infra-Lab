@@ -3,15 +3,15 @@
 import asyncio
 import base64
 import hashlib
-import json
 import secrets
 from dataclasses import replace
 
 import httpx
 
 from app import control_tls, data_plane
-from app.modelshield import LocalFailure, unique
+from app.modelshield import LocalFailure
 from app.replica_pool import ReplicaPool, parse_snapshot, require
+from app.wire_json import decode_response
 
 
 class DistributedPool(ReplicaPool):
@@ -52,7 +52,7 @@ class DistributedPool(ReplicaPool):
                 async for block in response.aiter_bytes():
                     require(len(raw) + len(block) <= 45056)
                     raw.extend(block)
-                row = json.loads(raw, object_pairs_hook=unique)
+                row = decode_response(raw)
                 require(isinstance(row, dict))
                 if path == "current":
                     require(row.keys() == {"epoch", "snapshot"})
