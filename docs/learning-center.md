@@ -1,6 +1,6 @@
 # 学习中心 · Learning center
 
-[中文首页](../README.md) · [English](../README.en.md) · [本机演示](demo/README.md) · [报告索引](../experiments/README.md)
+[中文首页](../README.md) · [English](../README.en.md) · [三仓学习路线 · Three projects](three-projects.md) · [本机演示](demo/README.md) · [报告索引](../experiments/README.md)
 
 从一条合成请求出发。先预测响应，再运行演示，最后对照源码。默认使用 Mock，不需要付费模型。阅读与离线问答无需 Docker，容器和集群演练另需运行环境。
 

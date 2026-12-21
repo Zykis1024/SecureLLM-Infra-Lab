@@ -4,15 +4,19 @@
 
 [学习中心](docs/learning-center.md) · [参与贡献](CONTRIBUTING.md) · [社区准则](CODE_OF_CONDUCT.md) · [Apache-2.0](LICENSE)
 
-**[v0.1.0 · 首个公开版](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)** · [ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
+**SecureLLM-Infra-Lab** 是一个用 FastAPI 构建的大模型安全网关。应用发出一条对话请求后，网关依次处理身份、额度、输入脱敏、模型调用和输出审核。你可以用合成数据观察每一步，再把同一条请求送往本地推理服务。
 
-**SecureLLM-Infra-Lab 是一个大模型安全网关，也是一套能在单机复现的云原生工程实验环境。** 它放在应用与大语言模型之间，统一处理调用身份、请求频率、输入脱敏、模型费用和回答审核。
+**第一次运行**，从 [Mock 演示](#快速开始) 开始。它会回显模型实际收到的内容，不需要 GPU、云端密钥或模型文件。只有显式启用并选中 DeepSeek，处理后的上下文才会发往外部服务并可能产生费用。
 
-假设客服助手和内部办公助手都要调用大模型。客服希望在发送前隐去客户编号，财务希望控制调用费用，运维希望知道服务变慢的原因。两个应用可以共用一个聊天接口，网关负责执行规则，工程团队则可以用同一批合成请求验证规则、测量延迟、演练升级和回退。
+| 要验证什么 | 实验入口 | 看什么结果 |
+| --- | --- | --- |
+| 邮箱会被发送给模型吗？ | [三条请求](#模型到底看到了什么) | 比较状态码、模型输入与调用次数。 |
+| 24 次并发重试会重复扣费吗？ | [Redis 共享账本](docs/distributed-quota.md) | 在四个副本上核对一次成功、23 次重复拒绝和一笔费用。 |
+| 网关与本地推理服务如何互信？ | [ModelShield 接入](docs/modelshield.md) | 在双网关模式下检查双向 TLS、指定副本和绑定请求正文的一次性授权。 |
 
-**默认在本地运行。** 用 Mock 回显模型就能看见哪些内容送进了模型、哪些被网关拦下。只有显式启用并选中 DeepSeek，才会把处理后的对话发给外部模型并可能产生费用。客服和办公助手是示例场景，仓库提供的是后端服务、测试工具和部署环境。
+[三仓学习路线](docs/three-projects.md) · [共享额度演练](.github/workflows/shared-quota.yml) · [跨主机恢复](.github/workflows/node-recovery.yml)
 
-**[可选本地推理](docs/modelshield.md)** 支持显式选择 ModelShield，复用网关双向审核。默认关闭，本地调用失败不会转发到云端。可选的 consensus 模式支持双网关共享发布状态、互斥准入和跨网关排空。控制面采用双向 TLS、etcd 分角色授权和证书在线轮换。在 consensus 模式下，网关还会通过 TLS 1.3 双向认证连接推理副本，并为每次生成申请绑定正文和副本的一次性授权。授权密钥由两侧隔离的签发服务托管，推理时可以在线更新网关和副本证书。
+**[v0.1.0 · 首个公开版归档](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/tag/v0.1.0)** · [ZIP](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.zip) · [tar.gz](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SecureLLM-Infra-Lab-v0.1.0.tar.gz) · [SHA256SUMS](https://github.com/Zykis1024/SecureLLM-Infra-Lab/releases/download/v0.1.0/SHA256SUMS)
 
 ## 功能一览
 
@@ -20,7 +24,7 @@
 | --- | --- | --- |
 | [应用怎样接入模型？](#模型服务) | 统一聊天接口、可替换的模型后端、云端调用、审核后流式响应 | FastAPI、HTTPX、DeepSeek |
 | [谁能调用，哪些内容能通过？](#访问控制与内容安全) | 身份认证、滑动窗口限流、输入与输出检查、增强规则 | API Key、Native、NeMo Guardrails |
-| [如何控制费用和资源占用？](#用量与资源管理) | Token 分类统计、预算预留与结算、CPU 和内存配额 | SQLite、Kubernetes |
+| [如何控制费用和资源占用？](#用量与资源管理) | Token 分类统计、预算预留与结算、CPU 和内存配额 | SQLite、Redis、Kubernetes |
 | [如何部署、扩容和回退？](#构建与部署) | 三种镜像、多服务编排、持续集成、集群部署和恢复 | Docker、GitHub Actions、Helm、HPA |
 | [怎么定位拦截或响应变慢？](#审计与监控) | 按请求追踪决策、聚合指标、可视化看板、告警与性能采样 | JSON Lines、Prometheus、Grafana |
 | [怎样证明新规则有效？](#自动化评测) | 同一数据集对照两种模式，逐条核对动作、返回内容和模型调用 | pytest、评测程序、版本化样本 |
@@ -92,6 +96,7 @@ uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 | --- | --- | --- |
 | **Mock** | 第一次运行、调试规则、自动化回归。未指定模型时默认使用。 | 回显处理后的最后一条用户消息。仅支持普通 JSON，无云端调用费。 |
 | **模拟上游** | 在 Compose 或 kind 中复现上游限速、流式分片与用量结算。 | 独立的测试服务模拟协议，不使用真实密钥。 |
+| **[ModelShield](docs/modelshield.md)** | 显式启用后选择 `modelshield-local`，接入已验证的本地 GGUF。 | 非流式 JSON。失败时不会自动切换到云端。 |
 | **DeepSeek** | 服务端配置一个云端模型，客户端显式选择它。历史实测使用 Flash。 | 支持普通 JSON 或审核后 SSE。上下文会外发，调用可能计费。 |
 
 **云端故障时怎么处理？** 网关限制上游并发，设置超时，连续失败后暂时停止发送新请求。普通服务仅在建立连接失败时额外尝试一次。已发送的请求如果只是读取超时，上游可能已经完成生成，直接重发会带来重复计费风险。[异常与恢复测试](tests/test_deepseek.py)
@@ -147,9 +152,9 @@ uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 
 | 管什么 | 如何处理 | 适用范围 |
 | --- | --- | --- |
-| 请求数 | 滑动窗口按身份记录准入时间。请求一旦准入，即使后续被策略拒绝，也不退还这次额度。 | 状态保存在进程内，多个副本不共享全局窗口。 |
+| 请求数 | 滑动窗口按身份记录准入时间。请求一旦准入，即使后续被策略拒绝，也不退还这次额度。 | 状态保存在进程内。可选 Redis 后端支持跨副本共享。 |
 | Token 与费用 | 按缓存命中输入、未命中输入和输出区分用量，使用项目记录的费率估算金额。 | 真实计费以供应商账单为准。本地估计不能保证实际扣费上限。 |
-| 并发预算 | 发往云端前在 SQLite 写事务中预留额度，收到有效用量后结算。明确未发出或被拒绝时释放，结果不明时保留待核对。 | 同一账本可协调预留。独立数据库、其他设备和其他客户端的消费不在其中。 |
+| 并发预算 | 发往云端前通过本地 SQLite 或共享 Redis 预留额度，收到有效用量后结算。明确未发出或被拒绝时释放，结果不明时保留待核对。 | 同一账本可协调预留。独立数据库、其他设备和其他客户端的消费不在其中。 |
 | CPU 与内存 | Pod 声明资源请求和上限，命名空间设置默认值与总配额。HPA 按 CPU 利用率调整副本数。 | 本地集群参数用于观察控制过程，不能直接作为生产容量规划依据。 |
 
 [预算实现](app/budget.py) · [预算与异常处理](docs/deepseek.md) · [资源配额](deploy/kubernetes/autoscaling/budget.yaml) · [伸缩策略](deploy/helm/securellm/templates/hpa.yaml)
@@ -204,8 +209,8 @@ uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 | 技术层 | 使用的组件 | 在本项目中的职责 |
 | --- | --- | --- |
 | 服务与数据 | Python 3.12、FastAPI、Uvicorn、Pydantic、HTTPX | 运行异步 HTTP 服务，校验 JSON，通过进程内客户端或真实网络验证接口。 |
-| AI 安全与推理 | 原生规则、NVIDIA NeMo Guardrails、Mock、DeepSeek、SSE | 分别选择内容检查引擎与生成后端，审核完整回答后交付。 |
-| 配置与状态 | YAML、JSON Lines、SQLite | 保存规则与部署配置、结构化审计事件和本地预算记录。 |
+| AI 安全与推理 | 原生规则、NVIDIA NeMo Guardrails、Mock、ModelShield、DeepSeek、SSE | 分别选择内容检查引擎与生成后端，审核完整回答后交付。 |
+| 配置与状态 | YAML、JSON Lines、SQLite、Redis、etcd | 保存策略、审计事件和预算。可选 etcd 协调多网关发布状态。 |
 | 开发与测试 | uv、Ruff、pytest、GNU Make、Bash | 锁定依赖、静态检查、运行用例，提供一致的工程命令。 |
 | 镜像与交付 | Docker、Buildx、BuildKit、Compose、Git、GitHub Actions、SHA-256 | 构建镜像、复用缓存、验证多服务行为，关联源码、制品与校验摘要。 |
 | 集群与路由 | Kubernetes、kind、Kustomize、Helm、Traefik、Metrics Server、HPA | 管理本地节点、分层配置、版本、内部路由与副本数。 |
@@ -223,6 +228,17 @@ uv sync --cache-dir .uv-cache --locked --no-build --python python3.12
 </details>
 
 ## 实验结果
+
+### 四个网关如何共用一份账本
+
+默认使用进程内限流和本地 SQLite 预算。启用 [Redis 模式](docs/distributed-quota.md)后，各副本按身份共用时间窗口、按供应商账户共用预算。计费请求需要 `Idempotency-Key`。Redis 不可用时网关拒绝请求，保留健康探针。
+
+- [四副本演练](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/50728328158)在复制确认和暂停写入后终止原主库。控制器隔离旧实例、核对副本位点并切换路由。已发送但结果不明的请求留待核账。
+- [跨主机演练](https://github.com/Zykis1024/SecureLLM-Infra-Lab/actions/runs/50728328244)在 AMD64 和 ARM64 两台机器上运行独立合成账户。第三台机器为每个账户恢复 72 条准入记录，再完成 24 笔请求。该实验验证异机冷恢复，未覆盖在线多主写入或网络分区仲裁。
+
+### 六位数字是取件码还是普通编号
+
+[离线分类器](evaluation/local_intent.py)用前一轮语境和当前文本判断六位数字的用途。在 [14 对中英文合成留出样本](experiments/intent/metrics.json)上，关键词规则漏报 3 次、误报 2 次，分类器漏报 0 次、误报 1 次。样本很小，未做外部盲测。该模型没有接入在线请求路径。[复算方法与限制](docs/local-intent.md)
 
 ### 1. 增加 NeMo 后，哪些决策变了？
 
@@ -265,6 +281,8 @@ make test-observability  # 从历史样本复核性能指标
 | 从哪里开始 | 接下来读什么 |
 | --- | --- |
 | [`app/main.py`](app/main.py) → [`app/factory.py`](app/factory.py) | 从 Uvicorn 入口进入应用工厂，跟踪中间件、聊天路由和错误响应。 |
+| [共享额度](app/access/shared.py) · [原子操作](app/access/transactions.py) · [账本审计](app/access/ledger.py) | 追踪一笔预留从派发到结算、超时与人工核账的过程。 |
+| [推理适配器](app/modelshield.py) · [副本池](app/replica_pool.py) · [跨网关协调](app/distributed.py) | 对照 [ModelShield-CPP](https://github.com/Zykis1024/ModelShield-CPP) 理解请求授权，再看 [BinaryGuard](https://github.com/Zykis1024/BinaryGuard) 在发布前检查哪些程序。 |
 | [`app/access/`](app/access/) · [`app/security/`](app/security/) · [`config/`](config/) | 对照[策略配置说明](docs/policy-configuration.md)，看身份、时间窗口和输入输出规则在哪里生效。 |
 | [`app/observability/`](app/observability/) · [`deploy/observability/`](deploy/observability/) | 追踪一个指标从 Python 计数器到采集、告警和看板的路径。 |
 | [`datasets/`](datasets/) · [`evaluation/`](evaluation/) · [`experiments/`](experiments/) | 从数据集定义追到评分程序，再核对实验版本、原始观测和报告。 |
@@ -277,7 +295,7 @@ make test-observability  # 从历史样本复核性能指标
 | 已经验证 | 仍需另外建设或验证 |
 | --- | --- |
 | 文本对话 API、本地 Mock、模拟上游与 DeepSeek Flash 协议 | 面向终端用户的聊天产品、本地 GPU 推理、训练和模型优化 |
-| 针对合成样本的双向检查、按进程限流、本机预算、尽力写入的审计 | 真实数据上的规则效果、跨副本统一限流与预算、持久化审计服务 |
+| 合成样本双向检查、Redis 跨副本限流和预算、独立账户异机冷恢复 | 真实数据效果、跨机在线复制与故障仲裁、持久化审计服务 |
 | 容器集成、隔离交付演练、单节点扩缩容与故障恢复 | 对外镜像发布、自动部署到生产集群、多节点容灾和生产可用性承诺 |
 
 源码版本为 `v0.1.0`。项目自有代码、文档、图示与合成样例采用 [Apache-2.0](LICENSE)，[第三方材料](THIRD_PARTY.md)按各自条款处理。仅在本机回环地址使用合成数据，请勿提交密钥、真实对话或未经审查的运行日志。
