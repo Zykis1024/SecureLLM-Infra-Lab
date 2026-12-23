@@ -81,6 +81,7 @@ function draw(id,keep=false){
   document.documentElement.lang=zh?'zh-CN':'en'
   document.body.dataset.tool=id
   document.title=p.repo+' · Inference Lab'
+  $('link[rel="icon"]').href='media/'+id+'.svg'
   $('#language').textContent=zh?'English':'中文'
   $$('[data-l]').forEach(e=>e.textContent=local(e.dataset.l))
   $$('[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)))
@@ -147,11 +148,17 @@ function draw(id,keep=false){
 }
 function choose(id,keep=false){
   draw(id,keep)
-  history.replaceState(null,'',location.pathname+(zh?'?lang=zh':'')+'#'+id)
+  history.replaceState(null,'',location.protocol==='file:' ? location.pathname+(zh?'?lang=zh':'')+'#'+id : id+'.html'+(zh?'?lang=zh':''))
 }
 $$('[data-id]').forEach(b=>b.onclick=()=>choose(b.dataset.id))
 $('#language').onclick=()=>{zh=!zh;choose(current,true)}
 $('#watch').onclick=()=>$('#clip').play().catch(()=>{})
 const tool=()=>Object.keys(projects).includes(location.hash.slice(1))?location.hash.slice(1):null
-window.addEventListener('hashchange',()=>{if(tool()&&tool()!==current)draw(tool())})
-draw(tool()||'gateway')
+const selected=()=>tool()||location.pathname.match(/\/(gateway|model|audit)\.html$/)?.[1]||'gateway'
+window.addEventListener('popstate',()=>{
+  const lang=new URLSearchParams(location.search).get('lang')==='zh'
+  const id=selected()
+  if(id!==current||zh!==lang){zh=lang;draw(id,id===current)}
+})
+if(tool())choose(tool())
+else draw(selected())
