@@ -1,5 +1,7 @@
 # 文档导航 · Documentation
 
+[工程手册](tour.zh-CN.md) · [Engineering guide](tour.md)
+
 [中文首页](../README.md) · [English](../README.en.md) · [API 与命令参考](../REFERENCE.md) · [按阶段查找](roadmap.md) · [实验与证据](../experiments/README.md)
 
 [学习中心](learning-center.md) · [贡献流程](../CONTRIBUTING.md) · [社区准则](../CODE_OF_CONDUCT.md) · [许可证](../LICENSE)
