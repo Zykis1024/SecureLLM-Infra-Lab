@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640"><rect width="1280" height="640" fill="#07252b"/><circle cx="997" cy="295" r="233" fill="none" stroke="#53f7c9" opacity="0.17" stroke-width="2"/><circle cx="997" cy="295" r="256" fill="none" stroke="#53f7c9" opacity="0.157" stroke-width="2"/><circle cx="997" cy="295" r="279" fill="none" stroke="#53f7c9" opacity="0.14400000000000002" stroke-width="2"/><circle cx="997" cy="295" r="302" fill="none" stroke="#53f7c9" opacity="0.131" stroke-width="2"/><circle cx="997" cy="295" r="325" fill="none" stroke="#53f7c9" opacity="0.11800000000000002" stroke-width="2"/><circle cx="997" cy="295" r="348" fill="none" stroke="#53f7c9" opacity="0.10500000000000001" stroke-width="2"/><circle cx="997" cy="295" r="371" fill="none" stroke="#53f7c9" opacity="0.09200000000000001" stroke-width="2"/><circle cx="997" cy="295" r="394" fill="none" stroke="#53f7c9" opacity="0.07900000000000001" stroke-width="2"/><circle cx="997" cy="295" r="417" fill="none" stroke="#53f7c9" opacity="0.06600000000000002" stroke-width="2"/><circle cx="997" cy="295" r="440" fill="none" stroke="#53f7c9" opacity="0.05300000000000002" stroke-width="2"/><circle cx="997" cy="295" r="463" fill="none" stroke="#53f7c9" opacity="0.04000000000000001" stroke-width="2"/>
+<g font-family="Menlo,monospace" font-size="24" fill="#53f7c9"><text x="67" y="95" letter-spacing="4">LLM GATEWAY</text><text x="67" y="395" xml:space="preserve">FastAPI   /   Redis   /   mTLS</text></g>
+<g font-family="Helvetica Neue,Arial,sans-serif"><text x="62" y="250" font-size="70" font-weight="bold" letter-spacing="-3" fill="#fff">SecureLLM-Infra-Lab</text><text x="65" y="321" font-size="40" fill="#e1e5ee">See what reaches the model.</text></g>
+<g transform="translate(760 63) scale(2.32)"><g stroke="#082f39" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#43edc6" d="M46 127L14 164l51-12-32 34 74-24 27-53z"/>
+<path fill="#05ab9e" d="M44 127Q90 55 109 38Q133 16 172 44L186 65 149 92Q137 159 85 149Z"/>
+<path fill="#afffea" stroke="none" d="M82 140 Q134 105 132 62L173 65 145 91Q132 156 82 140"/>
+<path fill="#ffd377" d="M154 53l42 27-49-5z"/>
+<path fill="#42f1bf" d="M94 63l14-30 3 11 18-27 7 17Q163 29 174 55L151 76Q119 80 94 63"/>
+<path fill="#082f39" d="M119 55l39-5-13 16-19-2z"/><path d="M140 55l7-1" stroke="#fff"/>
+<path fill="#fffdf1" d="M92 91l76-7 5 55-77 7z"/><path d="M93 93l40 24 35-31" fill="none" stroke-width="4"/>
+<path fill="#66ffd5" d="M127 111l14 1v12l-14 1z" stroke-width="3"/>
+<path fill="#13c4af" d="M110 85Q91 47 14 40L40 63 21 62 55 90 34 87Q77 131 109 105Z"/>
+<path fill="#91ffe6" stroke="none" d="M98 77Q77 54 27 45L60 61Z"/>
+<path d="M45 67l34 15M58 91l23 5" fill="none" stroke-width="4"/>
+</g>
+<path d="M55 10l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM170 146l5 13 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#00c79b"/></g>
+<path d="M68 510H1212" stroke="#53f7c9" opacity=".4"/>
+<text x="68" y="576" font-family="Menlo,monospace" font-size="24" fill="#e0ebef">github.com/Zykis1024/SecureLLM-Infra-Lab</text><text x="1210" y="576" text-anchor="end" font-family="Menlo,monospace" font-size="24" fill="#53f7c9">Apache-2.0</text></svg>
