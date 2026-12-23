@@ -1,0 +1,15 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Two ELF files → 10 rules passed
+PASS    exit 0   2 files matched, 10 rules passed
+
+00:00:04.000 --> 00:00:08.000
+libm.so.6 → Publisher denied
+REJECT  exit 1   libm.so.6 allowed for inference, denied for publisher
+
+00:00:08.000 --> 00:00:12.000
+Policy rejected → Release stopped
+ERROR   exit 2   digest_mismatch, no artifact decisions
+OK      3 fresh v1 reports verified
+BLOCK   release stopped by policy (exit 1)

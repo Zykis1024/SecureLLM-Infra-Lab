@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+131,075 bytes → Sealed package
+PACK    131075 bytes -> 131150 encrypted bytes
+VERIFY  publisher, demo/v1 and all encrypted blocks verified
+
+00:00:04.000 --> 00:00:08.000
+Changed signature → Rejected
+REJECT  changed signature -> signature_invalid (no output)
+REJECT  damaged last block -> authentication_failed (no output)
+
+00:00:08.000 --> 00:00:12.000
+Release 2 → Reject release 1
+ADMIT   sequence 1
+ROTATE  sequence 2, new signing key
+REJECT  rollback_denied
+
+00:00:12.000 --> 00:00:16.000
+One-use permit → Reject reuse
+RECOVER sequence 1 once, highest stays at 2
+REJECT  recovery_mismatch
+RESTART sequence 2, verified receipt INC-42

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><title>BinaryGuard</title><g transform="translate(0 0) scale(1)"><g stroke="#2c2021" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#f78b3f" d="M52 74l96-1 20 79-17-9-2 19-20-12-29 32-29-32-20 12-1-19-18 9z"/>
+<path fill="#ffe6a4" d="M58 109l42 10 42-10-13 40-29 33-29-33z"/>
+<path fill="none" stroke-width="4" d="M81 145l19 13 18-13M91 141l9 5 9-5"/>
+<path fill="#ffc362" d="M25 27l43 16Q100 28 132 43l43-16-8 39Q194 128 117 124l-17 14-17-14Q6 128 33 66z"/>
+<path fill="#392a32" d="M37 55l63 25 63-25-3 36q-7 32-43 21l-17-9-16 9Q35 131 37 55"/>
+<path fill="#ff883d" d="M86 108l14-10 14 10-14 20z"/>
+<path d="M48 77l34 12q-6 17-20 14-14-4-14-26z" fill="#fff6ce" stroke="none"/>
+<path d="M66 85l1 9" stroke-width="8"/>
+<circle cx="137" cy="85" r="37" fill="#ffad42"/><circle cx="137" cy="85" r="28" fill="#332633"/>
+<circle cx="137" cy="85" r="18" stroke="#61f7d4" fill="none" stroke-width="3"/>
+<path d="M137 60v10m0 30v10m-25-25h10m30 0h10" stroke="#61f7d4" stroke-width="3"/><circle cx="137" cy="85" r="6" fill="#61f7d4" stroke="none"/>
+<path d="M24 93h-9v-23h10M175 93h10v-23h-10" fill="#fa974f"/>
+<path stroke="#fa974f" stroke-width="4" d="M9 45V14h30M161 14h30v31M9 150v31h30m122 0h30v-31" fill="none"/>
+</g></g></svg>

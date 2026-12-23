@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Explore open-source LLM security with a FastAPI gateway, a C++ model loader and an ELF release auditor. Replay real local demos and compare measured results.">
+<meta property="og:image" content="https://zykis1024.github.io/SecureLLM-Infra-Lab/media/lab.png">
+<meta property="og:title" content="Inference Lab · Three open-source security tools">
+<meta property="og:description" content="Inspect a prompt, verify a model package and stop an unsafe build.">
+<link rel="icon" type="image/svg+xml" href="media/gateway.svg">
+<link rel="stylesheet" href="style.css">
+<title>Inference Lab · Zykis1024</title>
+<script defer src="lab.js"></script>
+</head>
+<body data-tool="gateway">
+<header><div class="wrap top">
+<a href="./" class="brand"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path d="M3 9 16 2l13 7-13 7z" fill="var(--accent)"/><path d="m3 15 13 7 13-7m-26 7 13 7 13-7" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>Inference Lab</a>
+<nav><a href="#replay" data-l="Demo|演示"></a><a href="#architecture" data-l="Architecture|架构"></a><a href="#metrics" data-l="Benchmarks|性能"></a><a href="#docs" data-l="Docs|文档"></a></nav>
+<button id="language" type="button"></button>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript for interactive examples, or open the <a href="https://github.com/Zykis1024/SecureLLM-Infra-Lab#readme">gateway</a>, <a href="https://github.com/Zykis1024/ModelShield-CPP#readme">model runtime</a> and <a href="https://github.com/Zykis1024/BinaryGuard#readme">ELF auditor</a> directly.</noscript>
+<section class="hero" aria-labelledby="title">
+<div class="copy"><div class="kicker"><i></i><span id="label"></span></div>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="actions"><a class="play" id="watch" href="#replay"><svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M2 1L14 8 2 15Z"/></svg><span data-l="Play demo|播放演示"></span></a><a class="git" id="source">GitHub ↗</a></div>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="halo"></div><div class="orbit"></div>
+<svg viewBox="0 0 440 328" class="wires">
+<path d="M18 63h67l51 53h84l90 111 42 37h71M319 0v51l-32 34m-158 238v-46l27-31" stroke="currentColor" fill="none" stroke-dasharray="5 6" stroke-width="1.8"/>
+<g fill="currentColor"><path d="M365 79l5 14 14 5-14 5-5 14-5-14-14-5 14-5zM61 198l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><circle cx="320" cy="50" r="4"/><circle cx="129" cy="276" r="4"/></g></svg>
+<img id="mascot" alt="" width="280" height="280">
+<div class="stamp in"></div><div class="stamp out"></div>
+</div>
+</section>
+<div class="tools" role="group" aria-label="Projects">
+<button data-id="gateway"><img src="media/gateway.svg" alt=""><span>SecureLLM<span class="ext">-Infra-Lab</span><small data-l="Request gateway|请求网关"></small></span></button>
+<button data-id="model"><img src="media/model.svg" alt=""><span>ModelShield<span class="ext">-CPP</span><small data-l="Model runtime|模型加载"></small></span></button>
+<button data-id="audit"><img src="media/audit.svg" alt=""><span>BinaryGuard<small data-l="Release audit|发布审计"></small></span></button>
+</div>
+<section class="row" id="replay"><div>
+<div class="kicker" data-l="01 / Local replay|01 / 本地回放"></div>
+<h2 id="cap"></h2><p id="desc"></p>
+<a id="script" class="more" data-l="View the script ↗|查看复现脚本 ↗"></a>
+</div>
+<div><video id="clip" muted playsinline controls preload="metadata" width="1120" height="408"></video>
+<details><summary data-l="Transcript &amp; setup|文字记录与运行环境"></summary><p id="setup"></p><pre id="transcript"></pre></details></div></section>
+<section id="architecture">
+<div class="kicker" data-l="02 / Architecture|02 / 系统架构"></div>
+<h2 data-l="Where does it stop?|哪一步会拦下它？"></h2>
+<div id="scenarios" role="group" aria-label="Scenarios"></div>
+<div class="diagram" aria-live="polite"><div id="nodes"></div><p id="explain"></p></div>
+</section>
+<section id="metrics" class="row">
+<div><div class="kicker" data-l="03 / Benchmarks|03 / 实测结果"></div><h2 id="metricTitle"></h2><p id="measurement"></p><a id="paper" class="more" data-l="Experiment notes ↗|实验记录 ↗"></a></div>
+<div id="chart"></div></section>
+<section id="docs">
+<div class="kicker" data-l="04 / Field guides|04 / 工程手册"></div>
+<h2 data-l="Run it yourself.|在本地复现"></h2>
+<div class="guides"></div></section>
+</main>
+<footer><div class="wrap"><span>Inference Lab　/　Apache-2.0</span><a href="https://github.com/Zykis1024">Zykis1024 ↗</a></div></footer>
+</body></html>
